@@ -1023,11 +1023,12 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 @keyframes bhSuck{0%{transform:none;opacity:1}40%{transform:scale(.9,.55) skewX(-12deg) rotate(4deg);opacity:1}100%{transform:translateY(8px) scale(0) rotate(70deg);opacity:0}}
 @keyframes bhSuckG{0%{transform:translate3d(-50%,0,0);opacity:1}40%{transform:translate3d(-50%,0,0) scale(.9,.55) skewX(-12deg) rotate(4deg);opacity:1}100%{transform:translate3d(-50%,70px,0) scale(0) rotate(70deg);opacity:0}}
 @keyframes bhHole{0%{transform:translateX(-50%) scale(0) rotate(0);opacity:0}30%{transform:translateX(-50%) scale(1) rotate(120deg);opacity:1}75%{transform:translateX(-50%) scale(1.15) rotate(300deg);opacity:1}100%{transform:translateX(-50%) scale(.5) rotate(420deg);opacity:.0}}
-.tabbar.suck-in:not(.hide){animation:bhSuck .26s cubic-bezier(.55,0,.8,.35) forwards;pointer-events:none}
+.tabbar.suck-in:not(.hide){transform:translateY(14px) scale(.55)!important;opacity:0!important;transition:transform .18s ease-in,opacity .16s ease-in!important;pointer-events:none}
 .tabbar,.gymbar,#bh{will-change:transform,opacity;backface-visibility:hidden}
-.tabbar.suck-out:not(.hide){animation:bhSuck .3s cubic-bezier(.2,.65,.45,1) reverse both}
-.gymbar.suck-in{animation:bhSuckG .26s cubic-bezier(.55,0,.8,.35) forwards!important;pointer-events:none!important}
-.gymbar.suck-out{animation:bhSuckG .3s cubic-bezier(.2,.65,.45,1) reverse both!important}
+.tabbar.suck-out:not(.hide){transition:transform .22s cubic-bezier(.2,.8,.3,1),opacity .18s ease-out!important}
+body.gymopen .gymbar.suck-in{transform:translate3d(-50%,40px,0) scale(.55)!important;opacity:0!important;transition:transform .18s ease-in,opacity .16s ease-in!important;pointer-events:none!important}
+body.gymopen .gymbar.suck-out{transition:transform .22s cubic-bezier(.2,.8,.3,1),opacity .18s ease-out!important}
+#bh{display:none!important}
 #bh{position:fixed;left:50%;bottom:calc(var(--sb) + 36px);width:46px;height:46px;margin-bottom:-23px;border-radius:50%;z-index:49;pointer-events:none;opacity:0;transform:translateX(-50%) scale(0);
   background:radial-gradient(circle,#000 0 34%,rgba(0,0,0,.9) 42%,transparent 44%),conic-gradient(from 0deg,transparent,color-mix(in srgb,var(--acc) 70%,transparent),transparent 40%,color-mix(in srgb,var(--acc) 45%,transparent),transparent 75%);
   box-shadow:0 0 22px 6px rgba(0,0,0,.8),0 0 30px color-mix(in srgb,var(--acc) 25%,transparent);-webkit-mask:radial-gradient(circle,#000 62%,transparent 71%);mask:radial-gradient(circle,#000 62%,transparent 71%)}
