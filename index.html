@@ -1015,7 +1015,9 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 .rec-b{display:flex;justify-content:space-around}.rec-b div{text-align:center}.rec-b small{display:block;font-size:11px;color:var(--mut)}
 .rec-leg{display:flex;justify-content:center;gap:12px;font-size:11.5px;color:var(--mut);margin:10px 0 6px;flex-wrap:wrap}.rec-leg span{display:flex;align-items:center;gap:5px}.rec-leg i{width:10px;height:10px;border-radius:3px}
 .rec-l div{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
-.rec-l span{width:100px;flex-shrink:0}.rec-l i{width:80px;height:6px;border-radius:3px;background:var(--card2);overflow:hidden;flex-shrink:0}.rec-l s{display:block;height:100%;border-radius:3px}
+.rec-l span{flex:1;min-width:0}.rec-l span b{display:block;font-size:14px}.rec-l span small{display:block;font-size:11px;color:var(--mut);line-height:1.35}
+.rec-info p{font-size:14.5px;line-height:1.5;color:#D4D4DD;margin:0 4px 12px}.rec-info b{color:var(--txt)}
+.rec-how{display:block;margin:8px auto 0;font-size:12px;font-weight:800;color:var(--mut);height:32px}.rec-l i{width:56px;height:6px;border-radius:3px;background:var(--card2);overflow:hidden;flex-shrink:0}.rec-l s{display:block;height:100%;border-radius:3px}
 .rec-l em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:8px;white-space:nowrap}
 /* bonus de calories (Nutrition) */
 .kbonus{display:flex;align-items:center;gap:7px;margin:-6px 0 12px;font-size:13px;color:var(--mut);animation:rise .5s var(--ease) both}
@@ -5301,18 +5303,41 @@ const openEx = async (id, onPick) => { await exLoad(); const x = EXL.byId[id]; i
     else { h.querySelector('.xs-pl').textContent = '📡 Photo disponible avec internet'; $('#xsB .xs-mini').classList.add('hidden'); } });
   if (!exFr[x.id]) exTrans(x).then(t => { const tr = $('#xsTr'); if ($('#xsT').textContent !== x.fr) return; if (t) { $('#xsIns').innerHTML = insL(t).map(z => `<li>${esc(z)}</li>`).join(''); tr && tr.remove(); } else if (tr) tr.textContent = 'Consignes en anglais (traduction disponible avec internet)'; }); };
 /* récupération musculaire */
+/* Récupération : modèle de fatigue par muscle.
+   Chaque série ajoute de la fatigue (plus la charge est proche de ton max sur l'exercice, plus elle pèse ; muscles secondaires = moitié),
+   puis la fatigue diminue de façon exponentielle avec une constante qui dépend de la taille du muscle et de ta fréquence d'entraînement. */
+const REC_TAU = { Quadriceps: 30, Ischios: 30, Fessiers: 30, Dos: 28, Lombaires: 32, Pecs: 26, Jambes: 30, 'Épaules': 24, 'Trapèzes': 24, Adducteurs: 24, Biceps: 20, Triceps: 20, 'Avant-bras': 18, Mollets: 18, Abdos: 18, Obliques: 18 };
+const REC_TH = 2.2;
+const recModel = () => { const now = Date.now(), H = 36e5, byName = {}; if (EXL) EXL.ex.forEach(x => { byName[exKey(x.fr)] = x; });
+  const ws = [...S.workouts].filter(w => w.start >= now - 35 * 864e5).sort((a, b) => a.start - b.start), best = {}, F = {}, info = {}, freq = {};
+  S.workouts.filter(w => w.start < now - 35 * 864e5).forEach(w => w.ex.forEach(e => { const k = exKey(e.name); e.sets.forEach(st => { best[k] = Math.max(best[k] || 0, e1rm(st)); }); }));
+  ws.forEach(w => { const t = w.end || w.start, age = (now - t) / H, days = new Set();
+    w.ex.forEach(e => { const k = exKey(e.name), lx = (e.lib && EXL && EXL.byId[e.lib]) || byName[k], cats = [[e.cat || 'Autre', 1], ...((lx && lx.sc) || []).filter(c => c !== e.cat).map(c => [c, .5])];
+      e.sets.forEach(st => { const r = num(st.reps) + (e.uni ? num(st.repsR) : 0); if (!r) return; const e1 = e1rm(st), ref = Math.max(best[k] || 0, e1) || 1, rel = num(st.kg) ? Math.min(1.1, e1 / ref) : .7;
+        const load = .55 + .75 * rel * rel; best[k] = Math.max(best[k] || 0, e1);
+        cats.forEach(([c, m]) => { if (!REC_TAU[c] && !BODY_OF[c]) return; (F[c] ||= []).push([age, load * m]); const I = (info[c] ||= { sets: 0, rel: [], last: 0 }); if (age <= 96 && m === 1) { I.sets++; I.rel.push(rel); } if (m === 1) I.last = Math.max(I.last, t); });
+        cats.forEach(([c, m]) => { if (m === 1) days.add(c); }); });
+    }); days.forEach(c => (freq[c] ||= new Set()).add(new Date(t).toDateString())); });
+  const out = {}; Object.keys(F).forEach(c => { const fq = freq[c] ? freq[c].size / 5 : 0, tau = (REC_TAU[c] || 22) * Math.min(1.15, Math.max(.8, 1.15 - .08 * fq));
+    const f = F[c].reduce((t, [age, l]) => t + l * Math.exp(-age / tau), 0), I = info[c] || { sets: 0, rel: [], last: 0 };
+    if (!I.last && f < .3) return;
+    out[c] = { f, tau, fq, rdy: Math.min(1, REC_TH / Math.max(f, 1e-6)), left: f > REC_TH ? tau * Math.log(f / REC_TH) : 0, sets: I.sets, rel: I.rel.length ? I.rel.reduce((a, b) => a + b, 0) / I.rel.length : null, last: I.last }; });
+  return out; };
+const infoSheet = (t, html) => { $('#xpT').textContent = t; $('#xpL').innerHTML = `<div class="rec-info">${html}</div>`; openOv('exPick'); sfx.tap(); buzz(); };
 const recDraw = async () => { const el = $('#gsRec'); if (!el) return; try { await exLoad(); } catch (e) { el.innerHTML = '<div class="empty">Indisponible</div>'; return; }
-  const now = Date.now(), last = {}, vol = {};
-  S.workouts.filter(w => w.start >= now - 14 * 864e5).forEach(w => w.ex.forEach(e => { const c = e.cat || 'Autre'; if (!BODY_OF[c]) return; const t = w.end || w.start; last[c] = Math.max(last[c] || 0, t); if (t >= now - 4 * 864e5) vol[c] = (vol[c] || 0) + e.sets.length; }));
-  const R = {}; Object.keys(last).forEach(c => { const need = (vol[c] || 0) >= 10 ? 72 : (vol[c] || 0) <= 3 ? 36 : 48, h = (now - last[c]) / 36e5; R[c] = { p: Math.min(1, h / need), h, need }; });
-  const colOf = p => p >= 1 ? '#3DDC84' : p >= .5 ? '#FFB347' : '#FF5C70', BM = {};
-  Object.entries(R).forEach(([c, v]) => BODY_OF[c].forEach(b => { if (BM[b] == null || v.p < BM[b]) BM[b] = v.p; }));
+  const R = recModel(), colOf = p => p >= 1 ? '#3DDC84' : p >= .5 ? '#FFB347' : '#FF5C70', BM = {};
+  Object.entries(R).forEach(([c, v]) => (BODY_OF[c] || []).forEach(b => { if (BM[b] == null || v.rdy < BM[b]) BM[b] = v.rdy; }));
   const cf = m => BM[m] != null ? colOf(BM[m]) : bodyBase(m);
-  const L = Object.entries(R).sort((a, b) => b[1].p - a[1].p);
-  const when = v => v.p >= 1 ? `prêt · il y a ${Math.round(v.h / 24)} j` : (() => { const r = v.need - v.h; return r < 24 ? `prêt dans ${Math.max(1, Math.round(r))} h` : `dans ${Math.round(r / 24)} j`; })();
+  const L = Object.entries(R).filter(([c]) => BODY_OF[c]).sort((a, b) => a[1].rdy - b[1].rdy || b[1].left - a[1].left);
+  const when = v => v.left <= 0 ? (v.last ? `prêt · il y a ${Math.max(1, Math.round((Date.now() - v.last) / 864e5))} j` : 'prêt') : v.left < 24 ? `prêt dans ${Math.max(1, Math.round(v.left))} h` : `prêt dans ${Math.round(v.left / 24 * 2) / 2} j`.replace('.5', ',5');
+  const det = v => [v.sets ? `${v.sets} série${v.sets > 1 ? 's' : ''} (4 j)` : null, v.rel != null ? `${Math.round(v.rel * 100)} % de ton max` : null, v.fq ? `${(Math.round(v.fq * 10) / 10).toString().replace('.', ',')}×/sem.` : null].filter(Boolean).join(' · ');
   el.innerHTML = `<div class="rec-b"><div>${bodySvg('a', cf, 132)}<small>Face</small></div><div>${bodySvg('p', cf, 132)}<small>Dos</small></div></div>
     <div class="rec-leg"><span><i style="background:#3DDC84"></i>Prêt</span><span><i style="background:#FFB347"></i>En récup.</span><span><i style="background:#FF5C70"></i>Fatigué</span><span><i style="background:#2B2B35"></i>Pas travaillé</span></div>
-    ${L.length ? `<div class="rec-l">${L.map(([c, v]) => `<div><span>${esc(c)}</span><i><s style="width:${Math.round(v.p * 100)}%;background:${colOf(v.p)}"></s></i><em style="color:${colOf(v.p)};background:color-mix(in srgb,${colOf(v.p)} 14%,transparent)">${when(v)}</em></div>`).join('')}</div>` : '<div class="empty" style="padding:8px 0">Aucune séance ces 14 derniers jours</div>'}`; };
+    ${L.length ? `<div class="rec-l">${L.map(([c, v]) => `<div><span><b>${esc(c)}</b><small>${det(v)}</small></span><i><s style="width:${Math.round(v.rdy * 100)}%;background:${colOf(v.rdy)}"></s></i><em style="color:${colOf(v.rdy)};background:color-mix(in srgb,${colOf(v.rdy)} 14%,transparent)">${when(v)}</em></div>`).join('')}</div>
+      <button class="rec-how press" id="recHow">Comment c'est calculé ?</button>` : '<div class="empty" style="padding:8px 0">Aucune séance ces 5 dernières semaines</div>'}`;
+  if ($('#recHow')) $('#recHow').onclick = () => infoSheet('Calcul de la récupération', `<p>Chaque série ajoute de la <b>fatigue</b> au muscle travaillé : plus la charge est proche de ton record sur l'exercice, plus elle compte. Les muscles secondaires (ex. triceps au développé) reçoivent la moitié.</p>
+    <p>La fatigue <b>diminue avec le temps</b> : plus vite pour les petits muscles (biceps, mollets…) que pour les gros (jambes, dos).</p>
+    <p>Plus tu entraînes un muscle <b>souvent</b>, plus il récupère vite.</p><p>Un muscle est <b>prêt</b> quand sa fatigue redescend sous l'équivalent d'environ 2 séries lourdes.</p>`); };
 /* depuis l'éditeur de routine */
 $('#rtLibEx').onclick = () => { go('exlib'); closeOv('rtModal'); xlPickMode = true; toast('Touche un exercice puis « Choisir cet exercice »'); };
 let xlPickMode = false;
