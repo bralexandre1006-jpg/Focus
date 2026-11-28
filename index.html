@@ -1019,6 +1019,19 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 .rec-info p{font-size:14.5px;line-height:1.5;color:#D4D4DD;margin:0 4px 12px}.rec-info b{color:var(--txt)}
 .rec-how{display:block;margin:8px auto 0;font-size:12px;font-weight:800;color:var(--mut);height:32px}.rec-l i{width:56px;height:6px;border-radius:3px;background:var(--card2);overflow:hidden;flex-shrink:0}.rec-l s{display:block;height:100%;border-radius:3px}
 .rec-l em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:8px;white-space:nowrap}
+/* barre du bas aspirée dans un trou noir pendant le défilement */
+@keyframes bhSuck{0%{transform:none;opacity:1;filter:none}35%{transform:scale(.92,.62) skewX(-14deg) rotate(3deg);opacity:1;filter:blur(.5px)}70%{transform:translateY(6px) scale(.35,.22) skewX(-28deg) rotate(28deg);opacity:.85;filter:blur(2px)}100%{transform:translateY(10px) scale(0) rotate(80deg);opacity:0;filter:blur(6px)}}
+@keyframes bhSuckG{0%{transform:translate3d(-50%,0,0);opacity:1;filter:none}35%{transform:translate3d(-50%,0,0) scale(.92,.62) skewX(-14deg) rotate(3deg);opacity:1}70%{transform:translate3d(-50%,40px,0) scale(.35,.22) skewX(-28deg) rotate(28deg);opacity:.85;filter:blur(2px)}100%{transform:translate3d(-50%,70px,0) scale(0) rotate(80deg);opacity:0;filter:blur(6px)}}
+@keyframes bhHole{0%{transform:translateX(-50%) scale(0) rotate(0);opacity:0}30%{transform:translateX(-50%) scale(1) rotate(120deg);opacity:1}75%{transform:translateX(-50%) scale(1.15) rotate(300deg);opacity:1}100%{transform:translateX(-50%) scale(.5) rotate(420deg);opacity:.0}}
+.tabbar.suck-in:not(.hide){animation:bhSuck .5s cubic-bezier(.55,0,.75,.3) forwards;pointer-events:none}
+.tabbar.suck-out:not(.hide){animation:bhSuck .55s cubic-bezier(.2,.7,.3,1) reverse both}
+.gymbar.suck-in{animation:bhSuckG .5s cubic-bezier(.55,0,.75,.3) forwards!important;pointer-events:none!important}
+.gymbar.suck-out{animation:bhSuckG .55s cubic-bezier(.2,.7,.3,1) reverse both!important}
+#bh{position:fixed;left:50%;bottom:calc(var(--sb) + 36px);width:46px;height:46px;margin-bottom:-23px;border-radius:50%;z-index:49;pointer-events:none;opacity:0;transform:translateX(-50%) scale(0);
+  background:radial-gradient(circle,#000 0 34%,rgba(0,0,0,.9) 42%,transparent 44%),conic-gradient(from 0deg,transparent,color-mix(in srgb,var(--acc) 70%,transparent),transparent 40%,color-mix(in srgb,var(--acc) 45%,transparent),transparent 75%);
+  box-shadow:0 0 22px 6px rgba(0,0,0,.8),0 0 30px color-mix(in srgb,var(--acc) 25%,transparent);-webkit-mask:radial-gradient(circle,#000 62%,transparent 71%);mask:radial-gradient(circle,#000 62%,transparent 71%)}
+body.sucking .gneck{opacity:0!important;transition:opacity .15s!important}
+#bh.on{animation:bhHole .6s cubic-bezier(.4,0,.6,1) forwards}#bh.off{animation:bhHole .6s cubic-bezier(.4,0,.6,1) reverse both}
 /* bonus de calories (Nutrition) */
 .kbonus{display:flex;align-items:center;gap:7px;margin:-6px 0 12px;font-size:13px;color:var(--mut);animation:rise .5s var(--ease) both}
 .kbonus .bfl{width:14px;height:14px;color:var(--cal);flex-shrink:0}
@@ -4982,6 +4995,12 @@ const tickRest = () => { if (!rest) return; const left = rest.end - Date.now();
   $('#restT').textContent = fmtClock(left); $('#restP').style.transform = `scaleX(${Math.max(0, left / rest.dur)})`; wRestDraw(); };
 $$('#rest [data-r]').forEach(b => b.onclick = () => { if (!rest) return; const d = +b.dataset.r * 1000; rest.end = Math.max(Date.now() + 1000, rest.end + d); rest.dur = Math.max(rest.dur, rest.end - Date.now()); scheduleRestNotif(); tickRest(); sfx.tap(); buzz(); });
 $('#restX').onclick = () => { stopRest(false); sfx.tap(); buzz(); };
+{ const bh = document.createElement('div'); bh.id = 'bh'; document.body.appendChild(bh); let sT = 0, sucked = false;
+  const bars = () => [$('#tabbar'), document.body.classList.contains('gymopen') ? $('#gymbar') : null].filter(Boolean);
+  document.addEventListener('scroll', ev => { const t = ev.target; if (!t.classList || !t.classList.contains('screen') || document.body.classList.contains('perf')) return;
+    if (!sucked) { sucked = true; document.body.classList.add('sucking'); bars().forEach(b => { b.classList.remove('suck-out'); void b.offsetWidth; b.classList.add('suck-in'); }); bh.className = ''; void bh.offsetWidth; bh.className = 'on'; }
+    clearTimeout(sT); sT = setTimeout(() => { sucked = false; setTimeout(() => document.body.classList.remove('sucking'), 400); [$('#tabbar'), $('#gymbar')].forEach(b => { if (!b.classList.contains('suck-in')) return; b.classList.remove('suck-in'); void b.offsetWidth; b.classList.add('suck-out'); setTimeout(() => b.classList.remove('suck-out'), 600); });
+      bh.className = ''; void bh.offsetWidth; bh.className = 'off'; }, 420); }, true); }
 const RSND = [['bip','Bip'],['cloche','Cloche'],['gong','Gong'],['sifflet','Sifflet'],['arcade','Arcade'],['systeme','Système'],['vibre','Vibreur']];
 const restSnd = () => S.settings.restSnd || 'bip';
 const nativeRest = () => P.StepCounter && P.StepCounter.restStart;
