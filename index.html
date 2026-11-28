@@ -5000,7 +5000,7 @@ $$('#rest [data-r]').forEach(b => b.onclick = () => { if (!rest) return; const d
 $('#restX').onclick = () => { stopRest(false); sfx.tap(); buzz(); };
 { const bh = document.createElement('div'); bh.id = 'bh'; document.body.appendChild(bh); let sT = 0, sucked = false, uT = 0; ['touchmove', 'wheel'].forEach(t => document.addEventListener(t, () => { uT = Date.now(); }, { passive: true, capture: true }));
   const bars = () => [$('#tabbar'), document.body.classList.contains('gymopen') ? $('#gymbar') : null].filter(Boolean);
-  document.addEventListener('scroll', ev => { const t = ev.target; if (!t.classList || !t.classList.contains('screen') || document.body.classList.contains('perf') || S.settings.bhOff || (!sucked && Date.now() - uT > 250)) return;
+  document.addEventListener('scroll', ev => { const t = ev.target; if (!t.classList || !t.classList.contains('screen') || !GYM.includes(t.id.slice(2)) || document.body.classList.contains('perf') || S.settings.bhOff || (!sucked && Date.now() - uT > 250)) return;
     if (!sucked) { sucked = true; document.body.classList.add('sucking'); bars().forEach(b => { b.classList.remove('suck-out'); void b.offsetWidth; b.classList.add('suck-in'); }); bh.className = ''; void bh.offsetWidth; bh.className = 'on'; }
     clearTimeout(sT); sT = setTimeout(() => { sucked = false; setTimeout(() => document.body.classList.remove('sucking'), 320); [$('#tabbar'), $('#gymbar')].forEach(b => { if (!b.classList.contains('suck-in')) return; b.classList.remove('suck-in'); void b.offsetWidth; b.classList.add('suck-out'); setTimeout(() => b.classList.remove('suck-out'), 340); });
       bh.className = ''; void bh.offsetWidth; bh.className = 'off'; }, 230); }, true); }
