@@ -1019,21 +1019,6 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 .rec-info p{font-size:14.5px;line-height:1.5;color:#D4D4DD;margin:0 4px 12px}.rec-info b{color:var(--txt)}
 .rec-how{display:block;margin:8px auto 0;font-size:12px;font-weight:800;color:var(--mut);height:32px}.rec-l i{width:56px;height:6px;border-radius:3px;background:var(--card2);overflow:hidden;flex-shrink:0}.rec-l s{display:block;height:100%;border-radius:3px}
 .rec-l em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:8px;white-space:nowrap}
-/* barre du bas aspirée dans un trou noir pendant le défilement */
-@keyframes bhSuck{0%{transform:none;opacity:1}40%{transform:scale(.9,.55) skewX(-12deg) rotate(4deg);opacity:1}100%{transform:translateY(8px) scale(0) rotate(70deg);opacity:0}}
-@keyframes bhSuckG{0%{transform:translate3d(-50%,0,0);opacity:1}40%{transform:translate3d(-50%,0,0) scale(.9,.55) skewX(-12deg) rotate(4deg);opacity:1}100%{transform:translate3d(-50%,70px,0) scale(0) rotate(70deg);opacity:0}}
-@keyframes bhHole{0%{transform:translateX(-50%) scale(0) rotate(0);opacity:0}30%{transform:translateX(-50%) scale(1) rotate(120deg);opacity:1}75%{transform:translateX(-50%) scale(1.15) rotate(300deg);opacity:1}100%{transform:translateX(-50%) scale(.5) rotate(420deg);opacity:.0}}
-.tabbar.suck-in:not(.hide){transform:translateY(14px) scale(.55)!important;opacity:0!important;transition:transform .18s ease-in,opacity .16s ease-in!important;pointer-events:none}
-.tabbar,.gymbar,#bh{will-change:transform,opacity;backface-visibility:hidden}
-.tabbar.suck-out:not(.hide){transition:transform .22s cubic-bezier(.2,.8,.3,1),opacity .18s ease-out!important}
-body.gymopen .gymbar.suck-in{transform:translate3d(-50%,40px,0) scale(.55)!important;opacity:0!important;transition:transform .18s ease-in,opacity .16s ease-in!important;pointer-events:none!important}
-body.gymopen .gymbar.suck-out{transition:transform .22s cubic-bezier(.2,.8,.3,1),opacity .18s ease-out!important}
-#bh{display:none!important}
-#bh{position:fixed;left:50%;bottom:calc(var(--sb) + 36px);width:46px;height:46px;margin-bottom:-23px;border-radius:50%;z-index:49;pointer-events:none;opacity:0;transform:translateX(-50%) scale(0);
-  background:radial-gradient(circle,#000 0 34%,rgba(0,0,0,.9) 42%,transparent 44%),conic-gradient(from 0deg,transparent,color-mix(in srgb,var(--acc) 70%,transparent),transparent 40%,color-mix(in srgb,var(--acc) 45%,transparent),transparent 75%);
-  box-shadow:0 0 22px 6px rgba(0,0,0,.8),0 0 30px color-mix(in srgb,var(--acc) 25%,transparent);-webkit-mask:radial-gradient(circle,#000 62%,transparent 71%);mask:radial-gradient(circle,#000 62%,transparent 71%)}
-body.sucking .gneck{opacity:0!important;transition:opacity .15s!important}
-#bh.on{animation:bhHole .32s cubic-bezier(.4,0,.6,1) forwards}#bh.off{animation:bhHole .34s cubic-bezier(.4,0,.6,1) reverse both}
 /* bonus de calories (Nutrition) */
 .kbonus{display:flex;align-items:center;gap:7px;margin:-6px 0 12px;font-size:13px;color:var(--mut);animation:rise .5s var(--ease) both}
 .kbonus .bfl{width:14px;height:14px;color:var(--cal);flex-shrink:0}
@@ -2226,7 +2211,6 @@ body.perf .wo-intro span{box-shadow:none!important}
       <div class="icsty" id="icSty"></div>
       <div class="srow"><div class="l">Mode performance<small style="display:block;color:var(--mut);font-size:12px;font-weight:700;margin-top:2px">Retire lueurs et halos pour plus de fluidité</small></div><button class="tgl" id="tPerf"></button></div>
       <div class="srow" id="gradRow"><div class="l">Couleurs des cartes</div><button class="tgl" id="tGrad"></button></div>
-      <div class="srow"><div class="l">Barre du bas aspirée au défilement</div><button class="tgl" id="tBh"></button></div>
       <div class="srow"><div class="l">Séance : un exercice à la fois</div><button class="tgl" id="tWoOne"></button></div>
       <div class="srow"><div class="l">Séance : ajouter / retirer des séries</div><button class="tgl" id="tWoSets"></button></div>
       <div class="srow"><div class="l">Minuteur de repos</div><div class="seg2" id="tRestIn"><button data-v="ring">Anneau</button><button data-v="band">Bandeau</button><button data-v="bar">En bas</button></div></div>
@@ -4391,7 +4375,6 @@ const applyLite = () => {
   setTimeout(moveInd, 30);
 };
 $('#tPerf').onclick = () => { S.settings.perf = !S.settings.perf; save(); $('#tPerf').classList.toggle('on', S.settings.perf); applyLite(); sfx.tap(); buzz(); };
-$('#tBh').onclick = () => { S.settings.bhOff = !S.settings.bhOff; save(); $('#tBh').classList.toggle('on', !S.settings.bhOff); sfx.tap(); buzz(); };
 $('#tWoSets').onclick = () => { S.settings.woSets = !S.settings.woSets; save(); $('#tWoSets').classList.toggle('on', S.settings.woSets); if (woCur()) woNav(); sfx.tap(); buzz(); };
 $$('#tRestIn button').forEach(b => b.onclick = () => { S.settings.restIn = b.dataset.v; save(); $$('#tRestIn button').forEach(x => x.classList.toggle('on', x === b)); if (woCur()) woNav(); sfx.tap(); buzz(); });
 $('#tWoOne').onclick = () => { S.settings.woOne = S.settings.woOne === false; save(); $('#tWoOne').classList.toggle('on', S.settings.woOne); woAll = false; if (woCur()) woNav(); sfx.tap(); buzz(); };
@@ -4486,7 +4469,7 @@ const renderSettings = () => {
   $('#tSound').classList.toggle('on',S.settings.sound); $('#tHaptic').classList.toggle('on',S.settings.haptic);
   $('#tRecap').classList.toggle('on', S.settings.recap !== false);
   $$('#pSex button').forEach(b => b.classList.toggle('on', b.dataset.x === (S.profile.sex || 'm')));
-  $('#tGrad').classList.toggle('on', S.settings.grad !== false); $('#tWoOne').classList.toggle('on', S.settings.woOne !== false); $('#tBh').classList.toggle('on', !S.settings.bhOff); $('#tWoSets').classList.toggle('on', !!S.settings.woSets); $$('#tRestIn button').forEach(x => x.classList.toggle('on', x.dataset.v === (S.settings.restIn || 'band'))); $('#tPerf').classList.toggle('on', !!S.settings.perf); $('#gradRow').classList.toggle('hidden', !S.settings.lite);
+  $('#tGrad').classList.toggle('on', S.settings.grad !== false); $('#tWoOne').classList.toggle('on', S.settings.woOne !== false); $('#tWoSets').classList.toggle('on', !!S.settings.woSets); $$('#tRestIn button').forEach(x => x.classList.toggle('on', x.dataset.v === (S.settings.restIn || 'band'))); $('#tPerf').classList.toggle('on', !!S.settings.perf); $('#gradRow').classList.toggle('hidden', !S.settings.lite);
   accInfo();
   renderRems(); renderProgSettings(); renderPedo();
 };
@@ -4999,12 +4982,6 @@ const tickRest = () => { if (!rest) return; const left = rest.end - Date.now();
   $('#restT').textContent = fmtClock(left); $('#restP').style.transform = `scaleX(${Math.max(0, left / rest.dur)})`; wRestDraw(); };
 $$('#rest [data-r]').forEach(b => b.onclick = () => { if (!rest) return; const d = +b.dataset.r * 1000; rest.end = Math.max(Date.now() + 1000, rest.end + d); rest.dur = Math.max(rest.dur, rest.end - Date.now()); scheduleRestNotif(); tickRest(); sfx.tap(); buzz(); });
 $('#restX').onclick = () => { stopRest(false); sfx.tap(); buzz(); };
-{ const bh = document.createElement('div'); bh.id = 'bh'; document.body.appendChild(bh); let sT = 0, sucked = false, uT = 0; ['touchmove', 'wheel'].forEach(t => document.addEventListener(t, () => { uT = Date.now(); }, { passive: true, capture: true }));
-  const bars = () => [$('#tabbar'), document.body.classList.contains('gymopen') ? $('#gymbar') : null].filter(Boolean);
-  document.addEventListener('scroll', ev => { const t = ev.target; if (!t.classList || !t.classList.contains('screen') || !GYM.includes(t.id.slice(2)) || document.body.classList.contains('perf') || S.settings.bhOff || (!sucked && Date.now() - uT > 250)) return;
-    if (!sucked) { sucked = true; document.body.classList.add('sucking'); bars().forEach(b => { b.classList.remove('suck-out'); void b.offsetWidth; b.classList.add('suck-in'); }); bh.className = ''; void bh.offsetWidth; bh.className = 'on'; }
-    clearTimeout(sT); sT = setTimeout(() => { sucked = false; setTimeout(() => document.body.classList.remove('sucking'), 320); [$('#tabbar'), $('#gymbar')].forEach(b => { if (!b.classList.contains('suck-in')) return; b.classList.remove('suck-in'); void b.offsetWidth; b.classList.add('suck-out'); setTimeout(() => b.classList.remove('suck-out'), 340); });
-      bh.className = ''; void bh.offsetWidth; bh.className = 'off'; }, 230); }, true); }
 const RSND = [['bip','Bip'],['cloche','Cloche'],['gong','Gong'],['sifflet','Sifflet'],['arcade','Arcade'],['systeme','Système'],['vibre','Vibreur']];
 const restSnd = () => S.settings.restSnd || 'bip';
 const nativeRest = () => P.StepCounter && P.StepCounter.restStart;
