@@ -1036,6 +1036,12 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 #s-stats .chart{flex:1;height:auto!important;min-height:44px;margin-top:6px}
 #s-stats .line{flex:1;min-height:64px;position:relative}#s-stats .card.c-wgt{flex:1.25 1 0}#s-stats .card.c-wgt .statsub{display:none}#s-stats .line svg{position:absolute;inset:6px 0 0;width:100%;height:calc(100% - 6px)!important;margin:0}
 #s-stats .whint{display:none}
+#s-stats .card.c-wk{display:none!important}
+#s-stats .card.c-wgt{flex:2 1 0!important}
+#s-stats .wval{fill:#9FE6A2;font-size:10.5px;font-weight:800}
+#s-stats .wsvg .ln{stroke-width:2.5}
+.wk4{display:none}#s-stats .wk4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+#s-stats .wk4 div{background:rgba(255,255,255,.04);border-radius:11px;padding:6px 8px;text-align:center}#s-stats .wk4 small{display:block;font-size:9.5px;font-weight:800;color:var(--mut);text-transform:uppercase}#s-stats .wk4 b{font-size:14px}
 @media (max-height:880px){#s-stats .statsub{display:none}}
 #s-stats .kpis{margin-top:4px}#s-stats .kpi b{font-size:clamp(17px,2.6vh,22px)}#s-stats .sdots{margin-top:8px;gap:4px}
 /* bonus de calories (Nutrition) */
@@ -2138,6 +2144,7 @@ body.perf .wo-intro span{box-shadow:none!important}
       <div class="statsub" id="stWSub"></div>
       <div class="weta hidden" id="stWEta"></div>
       <div class="line" id="chW"></div>
+      <div class="wk4" id="stWK"></div>
     </div>
     <div class="card c-wk">
       <h3><i style="background:var(--spt)"></i>Séances</h3>
@@ -3921,7 +3928,7 @@ const renderWeightStats = () => {
   $('#stWSub').textContent = `${ks.length} relevé${ks.length>1?'s':''}` + (bmi?` · IMC ${bmi}`:'');
   // Courbe avec un point par pesée. Maintiens le doigt dessus pour lire chaque poids.
   const lite = document.body.classList.contains('lite');
-  const W = Math.max(200, Math.round(el.clientWidth || 320)), H = el.closest("#s-stats") && el.clientHeight > 30 ? Math.max(56, Math.round(el.clientHeight - 4)) : lite ? 170 : 210, pl = 40, pr = 12, pt = 12, pb = 24;
+  const W = Math.max(200, Math.round(el.clientWidth || 320)), big = !!el.closest("#s-stats"), H = big && el.clientHeight > 30 ? Math.max(80, Math.round(el.clientHeight - 4)) : lite ? 170 : 210, pl = big ? 8 : 40, pr = big ? 34 : 12, pt = big ? 22 : 12, pb = big ? 22 : 24;
   const Gw = goals(), tgtIn = Gw.target && Math.abs(Gw.target - (Math.min(...vals) + Math.max(...vals)) / 2) < 6;
   let lo = Math.min(...vals, ...(tgtIn ? [Gw.target] : [])), hi0 = Math.max(...vals, ...(tgtIn ? [Gw.target] : []));
   const span = Math.max(.6, hi0 - lo), stp = [.2, .5, 1, 2, 5, 10].find(x => span / x <= 5) || 10;
@@ -3929,8 +3936,16 @@ const renderWeightStats = () => {
   const X = i => vals.length === 1 ? (pl + W - pr) / 2 : pl + i / (vals.length - 1) * (W - pl - pr), Y = v => pt + (1 - (v - mn) / (mx - mn)) * (H - pt - pb);
   const pts = vals.map((v, i) => [X(i), Y(v)]);
   let axis = '';
-  for (let v = mn; v <= mx + 1e-9; v += stp) { const y = Y(v); axis += `<line x1="${pl}" x2="${W - pr}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.07)"/><text x="${pl - 7}" y="${y + 3.5}" text-anchor="end" class="wax">${f1(v).replace(',0', '')}</text>`; }
-  const nl = Math.min(ks.length, Math.max(2, Math.floor((W - pl - pr) / 70)));
+  for (let v = mn; v <= mx + 1e-9; v += stp) { const y = Y(v); axis += big ? `<text x="${W - pr + 8}" y="${y + 3.5}" text-anchor="start" class="wax">${f1(v).replace(',0', '')}</text>` : `<line x1="${pl}" x2="${W - pr}" y1="${y}" y2="${y}" stroke="rgba(255,255,255,.07)"/><text x="${pl - 7}" y="${y + 3.5}" text-anchor="end" class="wax">${f1(v).replace(',0', '')}</text>`; }
+  if (big) { const fewer = ks.length > 10, step = Math.max(1, Math.ceil(ks.length / 8));
+    pts.forEach(([x, y], i) => { const lab = i % step === 0 || i === ks.length - 1;
+      if (!fewer || lab) axis += `<line x1="${x}" x2="${x}" y1="${pt - 4}" y2="${H - pb}" stroke="rgba(255,255,255,.09)" stroke-dasharray="3 4"/>`;
+      if (lab) axis += `<text x="${x}" y="${H - 5}" text-anchor="${i === 0 && ks.length > 1 ? 'start' : i === ks.length - 1 && ks.length > 1 ? 'end' : 'middle'}" class="wax">${parseKey(ks[i]).toLocaleDateString('fr-BE', { day: '2-digit', month: '2-digit' })}</text>`;
+      if (lab && ks.length <= 16) axis += `<text x="${x}" y="${y - 9}" text-anchor="${i === 0 && ks.length > 1 ? 'start' : i === ks.length - 1 && ks.length > 1 ? 'end' : 'middle'}" class="wval">${vals[i].toFixed(2).replace('.', ',')}</text>`; });
+    axis += `<line x1="${pl}" x2="${W - pr}" y1="${H - pb}" y2="${H - pb}" stroke="rgba(255,255,255,.12)"/><line x1="${W - pr}" x2="${W - pr}" y1="${pt - 4}" y2="${H - pb}" stroke="rgba(255,255,255,.12)"/>`;
+    const K = $('#stWK'); if (K) { const mnv = Math.min(...vals), mxv = Math.max(...vals), av = vals.reduce((x, y) => x + y, 0) / vals.length;
+      K.innerHTML = `<div><small>Min</small><b>${f1(mnv)}</b></div><div><small>Max</small><b>${f1(mxv)}</b></div><div><small>Moyenne</small><b>${f1(av)}</b></div><div><small>Écart</small><b class="${df < 0 ? 'up' : df > 0 ? 'dn' : ''}">${df > 0 ? '+' : df < 0 ? '−' : '±'}${f1(Math.abs(df))}</b></div>`; } }
+  const nl = big ? 0 : Math.min(ks.length, Math.max(2, Math.floor((W - pl - pr) / 70)));
   for (let j = 0; j < nl; j++) { const i = nl === 1 ? 0 : Math.round(j * (ks.length - 1) / (nl - 1)); axis += `<text x="${X(i)}" y="${H - 6}" text-anchor="${j === 0 && ks.length > 1 ? 'start' : j === nl - 1 && ks.length > 1 ? 'end' : 'middle'}" class="wax">${parseKey(ks[i]).toLocaleDateString('fr-BE', { day: 'numeric', month: 'short' }).replace('.', '')}</text>`; }
   if (tgtIn) { const y = Y(Gw.target); axis += `<line x1="${pl}" x2="${W - pr}" y1="${y}" y2="${y}" stroke="#6BD36E" stroke-opacity=".6" stroke-dasharray="4 5"/><text x="${W - pr}" y="${y - 5}" text-anchor="end" class="wax" style="fill:#6BD36E">objectif ${f1(Gw.target)}</text>`; }
   let d = `M${pts[0][0]},${pts[0][1]}`;
