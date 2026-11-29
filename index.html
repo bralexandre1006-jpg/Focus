@@ -1064,7 +1064,7 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
   background:radial-gradient(circle at 35% 30%,#2E2E38,#18181E 70%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.06),inset 0 -6px 14px rgba(0,0,0,.45),0 6px 14px rgba(0,0,0,.35)}
 .bq::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px dashed color-mix(in srgb,var(--bc,#888) 35%,transparent)}
 .bq.sm{position:relative;inset:auto;width:46px;height:46px;flex-shrink:0;font-size:22px}.bq.sm::before{inset:-3px}
-.bq.lg{inset:14%;font-size:72px;animation:bdFloat 3.2s ease-in-out infinite}
+.bq.lg{inset:14%;font-size:72px}
 #badgeBody{padding-bottom:calc(var(--sb) + 20px)}
 .bh{display:flex;gap:16px;align-items:center;padding:16px;border-radius:24px;margin-bottom:12px;background:radial-gradient(120% 120% at 0% 0%,rgba(255,196,74,.16),transparent 55%),radial-gradient(100% 100% at 100% 100%,rgba(184,140,255,.16),transparent 60%),var(--card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);animation:rise .45s var(--ease) both}
 .bh-ring{position:relative;width:104px;height:104px;flex-shrink:0}.bh-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -1095,12 +1095,12 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 .bdg-lk svg{width:15px;height:15px;fill:none;stroke:rgba(255,255,255,.75);stroke-width:2.2;stroke-linecap:round}
 .bdg small{font-size:11px;font-weight:800;color:var(--mut)}.bdg.on small{color:var(--txt)}
 .bdg-n{position:absolute;top:2px;right:4px;font-size:10.5px;font-weight:900;padding:2px 6px;border-radius:8px;background:var(--bc);color:#0B0B0F}
-.bdg:active .bdg-im img{transform:scale(.92)}
+
 .bdet{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,8,12,0);pointer-events:none;transition:background .3s}
 .bdet.show{background:rgba(8,8,12,.72);pointer-events:auto;backdrop-filter:blur(6px)}
 .bdet-c{width:100%;max-width:340px;text-align:center;padding:20px 18px 16px;border-radius:28px;background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--bc) 22%,transparent),transparent 70%),#17171E;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.06);transform:scale(.85) translateY(20px);opacity:0;transition:transform .45s var(--spring),opacity .25s}
 .bdet.show .bdet-c{transform:none;opacity:1}
-.bdet-im{position:relative;width:190px;height:190px;margin:-6px auto 6px}.bdet-im img{position:relative;width:100%;height:100%;animation:bdFloat 3.2s ease-in-out infinite}
+.bdet-im{position:relative;width:190px;height:190px;margin:-6px auto 6px}.bdet-im img{position:relative;width:100%;height:100%}
 .on-l .bdet-im img{filter:grayscale(1) brightness(.5)}
 .bdet-glow{position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--bc) 55%,transparent),transparent 70%);filter:blur(12px);animation:bdPulse 2.4s ease-in-out infinite}.on-l .bdet-glow{opacity:.2}
 @keyframes bdFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
