@@ -1133,7 +1133,14 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 .gpr{padding:7px 0!important}.gpr-i{width:28px!important;height:28px!important;font-size:13px!important}.gpr b{font-size:13.5px!important}
 #gsRec{display:block!important}
 .rcx{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
-.rcx-b{display:flex;gap:0}
+.rcx-m{display:flex;flex-direction:column;align-items:center;gap:6px;align-self:stretch;justify-content:space-between}
+.rcx-sc{position:relative;width:58px;height:58px}.rcx-sc svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rcx-sc circle{fill:none;stroke:rgba(255,255,255,.08);stroke-width:3.5}.rcx-sc .f{stroke-linecap:round;stroke-dasharray:97.4;stroke-dashoffset:calc(97.4 * (1 - var(--p) / 100));transition:stroke-dashoffset 1s var(--ease)}
+.rcx-sc>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.rcx-sc b{font-size:14px}.rcx-sc small{font-size:8.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.rcx-b{position:relative;width:104px;height:200px;perspective:600px;cursor:pointer}
+.rcx-b>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .55s cubic-bezier(.3,.8,.3,1)}
+.rcx-b .fb{transform:rotateY(180deg)}.rcx-b.flip .fa{transform:rotateY(-180deg)}.rcx-b.flip .fb{transform:none}
+.rcx-t{display:flex;gap:2px;padding:2px;border-radius:9px;background:var(--card2)}.rcx-t button{height:22px;padding:0 9px;border-radius:7px;font-size:10.5px;font-weight:800;color:var(--mut)}.rcx-t button.on{background:var(--acc);color:#0B0B0F}
 .rcx-c{display:grid;grid-template-rows:repeat(7,1fr);gap:5px;min-width:0;align-self:stretch}
 .rm{position:relative;display:flex;flex-direction:column;justify-content:center;gap:1px;height:38px;padding:0 9px;border-radius:11px;min-width:0;
   background:linear-gradient(90deg,color-mix(in srgb,var(--c) 14%,rgba(255,255,255,.03)),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
@@ -5562,6 +5569,7 @@ const recModel = () => { const now = Date.now(), H = 36e5, byName = {}; if (EXL)
   return out; };
 const infoSheet = (t, html) => { $('#xpT').textContent = t; $('#xpL').innerHTML = `<div class="rec-info">${html}</div>`; openOv('exPick'); sfx.tap(); buzz(); };
 const REC_FRONT = ['Pecs', 'Épaules', 'Biceps', 'Avant-bras', 'Abdos', 'Quadriceps', 'Adducteurs'], REC_BACK = ['Trapèzes', 'Dos', 'Triceps', 'Lombaires', 'Fessiers', 'Ischios', 'Mollets'], REC_MERGE = { Obliques: 'Abdos', Jambes: 'Quadriceps' };
+let recSide = 'a';
 const recDraw = async () => { const el = $('#gsRec'); if (!el) return; try { await exLoad(); } catch (e) { el.innerHTML = '<div class="empty">Indisponible</div>'; return; }
   const R = recModel(), colOf = p => p >= 1 ? '#3DDC84' : p >= .5 ? '#FFB347' : '#FF5C70', BM = {};
   Object.entries(R).forEach(([c, v]) => (BODY_OF[c] || []).forEach(b => { if (BM[b] == null || v.rdy < BM[b]) BM[b] = v.rdy; }));
@@ -5573,10 +5581,15 @@ const recDraw = async () => { const el = $('#gsRec'); if (!el) return; try { awa
   const tl = v => v.left <= 0 ? 'prêt' : v.left < 24 ? `${Math.max(1, Math.round(v.left))} h` : `${(Math.round(v.left / 12) / 2).toString().replace('.', ',')} j`;
   const chip = c => { const v = R[c], n = ser[c] || 0, col = v ? colOf(v.rdy) : '#4A4A56', on = v || n;
     return `<div class="rm ${on ? '' : 'off'}" style="--c:${col}"><b>${esc(c)}</b><small><span>${n} série${n > 1 ? 's' : ''}</span><em>${v ? tl(v) : '—'}</em></small></div>`; };
+  const rv = Object.values(R).filter(v => v.last), sc = rv.length ? Math.round(rv.reduce((t, v) => t + v.rdy, 0) / rv.length * 100) : 100;
   const tot = Object.values(ser).reduce((x, y) => x + y, 0), per = gPeriod === 'week' ? 'cette semaine' : gPeriod === 'month' ? 'ce mois' : 'cette année';
-  el.innerHTML = `<div class="rcx"><div class="rcx-c rcl">${front.map(chip).join('')}</div><div class="rcx-b">${bodySvg('a', cf, 66)}${bodySvg('p', cf, 66)}</div><div class="rcx-c rcr">${REC_BACK.map(chip).join('')}</div></div>
+  el.innerHTML = `<div class="rcx"><div class="rcx-c rcl">${front.map(chip).join('')}</div><div class="rcx-m"><div class="rcx-sc" style="--p:${sc}"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5"/><circle cx="18" cy="18" r="15.5" class="f" style="stroke:${colOf(sc / 100)}"/></svg><div><b>${sc}%</b><small>prêt</small></div></div>
+      <div class="rcx-b ${recSide === 'p' ? 'flip' : ''}" id="recFlip"><div class="fa">${bodySvg('a', cf, 104)}</div><div class="fb">${bodySvg('p', cf, 104)}</div></div>
+      <div class="rcx-t"><button data-rs="a" class="${recSide === 'a' ? 'on' : ''}">Face</button><button data-rs="p" class="${recSide === 'p' ? 'on' : ''}">Dos</button></div></div><div class="rcx-c rcr">${REC_BACK.map(chip).join('')}</div></div>
     <div class="rcx-f"><span><i style="background:#3DDC84"></i>Prêt</span><span><i style="background:#FFB347"></i>Récup.</span><span><i style="background:#FF5C70"></i>Fatigué</span><b>${tot} séries ${per}</b></div>
     <button class="rec-how press" id="recHow">Comment c'est calculé ?</button>`;
+  const setSide = sd => { recSide = sd; $('#recFlip').classList.toggle('flip', sd === 'p'); $$('#gsRec [data-rs]').forEach(x => x.classList.toggle('on', x.dataset.rs === sd)); buzz(); };
+  $$('#gsRec [data-rs]').forEach(b => b.onclick = () => setSide(b.dataset.rs)); $('#recFlip').onclick = () => setSide(recSide === 'a' ? 'p' : 'a');
   $('#recHow').onclick = () => infoSheet('Calcul de la récupération', `<p>Chaque série ajoute de la <b>fatigue</b> au muscle travaillé : plus la charge est proche de ton record sur l'exercice, plus elle compte. Les muscles secondaires (ex. triceps au développé) reçoivent la moitié.</p>
     <p>La fatigue <b>diminue avec le temps</b> : plus vite pour les petits muscles (biceps, mollets…) que pour les gros (jambes, dos).</p>
     <p>Plus tu entraînes un muscle <b>souvent</b>, plus il récupère vite.</p><p>Un muscle est <b>prêt</b> quand sa fatigue redescend sous l'équivalent d'environ 2 séries lourdes.</p><p>Le nombre de <b>séries</b> affiché correspond à la période choisie en haut (semaine, mois, année).</p>`); };
