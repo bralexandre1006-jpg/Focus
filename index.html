@@ -1022,6 +1022,22 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 .rec-how{display:block;margin:8px auto 0;font-size:12px;font-weight:800;color:var(--mut);height:32px}.rec-l i{width:56px;height:6px;border-radius:3px;background:var(--card2);overflow:hidden;flex-shrink:0}.rec-l s{display:block;height:100%;border-radius:3px}
 .rec-l em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:8px;white-space:nowrap}
 .cred div{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-top:1px solid var(--line);font-size:14px}.cred div:first-child{border:0}.cred span{color:var(--mut);font-size:12.5px;text-align:right}
+/* Stats générales : tout sur un écran, s'adapte à la hauteur du téléphone */
+#s-stats{display:flex;flex-direction:column;overflow-y:auto;padding-bottom:calc(var(--sb) + 96px)!important}
+#s-stats>*{flex-shrink:0}
+#s-stats .head{margin-bottom:8px!important}#s-stats .head h1{font-size:clamp(24px,4.2vh,32px)}
+#s-stats .seg{margin-bottom:8px}#s-stats .pnav{margin:0 0 8px}
+#s-stats .card{flex:1 1 0;min-height:118px;display:flex;flex-direction:column;margin-bottom:8px!important;padding:clamp(10px,1.6vh,16px) 14px!important}
+#s-stats .card.c-wk{flex:0 0 auto;min-height:0}
+#s-stats .card h3{margin-bottom:2px}
+#s-stats .statnum b{font-size:clamp(22px,3.6vh,34px)}
+#s-stats .statsub{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#s-stats .strec,#s-stats .weta{display:none!important}
+#s-stats .chart{flex:1;height:auto!important;min-height:44px;margin-top:6px}
+#s-stats .line{flex:1;min-height:64px;position:relative}#s-stats .card.c-wgt{flex:1.25 1 0}#s-stats .card.c-wgt .statsub{display:none}#s-stats .line svg{position:absolute;inset:6px 0 0;width:100%;height:calc(100% - 6px)!important;margin:0}
+#s-stats .whint{display:none}
+@media (max-height:880px){#s-stats .statsub{display:none}}
+#s-stats .kpis{margin-top:4px}#s-stats .kpi b{font-size:clamp(17px,2.6vh,22px)}#s-stats .sdots{margin-top:8px;gap:4px}
 /* bonus de calories (Nutrition) */
 .kbonus{display:flex;align-items:center;gap:7px;margin:-6px 0 12px;font-size:13px;color:var(--mut);animation:rise .5s var(--ease) both}
 .kbonus .bfl{width:14px;height:14px;color:var(--cal);flex-shrink:0}
@@ -3885,7 +3901,7 @@ const renderStats = () => {
   $('#sDots').innerHTML = all.length > 60 ? '' : all.map(k => { const w = S.days[k] && S.days[k].workout, c = w === true ? 'ok' : k > T ? 'up' : k === T ? 'now' : 'miss';
     return `<i class="${c}" title="${k}"></i>`; }).join('');
 };
-RENDER.stats = renderStats;
+RENDER.stats = () => { renderStats(); requestAnimationFrame(() => requestAnimationFrame(() => { try { renderWeightStats(); } catch (e) {} })); };
 const streak = () => {
   let n=0; const d=new Date(), TD = goals().trainingDays; if (day().workout!==true) d.setDate(d.getDate()-1);
   for (let i=0;i<400;i++){ const k=key(d), td=isTDay(k), w=S.days[k]&&S.days[k].workout;
@@ -3905,7 +3921,7 @@ const renderWeightStats = () => {
   $('#stWSub').textContent = `${ks.length} relevé${ks.length>1?'s':''}` + (bmi?` · IMC ${bmi}`:'');
   // Courbe avec un point par pesée. Maintiens le doigt dessus pour lire chaque poids.
   const lite = document.body.classList.contains('lite');
-  const W = Math.max(200, Math.round(el.clientWidth || 320)), H = lite ? 170 : 210, pl = 40, pr = 12, pt = 12, pb = 24;
+  const W = Math.max(200, Math.round(el.clientWidth || 320)), H = el.closest("#s-stats") && el.clientHeight > 30 ? Math.max(56, Math.round(el.clientHeight - 4)) : lite ? 170 : 210, pl = 40, pr = 12, pt = 12, pb = 24;
   const Gw = goals(), tgtIn = Gw.target && Math.abs(Gw.target - (Math.min(...vals) + Math.max(...vals)) / 2) < 6;
   let lo = Math.min(...vals, ...(tgtIn ? [Gw.target] : [])), hi0 = Math.max(...vals, ...(tgtIn ? [Gw.target] : []));
   const span = Math.max(.6, hi0 - lo), stp = [.2, .5, 1, 2, 5, 10].find(x => span / x <= 5) || 10;
