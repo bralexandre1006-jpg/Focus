@@ -1108,6 +1108,59 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 .bdet-c>small{font-size:11px;font-weight:800;color:var(--bc);text-transform:uppercase;letter-spacing:.08em}.bdet-c h4{font-size:21px;margin:4px 0 6px;letter-spacing:-.02em}
 .bdet-c p{font-size:14px;color:var(--mut)}.bdet-c p.ok{color:var(--ok);font-weight:800}.bdet-c p b{color:var(--txt)}.bdet em{margin:10px auto 2px;max-width:220px;height:8px;border-radius:4px}
 .bdet-k{display:flex;gap:8px;margin:14px 0}.bdet-k div{flex:1;padding:9px;border-radius:14px;background:rgba(255,255,255,.05)}.bdet-k small{display:block;font-size:10.5px;color:var(--mut);font-weight:800;text-transform:uppercase}.bdet-k b{font-size:16px}
+/* ===== Épuré : stats muscu ===== */
+#s-gstats .card{padding:14px 14px 12px!important;margin-bottom:10px!important}
+#s-gstats .card h3{margin-bottom:8px!important;font-size:12px!important}
+.gb{grid-template-columns:repeat(4,1fr)!important;gap:6px!important}
+.gb div{padding:9px 8px!important;border-radius:13px!important;text-align:center}
+.gb small{font-size:9px!important;letter-spacing:.04em!important}.gb b{font-size:17px!important;margin:3px 0 1px!important;white-space:nowrap}.gb em{font-size:10.5px!important}
+.rec-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0}
+#gsRec{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:start}
+#gsRec>.rec-l,#gsRec>.empty{grid-column:2;grid-row:1}#gsRec>.rec-more,#gsRec>.rec-how{grid-column:1/-1}
+.rec-b{gap:2px!important}.rec-leg{flex-direction:column;align-items:flex-start;gap:3px!important;margin:4px 0 0!important;font-size:10.5px!important}
+.rec-l div{padding:7px 0!important;gap:8px!important}.rec-l div:first-child{border-top:0}
+.rec-l span b{font-size:13.5px!important}.rec-l span small{font-size:10.5px!important}
+.rec-l i{width:34px!important}.rec-l em{font-size:10.5px!important;padding:2px 6px!important}
+.rec-l:not(.all) div:nth-child(n+5){display:none}
+.rec-more{display:block;width:100%;height:34px;margin-top:6px;border-radius:11px;background:var(--card2);font-size:12px;font-weight:800;color:var(--mut)}
+.rec-how{height:26px!important;margin-top:4px!important;font-size:11px!important}
+.gpx-pick{height:42px!important;border-radius:13px!important}.gpx-pick select{font-size:14.5px!important}
+.gpx-m{margin-bottom:8px!important}.gpx-m button{height:26px!important;font-size:11.5px!important}
+.gpx-sel b{font-size:24px!important}.gpx-sel{margin-bottom:2px!important}.gpx-d span{font-size:12.5px!important}.gpx-d em{font-size:11px!important;padding:2px 6px!important}
+.gpx-ch{height:120px!important;margin:2px 0 8px!important}
+.gpx-k div{padding:8px 9px!important;border-radius:12px!important}.gpx-k b{font-size:14.5px!important}.gpx-k small{font-size:9.5px!important}.gpx-k span{font-size:10px!important}
+.gcat{padding:3px 0!important;font-size:13px!important}#gsCatL{font-size:11.5px!important;margin:-4px 0 6px!important}
+.gpr{padding:7px 0!important}.gpr-i{width:28px!important;height:28px!important;font-size:13px!important}.gpr b{font-size:13.5px!important}
+/* ===== Épuré : historique muscu ===== */
+.glc{padding:12px 14px!important}.glc-h{margin-bottom:6px!important}.glc-h b{font-size:15.5px}
+.glxs{display:flex;flex-wrap:wrap;gap:5px}
+.glxs span{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#C9C9D4;padding:4px 8px;border-radius:9px;background:rgba(255,255,255,.04)}
+.glxs i{width:6px;height:6px;border-radius:50%;flex-shrink:0}.glxs em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--mut)}
+.glsw{margin-bottom:8px!important}.gld{padding-top:6px!important}
+/* ===== Épuré : recettes vides ===== */
+.rempty{flex:none!important;padding:26px 20px!important;font-size:13.5px}
+/* ===== Épuré : éditeur de routine ===== */
+#rtModal .mbody{padding-bottom:16px}
+#rtModal .field{height:46px!important}#rtName{font-size:16px}
+.rte{border-radius:18px!important;margin-bottom:8px!important}
+.rte-hd{padding:10px 12px!important;gap:10px!important}.rte-hd .rte-n{width:26px;height:26px;border-radius:8px;font-size:12px}
+.rte-ht b{font-size:14.5px!important}.rte-ht small{font-size:11.5px!important}
+.rte-bd{padding:0 12px 12px!important}
+.rte-nm{display:flex;gap:6px}.rte-nm .rte-name{flex:1;min-width:0;height:44px!important}
+.rte-nm .rte-cat{width:auto;max-width:42%;height:44px;margin:0;padding:0 10px;gap:6px;font-size:13px;border-radius:13px;flex-shrink:0}
+.rte-nm .rte-cat span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rte-nm .rte-cat svg{width:14px;height:14px}
+.rte-row{margin-top:8px!important;gap:8px!important}
+.rte-f small{font-size:10px!important;margin:0 0 4px 2px!important}
+.rte .stp{padding:3px;border-radius:13px}.rte .stp button{width:36px;height:36px;border-radius:10px}.rte .stp b{min-width:28px;font-size:17px}
+.rte-reps{padding:3px!important;border-radius:13px!important}.rte-reps input{height:36px!important;font-size:16px!important;border-radius:10px!important}
+.rte-row .rte-restb{padding:7px 10px!important;gap:8px!important;border-radius:13px!important}.rte-row .rte-restb>svg:first-child{width:18px;height:18px}.rte-row .rte-restb b{font-size:14px!important}.rte-row .rte-restb small{font-size:9.5px}
+.rte-row .rte-uni{padding:7px 10px!important;border-radius:13px!important}.rte-row .rte-uni b{font-size:13px!important}
+.rte-more{margin-top:8px}.rte-more summary{list-style:none;cursor:pointer;font-size:12.5px;font-weight:800;color:var(--mut);padding:8px 2px;display:flex;align-items:center;gap:6px}
+.rte-more summary::-webkit-details-marker{display:none}.rte-more summary:before{content:"+";width:18px;height:18px;border-radius:6px;background:var(--card2);display:grid;place-items:center;font-size:13px}
+.rte-more[open] summary:before{content:"−"}.rte-more summary small{font-weight:600;color:var(--dim)}
+.rte-more .rte-ta{min-height:40px;padding:9px 12px;font-size:14px;border-radius:12px;margin-bottom:6px}
+.rte-act{margin-top:6px!important}.rte-act button{height:30px!important;font-size:12.5px}
+#rtAddEx,#rtLibEx{height:44px!important;font-size:14px}
 /* bonus de calories (Nutrition) */
 .kbonus{display:flex;align-items:center;gap:7px;margin:-6px 0 12px;font-size:13px;color:var(--mut);animation:rise .5s var(--ease) both}
 .kbonus .bfl{width:14px;height:14px;color:var(--cal);flex-shrink:0}
@@ -3630,7 +3683,7 @@ $('#foodSearch').addEventListener('input', renderFoods);
 /* recettes : la page s'arrête pile au-dessus de la barre d'onglets */
 const fitRec = () => requestAnimationFrame(() => {
   const sc = $('#s-meals'), pg = $('#recList .rpage'), nav = $('nav') || $('.nav') || $('.tabbar'), ac = $('#accFoods'); if (!sc || !pg || !nav) return;
-  pg.style.minHeight = '';
+  pg.style.minHeight = ''; if (pg.querySelector('.rempty')) return;
   let top = 0, e = pg; while (e && e !== sc) { top += e.offsetTop; e = e.offsetParent; }
   const acH = ac ? ac.offsetHeight + (parseFloat(getComputedStyle(ac).marginBottom) || 0) : 0;
   const h = nav.getBoundingClientRect().top - 12 - top - acH - 10;
@@ -4800,20 +4853,18 @@ const renderRtEx = () => {
   $('#rtEx').innerHTML = rdraft.ex.map((e, i) => `<div class="rte ${rOpen === e.id ? 'open' : ''}" data-i="${i}" style="--c:${catColor(e.cat)}">
     <button class="rte-hd" data-tg="1"><span class="rte-n">${i + 1}</span><span class="rte-ht"><b>${esc(e.name) || 'Nouvel exercice'}</b><small><i>${esc(e.cat)}</i>${rtSum(e)}</small></span>${CHEV}</button>
     <div class="rte-bd">
-    <label class="field rte-name"><input data-k="name" autocomplete="off" placeholder="Exercice (ex : Développé couché)" value="${esc(e.name)}"></label>
-    <button class="rte-cat" data-catbtn="1"><i></i><span>${esc(e.cat)}</span>${CHEV}</button>
+    <div class="rte-nm"><label class="field rte-name"><input data-k="name" autocomplete="off" placeholder="Nom de l'exercice" value="${esc(e.name)}"></label><button class="rte-cat" data-catbtn="1"><i></i><span>${esc(e.cat)}</span>${CHEV}</button></div>
     <div class="rte-row">
       <div class="rte-f"><small>Séries</small><div class="stp"><button data-st="-1">−</button><b>${e.sets}</b><button data-st="1">+</button></div></div>
       <div class="rte-f"><small>Rép. visées</small><div class="rte-reps"><input data-k="repMin" type="text" inputmode="numeric" value="${e.repMin ?? ''}" placeholder="8"><span>à</span><input data-k="repMax" type="text" inputmode="numeric" value="${e.repMax ?? ''}" placeholder="12"></div></div>
     </div>
     <div class="rte-row">
       <button class="rte-restb" data-rs="1"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></svg><span><small>Repos</small><b>${e.rest ? fmtRest(e.rest) : 'Aucun'}</b></span>${CHEV}</button>
-      <button class="rte-uni ${e.uni ? 'on' : ''}" data-uni="1"><span><b>Unilatéral</b><small>gauche / droite</small></span><span class="tgl ${e.uni ? 'on' : ''}"></span></button>
+      <button class="rte-uni ${e.uni ? 'on' : ''}" data-uni="1"><span><b>Unilatéral</b></span><span class="tgl ${e.uni ? 'on' : ''}"></span></button>
     </div>
-    <div class="rte-lbl">Réglages de la machine</div>
-    <textarea class="rte-ta" data-k="cfg" rows="1" placeholder="Ex : siège 4, dossier 2, poignées larges">${esc(e.cfg || '')}</textarea>
-    <div class="rte-lbl">Consigne</div>
-    <textarea class="rte-ta" data-k="note" rows="1" placeholder="Ex : 2 séries + 1 sans poids">${esc(e.note || '')}</textarea>
+    <details class="rte-more" ${e.cfg || e.note ? 'open' : ''}><summary>Réglages machine & consigne${e.cfg || e.note ? '' : ' <small>(facultatif)</small>'}</summary>
+    <textarea class="rte-ta" data-k="cfg" rows="1" placeholder="Réglages : siège 4, dossier 2…">${esc(e.cfg || '')}</textarea>
+    <textarea class="rte-ta" data-k="note" rows="1" placeholder="Consigne : 2 séries + 1 sans poids…">${esc(e.note || '')}</textarea></details>
     <div class="rte-act"><button data-mv="-1" ${i ? '' : 'disabled'} aria-label="Monter"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button><button data-mv="1" ${i < rdraft.ex.length - 1 ? '' : 'disabled'} aria-label="Descendre"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><button data-dup="1">Dupliquer</button><span></span><button class="rm" data-rm="1">Retirer</button></div>
     </div></div>`).join('');
   $$('#rtEx .rte').forEach(box => { const i = +box.dataset.i, e = rdraft.ex[i], sum = () => { box.querySelector('.rte-ht b').textContent = e.name || 'Nouvel exercice'; box.querySelector('.rte-ht small').innerHTML = `<i>${esc(e.cat)}</i>${rtSum(e)}`; };
@@ -4821,6 +4872,7 @@ const renderRtEx = () => {
       if (op) { box.querySelectorAll('textarea').forEach(grow); setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 60); } sfx.tap(); buzz(); };
     box.querySelectorAll('input,textarea').forEach(inp => inp.oninput = () => { e[inp.dataset.k] = inp.dataset.k.startsWith('rep') ? (parseInt(inp.value) || null) : inp.value; if (inp.tagName === 'TEXTAREA') grow(inp); sum(); });
     if (rOpen === e.id) box.querySelectorAll('textarea').forEach(grow);
+    const dm = box.querySelector('.rte-more'); if (dm) dm.addEventListener('toggle', () => { if (dm.open) dm.querySelectorAll('textarea').forEach(grow); });
     box.querySelector('[data-catbtn]').onclick = () => openCatPicker(e.cat, c => { e.cat = c; renderRtEx(); });
     box.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { e.sets = Math.max(1, Math.min(12, e.sets + +b.dataset.st)); b.parentNode.querySelector('b').textContent = e.sets; sum(); sfx.tap(); buzz(); });
     box.querySelector('[data-rs]').onclick = () => openRestPick(e.rest || 0, v => { e.rest = v; box.querySelector('[data-rs] b').textContent = v ? fmtRest(v) : 'Aucun'; sum(); });
@@ -5254,7 +5306,7 @@ const renderGlog = () => {
       return `<div class="glr"><div class="gld"><small>${d.toLocaleDateString('fr-BE', { weekday:'short' }).replace('.', '')}</small><b>${String(d.getDate()).padStart(2, '0')}</b><small>${d.toLocaleDateString('fr-BE', { month:'short' }).replace('.', '')}</small></div>
         <div class="glsw" data-w="${w.id}"><div class="glacts"><button class="ga-ed" data-ed="${w.id}">Modifier</button><button class="ga-del" data-dl="${w.id}">Supprimer</button></div>
         <div class="glmv"><div class="card glc"><div class="glc-h"><b>${esc(w.name)}</b><span>${fmtDur(w.min)}</span></div>
-        ${w.ex.map(e => `<div class="glx"><i style="background:${catColor(e.cat)}"></i>${e.sets.length}× ${esc(e.name)}</div>`).join('')}</div></div></div></div>`; }).join('')}`).join('') + pager;
+        <div class="glxs">${w.ex.map(e => `<span><i style="background:${catColor(e.cat)}"></i>${esc(e.name)}<em>${e.sets.length}</em></span>`).join('')}</div></div></div></div></div>`; }).join('')}`).join('') + pager;
   $$('#glList [data-pg]').forEach(b => b.onclick = () => { glPage = +b.dataset.pg; renderGlog(); $('#s-glog').scrollTo({ top: 0, behavior: 'smooth' }); sfx.tap(); buzz(); });
   $$('#glList .glsw').forEach(bindSwipe);
   $$('#glList [data-ed]').forEach(b => b.onclick = e => { e.stopPropagation(); closeSwipes(); editWorkout(b.dataset.ed); });
@@ -5336,7 +5388,7 @@ const renderGstats = () => {
   const dl = (x, y, f) => { if (!y) return '<em>—</em>'; const d = x - y, pc = Math.round(d / y * 100); return `<em class="${d > 0 ? 'up' : d < 0 ? 'dn' : ''}">${d > 0 ? '▲' : d < 0 ? '▼' : '='} ${f ? f(Math.abs(d)) : Math.abs(pc) + ' %'}</em>`; };
   const per = gPeriod === 'week' ? 'sem. passée' : gPeriod === 'month' ? 'mois passé' : 'an passé';
   $('#gsBilan').innerHTML = [['Séances', c.n, p.n, x => x, v => (v > 0 ? '' : '') + v], ['Volume', c.v, p.v, fmtKg], ['Séries', c.s, p.s, x => x, v => v], ['Durée moy.', c.m, p.m, x => fmtDur(Math.round(x)), v => fmtDur(Math.round(v))]]
-    .map(([l, x, y, f, fd]) => `<div><small>${l}</small><b>${x ? f(x) : '—'}</b>${dl(x, y, fd)}<span>vs ${per} : ${y ? f(y) : '—'}</span></div>`).join('');
+    .map(([l, x, y, f, fd]) => `<div><small>${l}</small><b>${x ? f(x) : '—'}</b>${dl(x, y, fd)}</div>`).join('');
   // progression par exercice
   const freq = {}; S.workouts.filter(w => w.start >= Date.now() - 90 * 864e5).forEach(w => w.ex.forEach(e => { const k = exKey(e.name); (freq[k] ||= { n: 0, name: e.name, cat: e.cat }).n++; }));
   const exs = Object.entries(freq).sort((x, y) => y[1].n - x[1].n); if (!gsEx || !freq[gsEx]) gsEx = exs.length ? exs[0][0] : null;
@@ -5496,17 +5548,19 @@ const recModel = () => { const now = Date.now(), H = 36e5, byName = {}; if (EXL)
     out[c] = { f, tau, fq, rdy: Math.min(1, REC_TH / Math.max(f, 1e-6)), left: f > REC_TH ? tau * Math.log(f / REC_TH) : 0, sets: I.sets, rel: I.rel.length ? I.rel.reduce((a, b) => a + b, 0) / I.rel.length : null, last: I.last }; });
   return out; };
 const infoSheet = (t, html) => { $('#xpT').textContent = t; $('#xpL').innerHTML = `<div class="rec-info">${html}</div>`; openOv('exPick'); sfx.tap(); buzz(); };
+let recAll = false;
 const recDraw = async () => { const el = $('#gsRec'); if (!el) return; try { await exLoad(); } catch (e) { el.innerHTML = '<div class="empty">Indisponible</div>'; return; }
   const R = recModel(), colOf = p => p >= 1 ? '#3DDC84' : p >= .5 ? '#FFB347' : '#FF5C70', BM = {};
   Object.entries(R).forEach(([c, v]) => (BODY_OF[c] || []).forEach(b => { if (BM[b] == null || v.rdy < BM[b]) BM[b] = v.rdy; }));
   const cf = m => BM[m] != null ? colOf(BM[m]) : bodyBase(m);
   const L = Object.entries(R).filter(([c]) => BODY_OF[c]).sort((a, b) => a[1].rdy - b[1].rdy || b[1].left - a[1].left);
-  const when = v => v.left <= 0 ? (v.last ? `prêt · il y a ${Math.max(1, Math.round((Date.now() - v.last) / 864e5))} j` : 'prêt') : v.left < 24 ? `prêt dans ${Math.max(1, Math.round(v.left))} h` : `prêt dans ${Math.round(v.left / 24 * 2) / 2} j`.replace('.5', ',5');
-  const det = v => [v.sets ? `${v.sets} série${v.sets > 1 ? 's' : ''} (4 j)` : null, v.rel != null ? `${Math.round(v.rel * 100)} % de ton max` : null, v.fq ? `${(Math.round(v.fq * 10) / 10).toString().replace('.', ',')}×/sem.` : null].filter(Boolean).join(' · ');
-  el.innerHTML = `<div class="rec-b"><div>${bodySvg('a', cf, 132)}<small>Face</small></div><div>${bodySvg('p', cf, 132)}<small>Dos</small></div></div>
-    <div class="rec-leg"><span><i style="background:#3DDC84"></i>Prêt</span><span><i style="background:#FFB347"></i>En récup.</span><span><i style="background:#FF5C70"></i>Fatigué</span><span><i style="background:#2B2B35"></i>Pas travaillé</span></div>
-    ${L.length ? `<div class="rec-l">${L.map(([c, v]) => `<div><span><b>${esc(c)}</b><small>${det(v)}</small></span><i><s style="width:${Math.round(v.rdy * 100)}%;background:${colOf(v.rdy)}"></s></i><em style="color:${colOf(v.rdy)};background:color-mix(in srgb,${colOf(v.rdy)} 14%,transparent)">${when(v)}</em></div>`).join('')}</div>
-      <button class="rec-how press" id="recHow">Comment c'est calculé ?</button>` : '<div class="empty" style="padding:8px 0">Aucune séance ces 5 dernières semaines</div>'}`;
+  const when = v => v.left <= 0 ? 'prêt' : v.left < 24 ? `prêt dans ${Math.max(1, Math.round(v.left))} h` : `prêt dans ${Math.round(v.left / 24 * 2) / 2} j`.replace('.5', ',5');
+  const det = v => [v.sets ? `${v.sets} séries` : null, v.rel != null ? `${Math.round(v.rel * 100)} %` : null].filter(Boolean).join(' · ');
+  el.innerHTML = `<div class="rec-wrap"><div class="rec-b"><div>${bodySvg('a', cf, 70)}</div><div>${bodySvg('p', cf, 70)}</div></div>
+    <div class="rec-leg"><span><i style="background:#3DDC84"></i>Prêt</span><span><i style="background:#FFB347"></i>Récup.</span><span><i style="background:#FF5C70"></i>Fatigué</span></div></div>
+    ${L.length ? `<div class="rec-l ${recAll ? 'all' : ''}">${L.map(([c, v]) => `<div><span><b>${esc(c)}</b><small>${det(v)}</small></span><i><s style="width:${Math.round(v.rdy * 100)}%;background:${colOf(v.rdy)}"></s></i><em style="color:${colOf(v.rdy)};background:color-mix(in srgb,${colOf(v.rdy)} 14%,transparent)">${when(v)}</em></div>`).join('')}</div>
+      ${L.length > 4 ? `<button class="rec-more press" id="recMore">${recAll ? 'Voir moins' : `Voir les ${L.length} muscles`}</button>` : ''}<button class="rec-how press" id="recHow">Comment c'est calculé ?</button>` : '<div class="empty" style="padding:8px 0">Aucune séance ces 5 dernières semaines</div>'}`;
+  if ($('#recMore')) $('#recMore').onclick = () => { recAll = !recAll; recDraw(); sfx.tap(); buzz(); };
   if ($('#recHow')) $('#recHow').onclick = () => infoSheet('Calcul de la récupération', `<p>Chaque série ajoute de la <b>fatigue</b> au muscle travaillé : plus la charge est proche de ton record sur l'exercice, plus elle compte. Les muscles secondaires (ex. triceps au développé) reçoivent la moitié.</p>
     <p>La fatigue <b>diminue avec le temps</b> : plus vite pour les petits muscles (biceps, mollets…) que pour les gros (jambes, dos).</p>
     <p>Plus tu entraînes un muscle <b>souvent</b>, plus il récupère vite.</p><p>Un muscle est <b>prêt</b> quand sa fatigue redescend sous l'équivalent d'environ 2 séries lourdes.</p>`); };
