@@ -5052,7 +5052,7 @@ const openWChart = () => {
   ov.innerHTML = `<div class="wfs-h"><div class="wfs-t"><b id="wfV"></b><span id="wfD"></span></div><div class="wfs-r">${[['1M', 30], ['3M', 91], ['6M', 182], ['1A', 365], ['Tout', 0]].map(([l, n]) => `<button data-wr="${n}">${l}</button>`).join('')}</div><button class="wfs-x" aria-label="Fermer">✕</button></div><div class="wfs-c"><canvas></canvas><div class="wfs-tip" id="wfTip"></div></div><div class="wfs-hint">Glisse pour te déplacer · pince pour zoomer · touche un point · double-touche pour recadrer</div>`;
   document.body.appendChild(ov); requestAnimationFrame(() => ov.classList.add('on'));
   const cv = ov.querySelector('canvas'), box = ov.querySelector('.wfs-c'), ctx = cv.getContext('2d'), DPR = devicePixelRatio || 1, T0 = all[0].t, T1 = all.at(-1).t, DAY = 864e5;
-  let W = 0, H = 0, t0, t1, sel = -1, rng = 91;
+  let W = 0, H = 0, t0, t1, sel = -1, rng = 91, MAP = null;
   const setR = n => { rng = n; const sp = n ? n * DAY : Math.max(14 * DAY, T1 - T0); t1 = T1 + sp * .04; t0 = t1 - sp * 1.08; if (!n) t0 = T0 - sp * .04; sel = -1; ov.querySelectorAll('[data-wr]').forEach(b => b.classList.toggle('on', +b.dataset.wr === n)); draw(); };
   const size = () => { const r0 = box.getBoundingClientRect(); W = rot ? r0.height : r0.width; H = rot ? r0.width : r0.height; cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + 'px'; cv.style.height = H + 'px'; draw(); };
   const pl = 10, pr = 58, pt = 18, pb = 30;
@@ -5062,7 +5062,7 @@ const openWChart = () => {
     const sp = t1 - t0, X = t => pl + (t - t0) / sp * (W - pl - pr), vis = all.filter(p => p.t >= t0 - sp * .1 && p.t <= t1 + sp * .1), inV = vis.length ? vis : all;
     let lo = Math.min(...inV.map(p => Math.min(p.v, p.a))), hi = Math.max(...inV.map(p => Math.max(p.v, p.a))); const G = goals();
     const pad = Math.max(.3, (hi - lo) * .15); lo -= pad; hi += pad; const st = nice(hi - lo); lo = Math.floor(lo / st) * st; hi = Math.ceil(hi / st) * st;
-    const Y = v => pt + (1 - (v - lo) / (hi - lo)) * (H - pt - pb);
+    const Y = v => pt + (1 - (v - lo) / (hi - lo)) * (H - pt - pb); MAP = { X, Y };
     ctx.font = '600 11px Jakarta, system-ui'; ctx.textBaseline = 'middle';
     for (let v = lo; v <= hi + 1e-9; v += st) { const y = Y(v); ctx.strokeStyle = 'rgba(255,255,255,.06)'; ctx.setLineDash([3, 5]); ctx.beginPath(); ctx.moveTo(pl, y); ctx.lineTo(W - pr, y); ctx.stroke(); ctx.setLineDash([]);
       ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.textAlign = 'left'; ctx.fillText(f1(v), W - pr + 10, y); }
@@ -5098,7 +5098,7 @@ const openWChart = () => {
       t0 = tc - (pinch.cx - pl) / (W - pl - pr) * sp; t1 = t0 + sp; clamp(); rng = -1; ov.querySelectorAll('[data-wr]').forEach(x => x.classList.remove('on')); draw(); mv = 99; return; }
     if (panS) { const dx = p.x - panS.x; mv = Math.max(mv, Math.abs(dx)); if (mv > 6) { const sp = panS.t1 - panS.t0, dt = -dx / (W - pl - pr) * sp; t0 = panS.t0 + dt; t1 = panS.t1 + dt; clamp(); if (sel >= 0) sel = nearest(p.x); draw(); } } });
   const up = e => { const p = pts.get(e.pointerId); pts.delete(e.pointerId); if (pts.size < 2) pinch = null;
-    if (p && mv <= 6 && !pts.size) { const now = Date.now(); if (now - lastTap < 300) { setR(rng > 0 ? rng : 91); lastTap = 0; return; } lastTap = now; sel = nearest(p.x); draw(); buzz(); }
+    if (p && mv <= 6 && !pts.size) { const now = Date.now(); if (now - lastTap < 300) { setR(rng > 0 ? rng : 91); lastTap = 0; return; } lastTap = now; const ni = nearest(p.x), q = all[ni], dd = MAP ? Math.hypot(MAP.X(q.t) - p.x, MAP.Y(q.v) - p.y) : 0; sel = dd < 42 ? ni : -1; draw(); if (sel >= 0) buzz(); }
     if (!pts.size) panS = null; else { const q = [...pts.values()][0]; panS = { x: q.x, t0, t1 }; } };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   ov.querySelectorAll('[data-wr]').forEach(b => b.onclick = () => { setR(+b.dataset.wr); sfx.tap(); buzz(); });
