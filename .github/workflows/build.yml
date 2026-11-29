@@ -32,6 +32,7 @@ jobs:
           mkdir -p www assets
           cp index.html www/index.html
           cp exlib.js www/exlib.js
+          cp -r badges www/badges
           if [ -n "$GEMINI_KEY" ]; then sed -i "s|__GEMINI_KEY__|$GEMINI_KEY|" www/index.html; fi
           if [ -n "$ANTHROPIC_KEY" ]; then sed -i "s|__ANTHROPIC_KEY__|$ANTHROPIC_KEY|" www/index.html; fi
           npm init -y

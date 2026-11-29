@@ -1059,6 +1059,50 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 .wfs-tip{position:absolute;top:10px;width:260px;padding:9px 12px;border-radius:12px;background:rgba(22,22,28,.94);border:1px solid rgba(255,255,255,.08);font-size:12px;opacity:0;transition:opacity .15s;pointer-events:none}
 .wfs-tip.on{opacity:1}.wfs-tip b{display:block;font-size:12.5px;margin-bottom:2px;text-transform:capitalize}.wfs-tip span{color:var(--mut)}
 .wfs-hint{text-align:center;font-size:10.5px;color:var(--dim);margin-top:5px;flex-shrink:0}
+/* ===== Badges (nouvelle interface) ===== */
+#badgeBody{padding-bottom:calc(var(--sb) + 20px)}
+.bh{display:flex;gap:16px;align-items:center;padding:16px;border-radius:24px;margin-bottom:12px;background:radial-gradient(120% 120% at 0% 0%,rgba(255,196,74,.16),transparent 55%),radial-gradient(100% 100% at 100% 100%,rgba(184,140,255,.16),transparent 60%),var(--card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);animation:rise .45s var(--ease) both}
+.bh-ring{position:relative;width:104px;height:104px;flex-shrink:0}.bh-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.bh-ring .b{fill:none;stroke:rgba(255,255,255,.07);stroke-width:9}.bh-ring .f{fill:none;stroke:url(#none);stroke:#FFC44A;stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 6px rgba(255,196,74,.5))}
+.bh-ring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.bh-ring b{font-size:30px;letter-spacing:-.04em;line-height:1}.bh-ring small{font-size:11px;color:var(--mut)}
+.bh-t{flex:1;min-width:0}.bh-t>small{font-size:11px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}.bh-t h3{font-size:20px;margin:2px 0 10px;letter-spacing:-.02em}.bh-t p{font-size:13px;color:var(--mut)}
+.bh-nx{display:flex;gap:10px;align-items:center;padding:8px;border-radius:16px;background:rgba(255,255,255,.04)}
+.bh-nx img{width:46px;height:46px;flex-shrink:0;filter:grayscale(.2) drop-shadow(0 4px 10px rgba(0,0,0,.4))}.bh-nx>div{flex:1;min-width:0}
+.bh-nx small{font-size:10px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}.bh-nx b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bh-nx em,.bnx em,.bdet em{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;margin:5px 0 3px}.bh-nx em s,.bnx em s,.bdet em s{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--bc,#FFC44A),#fff)}
+.bh-nx span{font-size:11px;color:var(--mut)}
+.btabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -2px 12px;padding:2px}.btabs::-webkit-scrollbar{display:none}
+.btabs button{flex-shrink:0;height:34px;padding:0 14px;border-radius:12px;background:var(--card);color:var(--mut);font-weight:800;font-size:13px;transition:background .2s,color .2s}.btabs button.on{background:var(--acc);color:#0B0B0F}
+.bsec{position:relative;border-radius:24px;padding:14px 14px 12px;margin-bottom:12px;background:linear-gradient(160deg,color-mix(in srgb,var(--bc) 11%,var(--card)),var(--card) 55%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bc) 14%,transparent);animation:rise .45s var(--ease) both}
+.bsec header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.bsec h5{font-size:17px;letter-spacing:-.02em}.bsec header p{font-size:12px;color:var(--mut);margin-top:2px}.bsec header p b{color:var(--txt)}
+.bcnt{font-size:12px;font-weight:800;color:var(--mut);padding:5px 10px;border-radius:10px;background:rgba(255,255,255,.05);white-space:nowrap}.bcnt b{color:var(--bc);font-size:14px}
+.bnx{display:flex;align-items:center;gap:10px;margin:10px 0 6px}.bnx em{flex:1;margin:0}.bnx small{font-size:11px;font-weight:800;color:var(--mut);white-space:nowrap}.bnx.done{font-size:12px;font-weight:800;color:var(--bc)}
+.bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 6px;margin-top:8px}
+.bdg{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0 2px;border-radius:18px;opacity:0;animation:bdIn .5s var(--spring) var(--d) both}
+@keyframes bdIn{from{opacity:0;transform:scale(.6) translateY(10px)}to{opacity:1;transform:none}}
+.bdg-im{position:relative;width:88%;aspect-ratio:1}.bdg-im img{width:100%;height:100%;display:block;transition:transform .3s var(--spring)}
+.bdg.on .bdg-im img{filter:drop-shadow(0 6px 14px color-mix(in srgb,var(--bc) 45%,transparent))}
+.bdg.on .bdg-im::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);background-size:250% 100%;mix-blend-mode:overlay;animation:bdShine 4s ease-in-out infinite;animation-delay:var(--d);pointer-events:none;opacity:.7;inset:8%}
+@keyframes bdShine{0%,60%{background-position:120% 0}100%{background-position:-120% 0}}
+.bdg.lock .bdg-im img{filter:grayscale(1) brightness(.42) contrast(.9);opacity:.85}
+.bdg-lk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:rgba(11,11,15,.72);display:grid;place-items:center;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
+.bdg-lk svg{width:15px;height:15px;fill:none;stroke:rgba(255,255,255,.75);stroke-width:2.2;stroke-linecap:round}
+.bdg small{font-size:11px;font-weight:800;color:var(--mut)}.bdg.on small{color:var(--txt)}
+.bdg-n{position:absolute;top:2px;right:4px;font-size:10.5px;font-weight:900;padding:2px 6px;border-radius:8px;background:var(--bc);color:#0B0B0F}
+.bdg:active .bdg-im img{transform:scale(.92)}
+.bdet{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(8,8,12,0);pointer-events:none;transition:background .3s}
+.bdet.show{background:rgba(8,8,12,.72);pointer-events:auto;backdrop-filter:blur(6px)}
+.bdet-c{width:100%;max-width:340px;text-align:center;padding:20px 18px 16px;border-radius:28px;background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--bc) 22%,transparent),transparent 70%),#17171E;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.06);transform:scale(.85) translateY(20px);opacity:0;transition:transform .45s var(--spring),opacity .25s}
+.bdet.show .bdet-c{transform:none;opacity:1}
+.bdet-im{position:relative;width:190px;height:190px;margin:-6px auto 6px}.bdet-im img{position:relative;width:100%;height:100%;animation:bdFloat 3.2s ease-in-out infinite}
+.on-l .bdet-im img{filter:grayscale(1) brightness(.5)}
+.bdet-glow{position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--bc) 55%,transparent),transparent 70%);filter:blur(12px);animation:bdPulse 2.4s ease-in-out infinite}.on-l .bdet-glow{opacity:.2}
+@keyframes bdFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes bdPulse{0%,100%{transform:scale(.9);opacity:.7}50%{transform:scale(1.08);opacity:1}}
+.bdet-c>small{font-size:11px;font-weight:800;color:var(--bc);text-transform:uppercase;letter-spacing:.08em}.bdet-c h4{font-size:21px;margin:4px 0 6px;letter-spacing:-.02em}
+.bdet-c p{font-size:14px;color:var(--mut)}.bdet-c p.ok{color:var(--ok);font-weight:800}.bdet-c p b{color:var(--txt)}.bdet em{margin:10px auto 2px;max-width:220px;height:8px;border-radius:4px}
+.bdet-k{display:flex;gap:8px;margin:14px 0}.bdet-k div{flex:1;padding:9px;border-radius:14px;background:rgba(255,255,255,.05)}.bdet-k small{display:block;font-size:10.5px;color:var(--mut);font-weight:800;text-transform:uppercase}.bdet-k b{font-size:16px}
 /* bonus de calories (Nutrition) */
 .kbonus{display:flex;align-items:center;gap:7px;margin:-6px 0 12px;font-size:13px;color:var(--mut);animation:rise .5s var(--ease) both}
 .kbonus .bfl{width:14px;height:14px;color:var(--cal);flex-shrink:0}
@@ -4376,57 +4420,50 @@ const openBadges = () => {
   fillBadges();
   requestAnimationFrame(() => requestAnimationFrame(() => openOv('badgeModal')));
 };
+const BIMG = (cat, x) => `badges/${cat}_${x >= 1e6 ? +(x / 1e6).toFixed(1) + 'M' : Math.round(x / 1e3) + 'k'}.webp`;
+let bTab = 'all';
 const fillBadges = () => {
   const ks = Object.keys(S.days).filter(k => (S.days[k].steps || 0) > 0).sort(), st = k => S.days[k].steps || 0;
   const tot = ks.reduce((t, k) => t + st(k), 0), by = f => { const o = {}; ks.forEach(k => { const g = f(k); o[g] = (o[g] || 0) + st(k); }); return o; };
   const mo = by(k => k.slice(0, 7)), yr = by(k => k.slice(0, 4)), wk = by(weekKey), dayV = ks.map(st);
   const best = a => a.length ? Math.max(...a) : 0, cnt = (a, g) => a.filter(v => v >= g).length;
   const G = [
-    { t:'Au total', gl:'shoe', c:'#FFC44A', m:['#FFE58A','#F2A91E','#9A5E0A'], u:'pas', list:[1e6, 2e6, 3e6, 4e6, 5e6, 6e6, 7e6, 8e6, 9e6, 1e7], v:[tot], once:true, lbl:'Depuis le début' },
-    { t:'En une journée', gl:'bolt', c:'#C9F23A', m:['#F0FFB0','#A8D81E','#4F7008'], u:'en 1 jour', list:[1e4, 2e4, 25e3, 5e4, 75e3, 1e5, 125e3, 15e4], v:dayV, lbl:'Ton record', cl:"Aujourd'hui", cv:(S.days[today()] && S.days[today()].steps) || 0 },
-    { t:'En une semaine', gl:'shoe', c:'#4FE3D0', m:['#D9FFF9','#4FE3D0','#14806F'], u:'en 1 sem.', list:[5e4, 75e3, 1e5, 125e3, 15e4, 175e3, 2e5, 25e4], v:Object.values(wk), lbl:'Ta meilleure semaine', cl:'Cette semaine', cv:wk[weekKey(today())] || 0 },
-    { t:'En un mois', gl:'cal', c:'#9EC5FF', m:['#FFFFFF','#B8C8E0','#5C6B85'], u:'en 1 mois', list:[25e4, 3e5, 4e5, 5e5, 6e5, 7e5, 8e5], v:Object.values(mo), lbl:'Ton meilleur mois', cl:'Ce mois-ci', cv:mo[today().slice(0, 7)] || 0 },
-    { t:'En une année', gl:'peak', c:'#C49BFF', m:['#F3E8FF','#A77BFF','#4C2A9E'], u:'en 1 an', list:[1e6, 15e5, 2e6, 25e5, 3e6], v:Object.values(yr), lbl:'Ta meilleure année', cl:'Cette année', cv:yr[today().slice(0, 4)] || 0 } ];
-  G.forEach(g => { if (g.cl == null) g.cv = best(g.v); });
-  let won = 0, all = 0, d = 0;
-  const secs = G.map((g, gi) => {
-    const bv = best(g.v); let w = 0;
-    const cells = g.list.map((x, xi) => { const n = g.once ? (bv >= x ? 1 : 0) : cnt(g.v, x); all++; if (n) { won++; w++; }
-      return `<div class="bg ${n ? 'on' : 'lock'}" data-g="${gi}" data-x="${x}" data-n="${n}" data-p="${Math.min(100, g.cv / x * 100).toFixed(1)}" style="--d:${(.15 + d++ * .045).toFixed(2)}s"><i>${badgeSvg({ tier: Math.round(xi * 9 / (g.list.length - 1)) + 1, glyph: g.gl, label: kTxt(x), locked: !n, size: 100 })}</i><small>${g.u}</small>${n > 1 ? `<b>×${n}</b>` : ''}</div>`; }).join('');
-    const nx = g.list.find(x => g.cv < x);
-    return `<div class="bgsec" style="--bc:${g.c};--b1:${g.m[0]};--b2:${g.m[1]};--b3:${g.m[2]};animation-delay:${.1 + gi * .08}s"><h5><i></i>${g.t}<span>${w}/${g.list.length}</span></h5><p>${g.lbl} : <b>${fmt(bv)}</b> pas${g.cl ? `<br>${g.cl} : <b>${fmt(g.cv)}</b>` : ''}${nx ? ` · encore <b>${fmt(nx - g.cv)}</b> pour ${kTxt(nx)}` : ` · tout débloqué ${ic('flame')}`}</p><div class="bgg">${cells}</div></div>`;
-  }).join('');
-  const SP = 31000, spN = dayV.filter(x => x >= SP).length, spB = best(dayV); all++; if (spN) won++;
-  const special = `<div class="bsp ${spN ? 'on' : ''}"><div class="bsp-m"><i class="bsp-halo"></i>${badgeSvg({ tier: 10, glyph: 'bolt', label: '31k', locked: !spN, size: 118 })}${spN ? '<s></s><s></s><s></s><s></s><s></s>' : ''}${spN > 1 ? `<b>×${spN}</b>` : ''}</div>
-    <div class="bsp-t"><small>Défi légendaire</small><h6>31 000 pas en un jour</h6><p>${spN ? `Débloqué${spN > 1 ? ` ${spN} fois` : ''} ${ic('flame')} Record : <b>${fmt(spB)}</b>` : `Ton record : <b>${fmt(spB)}</b> · encore <b>${fmt(Math.max(0, SP - G[1].cv))}</b> aujourd'hui`}</p>
-    ${spN ? '' : `<em><s style="width:${Math.min(100, G[1].cv / SP * 100)}%"></s></em>`}</div></div>`;
-  $('#badgeBody').innerHTML = `<div class="bgh"><div class="rgw"><div class="rg"></div><span>${ic('trophy')}</span></div><div><b><u data-bc="${won}">0</u><em> / ${all}</em></b><small>badges débloqués</small></div></div>${special}${secs}`;
-  const spEl = $('#badgeBody .bsp.on'); if (spEl) spEl.onclick = () => { spEl.classList.remove('tap'); void spEl.offsetWidth; spEl.classList.add('tap'); burst(spEl.querySelector('.bsp-m'), ['#FFE58A', '#FF8A5C', '#FF4DA6', '#7C5CFF', '#fff']); buzz('success'); };
-  const bd = $('#badgeBody'), num0 = bd.querySelector('[data-bc]');
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    bd.querySelector('.rg').style.setProperty('--bp', all ? won / all * 100 : 0);
-    bd.querySelectorAll('.bg').forEach(x => x.querySelector('i').style.setProperty('--bp', x.dataset.p));
-    const t0 = performance.now(), go = t => { const k = Math.min(1, (t - t0) / 1100); num0.textContent = Math.round(won * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(go); }; requestAnimationFrame(go);
-  }));
-  let tipT; bd.querySelectorAll('.bg').forEach(x => x.onclick = () => {
-    const g = G[x.dataset.g], n = +x.dataset.n, gx = +x.dataset.x; x.classList.remove('tap'); void x.offsetWidth; x.classList.add('tap');
-    let tip = $('.bgtip'); if (!tip) { tip = document.createElement('div'); tip.className = 'bgtip'; document.body.appendChild(tip); }
-    tip.innerHTML = n ? `${kTxt(gx)} ${g.u} · débloqué${n > 1 ? ` ${n} fois` : ''} ${ic('sparkles')}` : `${ic('lock')} Encore ${fmt(Math.max(0, gx - g.cv))} pas`;
-    tip.classList.add('on'); clearTimeout(tipT); tipT = setTimeout(() => tip.classList.remove('on'), 1800);
-    if (n) { burst(x.querySelector('i'), [g.c, ...g.m, '#fff']); sfx.win && sfx.win(); buzz('success'); } else { sfx.tap(); buzz(); }
-  });
+    { id: 'jour', t: 'En une journée', c: '#C9F23A', u: 'pas en un jour', list: [1e4, 2e4, 25e3, 5e4, 75e3, 1e5], v: dayV, lbl: 'Record', cl: "Aujourd'hui", cv: (S.days[today()] && S.days[today()].steps) || 0 },
+    { id: 'semaine', t: 'En une semaine', c: '#4FE3D0', u: 'pas en une semaine', list: [5e4, 75e3, 1e5, 125e3, 15e4, 175e3, 2e5, 25e4], v: Object.values(wk), lbl: 'Meilleure semaine', cl: 'Cette semaine', cv: wk[weekKey(today())] || 0 },
+    { id: 'mois', t: 'En un mois', c: '#9EC5FF', u: 'pas en un mois', list: [25e4, 3e5, 4e5, 5e5, 6e5, 7e5, 8e5], v: Object.values(mo), lbl: 'Meilleur mois', cl: 'Ce mois-ci', cv: mo[today().slice(0, 7)] || 0 },
+    { id: 'annee', t: 'En une année', c: '#C49BFF', u: 'pas en une année', list: [1e6, 15e5, 2e6, 25e5, 3e6], v: Object.values(yr), lbl: 'Meilleure année', cl: 'Cette année', cv: yr[today().slice(0, 4)] || 0 },
+    { id: 'total', t: 'Au total', c: '#FFC44A', u: 'pas au total', list: [1e6, 2e6, 3e6, 4e6, 5e6, 6e6, 7e6, 8e6, 9e6, 1e7], v: [tot], once: true, lbl: 'Depuis le début', cl: null, cv: tot } ];
+  let won = 0, all = 0, nextB = null;
+  G.forEach(g => { g.bv = best(g.v); g.items = g.list.map(x => { const n = g.once ? (g.bv >= x ? 1 : 0) : cnt(g.v, x), pr = Math.min(1, (g.once ? g.bv : g.cv) / x); all++; if (n) won++;
+      if (!n && (!nextB || pr > nextB.pr)) nextB = { g, x, pr }; return { x, n, pr }; }); g.w = g.items.filter(i => i.n).length; });
+  const C = 2 * Math.PI * 52, pc = all ? won / all : 0;
+  const hero = `<div class="bh"><div class="bh-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="b"/><circle cx="60" cy="60" r="52" class="f" style="stroke-dasharray:${C};stroke-dashoffset:${C}" data-off="${C * (1 - pc)}"/></svg><div><b data-bc="${won}">0</b><small>sur ${all}</small></div></div>
+    <div class="bh-t"><small>Ta collection</small><h3>${won ? `${Math.round(pc * 100)} % débloqués` : 'Premiers pas'}</h3>${nextB ? `<div class="bh-nx"><img src="${BIMG(nextB.g.id, nextB.x)}" alt=""><div><small>Prochain badge</small><b>${kTxt(nextB.x)} ${nextB.g.u.replace('pas ', '')}</b><em><s style="width:${Math.round(nextB.pr * 100)}%"></s></em><span>encore ${fmt(Math.max(0, nextB.x - (nextB.g.once ? nextB.g.bv : nextB.g.cv)))} pas</span></div></div>` : '<p>Tous les badges sont débloqués 🏆</p>'}</div></div>`;
+  const tabs = `<div class="btabs">${[['all', 'Tous'], ...G.map(g => [g.id, g.t.replace('En une ', '').replace('En un ', '').replace('Au ', '')])].map(([k, l]) => `<button data-bt="${k}" class="${bTab === k ? 'on' : ''}">${l.charAt(0).toUpperCase() + l.slice(1)}</button>`).join('')}</div>`;
+  let d = 0;
+  const secs = G.filter(g => bTab === 'all' || bTab === g.id).map((g, gi) => { const nx = g.items.find(i => !i.n);
+    return `<section class="bsec" style="--bc:${g.c};animation-delay:${.05 + gi * .06}s"><header><div><h5>${g.t}</h5><p>${g.lbl} <b>${fmt(g.bv)}</b>${g.cl ? ` · ${g.cl} <b>${fmt(g.cv)}</b>` : ''}</p></div><span class="bcnt"><b>${g.w}</b>/${g.list.length}</span></header>
+      ${nx ? `<div class="bnx"><em><s style="width:${Math.round(nx.pr * 100)}%"></s></em><small>${kTxt(nx.x)} : ${Math.round(nx.pr * 100)} %</small></div>` : '<div class="bnx done">Catégorie complète ✓</div>'}
+      <div class="bgrid">${g.items.map(i => `<button class="bdg ${i.n ? 'on' : 'lock'}" data-g="${G.indexOf(g)}" data-x="${i.x}" style="--d:${(.08 + d++ * .03).toFixed(2)}s"><span class="bdg-im"><img src="${BIMG(g.id, i.x)}" alt="" loading="lazy">${i.n ? '' : `<i class="bdg-lk"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i>`}</span>${i.n > 1 ? `<b class="bdg-n">×${i.n}</b>` : ''}<small>${i.n ? kTxt(i.x) : Math.round(i.pr * 100) + ' %'}</small></button>`).join('')}</div></section>`; }).join('');
+  const bd = $('#badgeBody'); bd.innerHTML = hero + tabs + secs;
+  requestAnimationFrame(() => requestAnimationFrame(() => { const f = bd.querySelector('.bh-ring .f'); if (f) f.style.strokeDashoffset = f.dataset.off;
+    const num0 = bd.querySelector('[data-bc]'), t0 = performance.now(), run = t => { const k = Math.min(1, (t - t0) / 1000); num0.textContent = Math.round(won * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); }));
+  bd.querySelectorAll('[data-bt]').forEach(b => b.onclick = () => { bTab = b.dataset.bt; fillBadges(); bd.scrollTop = 0; sfx.tap(); buzz(); });
+  bd.querySelectorAll('.bdg').forEach(x => x.onclick = () => { const g = G[x.dataset.g], gx = +x.dataset.x, it = g.items.find(i => i.x === gx), done = !!it.n;
+    let dl = $('#bdDet'); if (!dl) { dl = document.createElement('div'); dl.id = 'bdDet'; $('#badgeModal').appendChild(dl); }
+    dl.className = 'bdet ' + (done ? 'on-w' : 'on-l'); dl.style.setProperty('--bc', g.c);
+    dl.innerHTML = `<div class="bdet-c"><div class="bdet-im"><i class="bdet-glow"></i><img src="${BIMG(g.id, gx)}" alt=""><i class="bdet-sh"></i></div>
+      <small>${g.t}</small><h4>${fmt(gx)} ${g.u}</h4>
+      ${done ? `<p class="ok">Débloqué${it.n > 1 ? ` <b>${it.n} fois</b>` : ''} ✓</p>` : `<p>Encore <b>${fmt(Math.max(0, gx - (g.once ? g.bv : g.cv)))}</b> pas</p><em><s style="width:${Math.round(it.pr * 100)}%"></s></em>`}
+      <div class="bdet-k"><div><small>${g.lbl}</small><b>${fmt(g.bv)}</b></div>${g.cl ? `<div><small>${g.cl}</small><b>${fmt(g.cv)}</b></div>` : ''}</div>
+      <button class="btn full press" id="bdOk">${done ? 'Génial' : 'Je m\'y mets'}</button></div>`;
+    requestAnimationFrame(() => dl.classList.add('show'));
+    const cl = () => { dl.classList.remove('show'); };
+    dl.onclick = e => { if (e.target === dl || e.target.id === 'bdOk') cl(); };
+    if (done) { setTimeout(() => burst(dl.querySelector('.bdet-im'), [g.c, '#fff', '#FFD54F', '#B88CFF']), 260); sfx.win && sfx.win(); buzz('success'); } else { sfx.tap(); buzz(); } });
 };
 $('#badgeBtn').onclick = e => { e.stopPropagation(); openBadges(); sfx.tap(); buzz(); };
-const warmBadges = () => {
-  const w = document.createElement('div');
-  w.setAttribute('aria-hidden', 'true');
-  w.style.cssText = 'position:fixed;left:0;top:0;width:100vw;display:flex;flex-wrap:wrap;opacity:.01;pointer-events:none;z-index:-1;contain:layout paint';
-  let h = '';
-  for (let t = 1; t <= 10; t++) h += `<div class="bg on" style="opacity:1;animation:none"><i>${badgeSvg({ tier: t, glyph: Object.keys(BGLYPH)[t % 4], label: kTxt(t * 1e5), size: 100 })}</i></div>`;
-  h += `<div class="bg lock" style="opacity:1;animation:none"><i>${badgeSvg({ tier: 1, label: '1k', locked: true, size: 100 })}</i></div>`;
-  w.innerHTML = h; document.body.appendChild(w);
-  requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => w.remove(), 300)));
-};
+const warmBadges = () => { ['jour', 'semaine', 'mois', 'annee', 'total'].forEach(c => ({ jour: [1e4, 2e4, 25e3, 5e4, 75e3, 1e5], semaine: [5e4, 75e3, 1e5, 125e3, 15e4, 175e3, 2e5, 25e4], mois: [25e4, 3e5, 4e5, 5e5, 6e5, 7e5, 8e5], annee: [1e6, 15e5, 2e6, 25e5, 3e6], total: [1e6, 2e6, 3e6, 4e6, 5e6, 6e6, 7e6, 8e6, 9e6, 1e7] })[c].forEach(x => { const im = new Image(); im.decoding = 'async'; im.src = BIMG(c, x); })); };
 setTimeout(() => (window.requestIdleCallback || (f => f()))(warmBadges, { timeout: 2000 }), 4500);
 const applyLite = () => {
   document.body.classList.toggle('lite', !!S.settings.lite);
@@ -5499,7 +5536,7 @@ const gymWeek = (a, b) => { const aT = a.getTime(), bT = b.getTime() + 864e5, ws
   return { n: ws.length, min: ws.reduce((t, w) => t + w.min, 0), vol: ws.reduce((t, w) => t + woVol(w), 0), cats: Object.entries(byCat).sort((x, y) => y[1] - x[1]).slice(0, 3) }; };
 
 /* ---------- v1.37 : fonctionnalités ---------- */
-const APP_VER = '1.46';
+const APP_VER = '1.47';
 const CHANGELOG = [
   { v:'1.41', items:[
     'Graphiques : un appui court sélectionne un jour, le défilement ne clique plus dessus',
