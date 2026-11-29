@@ -1019,6 +1019,7 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 .rec-info p{font-size:14.5px;line-height:1.5;color:#D4D4DD;margin:0 4px 12px}.rec-info b{color:var(--txt)}
 .rec-how{display:block;margin:8px auto 0;font-size:12px;font-weight:800;color:var(--mut);height:32px}.rec-l i{width:56px;height:6px;border-radius:3px;background:var(--card2);overflow:hidden;flex-shrink:0}.rec-l s{display:block;height:100%;border-radius:3px}
 .rec-l em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:8px;white-space:nowrap}
+.cred div{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-top:1px solid var(--line);font-size:14px}.cred div:first-child{border:0}.cred span{color:var(--mut);font-size:12.5px;text-align:right}
 /* bonus de calories (Nutrition) */
 .kbonus{display:flex;align-items:center;gap:7px;margin:-6px 0 12px;font-size:13px;color:var(--mut);animation:rise .5s var(--ease) both}
 .kbonus .bfl{width:14px;height:14px;color:var(--cal);flex-shrink:0}
@@ -2254,8 +2255,19 @@ body.perf .wo-intro span{box-shadow:none!important}
       <input type="file" id="impFile" accept="application/json,.json" class="hidden">
       <button class="btn danger full press" id="wipe">Tout effacer</button>
     </div></div></div>
+<div class="card acc" id="accCred">
+      <button class="acc-h"><h3><i style="background:var(--mut)"></i>Crédits</h3><small></small><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="acc-b"><div class="acc-i"><div class="cred">
+        <div><b>Icônes</b><span>Flaticon · flaticon.com</span></div>
+        <div><b>Exercices et photos</b><span>free-exercise-db · domaine public (Unlicense)</span></div>
+        <div><b>Schéma anatomique</b><span>react-body-highlighter · licence MIT</span></div>
+        <div><b>Données des aliments</b><span>Open Food Facts · licence ODbL</span></div>
+        <div><b>Scan des codes-barres</b><span>Google ML Kit</span></div>
+        <div><b>Police</b><span>Plus Jakarta Sans · SIL Open Font License</span></div>
+        <div><b>Analyse IA</b><span>Claude (Anthropic) · Gemini (Google)</span></div>
+      </div></div></div></div>
     <div style="text-align:center;color:var(--mut);font-size:13px;padding:10px 0">
-      <svg style="width:28px;height:28px;color:var(--mut);margin-bottom:6px"><use href="#logo"/></svg><br>Focus · v<span id="verTxt"></span><br><span style="font-size:11px">Icônes : Flaticon</span>
+      <svg style="width:28px;height:28px;color:var(--mut);margin-bottom:6px"><use href="#logo"/></svg><br>Focus · v<span id="verTxt"></span>
     </div>
   </section>
 </div>
@@ -5290,8 +5302,7 @@ const openEx = async (id, onPick) => { await exLoad(); const x = EXL.byId[id]; i
   $('#xsB').innerHTML = `<div class="xs-hero" id="xsHero"><div class="xs-offb">${bodySvg('a', col, 96)}${bodySvg('p', col, 96)}</div><span class="xs-pl">Chargement de la photo…</span></div>
     <div class="xs-card"><div class="xs-lab" style="--c:#FF5C3A">Muscles ciblés</div><div class="xs-mus"><span class="xs-mini">${bodySvg('a', col, 58)}${bodySvg('p', col, 58)}</span><div class="xs-ml">${mus([x.cat], 1)}${mus(x.sc.filter(c => c !== x.cat), 0)}</div></div></div>
     <div class="xs-card"><div class="xs-lab">Exécution</div><ol class="xs-ins" id="xsIns">${insL(exFr[x.id] || x.ins).map(z => `<li>${esc(z)}</li>`).join('')}</ol>${exFr[x.id] ? '' : '<small class="xs-tr" id="xsTr">Traduction en cours…</small>'}</div>
-    <div class="xs-card"><div class="xs-lab" style="--c:#7C8CFF">Toi sur cet exercice</div><div class="xs-kv"><div><small>Record</small><b>${st.best ? kgTxt(num(st.best.kg)) + ' × ' + st.best.reps : '—'}</b></div><div><small>1RM est.</small><b>${st.e1 ? kgTxt(Math.round(st.e1)) + ' kg' : '—'}</b></div><div><small>Séances</small><b>${st.n}</b></div></div></div>
-    <small class="xs-src">Photos : free-exercise-db (domaine public) · Schéma : react-body-highlighter (MIT)</small>`;
+    <div class="xs-card"><div class="xs-lab" style="--c:#7C8CFF">Toi sur cet exercice</div><div class="xs-kv"><div><small>Record</small><b>${st.best ? kgTxt(num(st.best.kg)) + ' × ' + st.best.reps : '—'}</b></div><div><small>1RM est.</small><b>${st.e1 ? kgTxt(Math.round(st.e1)) + ' kg' : '—'}</b></div><div><small>Séances</small><b>${st.n}</b></div></div></div>`;
   $('#xsF').innerHTML = onPick ? '<button class="btn full press" id="xsPick">Choisir cet exercice</button>' : '<button class="btn full press" id="xsAdd">+ Ajouter à une routine</button>';
   if ($('#xsPick')) $('#xsPick').onclick = () => { closeOv('exSheet'); const f = xsCb; xsCb = null; f && f(x); };
   if ($('#xsAdd')) $('#xsAdd').onclick = () => { if (!S.routines.length) { toast('Crée d\'abord une routine'); return; }
