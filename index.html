@@ -1132,15 +1132,17 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 .gcat{padding:3px 0!important;font-size:13px!important}#gsCatL{font-size:11.5px!important;margin:-4px 0 6px!important}
 .gpr{padding:7px 0!important}.gpr-i{width:28px!important;height:28px!important;font-size:13px!important}.gpr b{font-size:13.5px!important}
 #gsRec{display:block!important}
-.rcx{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:4px}
+.rcx{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
 .rcx-b{display:flex;gap:0}
-.rcx-c{display:flex;flex-direction:column;gap:1px;min-width:0}
-.rm{position:relative;display:flex;align-items:center;gap:7px;padding:4px 0;min-width:0}
-.rcx-c.rcl .rm{flex-direction:row-reverse;text-align:right}
-.rm>div{min-width:0}.rm b{display:block;color:var(--txt);font-size:12.5px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rm small{display:block;font-size:10.5px;color:var(--mut);white-space:nowrap}.rm small em{font-style:normal;font-weight:800;color:var(--c)}
-.rm-d{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent),0 0 10px color-mix(in srgb,var(--c) 60%,transparent);flex-shrink:0}
-.rm.off{opacity:.35}.rm.off .rm-d{box-shadow:none}
+.rcx-c{display:grid;grid-template-rows:repeat(7,1fr);gap:5px;min-width:0;align-self:stretch}
+.rm{position:relative;display:flex;flex-direction:column;justify-content:center;gap:1px;height:38px;padding:0 9px;border-radius:11px;min-width:0;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--c) 14%,rgba(255,255,255,.03)),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.rcl .rm{box-shadow:inset -3px 0 0 var(--c),inset 0 0 0 1px rgba(255,255,255,.04);background:linear-gradient(270deg,color-mix(in srgb,var(--c) 14%,rgba(255,255,255,.03)),rgba(255,255,255,.03))}
+.rcr .rm{box-shadow:inset 3px 0 0 var(--c),inset 0 0 0 1px rgba(255,255,255,.04)}
+.rm b{display:block;color:var(--txt);font-size:12px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm small{display:flex;justify-content:space-between;gap:4px;font-size:10px;color:var(--mut);white-space:nowrap}
+.rm small em{font-style:normal;font-weight:800;color:var(--c)}
+.rm.off{opacity:.45}.rm.off small em{color:var(--dim)}
 .rcx-f{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:10.5px;color:var(--mut)}
 .rcx-f span{display:flex;align-items:center;gap:4px}.rcx-f i{width:8px;height:8px;border-radius:3px}.rcx-f b{margin-left:auto;font-size:11.5px;color:var(--txt)}
 /* ===== Épuré : historique muscu ===== */
@@ -2318,7 +2320,7 @@ body.perf .wo-intro span{box-shadow:none!important}
   <section class="screen" id="s-gstats">
     <div class="head ptitle"><div><div class="sub">Musculation</div><h1>Statistiques</h1></div></div>
     <div class="seg" id="gSeg"><div class="si"></div><button class="on" data-p="week">Semaine</button><button data-p="month">Mois</button><button data-p="year">Année</button></div>
-    <div class="card"><h3><i style="background:var(--spt)"></i>Bilan</h3><div class="gb" id="gsBilan"></div></div>
+    <div class="hidden"><div id="gsBilan"></div></div>
     <div class="card"><h3><i style="background:#3DDC84"></i>Muscles · récupération & séries</h3><div id="gsRec"><div class="empty" style="padding:10px 0">Chargement…</div></div></div>
     <div class="card"><h3><i style="background:var(--acc)"></i>Progression par exercice</h3><div class="gpx-ex" id="gsExL"></div><div id="gsProg"></div></div>
     <div class="hidden"><div id="gsCatL"></div><div id="gsCats"></div><div id="gsPR"></div></div>
@@ -5559,19 +5561,20 @@ const recModel = () => { const now = Date.now(), H = 36e5, byName = {}; if (EXL)
     out[c] = { f, tau, fq, rdy: Math.min(1, REC_TH / Math.max(f, 1e-6)), left: f > REC_TH ? tau * Math.log(f / REC_TH) : 0, sets: I.sets, rel: I.rel.length ? I.rel.reduce((a, b) => a + b, 0) / I.rel.length : null, last: I.last }; });
   return out; };
 const infoSheet = (t, html) => { $('#xpT').textContent = t; $('#xpL').innerHTML = `<div class="rec-info">${html}</div>`; openOv('exPick'); sfx.tap(); buzz(); };
-const REC_FRONT = ['Pecs', 'Épaules', 'Biceps', 'Avant-bras', 'Abdos', 'Obliques', 'Quadriceps', 'Adducteurs'], REC_BACK = ['Trapèzes', 'Dos', 'Triceps', 'Lombaires', 'Fessiers', 'Ischios', 'Mollets'];
+const REC_FRONT = ['Pecs', 'Épaules', 'Biceps', 'Avant-bras', 'Abdos', 'Quadriceps', 'Adducteurs'], REC_BACK = ['Trapèzes', 'Dos', 'Triceps', 'Lombaires', 'Fessiers', 'Ischios', 'Mollets'], REC_MERGE = { Obliques: 'Abdos', Jambes: 'Quadriceps' };
 const recDraw = async () => { const el = $('#gsRec'); if (!el) return; try { await exLoad(); } catch (e) { el.innerHTML = '<div class="empty">Indisponible</div>'; return; }
   const R = recModel(), colOf = p => p >= 1 ? '#3DDC84' : p >= .5 ? '#FFB347' : '#FF5C70', BM = {};
   Object.entries(R).forEach(([c, v]) => (BODY_OF[c] || []).forEach(b => { if (BM[b] == null || v.rdy < BM[b]) BM[b] = v.rdy; }));
   const cf = m => BM[m] != null ? colOf(BM[m]) : bodyBase(m);
   const [a, b] = rangeFor(gPeriod), aT = a.getTime(), bT = b.getTime() + 864e5, ser = {};
-  S.workouts.filter(w => w.start >= aT && w.start < bT).forEach(w => w.ex.forEach(e => { ser[e.cat] = (ser[e.cat] || 0) + e.sets.length; }));
-  const front = [...REC_FRONT, ...((R.Jambes || ser.Jambes) ? ['Jambes'] : [])];
+  S.workouts.filter(w => w.start >= aT && w.start < bT).forEach(w => w.ex.forEach(e => { const c = REC_MERGE[e.cat] || e.cat; ser[c] = (ser[c] || 0) + e.sets.length; }));
+  Object.entries(REC_MERGE).forEach(([f, t]) => { if (R[f] && (!R[t] || R[f].rdy < R[t].rdy)) R[t] = R[f]; });
+  const front = REC_FRONT;
   const tl = v => v.left <= 0 ? 'prêt' : v.left < 24 ? `${Math.max(1, Math.round(v.left))} h` : `${(Math.round(v.left / 12) / 2).toString().replace('.', ',')} j`;
-  const chip = c => { const v = R[c], n = ser[c] || 0, col = v ? colOf(v.rdy) : '#3A3A46', on = v || n;
-    return `<div class="rm ${on ? '' : 'off'}" style="--c:${col}"><i class="rm-d"></i><div><b>${esc(c)}</b><small>${n ? `${n} série${n > 1 ? 's' : ''}` : '—'}${v ? ` · <em>${tl(v)}</em>` : ''}</small></div></div>`; };
+  const chip = c => { const v = R[c], n = ser[c] || 0, col = v ? colOf(v.rdy) : '#4A4A56', on = v || n;
+    return `<div class="rm ${on ? '' : 'off'}" style="--c:${col}"><b>${esc(c)}</b><small><span>${n} série${n > 1 ? 's' : ''}</span><em>${v ? tl(v) : '—'}</em></small></div>`; };
   const tot = Object.values(ser).reduce((x, y) => x + y, 0), per = gPeriod === 'week' ? 'cette semaine' : gPeriod === 'month' ? 'ce mois' : 'cette année';
-  el.innerHTML = `<div class="rcx"><div class="rcx-c rcl">${front.map(chip).join('')}</div><div class="rcx-b">${bodySvg('a', cf, 70)}${bodySvg('p', cf, 70)}</div><div class="rcx-c rcr">${REC_BACK.map(chip).join('')}</div></div>
+  el.innerHTML = `<div class="rcx"><div class="rcx-c rcl">${front.map(chip).join('')}</div><div class="rcx-b">${bodySvg('a', cf, 66)}${bodySvg('p', cf, 66)}</div><div class="rcx-c rcr">${REC_BACK.map(chip).join('')}</div></div>
     <div class="rcx-f"><span><i style="background:#3DDC84"></i>Prêt</span><span><i style="background:#FFB347"></i>Récup.</span><span><i style="background:#FF5C70"></i>Fatigué</span><b>${tot} séries ${per}</b></div>
     <button class="rec-how press" id="recHow">Comment c'est calculé ?</button>`;
   $('#recHow').onclick = () => infoSheet('Calcul de la récupération', `<p>Chaque série ajoute de la <b>fatigue</b> au muscle travaillé : plus la charge est proche de ton record sur l'exercice, plus elle compte. Les muscles secondaires (ex. triceps au développé) reçoivent la moitié.</p>
