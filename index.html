@@ -1044,6 +1044,21 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 #s-stats .wk4 div{background:rgba(255,255,255,.04);border-radius:11px;padding:6px 8px;text-align:center}#s-stats .wk4 small{display:block;font-size:9.5px;font-weight:800;color:var(--mut);text-transform:uppercase}#s-stats .wk4 b{font-size:14px}
 @media (max-height:880px){#s-stats .statsub{display:none}}
 #s-stats .kpis{margin-top:4px}#s-stats .kpi b{font-size:clamp(17px,2.6vh,22px)}#s-stats .sdots{margin-top:8px;gap:4px}
+.c-wgt .wexp{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.07);display:grid;place-items:center;z-index:2}
+.c-wgt .wexp svg{width:15px;height:15px;fill:none;stroke:var(--txt);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.wfs{position:fixed;inset:0;z-index:300;background:#0B0B0F;display:flex;flex-direction:column;opacity:0;transition:opacity .25s;padding:calc(var(--st) + 8px) 12px 10px}
+.wfs.rot{inset:auto;top:0;left:100vw;width:100vh;height:100vw;transform-origin:0 0;transform:rotate(90deg);padding:10px calc(var(--st) + 10px) 10px calc(var(--sb) + 14px)}
+.wfs.on{opacity:1}
+.wfs-h{display:flex;align-items:center;gap:12px;flex-shrink:0;margin-bottom:6px}
+.wfs-t{flex:1;min-width:0;display:flex;align-items:baseline;gap:10px}.wfs-t b{font-size:24px;letter-spacing:-.03em}.wfs-t span{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wfs em{font-style:normal;font-weight:800}.wfs em.dn{color:var(--ok)}.wfs em.up{color:var(--bad)}
+.wfs-r{display:flex;gap:3px;padding:3px;border-radius:11px;background:var(--card)}.wfs-r button{height:28px;padding:0 11px;border-radius:8px;font-size:12px;font-weight:800;color:var(--mut)}.wfs-r button.on{background:#6BD36E;color:#0B0B0F}
+.wfs-x{width:34px;height:34px;border-radius:11px;background:var(--card);font-size:15px;color:var(--txt)}
+.wfs-c{position:relative;flex:1;min-height:0;border-radius:16px;background:linear-gradient(180deg,rgba(107,211,110,.05),transparent 60%),var(--card);overflow:hidden}
+.wfs-c canvas{display:block;touch-action:none}
+.wfs-tip{position:absolute;top:10px;width:260px;padding:9px 12px;border-radius:12px;background:rgba(22,22,28,.94);border:1px solid rgba(255,255,255,.08);font-size:12px;opacity:0;transition:opacity .15s;pointer-events:none}
+.wfs-tip.on{opacity:1}.wfs-tip b{display:block;font-size:12.5px;margin-bottom:2px;text-transform:capitalize}.wfs-tip span{color:var(--mut)}
+.wfs-hint{text-align:center;font-size:10.5px;color:var(--dim);margin-top:5px;flex-shrink:0}
 /* bonus de calories (Nutrition) */
 .kbonus{display:flex;align-items:center;gap:7px;margin:-6px 0 12px;font-size:13px;color:var(--mut);animation:rise .5s var(--ease) both}
 .kbonus .bfl{width:14px;height:14px;color:var(--cal);flex-shrink:0}
@@ -2139,6 +2154,7 @@ body.perf .wo-intro span{box-shadow:none!important}
       <div class="chart cal" id="chCal"></div>
     </div>
     <div class="card c-wgt">
+      <button class="wexp press" id="wExp" aria-label="Agrandir le graphique"><svg viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
       <h3><i style="background:var(--grn)"></i>Poids</h3>
       <div class="statnum"><b id="stW">—</b><span class="trend flat" id="trW">—</span></div>
       <div class="statsub" id="stWSub"></div>
@@ -5027,6 +5043,71 @@ const tickRest = () => { if (!rest) return; const left = rest.end - Date.now();
   $('#restT').textContent = fmtClock(left); $('#restP').style.transform = `scaleX(${Math.max(0, left / rest.dur)})`; wRestDraw(); };
 $$('#rest [data-r]').forEach(b => b.onclick = () => { if (!rest) return; const d = +b.dataset.r * 1000; rest.end = Math.max(Date.now() + 1000, rest.end + d); rest.dur = Math.max(rest.dur, rest.end - Date.now()); scheduleRestNotif(); tickRest(); sfx.tap(); buzz(); });
 $('#restX').onclick = () => { stopRest(false); sfx.tap(); buzz(); };
+/* ===== Graphique du poids plein écran (paysage, déplaçable, zoomable) ===== */
+const openWChart = () => {
+  const all = Object.keys(S.days).filter(k => S.days[k].weight).sort().map(k => ({ t: parseKey(k).getTime(), v: S.days[k].weight, k }));
+  if (all.length < 2) { toast('Pas encore assez de pesées'); return; }
+  all.forEach((p, i) => { const w = all.filter(q => q.t <= p.t && q.t > p.t - 7 * 864e5); p.a = w.reduce((x, y) => x + y.v, 0) / w.length; });
+  const ov = document.createElement('div'); ov.className = 'wfs'; const rot = innerWidth < innerHeight; if (rot) ov.classList.add('rot');
+  ov.innerHTML = `<div class="wfs-h"><div class="wfs-t"><b id="wfV"></b><span id="wfD"></span></div><div class="wfs-r">${[['1M', 30], ['3M', 91], ['6M', 182], ['1A', 365], ['Tout', 0]].map(([l, n]) => `<button data-wr="${n}">${l}</button>`).join('')}</div><button class="wfs-x" aria-label="Fermer">✕</button></div><div class="wfs-c"><canvas></canvas><div class="wfs-tip" id="wfTip"></div></div><div class="wfs-hint">Glisse pour te déplacer · pince pour zoomer · touche un point · double-touche pour recadrer</div>`;
+  document.body.appendChild(ov); requestAnimationFrame(() => ov.classList.add('on'));
+  const cv = ov.querySelector('canvas'), box = ov.querySelector('.wfs-c'), ctx = cv.getContext('2d'), DPR = devicePixelRatio || 1, T0 = all[0].t, T1 = all.at(-1).t, DAY = 864e5;
+  let W = 0, H = 0, t0, t1, sel = -1, rng = 91;
+  const setR = n => { rng = n; const sp = n ? n * DAY : Math.max(14 * DAY, T1 - T0); t1 = T1 + sp * .04; t0 = t1 - sp * 1.08; if (!n) t0 = T0 - sp * .04; sel = -1; ov.querySelectorAll('[data-wr]').forEach(b => b.classList.toggle('on', +b.dataset.wr === n)); draw(); };
+  const size = () => { const r0 = box.getBoundingClientRect(); W = rot ? r0.height : r0.width; H = rot ? r0.width : r0.height; cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + 'px'; cv.style.height = H + 'px'; draw(); };
+  const pl = 10, pr = 58, pt = 18, pb = 30;
+  const nice = sp => [.1, .2, .25, .5, 1, 2, 5, 10].find(x => sp / x <= 6) || 10;
+  const fmtD = (t, sp) => new Date(t).toLocaleDateString('fr-BE', sp > 400 * DAY ? { month: 'short', year: '2-digit' } : sp > 60 * DAY ? { day: 'numeric', month: 'short' } : { weekday: 'short', day: 'numeric' }).replace('.', '');
+  function draw() { if (!W) return; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
+    const sp = t1 - t0, X = t => pl + (t - t0) / sp * (W - pl - pr), vis = all.filter(p => p.t >= t0 - sp * .1 && p.t <= t1 + sp * .1), inV = vis.length ? vis : all;
+    let lo = Math.min(...inV.map(p => Math.min(p.v, p.a))), hi = Math.max(...inV.map(p => Math.max(p.v, p.a))); const G = goals();
+    const pad = Math.max(.3, (hi - lo) * .15); lo -= pad; hi += pad; const st = nice(hi - lo); lo = Math.floor(lo / st) * st; hi = Math.ceil(hi / st) * st;
+    const Y = v => pt + (1 - (v - lo) / (hi - lo)) * (H - pt - pb);
+    ctx.font = '600 11px Jakarta, system-ui'; ctx.textBaseline = 'middle';
+    for (let v = lo; v <= hi + 1e-9; v += st) { const y = Y(v); ctx.strokeStyle = 'rgba(255,255,255,.06)'; ctx.setLineDash([3, 5]); ctx.beginPath(); ctx.moveTo(pl, y); ctx.lineTo(W - pr, y); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.textAlign = 'left'; ctx.fillText(f1(v), W - pr + 10, y); }
+    if (G.target && G.target > lo && G.target < hi) { const y = Y(G.target); ctx.strokeStyle = 'rgba(107,211,110,.55)'; ctx.setLineDash([6, 6]); ctx.beginPath(); ctx.moveTo(pl, y); ctx.lineTo(W - pr, y); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = '#6BD36E'; ctx.textAlign = 'left'; ctx.fillText('objectif', W - pr + 10, y - 12); }
+    // dates
+    const nT = Math.max(2, Math.floor((W - pl - pr) / 90)), stT = sp / nT; ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.textAlign = 'center';
+    for (let i = 0; i <= nT; i++) { const t = t0 + i * stT, x = X(t); if (x < pl + 20 || x > W - pr - 20) continue; ctx.fillText(fmtD(t, sp), x, H - pb / 2 + 2); ctx.strokeStyle = 'rgba(255,255,255,.04)'; ctx.beginPath(); ctx.moveTo(x, pt); ctx.lineTo(x, H - pb); ctx.stroke(); }
+    ctx.save(); ctx.beginPath(); ctx.rect(pl, 0, W - pl - pr, H); ctx.clip();
+    const P = vis.map(p => [X(p.t), Y(p.v)]), A = vis.map(p => [X(p.t), Y(p.a)]);
+    const path = pts => { ctx.beginPath(); pts.forEach(([x, y], i) => { if (!i) ctx.moveTo(x, y); else { const [x0, y0] = pts[i - 1], cx = (x0 + x) / 2; ctx.bezierCurveTo(cx, y0, cx, y, x, y); } }); };
+    if (P.length > 1) { path(P); ctx.lineTo(P.at(-1)[0], H - pb); ctx.lineTo(P[0][0], H - pb); ctx.closePath(); const g = ctx.createLinearGradient(0, pt, 0, H - pb); g.addColorStop(0, 'rgba(107,211,110,.32)'); g.addColorStop(1, 'rgba(107,211,110,0)'); ctx.fillStyle = g; ctx.fill();
+      path(A); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 5]); ctx.stroke(); ctx.setLineDash([]);
+      path(P); ctx.strokeStyle = '#6BD36E'; ctx.lineWidth = 2.5; ctx.stroke(); }
+    if (vis.length < 70) P.forEach(([x, y]) => { ctx.beginPath(); ctx.arc(x, y, 3.2, 0, 7); ctx.fillStyle = '#15151B'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#6BD36E'; ctx.stroke(); });
+    ctx.restore();
+    const tip = $('#wfTip'), last = vis.length ? vis.at(-1) : all.at(-1), first = vis.length ? vis[0] : all[0], dv = last.v - first.v;
+    $('#wfV').textContent = f1(last.v) + ' kg'; $('#wfD').innerHTML = `<em class="${dv < 0 ? 'dn' : dv > 0 ? 'up' : ''}">${dv > 0 ? '+' : dv < 0 ? '−' : '±'}${f1(Math.abs(dv))} kg</em> sur la période · ${vis.length} pesée${vis.length > 1 ? 's' : ''}`;
+    if (sel >= 0 && all[sel]) { const p = all[sel], x = X(p.t), y = Y(p.v), pv = all[sel - 1];
+      ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(x, pt); ctx.lineTo(x, H - pb); ctx.moveTo(pl, y); ctx.lineTo(W - pr, y); ctx.stroke(); ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(x, y, 6.5, 0, 7); ctx.fillStyle = '#6BD36E'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#fff'; ctx.stroke();
+      ctx.fillStyle = '#6BD36E'; ctx.fillRect(W - pr + 2, y - 10, pr - 4, 20); ctx.fillStyle = '#0B0B0F'; ctx.font = '800 11px Jakarta, system-ui'; ctx.textAlign = 'left'; ctx.fillText(f1(p.v), W - pr + 8, y);
+      const d0 = pv ? p.v - pv.v : null;
+      tip.innerHTML = `<b>${new Date(p.t).toLocaleDateString('fr-BE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</b><span>${f1(p.v)} kg${d0 != null ? ` · <em class="${d0 < 0 ? 'dn' : d0 > 0 ? 'up' : ''}">${d0 > 0 ? '+' : d0 < 0 ? '−' : '±'}${f1(Math.abs(d0))}</em> vs pesée précédente` : ''} · moy. 7 j ${f1(p.a)}</span>`;
+      tip.style.left = (x > W / 2 ? 14 : W - pr - 14 - 260) + 'px'; tip.classList.add('on'); } else tip.classList.remove('on'); }
+  const loc = e => { const r0 = box.getBoundingClientRect(); return rot ? { x: e.clientY - r0.top, y: r0.right - e.clientX } : { x: e.clientX - r0.left, y: e.clientY - r0.top }; };
+  const pts = new Map(); let mv = 0, pinch = null, lastTap = 0, panS = null;
+  const nearest = x => { const sp = t1 - t0, t = t0 + (x - pl) / (W - pl - pr) * sp; let bi = 0, bd = Infinity; all.forEach((p, i) => { const d = Math.abs(p.t - t); if (d < bd) { bd = d; bi = i; } }); return bi; };
+  const clamp = () => { const sp = t1 - t0, minS = 7 * DAY, maxS = Math.max(30 * DAY, (T1 - T0) * 1.3); let s2 = Math.min(maxS, Math.max(minS, sp)), c = (t0 + t1) / 2; c = Math.min(T1 + s2 * .3, Math.max(T0 - s2 * .3, c)); t0 = c - s2 / 2; t1 = c + s2 / 2; };
+  cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); const p = loc(e); pts.set(e.pointerId, p); mv = 0;
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), t0, t1, cx: (a.x + b.x) / 2 }; panS = null; } else panS = { x: p.x, t0, t1 }; });
+  cv.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; const p = loc(e); pts.set(e.pointerId, p);
+    if (pinch && pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y), f = pinch.d / Math.max(10, d), sp0 = pinch.t1 - pinch.t0, tc = pinch.t0 + (pinch.cx - pl) / (W - pl - pr) * sp0, sp = sp0 * f;
+      t0 = tc - (pinch.cx - pl) / (W - pl - pr) * sp; t1 = t0 + sp; clamp(); rng = -1; ov.querySelectorAll('[data-wr]').forEach(x => x.classList.remove('on')); draw(); mv = 99; return; }
+    if (panS) { const dx = p.x - panS.x; mv = Math.max(mv, Math.abs(dx)); if (mv > 6) { const sp = panS.t1 - panS.t0, dt = -dx / (W - pl - pr) * sp; t0 = panS.t0 + dt; t1 = panS.t1 + dt; clamp(); if (sel >= 0) sel = nearest(p.x); draw(); } } });
+  const up = e => { const p = pts.get(e.pointerId); pts.delete(e.pointerId); if (pts.size < 2) pinch = null;
+    if (p && mv <= 6 && !pts.size) { const now = Date.now(); if (now - lastTap < 300) { setR(rng > 0 ? rng : 91); lastTap = 0; return; } lastTap = now; sel = nearest(p.x); draw(); buzz(); }
+    if (!pts.size) panS = null; else { const q = [...pts.values()][0]; panS = { x: q.x, t0, t1 }; } };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  ov.querySelectorAll('[data-wr]').forEach(b => b.onclick = () => { setR(+b.dataset.wr); sfx.tap(); buzz(); });
+  const close = () => { ov.classList.remove('on'); removeEventListener('resize', size); setTimeout(() => ov.remove(), 300); };
+  ov.querySelector('.wfs-x').onclick = () => { close(); sfx.tap(); buzz(); }; wChartClose = close;
+  addEventListener('resize', size); requestAnimationFrame(() => { size(); setR(T1 - T0 > 91 * DAY ? 91 : 0); }); sfx.tap(); buzz();
+};
+let wChartClose = null;
+$('#wExp').onclick = openWChart;
 const RSND = [['bip','Bip'],['cloche','Cloche'],['gong','Gong'],['sifflet','Sifflet'],['arcade','Arcade'],['systeme','Système'],['vibre','Vibreur']];
 const restSnd = () => S.settings.restSnd || 'bip';
 const nativeRest = () => P.StepCounter && P.StepCounter.restStart;
@@ -5795,7 +5876,8 @@ const boot = () => {
       && Object.keys(S.days).some(k => { const t = parseKey(k); return t >= ra && t <= rb; })) setTimeout(weekStory, 900);
   if (P.App) P.App.addListener('backButton', () => {
     const top = stack.at(-1);
-    if (SB) closeStory();
+    if ($('.wfs') && wChartClose) wChartClose();
+    else if (SB) closeStory();
     else if ($('#woSum').classList.contains('on')) $('#sumOk').click();
     else if (top==='sheet') endSheet(false); else if (top) closeOv(top);
     else if (woOpen()) hideWo();
