@@ -1046,9 +1046,9 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 #s-stats .kpis{margin-top:4px}#s-stats .kpi b{font-size:clamp(17px,2.6vh,22px)}#s-stats .sdots{margin-top:8px;gap:4px}
 .c-wgt .wexp{position:absolute!important;top:12px;right:12px;left:auto;width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.07);display:grid;place-items:center;z-index:2}
 .c-wgt .wexp svg{width:15px;height:15px;fill:none;stroke:var(--txt);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.wfs{position:fixed;inset:0;z-index:300;background:#0B0B0F;display:flex;flex-direction:column;opacity:0;transition:opacity .25s;padding:calc(var(--st) + 8px) 12px 10px}
-.wfs.rot{inset:auto;top:0;left:100vw;width:100vh;height:100vw;transform-origin:0 0;transform:rotate(90deg);padding:16px calc(var(--sb) + 16px) 8px calc(var(--st) + 14px)}
-.wfs.on{opacity:1}
+.wfs{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:300;background:#0B0B0F;display:flex;flex-direction:column;opacity:0;transform-origin:0 0;border-radius:26px;overflow:hidden;transition:transform .48s cubic-bezier(.2,.85,.25,1),opacity .3s ease,border-radius .48s ease;padding:calc(var(--st) + 8px) 12px 10px;will-change:transform}
+.wfs.rot{width:100vh;height:100vw;padding:16px calc(var(--sb) + 16px) 10px calc(var(--st) + 14px)}
+.wfs.on{opacity:1;border-radius:0}
 .wfs-h{display:flex;align-items:center;gap:12px;flex-shrink:0;margin-bottom:6px}
 .wfs-t{flex:1;min-width:0;display:flex;align-items:baseline;gap:10px}.wfs-t b{font-size:24px;letter-spacing:-.03em}.wfs-t span{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wfs em{font-style:normal;font-weight:800}.wfs em.dn{color:var(--ok)}.wfs em.up{color:var(--bad)}
@@ -5049,12 +5049,14 @@ const openWChart = () => {
   if (all.length < 2) { toast('Pas encore assez de pesées'); return; }
   all.forEach((p, i) => { const w = all.filter(q => q.t <= p.t && q.t > p.t - 7 * 864e5); p.a = w.reduce((x, y) => x + y.v, 0) / w.length; });
   const ov = document.createElement('div'); ov.className = 'wfs'; const rot = innerWidth < innerHeight; if (rot) ov.classList.add('rot');
-  ov.innerHTML = `<div class="wfs-h"><div class="wfs-t"><b id="wfV"></b><span id="wfD"></span></div><div class="wfs-r">${[['1M', 30], ['3M', 91], ['6M', 182], ['1A', 365], ['Tout', 0]].map(([l, n]) => `<button data-wr="${n}">${l}</button>`).join('')}</div><button class="wfs-x" aria-label="Fermer">✕</button></div><div class="wfs-c"><canvas></canvas><div class="wfs-tip" id="wfTip"></div></div><div class="wfs-hint">Glisse pour te déplacer · pince pour zoomer · touche un point · double-touche pour recadrer</div>`;
-  document.body.appendChild(ov); requestAnimationFrame(() => ov.classList.add('on'));
+  ov.innerHTML = `<div class="wfs-h"><div class="wfs-t"><b id="wfV"></b><span id="wfD"></span></div><div class="wfs-r">${[['1M', 30], ['3M', 91], ['6M', 182], ['1A', 365], ['Tout', 0]].map(([l, n]) => `<button data-wr="${n}">${l}</button>`).join('')}</div><button class="wfs-x" aria-label="Fermer">✕</button></div><div class="wfs-c"><canvas></canvas><div class="wfs-tip" id="wfTip"></div></div>`;
+  const cr = ($('#wExp').closest('.card') || $('#wExp')).getBoundingClientRect(), VW = innerWidth, VH = innerHeight;
+  const ini = rot ? `translate(${cr.left}px,${cr.top}px) scale(${cr.width / VH},${cr.height / VW})` : `translate(${cr.left}px,${cr.top}px) scale(${cr.width / VW},${cr.height / VH})`, fin = rot ? `translate(${VW}px,0) rotate(90deg)` : 'none';
+  ov.style.transform = ini; document.body.appendChild(ov); void ov.offsetWidth; requestAnimationFrame(() => { ov.classList.add('on'); ov.style.transform = fin; });
   const cv = ov.querySelector('canvas'), box = ov.querySelector('.wfs-c'), ctx = cv.getContext('2d'), DPR = devicePixelRatio || 1, T0 = all[0].t, T1 = all.at(-1).t, DAY = 864e5;
   let W = 0, H = 0, t0, t1, sel = -1, rng = 91, MAP = null;
   const setR = n => { rng = n; const sp = n ? n * DAY : Math.max(14 * DAY, T1 - T0); t1 = T1 + sp * .04; t0 = t1 - sp * 1.08; if (!n) t0 = T0 - sp * .04; sel = -1; ov.querySelectorAll('[data-wr]').forEach(b => b.classList.toggle('on', +b.dataset.wr === n)); draw(); };
-  const size = () => { const r0 = box.getBoundingClientRect(); W = rot ? r0.height : r0.width; H = rot ? r0.width : r0.height; cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + 'px'; cv.style.height = H + 'px'; draw(); };
+  const size = () => { W = box.clientWidth; H = box.clientHeight; cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + 'px'; cv.style.height = H + 'px'; draw(); };
   const pl = 10, pr = 58, pt = 18, pb = 30;
   const nice = sp => [.1, .2, .25, .5, 1, 2, 5, 10].find(x => sp / x <= 6) || 10;
   const fmtD = (t, sp) => new Date(t).toLocaleDateString('fr-BE', sp > 400 * DAY ? { month: 'short', year: '2-digit' } : sp > 60 * DAY ? { day: 'numeric', month: 'short' } : { weekday: 'short', day: 'numeric' }).replace('.', '');
@@ -5102,7 +5104,7 @@ const openWChart = () => {
     if (!pts.size) panS = null; else { const q = [...pts.values()][0]; panS = { x: q.x, t0, t1 }; } };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
   ov.querySelectorAll('[data-wr]').forEach(b => b.onclick = () => { setR(+b.dataset.wr); sfx.tap(); buzz(); });
-  const close = () => { ov.classList.remove('on'); removeEventListener('resize', size); setTimeout(() => ov.remove(), 300); };
+  const close = () => { ov.classList.remove('on'); ov.style.transform = ini; removeEventListener('resize', size); setTimeout(() => ov.remove(), 460); };
   ov.querySelector('.wfs-x').onclick = () => { close(); sfx.tap(); buzz(); }; wChartClose = close;
   addEventListener('resize', size); requestAnimationFrame(() => { size(); setR(T1 - T0 > 91 * DAY ? 91 : 0); }); sfx.tap(); buzz();
 };
