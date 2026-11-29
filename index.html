@@ -998,7 +998,9 @@ body.lite .c-steps .burn #burnD::before{content:""}
 .xs-sub{display:block;font-size:12px;color:var(--mut);margin-bottom:2px}
 .xs-hero{position:relative;height:230px;border-radius:22px;overflow:hidden;margin-bottom:10px;background:radial-gradient(70% 60% at 50% 45%,rgba(255,92,58,.16),transparent 70%),var(--card);display:flex;align-items:center;justify-content:center}
 .xs-hero.ph{background:#fff}.xs-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.xs-hero .f2{animation:xsfl 2.4s infinite steps(1)}@keyframes xsfl{0%{opacity:0}50%{opacity:1}}
+.xs-hero .f2{opacity:0;transition:opacity .35s ease}.xs-hero.end .f2{opacity:1}.xs-hero.ph{cursor:pointer}
+.xs-seg{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:3px;padding:3px;border-radius:12px;background:rgba(11,11,15,.78);backdrop-filter:blur(6px)}
+.xs-seg button{height:30px;padding:0 14px;border-radius:9px;font-size:12.5px;font-weight:800;color:rgba(255,255,255,.7)}.xs-seg button.on{background:var(--acc);color:#0B0B0F}
 .xs-offb{display:flex;gap:16px;margin-top:-16px}.xs-hero.ph .xs-offb{display:none}
 .xs-pl{position:absolute;bottom:10px;left:10px;font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:9px;background:rgba(11,11,15,.75);color:#fff;display:flex;gap:6px;align-items:center}
 .xs-pl i{width:22px;height:4px;border-radius:2px;background:rgba(255,255,255,.3)}.xs-pl i.on{background:var(--acc);animation:xspl 2.4s infinite steps(1)}@keyframes xspl{0%{transform:none}50%{transform:translateX(28px)}}
@@ -5310,7 +5312,9 @@ const openEx = async (id, onPick) => { await exLoad(); const x = EXL.byId[id]; i
       r0.ex.push({ ...blankEx(x.cat), name: x.fr, lib: x.id }); save(); rendered.routines = null; toast(`Ajouté à « ${r0.name} » ✓`); buzz('success'); exImg(x.id, 0); exImg(x.id, 1); }); };
   openOv('exSheet'); sfx.tap(); buzz();
   Promise.all([exImg(x.id, 0), exImg(x.id, 1)]).then(([a, b]) => { const h = $('#xsHero'); if (!h || $('#xsT').textContent !== x.fr) return;
-    if (a) { h.classList.add('ph'); h.innerHTML = `<img src="${a}">${b ? `<img class="f2" src="${b}">` : ''}<span class="xs-pl"><i class="on"></i><i></i>Départ → Arrivée</span>`; }
+    if (a) { h.classList.add('ph'); h.innerHTML = `<img src="${a}">${b ? `<img class="f2" src="${b}"><div class="xs-seg"><button class="on" data-fr="0">Départ</button><button data-fr="1">Arrivée</button></div>` : ''}`;
+      const setF = e => { h.classList.toggle('end', e); h.querySelectorAll('[data-fr]').forEach(x => x.classList.toggle('on', +x.dataset.fr === +e)); buzz(); };
+      h.onclick = ev => { const t = ev.target.closest('[data-fr]'); setF(t ? t.dataset.fr === '1' : !h.classList.contains('end')); }; }
     else { h.querySelector('.xs-pl').textContent = '📡 Photo disponible avec internet'; $('#xsB .xs-mini').classList.add('hidden'); } });
   if (!exFr[x.id]) exTrans(x).then(t => { const tr = $('#xsTr'); if ($('#xsT').textContent !== x.fr) return; if (t) { $('#xsIns').innerHTML = insL(t).map(z => `<li>${esc(z)}</li>`).join(''); tr && tr.remove(); } else if (tr) tr.textContent = 'Consignes en anglais (traduction disponible avec internet)'; }); };
 /* récupération musculaire */
