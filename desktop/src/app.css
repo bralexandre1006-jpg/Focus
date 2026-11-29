@@ -530,3 +530,27 @@ nav button.on,.seg button.on,.wkc.on{box-shadow:none!important}
 .xmore span{width:26px;height:26px;padding:0;justify-content:center;border-radius:8px;opacity:.55;background:color-mix(in srgb,var(--card2) 85%,transparent);backdrop-filter:blur(6px)}
 .xmore:hover span{opacity:1}.xmore svg{width:11px;height:11px}
 nav [data-p="coach"]{display:none!important}
+
+/* bibliothèque d'exercices */
+.xlh{display:flex;gap:8px;align-items:center}.xlh .sel2{height:38px;border-radius:11px;max-width:170px}
+.xsr{flex:1;min-width:0;height:38px;border-radius:11px;background:var(--card2);border:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 12px;color:var(--mut)}
+.xsr svg{width:15px;height:15px;stroke-width:2.4;flex-shrink:0}.xsr input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:13px}
+.xg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.xc{display:flex;flex-direction:column;text-align:left;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);overflow:hidden;transition:border-color .2s,transform .2s,background .2s}
+.xc:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--c) 50%,transparent)}.xc.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,rgba(255,255,255,.03))}
+.xc .im{display:block;aspect-ratio:4/3;background:#fff;overflow:hidden}.xc .im img{width:100%;height:100%;object-fit:cover;display:block}
+.xc b{font-size:12.5px;padding:8px 10px 2px;line-height:1.25}.xc small{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--mut);padding:0 10px 9px}.xc small i{width:6px;height:6px;border-radius:50%}
+.xsub{font-size:11.5px;color:var(--mut)}
+.xhero{position:relative;height:clamp(150px,30vh,260px);border-radius:14px;overflow:hidden;background:#fff;margin:8px 0 10px;cursor:pointer;flex-shrink:0}
+.xhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.xhero .f2{opacity:0;transition:opacity .35s}.xhero.end .f2{opacity:1}
+.xseg{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:3px;padding:3px;border-radius:10px;background:rgba(11,11,15,.8)}
+.xseg button{height:26px;padding:0 12px;border-radius:8px;font-size:11.5px;font-weight:800;color:rgba(255,255,255,.7)}.xseg button.on{background:var(--acc);color:#0B0B0F}
+.xrow{display:flex;gap:12px;align-items:center}.xbodies{display:flex;gap:4px;flex-shrink:0}.xml{flex:1;min-width:0}
+.xml>div:not(.kv){display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:6px}.xml i{width:9px;height:9px;border-radius:3px}.xml small{margin-left:auto;font-size:11px;color:var(--mut)}
+.xins{padding-left:18px;font-size:13px;line-height:1.5;color:#D4D4DD}.xins li{margin-bottom:5px}
+svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
+.rcw{display:flex;gap:10px;flex:1;min-height:0}.rcb{display:flex;gap:2px;flex-shrink:0;align-items:flex-start}
+.rcl{flex:1;min-width:0}.rcl>div{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:12.5px}.rcl>div:first-child{border:0}
+.rcl span{flex:1;min-width:0}.rcl small{display:block;font-size:10.5px;color:var(--mut)}.rcl em{font-style:normal;font-size:11px;font-weight:800;padding:3px 7px;border-radius:7px;white-space:nowrap}
+.vlab{font-size:10.5px;font-weight:800}
+.rcl>div{flex-wrap:wrap;row-gap:3px}.rcl span{flex:1 1 100%}.rcl small{display:inline;margin-left:6px}.rcl em{margin-left:0}

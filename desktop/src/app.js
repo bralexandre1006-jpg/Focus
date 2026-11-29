@@ -80,6 +80,8 @@ function lines(el, o) {
     if (o.area) s += `<path d="${d} L${pts.at(-1)[0]},${pt + h} L${pts[0][0]},${pt + h} Z" fill="url(#a${o.id}${j})"/>`;
     s += `<path d="${d}" stroke="url(#l${o.id}${j})" stroke-width="4" opacity=".5" filter="url(#f${o.id}${j})"/><path d="${d}" stroke="url(#l${o.id}${j})" stroke-width="2.4"/>`;
     if (se.target != null) { const y = Y(se.target); s += `<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="${se.c[1]}" stroke-opacity=".55" stroke-dasharray="4 5"/><text x="${W - 4}" y="${y - 5}" text-anchor="end" style="fill:${se.c[1]}">objectif ${f1(se.target)}</text>`; }
+    if (o.vlab && j === 0) { const vv = se.vals.filter(x => x != null), k = Math.max(1, Math.ceil(pts.length / 12));
+      pts.forEach((pp, i) => { if (i % k && i !== pts.length - 1) return; s += `<line x1="${pp[0]}" x2="${pp[0]}" y1="${pt}" y2="${pt + h}" stroke="rgba(255,255,255,.08)" stroke-dasharray="3 4"/><text x="${pp[0]}" y="${pp[1] - 11}" text-anchor="${i === 0 ? 'start' : i === pts.length - 1 ? 'end' : 'middle'}" class="vlab" style="fill:${se.c[1]}">${o.vlab(vv[i])}</text>`; }); }
     if (se.dots) pts.forEach((p, i) => s += o.sel === i ? `<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="${se.c[1]}" opacity=".25"/><circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#fff" stroke="${se.c[1]}" stroke-width="2.5" style="stroke:${se.c[1]}"/>` : `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${se.c[1]}"/>`); });
   const ev = Math.ceil(n / Math.max(2, Math.floor((W - pl) / 70)));
   o.labels.forEach((l, i) => { if (i % ev === 0 || (i === n - 1 && (n - 1) % ev > ev / 2)) s += `<text x="${X(i)}" y="${H - 5}" text-anchor="${i === n - 1 ? 'end' : i === 0 && !pl ? 'start' : 'middle'}">${l}</text>`;
@@ -199,7 +201,7 @@ function pWeight(d) {
   const v = ks.map(k => D(d, k).weight), ok = v.filter(x => x), w7 = avg(all.slice(-7).map(k => d.days[k][2])), w7p = avg(all.filter(k => k <= addDays(today(), -7)).slice(-7).map(k => d.days[k][2]));
   const rate = all.length > 1 ? (() => { const a = all.filter(k => k >= addDays(today(), -28)); if (a.length < 2) return 0; return (d.days[a.at(-1)][2] - d.days[a[0]][2]) / ((parseKey(a.at(-1)) - parseKey(a[0])) / 864e5) * 7; })() : 0;
   const eta = lw && G.target && rate && Math.sign(G.target - lw) === Math.sign(rate) ? (() => { const x = new Date(); x.setDate(x.getDate() + Math.round((G.target - lw) / rate * 7)); return `${String(x.getDate()).padStart(2, '0')}/${String(x.getMonth() + 1).padStart(2, '0')}/${String(x.getFullYear()).slice(2)}`; })() : null;
-  CH.wl = el => lines(el, { id: 'wl', area: true, axis: true, labels: ks.map(dShort), series: [{ vals: v, c: ['#4FE3D0', 'var(--wgt)'], target: G.target || null, dots: true }], tip: i => `${dShort(ks[i])}${v[i] ? ` · <b>${f1(v[i])} kg</b>` : ''}` });
+  CH.wl = el => lines(el, { id: 'wl', area: true, axis: true, vlab: v => (Math.round(v * 100) / 100).toFixed(2).replace('.', ','), labels: ks.map(dShort), series: [{ vals: v, c: ['#4FE3D0', 'var(--wgt)'], target: G.target || null, dots: true }], tip: i => `${dShort(ks[i])}${v[i] ? ` · <b>${f1(v[i])} kg</b>` : ''}` });
   return `<div class="row" style="grid-template-columns:repeat(5,1fr)">
     <div class="card s" style="--g:var(--wgt)"><div class="lab">Actuel</div><div class="big num">${lw ? f1(lw) : '—'}<small>kg</small></div><div class="sub">${lw && G.start ? `${lw <= G.start ? '−' : '+'}${f1(Math.abs(lw - G.start))} kg depuis ${f1(G.start)}` : ''}</div></div>
     <div class="card s"><div class="lab">Moyenne 7 pesées</div><div class="big num">${w7 ? f1(w7) : '—'}<small>kg</small></div><div class="sub">${w7p ? `${w7 <= w7p ? '<span class="up">−' : '<span class="dn">+'}${f1(Math.abs(w7 - w7p))} kg</span> vs semaine passée` : ''}</div></div>
@@ -283,8 +285,8 @@ function pGym(d) {
     <div class="card fx" style="--g:#7896FF">${sel ? `<div class="hdr2"><div class="dt" style="margin:0">${esc(sel.n)}</div><span class="tag">${new Date(sel.t).toLocaleDateString('fr-BE', { weekday: 'long', day: 'numeric', month: 'long' })}</span></div>
       <div class="kv" style="grid-template-columns:repeat(3,1fr);margin-bottom:10px"><div><small>Durée</small><b class="num">${sel.m} min</b></div><div><small>Séries</small><b class="num">${nsets(sel)}</b></div><div><small>Volume</small><b class="num">${fmt(wVol(sel))} kg</b></div></div>
       <div class="scroll"><div class="exl">${(sel.ex || []).map(e => `<div class="exr"><div class="t"><i style="background:${catColor(e[1] || e[0])}"></i>${esc(e[0])}<span>${esc(e[1] || '')}</span></div><div class="sets">${(e[2] || []).map(s => `<span>${s[0] ? f1(s[0]).replace(',0', '') + ' kg × ' : ''}${s[1]}</span>`).join('') || '<span>—</span>'}</div></div>`).join('') || '<div class="empty">Détail des exercices indisponible</div>'}</div></div>` : '<div class="empty">Aucune séance</div>'}</div>
-    <div class="card fx"><div class="lab">Séries par muscle · 30 j</div><div class="hb">${cl.map(([c, x], i) => `<div class="${i > 5 ? 'xo' : ''}"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c)}</span><i><s style="width:${x / cmx * 100}%;background:${catColor(c)}"></s></i><b class="num">${x}</b></div>`).join('') || '<div class="empty">Pas de données</div>'}</div>
-      <div class="sep"></div><div class="lab" style="margin-bottom:4px">Exercices les plus faits · 30 j</div><div class="scroll"><div class="tex">${topL.map(([n, t]) => `<div><i style="background:${catColor(t.c || n)}"></i><span>${esc(n)}</span><small>${t.n} séries</small><b class="num">${t.kg ? f1(t.kg).replace(',0', '') + ' kg' : '—'}</b></div>`).join('') || '<div class="empty">Pas de données</div>'}</div></div></div></div>
+    <div class="card fx"><div class="hdr2"><div class="lab">${ST.gmc === 'rec' ? 'Récupération' : 'Séries par muscle · 30 j'}</div><div class="seg" id="gmc"><button data-m="ser" class="${ST.gmc !== 'rec' ? 'on' : ''}">Séries</button><button data-m="rec" class="${ST.gmc === 'rec' ? 'on' : ''}">Récup.</button></div></div>${ST.gmc === 'rec' ? recHtml(d) : ''}<div class="hb ${ST.gmc === 'rec' ? 'hidden' : ''}">${cl.map(([c, x], i) => `<div class="${i > 5 ? 'xo' : ''}"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c)}</span><i><s style="width:${x / cmx * 100}%;background:${catColor(c)}"></s></i><b class="num">${x}</b></div>`).join('') || '<div class="empty">Pas de données</div>'}</div>
+      <div class="sep ${ST.gmc === 'rec' ? 'hidden' : ''}"></div><div class="lab ${ST.gmc === 'rec' ? 'hidden' : ''}" style="margin-bottom:4px">Exercices les plus faits · 30 j</div><div class="scroll ${ST.gmc === 'rec' ? 'hidden' : ''}"><div class="tex">${topL.map(([n, t]) => `<div><i style="background:${catColor(t.c || n)}"></i><span>${esc(n)}</span><small>${t.n} séries</small><b class="num">${t.kg ? f1(t.kg).replace(',0', '') + ' kg' : '—'}</b></div>`).join('') || '<div class="empty">Pas de données</div>'}</div></div></div></div>
   <div class="row" style="grid-template-columns:1fr 1fr">
     <div class="card fx" style="--g:#B88CFF"><div class="hdr2"><div class="lab">Volume</div><div style="display:flex;gap:8px;align-items:center"><div class="seg" id="gvm">${[['day', 'Jour'], ['week', 'Semaine'], ['month', 'Mois']].map(([k, l]) => `<button data-m="${k}" class="${ST.gvm === k ? 'on' : ''}">${l}</button>`).join('')}</div><span class="tag">moy. ${wavg >= 1000 ? f1(wavg / 1000) + ' t' : fmt(wavg) + ' kg'}</span><span class="tag ${l4 >= p4 ? 'ok' : 'no'}" data-t="Période récente vs précédente">${p4 ? (l4 >= p4 ? '+' : '−') + Math.abs(Math.round((l4 - p4) / p4 * 100)) + ' %' : '—'}</span></div></div><div class="ch" data-ch="gv"></div></div>
     <div class="card fx" style="--g:#B88CFF"><div class="hdr2"><div class="lab">Progression</div><div style="display:flex;gap:8px;align-items:center"><span class="rec"><small>PR</small><b class="num">${rec ? f1(rec.kg).replace(',0', '') + ' kg × ' + rec.rp : '—'}</b></span><div class="seg" id="pmS">${Object.entries(PM).map(([k, v]) => `<button data-m="${k}" class="${pm === k ? 'on' : ''}">${v[0]}</button>`).join('')}</div><select class="sel2" id="exSel">${exNames.map(n => `<option ${n === ST.ex ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>
@@ -384,7 +386,67 @@ async function coachAsk(t) { t = (t || '').trim(); if (!t || cBusy || !DATA) ret
     out = (o.reply || '').trim(); if (Array.isArray(o.memory)) cMemPush(o.memory.map(x => String(x).trim()).filter(Boolean).slice(0, 60)); } catch (e) { err = e.message; }
   cBusy = false; if (out) { CM.push({ r: 'ai', t: out, ts: Date.now() }); cSave(); cChatPush(); } else { CM.pop(); CM.push({ r: 'ai', t: 'Coach indisponible : ' + err }); }
   if (PAGE === 'coach') render(); if (!out) CM.pop(); }
-const PAGES = { home: ['Aperçu', pHome, 'fit-home'], hist: ['Historique', pHist, 'fit-1'], steps: ['Pas', pSteps, 'fit-3'], food: ['Nutrition', pFood, 'fit-3'], weight: ['Poids', pWeight, 'fit-2'], gym: ['Séances', pGym, 'fit-3 fit-g'], duel: ['Duel', pDuel, 'fit-2'], coach: ['Coach', pCoach, 'fit-1'] };
+/* ===== Bibliothèque d'exercices (mêmes données que l'app) ===== */
+const XIMG = 'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/';
+const nrm = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+let XL = null, xlP = null;
+const xlLoad = () => XL ? Promise.resolve(XL) : (xlP ||= new Promise(ok => { const sc = document.createElement('script'); sc.src = 'exlib.js';
+  sc.onload = () => { const L = window.FOCUS_EXLIB; XL = { body: L.body, ex: L.ex.map(x => ({ id: x[0], fr: x[1], en: x[2], eq: x[3], cat: x[4], pm: x[5], sm: x[6], lv: x[7], ty: x[8], ins: x[9], sc: x[10], k: nrm(x[1] + ' ' + x[2]) })) };
+    XL.by = Object.fromEntries(XL.ex.map(x => [x.id, x])); XL.nm = {}; XL.ex.forEach(x => { XL.nm[nrm(x.fr)] = x; XL.nm[nrm(x.en)] = x; }); ok(XL); render(); };
+  sc.onerror = () => { xlP = null; }; document.head.appendChild(sc); }));
+const BODY_OF = { Pecs: ['CHEST'], Dos: ['UPPER_BACK'], 'Trapèzes': ['TRAPEZIUS'], Lombaires: ['LOWER_BACK'], 'Épaules': ['FRONT_DELTOIDS', 'BACK_DELTOIDS'], Biceps: ['BICEPS'], Triceps: ['TRICEPS'], 'Avant-bras': ['FOREARM'], Abdos: ['ABS'], Obliques: ['OBLIQUES'], Quadriceps: ['QUADRICEPS'], Ischios: ['HAMSTRING'], Fessiers: ['GLUTEAL', 'ABDUCTOR'], Adducteurs: ['ABDUCTORS'], Mollets: ['CALVES', 'LEFT_SOLEUS', 'RIGHT_SOLEUS'], Jambes: ['QUADRICEPS', 'HAMSTRING', 'GLUTEAL', 'CALVES', 'LEFT_SOLEUS', 'RIGHT_SOLEUS'] };
+const bBase = m => m === 'HEAD' || m === 'NECK' || m === 'KNEES' ? '#3A3A46' : '#2B2B35';
+const bodySvg = (side, col, w) => !XL ? '' : `<svg class="xbody" width="${w}" viewBox="0 0 100 220">${(side === 'a' ? XL.body.a : XL.body.p).map(([m, ps]) => ps.map(pt => `<polygon points="${pt}" fill="${col(m)}"/>`).join('')).join('')}</svg>`;
+const xCol = x => m => x.pm.includes(m) ? '#FF5C3A' : x.sm.includes(m) ? '#FFB347' : bBase(m);
+const xFr = (() => { try { return JSON.parse(localStorage.getItem('focus.exfr')) || {}; } catch (e) { return {}; } })(), xTr = {};
+const xTrans = x => { if (xFr[x.id] || xTr[x.id] || CL_KEY.startsWith('__')) return; xTr[x.id] = 1;
+  fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': CL_KEY, 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true' },
+    body: JSON.stringify({ model: 'claude-haiku-5-5', max_tokens: 1200, messages: [{ role: 'user', content: `Traduis en français ces consignes d'exercice de musculation, une étape par ligne, phrases courtes et claires, tutoiement, sans numéros ni commentaire :\n\n${x.ins}` }] }) })
+    .then(r => r.json()).then(j => { const t = (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('').trim(); if (t) { xFr[x.id] = t; try { localStorage.setItem('focus.exfr', JSON.stringify(xFr)); } catch (e) {} if (PAGE === 'lib') render(); } }).catch(() => {}); };
+const xStats = (d, x) => { const ks = [nrm(x.fr), nrm(x.en)]; let n = 0, best = null, e1 = 0;
+  (d.wos || []).forEach(w => (w.ex || []).forEach(e => { if (!ks.includes(nrm(e[0]))) return; const z = (e[2] || []).filter(s0 => s0[1] > 0); if (!z.length) return; n++;
+    z.forEach(s0 => { if (!best || s0[0] > best[0] || (s0[0] === best[0] && s0[1] > best[1])) best = s0; e1 = Math.max(e1, s0[0] * (1 + s0[1] / 30)); }); }));
+  return { n, best, e1 }; };
+function pLib(d) {
+  if (!XL) { xlLoad(); return '<div class="card"><div class="empty">Chargement de la bibliothèque…</div></div>'; }
+  const q = nrm(ST.xq), L = XL.ex.filter(x => (!ST.xm || x.cat === ST.xm) && (!ST.xe || x.eq === ST.xe) && (!q || q.split(' ').every(w => x.k.includes(w))));
+  if (!q) L.sort((a, b) => (!!a.ty - !!b.ty) || a.fr.localeCompare(b.fr, 'fr'));
+  const sel = XL.by[ST.xs] && L.includes(XL.by[ST.xs]) ? XL.by[ST.xs] : L[0];
+  const cnt = (k, v) => XL.ex.filter(x => x[k] === v).length, cats = [...new Set(XL.ex.map(x => x.cat))].sort((a, b) => cnt('cat', b) - cnt('cat', a)), eqs = [...new Set(XL.ex.map(x => x.eq))].sort((a, b) => cnt('eq', b) - cnt('eq', a));
+  const card = x => `<button class="xc ${x === sel ? 'on' : ''}" data-xs="${x.id}" style="--c:${catColor(x.cat)}"><span class="im"><img loading="lazy" src="${XIMG}${x.id}/1.jpg" alt=""></span><b>${esc(x.fr)}</b><small><i style="background:${catColor(x.cat)}"></i>${esc(x.cat)} · ${esc(x.eq)}</small></button>`;
+  let det = '<div class="empty">Aucun exercice</div>';
+  if (sel) { const st = xStats(d, sel), col = xCol(sel), ins = (xFr[sel.id] || sel.ins).split('\n').map(t => t.replace(/^\s*[-\d.)]+\s*/, '').trim()).filter(Boolean); xTrans(sel);
+    det = `<div class="hdr2"><div><div class="xsub">${esc(sel.cat)} · ${esc(sel.eq)} · ${['', 'Débutant', 'Intermédiaire', 'Avancé'][sel.lv]}</div><div class="dt" style="margin:2px 0 0">${esc(sel.fr)}</div></div></div>
+      <div class="xhero ${ST.xend ? 'end' : ''}"><img src="${XIMG}${sel.id}/0.jpg" alt=""><img class="f2" src="${XIMG}${sel.id}/1.jpg" alt=""><div class="xseg"><button data-xf="0" class="${ST.xend ? '' : 'on'}">Départ</button><button data-xf="1" class="${ST.xend ? 'on' : ''}">Arrivée</button></div></div>
+      <div class="scroll"><div class="xrow"><div class="xbodies">${bodySvg('a', col, 64)}${bodySvg('p', col, 64)}</div><div class="xml">${[...new Set([sel.cat])].map(c => `<div><i style="background:#FF5C3A"></i>${esc(c)}<small>principal</small></div>`).join('')}${[...new Set(sel.sc.filter(c => c !== sel.cat))].map(c => `<div><i style="background:#FFB347"></i>${esc(c)}<small>secondaire</small></div>`).join('')}
+        <div class="kv" style="grid-template-columns:repeat(3,1fr);margin-top:10px"><div><small>Record</small><b class="num">${st.best ? f1(st.best[0]).replace(',0', '') + ' × ' + st.best[1] : '—'}</b></div><div><small>1RM</small><b class="num">${st.e1 ? Math.round(st.e1) + ' kg' : '—'}</b></div><div><small>Séances</small><b class="num">${st.n}</b></div></div></div></div>
+        <div class="lab" style="margin:12px 0 6px">Exécution${xFr[sel.id] ? '' : ' <small style="text-transform:none;letter-spacing:0;font-weight:600">· traduction…</small>'}</div><ol class="xins">${ins.map(t => `<li>${esc(t)}</li>`).join('')}</ol></div>`; }
+  return `<div class="row" style="grid-template-columns:1.35fr 1fr;height:100%">
+    <div class="card fx" data-nox><div class="xlh"><label class="xsr"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="xlQ" placeholder="Rechercher parmi ${XL.ex.length} exercices" value="${esc(ST.xq || '')}" autocomplete="off"></label>
+      <select class="sel2" id="xlM"><option value="">Tous les muscles</option>${cats.map(c => `<option ${c === ST.xm ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+      <select class="sel2" id="xlE"><option value="">Tout le matériel</option>${eqs.map(c => `<option ${c === ST.xe ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
+      <div class="lab" style="margin:10px 0 8px">${L.length} exercice${L.length > 1 ? 's' : ''}</div>
+      <div class="scroll" id="xlS"><div class="xg">${L.slice(0, ST.xn || 60).map(card).join('')}</div>${L.length > (ST.xn || 60) ? '<button class="chip" id="xlMore" style="margin:10px auto;display:block">Afficher plus</button>' : ''}</div></div>
+    <div class="card fx" data-nox style="--g:${sel ? catColor(sel.cat) : '#888'}">${det}</div></div>`;
+}
+/* récupération : fatigue par muscle (charge relative, séries, muscles secondaires, fréquence) */
+const REC_TAU = { Quadriceps: 30, Ischios: 30, Fessiers: 30, Dos: 28, Lombaires: 32, Pecs: 26, Jambes: 30, 'Épaules': 24, 'Trapèzes': 24, Adducteurs: 24, Biceps: 20, Triceps: 20, 'Avant-bras': 18, Mollets: 18, Abdos: 18, Obliques: 18 };
+const recModel = d => { const now = Date.now(), H = 36e5, ws = (d.wos || []).filter(w => w.t >= now - 35 * 864e5).sort((a, b) => a.t - b.t), best = {}, F = {}, info = {}, fr = {};
+  ws.forEach(w => { const age = (now - w.t) / H - (w.m || 0) / 60;
+    (w.ex || []).forEach(e => { const k = nrm(e[0]), lx = XL && XL.nm[k], cats = [[e[1] || 'Autre', 1], ...((lx && lx.sc) || []).filter(c => c !== e[1]).map(c => [c, .5])];
+      (e[2] || []).forEach(([kg, rp]) => { if (!rp) return; const e1 = kg * (1 + rp / 30), ref = Math.max(best[k] || 0, e1) || 1, rel = kg ? Math.min(1.1, e1 / ref) : .7, load = .55 + .75 * rel * rel; best[k] = Math.max(best[k] || 0, e1);
+        cats.forEach(([c, m]) => { if (!REC_TAU[c]) return; (F[c] ||= []).push([age, load * m]); const I = (info[c] ||= { s: 0, last: 0 }); if (m === 1) { if (age <= 96) I.s++; I.last = Math.max(I.last, w.t); (fr[c] ||= new Set()).add(new Date(w.t).toDateString()); } }); }); }); });
+  const out = {}; Object.keys(F).forEach(c => { const fq = fr[c] ? fr[c].size / 5 : 0, tau = REC_TAU[c] * Math.min(1.15, Math.max(.8, 1.15 - .08 * fq)), f = F[c].reduce((t, [a, l]) => t + l * Math.exp(-Math.max(0, a) / tau), 0);
+    if (!info[c] || !info[c].last) return; out[c] = { rdy: Math.min(1, 2.2 / Math.max(f, 1e-6)), left: f > 2.2 ? tau * Math.log(f / 2.2) : 0, s: info[c].s, last: info[c].last }; });
+  return out; };
+const recHtml = d => { if (!XL) { xlLoad(); return '<div class="empty">Chargement…</div>'; }
+  const R = recModel(d), cO = p => p >= 1 ? '#3DDC84' : p >= .5 ? '#FFB347' : '#FF5C70', BM = {};
+  Object.entries(R).forEach(([c, v]) => (BODY_OF[c] || []).forEach(b => { if (BM[b] == null || v.rdy < BM[b]) BM[b] = v.rdy; }));
+  const cf = m => BM[m] != null ? cO(BM[m]) : bBase(m), L = Object.entries(R).filter(([c]) => BODY_OF[c]).sort((a, b) => a[1].rdy - b[1].rdy);
+  const when = v => v.left <= 0 ? `prêt · il y a ${Math.max(1, Math.round((Date.now() - v.last) / 864e5))} j` : v.left < 24 ? `dans ${Math.max(1, Math.round(v.left))} h` : `dans ${(Math.round(v.left / 12) / 2).toString().replace('.', ',')} j`;
+  return `<div class="rcw"><div class="rcb">${bodySvg('a', cf, 74)}${bodySvg('p', cf, 74)}</div><div class="scroll rcl">${L.map(([c, v]) => `<div><span>${esc(c)}<small>${v.s ? v.s + ' séries (4 j)' : ''}</small></span><em style="color:${cO(v.rdy)};background:color-mix(in srgb,${cO(v.rdy)} 14%,transparent)">${when(v)}</em></div>`).join('') || '<div class="empty">Aucune séance récente</div>'}</div></div>`; };
+
+const PAGES = { home: ['Aperçu', pHome, 'fit-home'], hist: ['Historique', pHist, 'fit-1'], steps: ['Pas', pSteps, 'fit-3'], food: ['Nutrition', pFood, 'fit-3'], weight: ['Poids', pWeight, 'fit-2'], gym: ['Séances', pGym, 'fit-3 fit-g'], lib: ['Exercices', pLib, 'fit-1'], duel: ['Duel', pDuel, 'fit-2'], coach: ['Coach', pCoach, 'fit-1'] };
 
 let STACK = [];
 function stepNotif() {
@@ -429,6 +491,14 @@ function closeX(now) { const ov = $('.xov'); if (!ov || ov._cl) return; if (now)
   ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 280, fill: 'forwards' }).onfinish = () => ov.remove(); }
 const drawCharts = () => $$('[data-ch]').forEach(el => CH[el.dataset.ch] && CH[el.dataset.ch](el));
 function bind() {
+  $$('#gmc button').forEach(b => b.onclick = () => { ST.gmc = b.dataset.m; render(); });
+  if ($('#xlQ')) { const q = $('#xlQ'); if (ST.xqf) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); }
+    q.oninput = () => { ST.xq = q.value; ST.xqf = true; ST.xn = 60; clearTimeout(bind.xt); bind.xt = setTimeout(render, 220); }; q.onblur = () => { ST.xqf = false; };
+    $('#xlM').onchange = e => { ST.xm = e.target.value; ST.xn = 60; render(); }; $('#xlE').onchange = e => { ST.xe = e.target.value; ST.xn = 60; render(); };
+    $$('[data-xs]').forEach(b => b.onclick = () => { ST.xs = b.dataset.xs; ST.xend = false; render(); });
+    $$('[data-xf]').forEach(b => b.onclick = e => { e.stopPropagation(); ST.xend = b.dataset.xf === '1'; $('.xhero').classList.toggle('end', ST.xend); $$('[data-xf]').forEach(x => x.classList.toggle('on', x === b)); });
+    if ($('.xhero')) $('.xhero').onclick = () => { ST.xend = !ST.xend; $('.xhero').classList.toggle('end', ST.xend); $$('[data-xf]').forEach(x => x.classList.toggle('on', (x.dataset.xf === '1') === ST.xend)); };
+    if ($('#xlMore')) $('#xlMore').onclick = () => { ST.xn = (ST.xn || 60) + 60; render(); }; }
   if ($('#cGo')) { const ci = $('#cIn'); $('#cGo').onclick = () => coachAsk(ci.value); ci.addEventListener('keydown', e => { if (e.key === 'Enter') coachAsk(ci.value); }); $$('[data-cq]').forEach(b => b.onclick = () => coachAsk(b.dataset.cq)); $('#cClr').onclick = () => { CM = []; cSave(); render(); }; $('#cMemB').onclick = () => { cMemOpen = !cMemOpen; render(); }; $$('[data-mi]').forEach(b => b.onclick = () => { cMemPush(cMem().filter((_, i) => i !== +b.dataset.mi)); render(); }); const ms = $('#cMsgs'); ms.scrollTop = ms.scrollHeight; }
   $$('#tmS button').forEach(b => b.onclick = () => { ST.tm = b.dataset.m; render(); });
   $$('#rng button').forEach(b => b.onclick = () => { ST.trend = +b.dataset.n; render(); });

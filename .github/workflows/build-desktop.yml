@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'desktop/**'
+      - 'exlib.js'
       - '.github/workflows/build-desktop.yml'
   workflow_dispatch:
 
@@ -22,6 +23,9 @@ jobs:
           node-version: 20
       - name: Installer
         run: npm install --no-audit --no-fund
+      - name: Bibliothèque d'exercices
+        shell: bash
+        run: cp ../exlib.js src/exlib.js
       - name: Clé IA du coach
         shell: bash
         env:
