@@ -1060,6 +1060,11 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 .wfs-tip.on{opacity:1}.wfs-tip b{display:block;font-size:12.5px;margin-bottom:2px;text-transform:capitalize}.wfs-tip span{color:var(--mut)}
 .wfs-hint{text-align:center;font-size:10.5px;color:var(--dim);margin-top:5px;flex-shrink:0}
 /* ===== Badges (nouvelle interface) ===== */
+.bq{position:absolute;inset:9%;display:grid;place-items:center;border-radius:50%;font-style:normal;font-weight:900;font-size:34px;color:rgba(255,255,255,.28);
+  background:radial-gradient(circle at 35% 30%,#2E2E38,#18181E 70%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.06),inset 0 -6px 14px rgba(0,0,0,.45),0 6px 14px rgba(0,0,0,.35)}
+.bq::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px dashed color-mix(in srgb,var(--bc,#888) 35%,transparent)}
+.bq.sm{position:relative;inset:auto;width:46px;height:46px;flex-shrink:0;font-size:22px}.bq.sm::before{inset:-3px}
+.bq.lg{inset:14%;font-size:72px;animation:bdFloat 3.2s ease-in-out infinite}
 #badgeBody{padding-bottom:calc(var(--sb) + 20px)}
 .bh{display:flex;gap:16px;align-items:center;padding:16px;border-radius:24px;margin-bottom:12px;background:radial-gradient(120% 120% at 0% 0%,rgba(255,196,74,.16),transparent 55%),radial-gradient(100% 100% at 100% 100%,rgba(184,140,255,.16),transparent 60%),var(--card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);animation:rise .45s var(--ease) both}
 .bh-ring{position:relative;width:104px;height:104px;flex-shrink:0}.bh-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -4438,13 +4443,13 @@ const fillBadges = () => {
       if (!n && (!nextB || pr > nextB.pr)) nextB = { g, x, pr }; return { x, n, pr }; }); g.w = g.items.filter(i => i.n).length; });
   const C = 2 * Math.PI * 52, pc = all ? won / all : 0;
   const hero = `<div class="bh"><div class="bh-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="b"/><circle cx="60" cy="60" r="52" class="f" style="stroke-dasharray:${C};stroke-dashoffset:${C}" data-off="${C * (1 - pc)}"/></svg><div><b data-bc="${won}">0</b><small>sur ${all}</small></div></div>
-    <div class="bh-t"><small>Ta collection</small><h3>${won ? `${Math.round(pc * 100)} % débloqués` : 'Premiers pas'}</h3>${nextB ? `<div class="bh-nx"><img src="${BIMG(nextB.g.id, nextB.x)}" alt=""><div><small>Prochain badge</small><b>${kTxt(nextB.x)} ${nextB.g.u.replace('pas ', '')}</b><em><s style="width:${Math.round(nextB.pr * 100)}%"></s></em><span>encore ${fmt(Math.max(0, nextB.x - (nextB.g.once ? nextB.g.bv : nextB.g.cv)))} pas</span></div></div>` : '<p>Tous les badges sont débloqués 🏆</p>'}</div></div>`;
+    <div class="bh-t"><small>Ta collection</small><h3>${won ? `${Math.round(pc * 100)} % débloqués` : 'Premiers pas'}</h3>${nextB ? `<div class="bh-nx"><i class="bq sm">?</i><div><small>Prochain badge</small><b>${kTxt(nextB.x)} ${nextB.g.u.replace('pas ', '')}</b><em><s style="width:${Math.round(nextB.pr * 100)}%"></s></em><span>encore ${fmt(Math.max(0, nextB.x - (nextB.g.once ? nextB.g.bv : nextB.g.cv)))} pas</span></div></div>` : '<p>Tous les badges sont débloqués 🏆</p>'}</div></div>`;
   const tabs = `<div class="btabs">${[['all', 'Tous'], ...G.map(g => [g.id, g.t.replace('En une ', '').replace('En un ', '').replace('Au ', '')])].map(([k, l]) => `<button data-bt="${k}" class="${bTab === k ? 'on' : ''}">${l.charAt(0).toUpperCase() + l.slice(1)}</button>`).join('')}</div>`;
   let d = 0;
   const secs = G.filter(g => bTab === 'all' || bTab === g.id).map((g, gi) => { const nx = g.items.find(i => !i.n);
     return `<section class="bsec" style="--bc:${g.c};animation-delay:${.05 + gi * .06}s"><header><div><h5>${g.t}</h5><p>${g.lbl} <b>${fmt(g.bv)}</b>${g.cl ? ` · ${g.cl} <b>${fmt(g.cv)}</b>` : ''}</p></div><span class="bcnt"><b>${g.w}</b>/${g.list.length}</span></header>
       ${nx ? `<div class="bnx"><em><s style="width:${Math.round(nx.pr * 100)}%"></s></em><small>${kTxt(nx.x)} : ${Math.round(nx.pr * 100)} %</small></div>` : '<div class="bnx done">Catégorie complète ✓</div>'}
-      <div class="bgrid">${g.items.map(i => `<button class="bdg ${i.n ? 'on' : 'lock'}" data-g="${G.indexOf(g)}" data-x="${i.x}" style="--d:${(.08 + d++ * .03).toFixed(2)}s"><span class="bdg-im"><img src="${BIMG(g.id, i.x)}" alt="" loading="lazy">${i.n ? '' : `<i class="bdg-lk"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i>`}</span>${i.n > 1 ? `<b class="bdg-n">×${i.n}</b>` : ''}<small>${i.n ? kTxt(i.x) : Math.round(i.pr * 100) + ' %'}</small></button>`).join('')}</div></section>`; }).join('');
+      <div class="bgrid">${g.items.map(i => `<button class="bdg ${i.n ? 'on' : 'lock'}" data-g="${G.indexOf(g)}" data-x="${i.x}" style="--d:${(.08 + d++ * .03).toFixed(2)}s"><span class="bdg-im">${i.n ? `<img src="${BIMG(g.id, i.x)}" alt="" loading="lazy">` : '<i class="bq">?</i>'}</span>${i.n > 1 ? `<b class="bdg-n">×${i.n}</b>` : ''}<small>${i.n ? kTxt(i.x) : Math.round(i.pr * 100) + ' %'}</small></button>`).join('')}</div></section>`; }).join('');
   const bd = $('#badgeBody'); bd.innerHTML = hero + tabs + secs;
   requestAnimationFrame(() => requestAnimationFrame(() => { const f = bd.querySelector('.bh-ring .f'); if (f) f.style.strokeDashoffset = f.dataset.off;
     const num0 = bd.querySelector('[data-bc]'), t0 = performance.now(), run = t => { const k = Math.min(1, (t - t0) / 1000); num0.textContent = Math.round(won * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); }));
@@ -4452,7 +4457,7 @@ const fillBadges = () => {
   bd.querySelectorAll('.bdg').forEach(x => x.onclick = () => { const g = G[x.dataset.g], gx = +x.dataset.x, it = g.items.find(i => i.x === gx), done = !!it.n;
     let dl = $('#bdDet'); if (!dl) { dl = document.createElement('div'); dl.id = 'bdDet'; $('#badgeModal').appendChild(dl); }
     dl.className = 'bdet ' + (done ? 'on-w' : 'on-l'); dl.style.setProperty('--bc', g.c);
-    dl.innerHTML = `<div class="bdet-c"><div class="bdet-im"><i class="bdet-glow"></i><img src="${BIMG(g.id, gx)}" alt=""><i class="bdet-sh"></i></div>
+    dl.innerHTML = `<div class="bdet-c"><div class="bdet-im"><i class="bdet-glow"></i>${done ? `<img src="${BIMG(g.id, gx)}" alt="">` : '<i class="bq lg">?</i>'}</div>
       <small>${g.t}</small><h4>${fmt(gx)} ${g.u}</h4>
       ${done ? `<p class="ok">Débloqué${it.n > 1 ? ` <b>${it.n} fois</b>` : ''} ✓</p>` : `<p>Encore <b>${fmt(Math.max(0, gx - (g.once ? g.bv : g.cv)))}</b> pas</p><em><s style="width:${Math.round(it.pr * 100)}%"></s></em>`}
       <div class="bdet-k"><div><small>${g.lbl}</small><b>${fmt(g.bv)}</b></div>${g.cl ? `<div><small>${g.cl}</small><b>${fmt(g.cv)}</b></div>` : ''}</div>
