@@ -1182,8 +1182,12 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 #recModal .emojis{margin-bottom:8px}#recModal .portion{margin:6px 0}#recModal .tot{margin:6px 0 8px}
 #addModal .mfoot,#recModal .mfoot{padding:8px 16px calc(var(--sb) + 10px)}
 #addModal .mfoot .btn,#recModal .mfoot .btn{height:48px;font-size:15px}
+/* fenêtres à la hauteur de leur contenu */
+#addModal,#recModal{top:auto!important;max-height:calc(100% - var(--st) - 24px);height:auto}
+#addModal .mbody,#recModal .mbody{flex:0 1 auto;padding-bottom:12px}
 /* clavier ouvert : on libère la place */
 body.kb .modal.on{top:calc(var(--st) + 4px)!important}
+body.kb #addModal.on,body.kb #recModal.on{top:auto!important;max-height:calc(100% - var(--st) - 4px)}
 body.kb .modal .mgrab{display:none}
 body.kb .modal .mhead{padding:6px 14px 2px!important}body.kb .modal .mhead h4{font-size:16px!important}body.kb .modal .mhead .x{width:32px;height:32px}
 body.kb #addModal .qtop,body.kb #addModal #addSeg,body.kb #addModal .qmode,body.kb #recModal .emojis,body.kb #recModal .tot{display:none!important}
