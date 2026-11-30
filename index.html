@@ -1036,6 +1036,20 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 #s-stats .chart{flex:1;height:auto!important;min-height:44px;margin-top:6px}
 #s-stats .line{flex:1;min-height:64px;position:relative}#s-stats .card.c-wgt{flex:1.25 1 0}#s-stats .card.c-wgt .statsub{display:none}#s-stats .line svg{position:absolute;inset:6px 0 0;width:100%;height:calc(100% - 6px)!important;margin:0}
 #s-stats .whint{display:none}
+#s-stats .card.c-nut{display:none!important}
+#s-stats .card.c-steps{flex:1.5 1 0!important;background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%),var(--card)!important}
+#s-stats .card.c-wgt{flex:1.15 1 0!important}
+#s-stats .c-steps .statnum b{font-size:clamp(30px,5vh,42px)!important}
+#s-stats .c-steps .statsub{display:none!important}
+.sk4{display:none}#s-stats .sk4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 2px}
+#s-stats .sk4 div{padding:7px 8px;border-radius:12px;background:rgba(255,255,255,.045);min-width:0}
+#s-stats .sk4 small{display:block;font-size:9px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#s-stats .sk4 b{display:block;font-size:15px;letter-spacing:-.03em;white-space:nowrap}#s-stats .sk4 b span{font-size:10.5px;color:var(--mut);letter-spacing:0}
+#s-stats .sk4 em{display:block;font-style:normal;font-size:9.5px;color:var(--mut);white-space:nowrap}
+#s-stats #chSteps .c{position:relative}
+#s-stats #chSteps .cv{position:absolute;bottom:calc(18px + (100% - 18px) * var(--h,0));font-size:10px;font-weight:800;color:var(--mut);transform:translateY(-4px);white-space:nowrap}
+#s-stats #chSteps .cv.ok{color:var(--acc)}
+#s-stats #chSteps .c i{max-width:30px!important}
 #s-stats .card.c-wk{display:none!important}
 #s-stats .card.c-wgt{flex:2 1 0!important}
 #s-stats .wval{fill:#9FE6A2;font-size:10.5px;font-weight:800}
@@ -2267,6 +2281,7 @@ body.perf .wo-intro span{box-shadow:none!important}
       <h3><i style="background:var(--acc)"></i>Pas</h3>
       <div class="statnum"><b id="stSteps">0</b><span class="trend flat" id="trSteps">—</span></div>
       <div class="statsub" id="stStepsSub"></div>
+      <div class="sk4" id="stStepsK"></div>
       <div class="strec hidden" id="stStepsRec"></div>
       <div class="chart" id="chSteps"></div>
     </div>
@@ -4029,6 +4044,13 @@ const renderStats = () => {
     if (rk) el.innerHTML = `<small>${ic('trophy')} Record</small><b>${fmt(S.days[rk].steps)}</b><em>${parseKey(rk).toLocaleDateString('fr-BE', { day:'numeric', month:'short' }).replace('.', '')}</em>`; }
   const sS = series(period,'steps');
   bars($('#chSteps'), { ...sS, goal: period === 'year' ? null : G.steps, kind:'steps', period, restore: fmt(st), numEl:$('#stSteps'), subEl:$('#stStepsSub'), trEl:$('#trSteps') });
+  { const dv = curK.map(k => (S.days[k] && S.days[k].steps) || 0), bi = dv.indexOf(Math.max(0, ...dv)), km = stepKm(st), kc = Math.round(stepKcal(st));
+    $('#stStepsK').innerHTML = `<div><small>Moy. / jour</small><b>${fmt(st / Math.max(1, curK.length))}</b></div>
+      <div><small>Record</small><b>${dv[bi] ? kTxt(dv[bi]) : '—'}</b><em>${dv[bi] ? parseKey(curK[bi]).toLocaleDateString('fr-BE', { weekday: 'short', day: 'numeric' }).replace('.', '') : ''}</em></div>
+      <div><small>Objectif</small><b>${stHit}<span>/${curK.length} j</span></b></div>
+      <div><small>Distance</small><b>${km >= 100 ? fmt(km) : f1(km)}<span> km</span></b><em>${fmt(kc)} kcal</em></div>`;
+    if (period !== 'year') { const vs = sS.vals, mx = Math.max(...vs), mxA = Math.max(1, ...vs, G.steps * 1.12); $$('#chSteps .c').forEach((c, i) => { const v = vs[i]; if (!v || (period === 'month' && v !== mx)) return;
+      c.insertAdjacentHTML('afterbegin', `<b class="cv ${v >= G.steps ? 'ok' : ''}" style="--h:${(v / mxA).toFixed(3)}">${v >= 1000 ? (Math.round(v / 100) / 10).toString().replace('.', ',') + 'k' : v}</b>`); }); } }
   const ca = sumField(curK,'calories'), caP = sumField(prevK,'calories');
   countTo($('#stCal'), ca); trendEl($('#trCal'), ca, caP, true);
   const calDays = curK.filter(k=>S.days[k]&&S.days[k].calories).length;
@@ -4519,11 +4541,11 @@ const fillBadges = () => {
     <div class="bh-t"><small>Ta collection</small><h3>${won ? `${Math.round(pc * 100)} % débloqués` : 'Premiers pas'}</h3>${nextB ? `<div class="bh-nx"><i class="bq sm">?</i><div><small>Prochain badge</small><b>${kTxt(nextB.x)} ${nextB.g.u.replace('pas ', '')}</b><em><s style="width:${Math.round(nextB.pr * 100)}%"></s></em><span>encore ${fmt(Math.max(0, nextB.x - (nextB.g.once ? nextB.g.bv : nextB.g.cv)))} pas</span></div></div>` : '<p>Tous les badges sont débloqués 🏆</p>'}</div></div>`;
   const tabs = `<div class="btabs">${[['all', 'Tous'], ...G.map(g => [g.id, g.t.replace('En une ', '').replace('En un ', '').replace('Au ', '')])].map(([k, l]) => `<button data-bt="${k}" class="${bTab === k ? 'on' : ''}">${l.charAt(0).toUpperCase() + l.slice(1)}</button>`).join('')}</div>`;
   let d = 0;
-  const secs = G.filter(g => bTab === 'all' || bTab === g.id).map((g, gi) => { const nx = g.items.find(i => !i.n);
+  const secs = G.map((g, gi) => { const nx = g.items.find(i => !i.n);
     return `<section class="bsec" style="--bc:${g.c};animation-delay:${.05 + gi * .06}s"><header><div><h5>${g.t}</h5><p>${g.lbl} <b>${fmt(g.bv)}</b>${g.cl ? ` · ${g.cl} <b>${fmt(g.cv)}</b>` : ''}</p></div><span class="bcnt"><b>${g.w}</b>/${g.list.length}</span></header>
       ${nx ? `<div class="bnx"><em><s style="width:${Math.round(nx.pr * 100)}%"></s></em><small>${kTxt(nx.x)} : ${Math.round(nx.pr * 100)} %</small></div>` : '<div class="bnx done">Catégorie complète ✓</div>'}
       <div class="bgrid">${g.items.map(i => `<button class="bdg ${i.n ? 'on' : 'lock'}" data-g="${G.indexOf(g)}" data-x="${i.x}" style="--d:${(.08 + d++ * .03).toFixed(2)}s"><span class="bdg-im">${i.n ? `<img src="${BIMG(g.id, i.x)}" alt="" loading="lazy">` : '<i class="bq">?</i>'}</span>${i.n > 1 ? `<b class="bdg-n">×${i.n}</b>` : ''}<small>${i.n ? kTxt(i.x) : Math.round(i.pr * 100) + ' %'}</small></button>`).join('')}</div></section>`; }).join('');
-  const bd = $('#badgeBody'); bd.innerHTML = hero + tabs + secs;
+  const bd = $('#badgeBody'); bd.innerHTML = hero + secs;
   requestAnimationFrame(() => requestAnimationFrame(() => { const f = bd.querySelector('.bh-ring .f'); if (f) f.style.strokeDashoffset = f.dataset.off;
     const num0 = bd.querySelector('[data-bc]'), t0 = performance.now(), run = t => { const k = Math.min(1, (t - t0) / 1000); num0.textContent = Math.round(won * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); }));
   bd.querySelectorAll('[data-bt]').forEach(b => b.onclick = () => { bTab = b.dataset.bt; fillBadges(); bd.scrollTop = 0; sfx.tap(); buzz(); });
@@ -5736,7 +5758,7 @@ const renderMonth = () => { const m = monthData(moOff);
   const dw = m.w0 != null ? Math.round((m.w1 - m.w0) * 10) / 10 : null;
   $('#monthBody').innerHTML = !m.ks.length ? '<div class="empty">Aucune donnée ce mois-là</div>' : `<div class="mo-g">
     <div><small>Pas</small><b>${fmt(m.tot)}</b><em>${fmt(m.avg)} / jour</em></div>
-    <div><small>Meilleur jour</small><b>${m.best ? fmt(S.days[m.best].steps) : '—'}</b><em>${m.best ? parseKey(m.best).toLocaleDateString('fr-BE', { day:'numeric', month:'long' }) : ''}</em></div>
+    <div><small>Record</small><b>${m.best ? fmt(S.days[m.best].steps) : '—'}</b><em>${m.best ? parseKey(m.best).toLocaleDateString('fr-BE', { day:'numeric', month:'long' }) : ''}</em></div>
     <div><small>Séances</small><b>${Math.max(m.done, m.nWo)}</b><em>${m.nWo} en muscu</em></div>
     <div><small>Poids</small><b style="color:${dw > 0 ? 'var(--bad)' : dw < 0 ? 'var(--ok)' : '#fff'}">${dw == null ? '—' : (dw > 0 ? '+' : dw < 0 ? '−' : '±') + f1(Math.abs(dw)) + ' kg'}</b><em>${m.w0 != null ? `${f1(m.w0)} → ${f1(m.w1)} kg` : ''}</em></div>
     <div><small>Kcal / jour</small><b>${m.cal.length ? fmt(m.cal.reduce((x, y) => x + y, 0) / m.cal.length) : '—'}</b><em>${m.cal.length} jours notés</em></div>
