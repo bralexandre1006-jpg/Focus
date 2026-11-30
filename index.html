@@ -5610,7 +5610,7 @@ const REC_TH = 2.2;
 /* Récupération : chaque séance crée une « dette » de récupération par muscle.
    Durée nécessaire = base du muscle (petit 44 h, moyen 60 h, gros 72 h) × dose de la séance (séries × intensité vs ton record), ajustée selon ta fréquence.
    La dette se résorbe linéairement : juste après la séance le muscle est rouge, puis orange, puis vert quand la durée est écoulée. */
-const REC_BASE = { Quadriceps: 72, Ischios: 72, Fessiers: 72, Dos: 70, Lombaires: 72, Jambes: 72, Pecs: 60, 'Épaules': 56, 'Trapèzes': 56, Adducteurs: 56, Biceps: 44, Triceps: 46, 'Avant-bras': 40, Mollets: 40, Abdos: 40, Obliques: 40 };
+const REC_BASE = { Quadriceps: 48, Ischios: 48, Fessiers: 48, Dos: 48, Lombaires: 48, Jambes: 48, Pecs: 48, 'Épaules': 20, 'Trapèzes': 20, Adducteurs: 20, Biceps: 20, Triceps: 20, 'Avant-bras': 20, Mollets: 20, Abdos: 20, Obliques: 20 };
 const recModel = () => { const now = Date.now(), H = 36e5, byName = {}; if (EXL) EXL.ex.forEach(x => { byName[exKey(x.fr)] = x; });
   const ws = [...S.workouts].filter(w => w.start >= now - 35 * 864e5).sort((a, b) => a.start - b.start), best = {}, SES = {}, freq = {};
   S.workouts.filter(w => w.start < now - 35 * 864e5).forEach(w => w.ex.forEach(e => { const k = exKey(e.name); e.sets.forEach(st => { best[k] = Math.max(best[k] || 0, e1rm(st)); }); }));
@@ -5622,8 +5622,8 @@ const recModel = () => { const now = Date.now(), H = 36e5, byName = {}; if (EXL)
     Object.entries(dose).forEach(([c, D]) => { (SES[c] ||= []).push({ age, D, t, sets: (rels[c] || []).length, rel: rels[c] }); if (rels[c]) (freq[c] ||= new Set()).add(new Date(t).toDateString()); }); });
   const out = {}; Object.entries(SES).forEach(([c, L]) => { const fq = freq[c] ? freq[c].size / 5 : 0, fqk = Math.min(1.1, Math.max(.85, 1.1 - .05 * fq));
     let fat = 0, left = 0, last = 0, sets = 0, rl = [];
-    L.forEach(x => { const need = REC_BASE[c] * Math.min(1.3, Math.max(.45, .35 + x.D / 6)) * fqk, rem = Math.max(0, 1 - x.age / need), w = Math.min(1.2, Math.max(.35, x.D / 3.9));
-      fat += rem * w; if (rem > 0) left = Math.max(left, need - x.age); if (x.sets) last = Math.max(last, x.t); if (x.age <= 96) { sets += x.sets; rl = rl.concat(x.rel || []); } });
+    L.forEach(x => { const need = x.sets <= 1 ? Math.min(REC_BASE[c], 24) : REC_BASE[c], rem = Math.max(0, 1 - x.age / need);
+      fat = Math.max(fat, rem); if (rem > 0) left = Math.max(left, need - x.age); if (x.sets) last = Math.max(last, x.t); if (x.age <= 96) { sets += x.sets; rl = rl.concat(x.rel || []); } });
     fat = Math.min(1, fat); if (!last && fat < .05) return;
     out[c] = { f: fat, fq, rdy: fat < .02 ? 1 : 1 - fat, left: fat < .02 ? 0 : left, sets, rel: rl.length ? rl.reduce((a, b) => a + b, 0) / rl.length : null, last: last || L.at(-1).t }; });
   return out; };
@@ -5649,8 +5649,8 @@ const recDraw = async () => { const el = $('#gsRec'); if (!el) return; try { awa
     `;
   const setSide = sd => { recSide = sd; $('#recFlip').classList.toggle('flip', sd === 'p'); $$('#gsRec [data-rs]').forEach(x => x.classList.toggle('on', x.dataset.rs === sd)); buzz(); };
   $$('#gsRec [data-rs]').forEach(b => b.onclick = () => setSide(b.dataset.rs)); $('#recFlip').onclick = () => setSide(recSide === 'a' ? 'p' : 'a');
-  $('#recHowI').onclick = () => infoSheet('Calcul de la récupération', `<p>Chaque séance crée une <b>fatigue</b> sur les muscles travaillés : plus il y a de séries et plus la charge est proche de ton record, plus elle est forte. Les muscles secondaires (ex. triceps au développé) en reçoivent la moitié.</p>
-    <p>Plus tu entraînes un muscle <b>souvent</b>, plus il récupère vite.</p><p>Juste après la séance, le muscle est <b>rouge</b>, puis <b>orange</b> à mi-récupération, et <b>vert</b> quand il est prêt. Compte environ 40 h pour un petit muscle, 60 h pour les pecs ou les épaules, 72 h pour les jambes ou le dos (plus si la séance a été très lourde).</p><p>Le nombre de <b>séries</b> affiché correspond aux 7 derniers jours.</p>`); };
+  $('#recHowI').onclick = () => infoSheet('Calcul de la récupération', `<p>Après une séance, un muscle a besoin de <b>48 h</b> s'il est gros (pecs, dos, jambes, fessiers, lombaires) et de <b>20 h</b> s'il est petit (épaules, bras, mollets, abdos…). Si tu n'as fait qu'<b>une seule série</b>, 24 h suffisent.</p><p>Les muscles secondaires d'un exercice (ex. triceps au développé) comptent comme une série.</p>
+    <p>Juste après la séance, le muscle est <b>rouge</b>, puis <b>orange</b> à mi-récupération, et <b>vert</b> quand il est prêt.</p><p>Le nombre de <b>séries</b> affiché correspond aux 7 derniers jours.</p>`); };
 /* depuis l'éditeur de routine */
 $('#rtLibEx').onclick = () => { go('exlib'); closeOv('rtModal'); xlPickMode = true; toast('Touche un exercice puis « Choisir cet exercice »'); };
 let xlPickMode = false;
