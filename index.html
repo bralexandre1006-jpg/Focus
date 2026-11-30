@@ -1166,6 +1166,28 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 .rm.off{opacity:.45}.rm.off small em{color:var(--dim)}
 .rcx-f{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-size:10.5px;color:var(--mut)}
 .rcx-f span{display:flex;align-items:center;gap:4px}.rcx-f i{width:8px;height:8px;border-radius:3px}.rcx-f b{margin-left:auto;font-size:11.5px;color:var(--txt)}
+/* ===== Fenêtres repas / recette compactes ===== */
+#addModal .mhead,#recModal .mhead,#ingModal .mhead{padding:12px 16px 6px}
+#addModal .mhead h4,#recModal .mhead h4{font-size:19px}
+#addModal .mbody,#recModal .mbody{padding-top:4px}
+#addModal .mini-lbl{margin:8px 0 4px 2px;font-size:11.5px}
+#addModal .field,#recModal .field{height:44px!important;border-radius:13px}
+#addModal .field input,#recModal .field input{font-size:15.5px}
+#addModal .g4 input,#recModal .g4 input,#recModal .ing input{height:42px!important;font-size:16px!important;border-radius:11px}
+#addModal .g4 small,#recModal .g4 small{font-size:10px;margin-bottom:3px}
+#addModal .qtop{margin-bottom:6px}#addModal .qtop .btn{height:42px;font-size:14px}
+#addModal .seg2{margin-bottom:6px}#addModal .seg2 button{height:34px;font-size:13px}
+#addModal .qhint{font-size:12px;margin:6px 2px}
+#recModal .ing{padding:10px 12px;margin-bottom:8px;border-radius:16px}#recModal .ing-l{margin:8px 0 4px 2px;font-size:10px}
+#recModal .emojis{margin-bottom:8px}#recModal .portion{margin:6px 0}#recModal .tot{margin:6px 0 8px}
+#addModal .mfoot,#recModal .mfoot{padding:8px 16px calc(var(--sb) + 10px)}
+#addModal .mfoot .btn,#recModal .mfoot .btn{height:48px;font-size:15px}
+/* clavier ouvert : on libère la place */
+body.kb .modal.on{top:calc(var(--st) + 4px)!important}
+body.kb .modal .mgrab{display:none}
+body.kb .modal .mhead{padding:6px 14px 2px!important}body.kb .modal .mhead h4{font-size:16px!important}body.kb .modal .mhead .x{width:32px;height:32px}
+body.kb #addModal .qtop,body.kb #addModal #addSeg,body.kb #addModal .qmode,body.kb #recModal .emojis,body.kb #recModal .tot{display:none!important}
+body.kb .modal .mfoot{padding:6px 14px 6px!important}body.kb .modal .mfoot .btn{height:42px!important}body.kb .modal .mfoot .portion{display:none}
 /* ===== Stats muscu tenant sur un écran ===== */
 #s-gstats{display:flex;flex-direction:column}
 #s-gstats>*{flex-shrink:0}
@@ -5280,6 +5302,9 @@ $('#wExp').onclick = openWChart;
   pk.onclick = () => { const on = document.body.classList.toggle('navshow'); buzz(); sfx.tap(); };
   const upd = () => { const g = cur === 'gstats'; document.body.classList.toggle('navhide', g); if (!g) document.body.classList.remove('navshow'); };
   window.__navUpd = upd; }
+{ let base = innerHeight; const kb = () => { const h = window.visualViewport ? visualViewport.height : innerHeight; if (h > base) base = h; document.body.classList.toggle('kb', base - h > 140); };
+  (window.visualViewport || window).addEventListener('resize', kb); addEventListener('orientationchange', () => setTimeout(() => { base = window.visualViewport ? visualViewport.height : innerHeight; kb(); }, 400));
+  document.addEventListener('focusin', e => { const t = e.target; if (!t.matches || !t.matches('.modal input, .modal textarea')) return; setTimeout(() => { try { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (x) {} }, 320); }); }
 const RSND = [['bip','Bip'],['cloche','Cloche'],['gong','Gong'],['sifflet','Sifflet'],['arcade','Arcade'],['systeme','Système'],['vibre','Vibreur']];
 const restSnd = () => S.settings.restSnd || 'bip';
 const nativeRest = () => P.StepCounter && P.StepCounter.restStart;
