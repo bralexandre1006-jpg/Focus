@@ -5638,7 +5638,7 @@ const recDraw = async () => { const el = $('#gsRec'); if (!el) return; try { awa
   S.workouts.filter(w => w.start >= aT && w.start < bT).forEach(w => w.ex.forEach(e => { const c = REC_MERGE[e.cat] || e.cat; ser[c] = (ser[c] || 0) + e.sets.length; }));
   Object.entries(REC_MERGE).forEach(([f, t]) => { if (R[f] && (!R[t] || R[f].rdy < R[t].rdy)) R[t] = R[f]; });
   const front = REC_FRONT;
-  const tl = v => v.left <= 0 ? 'prêt' : v.left < 24 ? `${Math.max(1, Math.round(v.left))} h` : `${(Math.round(v.left / 12) / 2).toString().replace('.', ',')} j`;
+  const tl = v => v.left <= 0 ? '✓' : v.left < 24 ? `${Math.max(1, Math.round(v.left))} h` : `${(Math.round(v.left / 12) / 2).toString().replace('.', ',')} j`;
   const chip = c => { const v = R[c], n = ser[c] || 0, col = v ? colOf(v.rdy) : '#4A4A56', on = v || n;
     return `<div class="rm ${on ? '' : 'off'}" style="--c:${col}"><b>${esc(c)}</b><small><span>${n} série${n > 1 ? 's' : ''}</span><em>${v ? tl(v) : '—'}</em></small></div>`; };
   const rv = Object.values(R).filter(v => v.last), sc = rv.length ? Math.round(rv.reduce((t, v) => t + v.rdy, 0) / rv.length * 100) : 100;
