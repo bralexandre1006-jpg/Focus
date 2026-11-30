@@ -258,7 +258,8 @@ body.lite .hx-wk{border-radius:22px}
 .hx-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .hx-one{display:flex;flex-direction:column;height:calc(100vh - var(--st) - var(--sb) - 236px);min-height:520px;margin-bottom:0!important}
 #s-history{padding-bottom:calc(var(--sb) + 78px)!important}
-.hx-one>.hx-r,.hx-one>.hx-off{max-height:100px!important}
+.hx-fut{opacity:.28;pointer-events:none}
+.hx-one>.hx-r,.hx-one>.hx-off{flex:0 0 var(--rh,64px)!important;height:var(--rh,64px)!important;max-height:none!important}
 .hx-one>.hx-r,.hx-one>.hx-off{flex:1 1 0;max-height:84px;min-height:0;padding-top:4px!important;padding-bottom:4px!important;margin-bottom:4px!important}
 .hx-one .hx-hero{padding:4px 6px 2px}.hx-one .hx-mini{padding:6px 6px 8px}.hx-one .hx-hero b{font-size:30px}
 .hxa-l{animation:wsl2 .35s var(--ease) both!important}.hxa-r{animation:wsl .35s var(--ease) both!important}
@@ -4268,7 +4269,7 @@ const renderHistory = () => {
           const pa = parseKey(W.w); pa.setDate(pa.getDate() - 7); const pk = key(pa), pw = Object.keys(S.days).filter(k => S.days[k].weight && k >= pk && k < W.w);
           const dd = pw.length ? Math.round((av - pw.reduce((t, k) => t + S.days[k].weight, 0) / pw.length) * 100) / 100 : null;
           return `<span class="hx-wav">Poids moy.<b>${f1(av)}<i>kg</i></b>${dd != null ? `<em class="${dd > 0 ? 'wup' : dd < 0 ? 'wdn' : ''}">${dd > 0 ? '+' : dd < 0 ? '−' : '±'}${Math.abs(dd).toFixed(2).replace('.', ',')} kg</em>` : ''}</span>`; })()}</div>
-      ${W.ks.map(row).join('')}</div>`; };
+      ${cur ? days7.filter(k => k > T0).reverse().map(k => { const dt = parseKey(k); return `<div class="hx-r hx-fut"><div class="hx-dt"><b>${dt.getDate()}</b><small>${dt.toLocaleDateString('fr-BE', { weekday: 'short' }).replace('.', '')}</small></div><div class="hx-v"><b>—</b><small>pas</small></div><div class="hx-v"><b>—</b><small>kcal</small></div><div class="hx-v"><b>—</b><small>prot</small></div><div class="hx-w"><b class="hx-na">—</b></div></div>`; }).join('') : ''}${W.ks.map(row).join('')}</div>`; };
   const all = weeks.slice(0, 104); if (histI >= all.length) histI = all.length - 1; if (histI < 0) histI = 0;
   const W0 = all[histI], a0 = parseKey(W0.w), b0 = new Date(a0); b0.setDate(a0.getDate() + 6);
   el.innerHTML = `<div class="hx-nav"><button class="press" data-hn="1" ${histI >= all.length - 1 ? 'disabled' : ''} aria-label="Semaine précédente"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -4279,7 +4280,9 @@ const renderHistory = () => {
 };
 let histI = 0, histDir = 0;
 const histFit = () => { const c = $('#histList .hx-one'), tb = $('#tabbar'); if (!c || !tb || !c.offsetParent) return;
-  const h = tb.getBoundingClientRect().top - 10 - c.getBoundingClientRect().top - ($('#s-history').scrollTop ? 0 : 0); if (h > 300) c.style.height = h + 'px'; };
+  const h = tb.getBoundingClientRect().top - 10 - c.getBoundingClientRect().top - ($('#s-history').scrollTop ? 0 : 0); if (h > 300) c.style.height = h + 'px';
+  const rows = c.querySelectorAll(':scope>.hx-r,:scope>.hx-off'); if (!rows.length) return; const f = rows[0].getBoundingClientRect().top - c.getBoundingClientRect().top;
+  const rh = Math.max(48, Math.min(84, (c.clientHeight - f - 14) / 7 - 5)); c.style.setProperty('--rh', rh + 'px'); };
 addEventListener('resize', () => requestAnimationFrame(histFit));
 { let x0 = null, y0 = 0; const sc = $('#histList');
   sc.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
