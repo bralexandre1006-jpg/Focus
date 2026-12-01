@@ -1193,6 +1193,46 @@ body.kb .modal .mgrab{display:none}
 body.kb .modal .mhead{padding:6px 14px 2px!important}body.kb .modal .mhead h4{font-size:16px!important}body.kb .modal .mhead .x{width:32px;height:32px}
 body.kb #addModal .qtop,body.kb #addModal #addSeg,body.kb #addModal .qmode,body.kb #recModal .emojis,body.kb #recModal .tot{display:none!important}
 body.kb .modal .mfoot{padding:6px 14px 6px!important}body.kb .modal .mfoot .btn{height:42px!important}body.kb .modal .mfoot .portion{display:none}
+/* historique muscu : mois */
+.glmo{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -2px 10px;padding:2px}.glmo::-webkit-scrollbar{display:none}
+.glmo button{flex-shrink:0;display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:12px;background:var(--card);color:var(--mut);font-weight:800;font-size:13.5px}
+.glmo button small{font-size:11px;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.07)}
+.glmo button.on{background:var(--acc);color:#0B0B0F}.glmo button.on small{background:rgba(0,0,0,.15)}
+#pedoPill{display:none!important}
+/* ===== Stats muscu en onglets ===== */
+.gtab2{position:relative;display:flex;padding:4px;border-radius:16px;background:var(--card);margin-bottom:10px}
+.gtab2 button{position:relative;z-index:1;flex:1;height:40px;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:800;font-size:14.5px;color:var(--mut);transition:color .3s}
+.gtab2 button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.gtab2 button.on{color:#0B0B0F}
+.gtab2-i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:12px;background:var(--acc);transition:transform .45s cubic-bezier(.3,1.3,.4,1)}
+.gtab2.r .gtab2-i{transform:translateX(100%)}
+#s-gstats.t-rec .gs-prog,#s-gstats.t-rec .gs-more,#s-gstats.t-prog .gs-rec{display:none!important}
+#s-gstats.t-rec .gs-rec,#s-gstats.t-prog .gs-more,#s-gstats.t-prog .gs-prog{animation:rise .4s var(--ease) both}
+#s-gstats .card.gs-rec{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;margin-bottom:0!important}
+#s-gstats .gs-rec #gsRec{flex:1;display:flex!important;flex-direction:column;min-height:0}
+#s-gstats .gs-rec .rcx{flex:1;min-height:0;align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:6px}
+#s-gstats .gs-rec .rcx-m{min-width:0}
+#s-gstats .gs-rec .rcx-c{grid-template-rows:repeat(7,minmax(40px,62px));gap:8px;align-content:center}
+#s-gstats .gs-rec .rm{height:auto!important;border-radius:13px;padding:0 10px}
+#s-gstats .gs-rec .rm b{font-size:13.5px}#s-gstats .gs-rec .rm small{font-size:11px}
+#s-gstats .gs-rec .rcx-m{justify-content:center}
+#s-gstats .gs-rec .rcx-b{width:100%!important;max-width:190px;height:auto!important;aspect-ratio:100/220}
+#s-gstats .gs-rec .rcx-b svg{width:100%!important;height:auto}
+#s-gstats .gs-rec .rcx-f{justify-content:flex-end;border:0;margin-top:6px;padding-top:0}
+.gs-more{padding:10px!important;margin-bottom:10px!important}
+.gm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gm div{padding:9px 10px;border-radius:13px;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 14%,transparent),rgba(255,255,255,.03));min-width:0}
+.gm small{display:block;font-size:9.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.gm b{display:block;font-size:17px;letter-spacing:-.03em;margin:2px 0 1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--txt)}
+.gm span{display:block;font-size:10px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rr-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}
+.rr-row b{display:block;font-size:15px}.rr-row small{font-size:12px;color:var(--mut)}.rr-row .stp b{min-width:56px;text-align:center;font-size:16px}
+.rr-l{font-size:11px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:14px 2px 8px}
+.rr-m{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.rr-m button{display:flex;justify-content:space-between;align-items:center;height:40px;padding:0 12px;border-radius:12px;background:var(--card);font-weight:800;font-size:13.5px}
+.rr-m button em{font-style:normal;font-size:11px;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.07);color:var(--mut)}
+.rr-m button.big em{background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acc)}
+.rr-f{display:flex;gap:8px;margin-top:14px}.rr-f .btn{flex:1;margin:0}
 /* ===== Stats muscu tenant sur un écran ===== */
 #s-gstats{display:flex;flex-direction:column}
 #s-gstats>*{flex-shrink:0}
@@ -2397,8 +2437,10 @@ body.perf .wo-intro span{box-shadow:none!important}
   <section class="screen" id="s-gstats">
     <div class="head ptitle"><div><div class="sub">Musculation</div><h1>Statistiques</h1></div></div>
     <div class="seg hidden" id="gSeg"><div class="si"></div><button class="on" data-p="week">Semaine</button><button data-p="month">Mois</button><button data-p="year">Année</button></div>
+    <div class="gtab2" id="gsTab"><i class="gtab2-i"></i><button data-gt="rec" class="on"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>Forme</button><button data-gt="prog"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Progrès</button></div>
     <div class="hidden"><div id="gsBilan"></div></div>
     <div class="card gs-rec"><h3><i style="background:#3DDC84"></i>Récupération musculaire<button class="gs-i press" id="recHowI" aria-label="Comment c'est calculé">i</button></h3><div id="gsRec"><div class="empty" style="padding:10px 0">Chargement…</div></div></div>
+    <div class="card gs-more"><div class="gm" id="gsMore"></div></div>
     <div class="card gs-prog"><h3><i style="background:var(--acc)"></i>Progression par exercice</h3><div class="gpx-ex" id="gsExL"></div><div id="gsProg"></div></div>
     <div class="hidden"><div id="gsCatL"></div><div id="gsCats"></div><div id="gsPR"></div></div>
   </section>
@@ -5407,13 +5449,15 @@ const renderGlog = () => {
   if (!list.length) { el.innerHTML = '<div class="card"><div class="empty">Tes séances terminées apparaîtront ici.</div></div>'; return; }
   const groups = {}; list.forEach(w => { const d = new Date(w.start), k = d.getFullYear() + '-' + d.getMonth(); (groups[k] ||= { d, items: [] }).items.push(w); });
   const all = Object.values(groups); glPage = Math.min(glPage, all.length - 1);
-  const pager = all.length > 1 ? `<div class="glpg">${all.map((g, i) => `<button class="press ${i === glPage ? 'on' : ''}" data-pg="${i}">${i + 1}</button>`).join('')}</div>` : '';
-  el.innerHTML = [all[glPage]].map(g => `<div class="glm"><span>${g.d.toLocaleDateString('fr-BE', { month:'long', year:'numeric' })}</span><span>${g.items.length} entraînement${g.items.length > 1 ? 's' : ''}</span></div>
+  const yNow = new Date().getFullYear(), mLbl = d => { const m = d.toLocaleDateString('fr-BE', { month: 'long' }); return m.charAt(0).toUpperCase() + m.slice(1) + (d.getFullYear() !== yNow ? ' ' + d.getFullYear() : ''); };
+  const pager = all.length > 1 ? `<div class="glmo" id="glMo">${all.map((g, i) => `<button class="press ${i === glPage ? 'on' : ''}" data-pg="${i}">${mLbl(g.d)}<small>${g.items.length}</small></button>`).join('')}</div>` : '';
+  el.innerHTML = pager + [all[glPage]].map(g => `<div class="glm"><span>${g.d.toLocaleDateString('fr-BE', { month:'long', year:'numeric' })}</span><span>${g.items.length} entraînement${g.items.length > 1 ? 's' : ''}</span></div>
     ${g.items.map(w => { const d = new Date(w.start);
       return `<div class="glr"><div class="gld"><small>${d.toLocaleDateString('fr-BE', { weekday:'short' }).replace('.', '')}</small><b>${String(d.getDate()).padStart(2, '0')}</b><small>${d.toLocaleDateString('fr-BE', { month:'short' }).replace('.', '')}</small></div>
         <div class="glsw" data-w="${w.id}"><div class="glacts"><button class="ga-ed" data-ed="${w.id}">Modifier</button><button class="ga-del" data-dl="${w.id}">Supprimer</button></div>
         <div class="glmv"><div class="card glc"><div class="glc-h"><b>${esc(w.name)}</b><span>${fmtDur(w.min)}</span></div>
-        <div class="glxs">${w.ex.map(e => `<span><i style="background:${catColor(e.cat)}"></i>${esc(e.name)}<em>${e.sets.length}</em></span>`).join('')}</div></div></div></div></div>`; }).join('')}`).join('') + pager;
+        <div class="glxs">${w.ex.map(e => `<span><i style="background:${catColor(e.cat)}"></i>${esc(e.name)}<em>${e.sets.length}</em></span>`).join('')}</div></div></div></div></div>`; }).join('')}`).join('');
+  { const on = $('#glMo .on'); if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' }); }
   $$('#glList [data-pg]').forEach(b => b.onclick = () => { glPage = +b.dataset.pg; renderGlog(); $('#s-glog').scrollTo({ top: 0, behavior: 'smooth' }); sfx.tap(); buzz(); });
   $$('#glList .glsw').forEach(bindSwipe);
   $$('#glList [data-ed]').forEach(b => b.onclick = e => { e.stopPropagation(); closeSwipes(); editWorkout(b.dataset.ed); });
@@ -5534,7 +5578,18 @@ const renderGstats = () => {
   $('#gsPR').innerHTML = prL.length ? `<div class="gpr-n"><b>${prL.length}</b> record${prL.length > 1 ? 's' : ''} battu${prL.length > 1 ? 's' : ''}</div>` + prL.slice(0, 8).map(x => `<div class="gpr" style="--c:${catColor(x.cat)}"><span class="gpr-i">🏆</span><div><b>${esc(x.name)}</b><small>${new Date(x.t).toLocaleDateString('fr-BE', { weekday: 'short', day: 'numeric', month: 'short' })}</small></div><div class="gpr-v"><b>${kgTxt(x.kg)} kg × ${x.reps}</b><small>+${kgTxt(Math.round(x.d * 10) / 10)} kg 1RM</small></div></div>`).join('')
     : '<div class="empty" style="padding:12px 0">Pas de nouveau record sur cette période.</div>';
 };
-RENDER.gstats = () => { renderGstats(); recDraw(); };
+let gsTab = 'rec';
+const gsMoreDraw = () => { const el = $('#gsMore'); if (!el) return; const now = Date.now(), D = 864e5, w7 = S.workouts.filter(w => w.start >= now - 7 * D), w30 = S.workouts.filter(w => w.start >= now - 30 * D), p30 = S.workouts.filter(w => w.start >= now - 60 * D && w.start < now - 30 * D);
+  const vol = l => l.reduce((t, w) => t + woVol(w), 0), sets = l => l.reduce((t, w) => t + woSets(w), 0), v30 = vol(w30), pv = vol(p30), dv = pv ? Math.round((v30 - pv) / pv * 100) : null;
+  const best = {}; let prs = 0; [...S.workouts].sort((a, b) => a.start - b.start).forEach(w => w.ex.forEach(e => { const k = exKey(e.name), b = bestSet(e.sets).e; if (b <= 0) return; if (w.start >= now - 30 * D && best[k] != null && b > best[k] + .01) prs++; if (best[k] == null || b > best[k]) best[k] = b; }));
+  const cnt = {}; w30.forEach(w => w.ex.forEach(e => { cnt[e.name] = (cnt[e.name] || 0) + e.sets.length; })); const top = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0];
+  const dur = w30.length ? Math.round(w30.reduce((t, w) => t + (w.min || 0), 0) / w30.length) : 0;
+  const T = (l, v, sub, c) => `<div style="--c:${c}"><small>${l}</small><b>${v}</b><span>${sub}</span></div>`;
+  el.innerHTML = T('Séances', w7.length, `7 j · ${w30.length} sur 30 j`, '#7C8CFF') + T('Volume 30 j', fmtKg(v30), dv == null ? '—' : `${dv >= 0 ? '+' : ''}${dv} % vs mois d'avant`, '#B88CFF') + T('Records', prs, 'battus sur 30 j', '#FFC44A')
+    + T('Régularité', weekStreak(), `semaine${weekStreak() > 1 ? 's' : ''} d'affilée`, '#3DDC84') + T('Séries 30 j', sets(w30), dur ? `${dur} min / séance` : '—', '#FF8A4C') + T('Favori', top ? esc(top[0]) : '—', top ? `${top[1]} séries` : '', '#FF5C8A'); };
+const gsTabSet = t => { gsTab = t; const sc = $('#s-gstats'); sc.classList.toggle('t-rec', t === 'rec'); sc.classList.toggle('t-prog', t === 'prog'); $$('#gsTab [data-gt]').forEach(b => b.classList.toggle('on', b.dataset.gt === t)); $('#gsTab').classList.toggle('r', t === 'prog'); sc.scrollTop = 0; };
+$$('#gsTab [data-gt]').forEach(b => b.onclick = () => { if (b.dataset.gt === gsTab) return; gsTabSet(b.dataset.gt); sfx.tap(); buzz(); });
+RENDER.gstats = () => { renderGstats(); recDraw(); gsMoreDraw(); gsTabSet(gsTab); };
 
 /* ===== Bibliothèque d'exercices ===== */
 const EXIMG = 'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/';
@@ -5643,7 +5698,11 @@ const REC_TH = 2.2;
    Durée nécessaire = base du muscle (petit 44 h, moyen 60 h, gros 72 h) × dose de la séance (séries × intensité vs ton record), ajustée selon ta fréquence.
    La dette se résorbe linéairement : juste après la séance le muscle est rouge, puis orange, puis vert quand la durée est écoulée. */
 const REC_BASE = { Quadriceps: 48, Ischios: 48, Fessiers: 48, Dos: 48, Lombaires: 48, Jambes: 48, Pecs: 48, 'Épaules': 20, 'Trapèzes': 20, Adducteurs: 20, Biceps: 20, Triceps: 20, 'Avant-bras': 20, Mollets: 20, Abdos: 20, Obliques: 20 };
-const recModel = () => { const now = Date.now(), H = 36e5, byName = {}; if (EXL) EXL.ex.forEach(x => { byName[exKey(x.fr)] = x; });
+const REC_BIG = ['Quadriceps', 'Ischios', 'Fessiers', 'Dos', 'Lombaires', 'Jambes', 'Pecs'];
+const recRules = () => { const R0 = S.settings.recRules || {}; return { big: R0.big || 48, small: R0.small || 20, one: R0.one || 24, sizes: R0.sizes || {} }; };
+const recSize = (c, rr = recRules()) => rr.sizes[c] || (REC_BIG.includes(c) ? 'big' : 'small');
+const recH = (c, rr = recRules()) => recSize(c, rr) === 'big' ? rr.big : rr.small;
+const recModel = () => { const RR = recRules(); const now = Date.now(), H = 36e5, byName = {}; if (EXL) EXL.ex.forEach(x => { byName[exKey(x.fr)] = x; });
   const ws = [...S.workouts].filter(w => w.start >= now - 35 * 864e5).sort((a, b) => a.start - b.start), best = {}, SES = {}, freq = {};
   S.workouts.filter(w => w.start < now - 35 * 864e5).forEach(w => w.ex.forEach(e => { const k = exKey(e.name); e.sets.forEach(st => { best[k] = Math.max(best[k] || 0, e1rm(st)); }); }));
   ws.forEach(w => { const t = w.end || (w.start + (w.min || 0) * 6e4), age = Math.max(0, (now - t) / H), dose = {}, rels = {};
@@ -5654,7 +5713,7 @@ const recModel = () => { const now = Date.now(), H = 36e5, byName = {}; if (EXL)
     Object.entries(dose).forEach(([c, D]) => { (SES[c] ||= []).push({ age, D, t, sets: (rels[c] || []).length, rel: rels[c] }); if (rels[c]) (freq[c] ||= new Set()).add(new Date(t).toDateString()); }); });
   const out = {}; Object.entries(SES).forEach(([c, L]) => { const fq = freq[c] ? freq[c].size / 5 : 0, fqk = Math.min(1.1, Math.max(.85, 1.1 - .05 * fq));
     let fat = 0, left = 0, last = 0, sets = 0, rl = [];
-    L.forEach(x => { const need = x.sets <= 1 ? Math.min(REC_BASE[c], 24) : REC_BASE[c], rem = Math.max(0, 1 - x.age / need);
+    L.forEach(x => { const H0 = recH(c, RR), need = x.sets <= 1 ? Math.min(H0, RR.one) : H0, rem = Math.max(0, 1 - x.age / need);
       fat = Math.max(fat, rem); if (rem > 0) left = Math.max(left, need - x.age); if (x.sets) last = Math.max(last, x.t); if (x.age <= 96) { sets += x.sets; rl = rl.concat(x.rel || []); } });
     fat = Math.min(1, fat); if (!last && fat < .05) return;
     out[c] = { f: fat, fq, rdy: fat < .02 ? 1 : 1 - fat, left: fat < .02 ? 0 : left, sets, rel: rl.length ? rl.reduce((a, b) => a + b, 0) / rl.length : null, last: last || L.at(-1).t }; });
@@ -5677,12 +5736,27 @@ const recDraw = async () => { const el = $('#gsRec'); if (!el) return; try { awa
   const tot = Object.values(ser).reduce((x, y) => x + y, 0), per = 'sur 7 jours';
   el.innerHTML = `<div class="rcx"><div class="rcx-c rcl">${front.map(chip).join('')}</div><div class="rcx-m"><div class="rcx-t"><button data-rs="a" class="${recSide === 'a' ? 'on' : ''}">Face</button><button data-rs="p" class="${recSide === 'p' ? 'on' : ''}">Dos</button></div>
       <div class="rcx-b ${recSide === 'p' ? 'flip' : ''}" id="recFlip"><div class="fa">${bodySvg('a', cf, 112)}</div><div class="fb">${bodySvg('p', cf, 112)}</div></div></div><div class="rcx-c rcr">${REC_BACK.map(chip).join('')}</div></div>
-    <div class="rcx-f"><span><i style="background:#3DDC84"></i>Prêt</span><span><i style="background:#FFB347"></i>Récup.</span><span><i style="background:#FF5C70"></i>Fatigué</span><b>${tot} séries ${per}</b></div>
+    <div class="rcx-f"><b>${tot} séries ${per}</b></div>
     `;
   const setSide = sd => { recSide = sd; $('#recFlip').classList.toggle('flip', sd === 'p'); $$('#gsRec [data-rs]').forEach(x => x.classList.toggle('on', x.dataset.rs === sd)); buzz(); };
   $$('#gsRec [data-rs]').forEach(b => b.onclick = () => setSide(b.dataset.rs)); $('#recFlip').onclick = () => setSide(recSide === 'a' ? 'p' : 'a');
-  $('#recHowI').onclick = () => infoSheet('Calcul de la récupération', `<p>Après une séance, un muscle a besoin de <b>48 h</b> s'il est gros (pecs, dos, jambes, fessiers, lombaires) et de <b>20 h</b> s'il est petit (épaules, bras, mollets, abdos…). Si tu n'as fait qu'<b>une seule série</b>, 24 h suffisent.</p><p>Les muscles secondaires d'un exercice (ex. triceps au développé) comptent comme une série.</p>
-    <p>Juste après la séance, le muscle est <b>rouge</b>, puis <b>orange</b> à mi-récupération, et <b>vert</b> quand il est prêt.</p><p>Le nombre de <b>séries</b> affiché correspond aux 7 derniers jours.</p>`); };
+  $('#recHowI').onclick = recInfo; };
+const recInfo = () => { const rr = recRules(), bigs = Object.keys(REC_BASE).filter(c => c !== 'Jambes' && c !== 'Obliques' && recSize(c, rr) === 'big'), smalls = Object.keys(REC_BASE).filter(c => c !== 'Jambes' && c !== 'Obliques' && recSize(c, rr) !== 'big');
+  infoSheet('Calcul de la récupération', `<p>Après une séance, un muscle a besoin de <b>${rr.big} h</b> s'il est gros (${bigs.join(', ').toLowerCase()}) et de <b>${rr.small} h</b> s'il est petit (${smalls.join(', ').toLowerCase()}). Si tu n'as fait qu'<b>une seule série</b>, ${rr.one} h maximum suffisent.</p>
+    <p>Les muscles secondaires d'un exercice (ex. triceps au développé) comptent comme une série.</p><p>Juste après la séance le muscle est <b>rouge</b>, puis <b>orange</b> à mi-récupération, et <b>vert</b> quand il est prêt.</p>
+    <button class="btn full press" id="recRulesB" style="margin-top:6px">Personnaliser mes règles</button>`);
+  $('#recRulesB').onclick = recRulesEdit; };
+const recRulesEdit = () => { const rr = JSON.parse(JSON.stringify(recRules())), ms = Object.keys(REC_BASE).filter(c => c !== 'Jambes' && c !== 'Obliques');
+  const draw = () => { $('#xpT').textContent = 'Mes règles de récupération';
+    const st = (k, l, sub) => `<div class="rr-row"><div><b>${l}</b><small>${sub}</small></div><div class="stp"><button class="press" data-rk="${k}" data-d="-2">−</button><b>${rr[k]} h</b><button class="press" data-rk="${k}" data-d="2">+</button></div></div>`;
+    $('#xpL').innerHTML = `<div class="rr">${st('big', 'Gros muscles', 'repos après une séance')}${st('small', 'Petits muscles', 'repos après une séance')}${st('one', 'Une seule série', 'repos maximum')}
+      <div class="rr-l">Taille de chaque muscle</div><div class="rr-m">${ms.map(c => `<button class="press ${recSize(c, rr) === 'big' ? 'big' : ''}" data-mc="${esc(c)}"><span>${esc(c)}</span><em>${recSize(c, rr) === 'big' ? 'Gros' : 'Petit'}</em></button>`).join('')}</div>
+      <div class="rr-f"><button class="btn ghost press" id="rrReset">Par défaut</button><button class="btn press" id="rrSave">Enregistrer</button></div></div>`;
+    $$('#xpL [data-rk]').forEach(b => b.onclick = () => { const k = b.dataset.rk; rr[k] = Math.max(4, Math.min(120, rr[k] + +b.dataset.d)); draw(); buzz(); });
+    $$('#xpL [data-mc]').forEach(b => b.onclick = () => { const c = b.dataset.mc; rr.sizes[c] = recSize(c, rr) === 'big' ? 'small' : 'big'; draw(); buzz(); });
+    $('#rrReset').onclick = () => { delete S.settings.recRules; save(); closeOv('exPick'); recDraw(); toast('Règles par défaut ✓'); sfx.tap(); buzz(); };
+    $('#rrSave').onclick = () => { S.settings.recRules = rr; save(); closeOv('exPick'); recDraw(); toast('Règles enregistrées ✓'); sfx.win && sfx.win(); buzz('success'); }; };
+  draw(); };
 /* depuis l'éditeur de routine */
 $('#rtLibEx').onclick = () => { go('exlib'); closeOv('rtModal'); xlPickMode = true; toast('Touche un exercice puis « Choisir cet exercice »'); };
 let xlPickMode = false;
