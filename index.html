@@ -1203,6 +1203,19 @@ body.kb .modal .mfoot{padding:6px 14px 6px!important}body.kb .modal .mfoot .btn{
 .glmo button small{font-size:11px;padding:1px 6px;border-radius:6px;background:rgba(255,255,255,.07)}
 .glmo button.on{background:var(--acc);color:#0B0B0F}.glmo button.on small{background:rgba(0,0,0,.15)}
 #pedoPill{display:none!important}
+/* ===== Recettes ===== */
+.rsrch{display:flex;align-items:center;gap:9px;height:44px;padding:0 14px;border-radius:14px;background:var(--card);color:var(--mut)}
+.rsrch svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;flex-shrink:0}.rsrch input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--txt);font:inherit;font-size:15px}
+.rsort{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding:0 2px}.rsort::-webkit-scrollbar{display:none}
+.rsort button{flex-shrink:0;height:32px;padding:0 12px;border-radius:11px;background:var(--card);color:var(--mut);font-size:12.5px;font-weight:800}.rsort button.on{background:var(--acc);color:#0B0B0F}
+.rcard{position:relative}
+.rpage>.rcard,.rpage>.rsrch,.rpage>.rsort{flex-shrink:0}
+.rcard>.rfav,.rcard>.rqa{position:absolute!important}
+.rfav,.rqa{position:absolute;z-index:3;width:32px;height:32px;border-radius:11px;display:grid;place-items:center;background:rgba(11,11,15,.45);backdrop-filter:blur(4px)}
+.rfav{top:10px;right:10px}.rqa{bottom:10px;right:10px;background:var(--acc);color:#0B0B0F}
+.rfav svg{width:16px;height:16px;fill:none;stroke:rgba(255,255,255,.75);stroke-width:2;stroke-linejoin:round}.rfav.on svg{fill:#FFC44A;stroke:#FFC44A}
+.rqa svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round}
+.rcard .rkc{margin-right:38px}.rcard .rleg{margin-right:40px}
 /* ===== Stats muscu en onglets ===== */
 .gtab2{position:relative;display:flex;padding:4px;border-radius:16px;background:var(--card);margin-bottom:10px}
 .gtab2 button{position:relative;z-index:1;flex:1;height:40px;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:800;font-size:14.5px;color:var(--mut);transition:color .3s}
@@ -2705,6 +2718,7 @@ body.perf .wo-intro span{box-shadow:none!important}
   <div class="mfoot">
     <div class="row" style="display:flex;gap:10px">
       <button class="btn danger press hidden" id="rDel">Supprimer</button>
+      <button class="btn ghost press hidden" id="rDup">Dupliquer</button>
       <button class="btn press" id="rSave" style="flex:1">Enregistrer la recette</button>
     </div>
   </div>
@@ -3830,29 +3844,48 @@ let recPage = 0;
 const renderMeals = () => {
   renderFoods();
   const el = $('#recList');
-  const recs = [...S.recipes].sort((a,b)=>a.name.localeCompare(b.name,'fr'));
   const uses = {}; Object.values(S.days).forEach(d => (d.meals || []).forEach(m => { if (m.recipeId) uses[m.recipeId] = (uses[m.recipeId] || 0) + 1; }));
+  const q = norm(recQ.trim()), TT = r => recTotals(r).per;
+  let recs = S.recipes.filter(r => !q || norm(r.name + ' ' + r.ingredients.map(i => i.name).join(' ')).includes(q));
+  const SRT = { az: (a, b) => a.name.localeCompare(b.name, 'fr'), use: (a, b) => (uses[b.id] || 0) - (uses[a.id] || 0), pro: (a, b) => TT(b).p - TT(a).p, kcal: (a, b) => TT(a).kcal - TT(b).kcal };
+  recs.sort((a, b) => (!!b.fav - !!a.fav) || (SRT[recSort] || SRT.az)(a, b));
   const RPP = 20, nP = Math.max(1, Math.ceil(recs.length / RPP)); recPage = Math.min(recPage, nP - 1);
   const cards = recs.slice(recPage * RPP, recPage * RPP + RPP).map(r => { const {per} = recTotals(r), k = E2K[(r.emoji || '').replace(/️/g, '')] || 'plate', col = (ICO.k[k] || ['', '#FFB347'])[1], u = uses[r.id] || 0;
     const ep = (per.p || 0) * 4, ec = (per.c || 0) * 4, ef = (per.f || 0) * 9, et = ep + ec + ef || 1;
     const seg = (v, c) => v > 0 ? `<i style="flex:${(v / et).toFixed(3)};background:${c}"></i>` : '';
     const lg = (lab, v, c) => `<span><i style="background:${c}"></i><b>${Math.round(v || 0)} g</b>${lab}</span>`;
-    return `<button class="rcard rec" data-id="${r.id}" style="--rc:${col}"><div class="rwm">${icE(r.emoji)}</div>
+    return `<button class="rcard rec" data-id="${r.id}" style="--rc:${col}"><div class="rwm">${icE(r.emoji)}</div><span class="rfav ${r.fav ? 'on' : ''}" data-fav="${r.id}" aria-label="Favori"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span><span class="rqa" data-qa="${r.id}" aria-label="Ajouter au repas"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
       <div class="rtop"><div class="ric">${icE(r.emoji)}</div><div class="rti"><b>${esc(r.name)}</b><small>${r.portions} portion${r.portions > 1 ? 's' : ''} · ${r.ingredients.length} ingr.${u ? `<em>${u}×</em>` : ''}</small></div>
       <div class="rkc"><b>${fmt(per.kcal)}</b><small>kcal</small></div></div>
       <div><div class="rseg">${seg(ep, 'var(--pro)')}${seg(ec, 'var(--carb)')}${seg(ef, 'var(--fat)')}</div>
       <div class="rleg">${lg('prot.', per.p, 'var(--pro)')}${lg('gluc.', per.c, 'var(--carb)')}${lg('lip.', per.f, 'var(--fat)')}</div></div></button>`; }).join('');
   el.innerHTML = `<div class="rpage"><div class="rhead"><div><h2>Mes recettes</h2><small>${recs.length} recette${recs.length > 1 ? 's' : ''}</small></div>
     <button id="recAdd" aria-label="Nouvelle recette"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
-    ${cards || '<div class="rempty">Crée tes plats une fois avec leurs ingrédients.<br>Ensuite, un tap suffit pour les ajouter à ta journée.</div>'}
+    ${S.recipes.length > 1 ? `<label class="rsrch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="recQ" placeholder="Rechercher une recette ou un ingrédient" value="${esc(recQ)}" autocomplete="off"></label>
+      <div class="rsort">${[['az', 'A–Z'], ['use', 'Les plus utilisées'], ['pro', 'Protéinées'], ['kcal', 'Légères']].map(([k, l]) => `<button class="${recSort === k ? 'on' : ''}" data-rs="${k}">${l}</button>`).join('')}</div>` : ''}
+    ${cards || (S.recipes.length ? '<div class="rempty">Aucune recette trouvée</div>' : '<div class="rempty">Crée tes plats une fois avec leurs ingrédients.<br>Ensuite, un tap suffit pour les ajouter à ta journée.</div>')}
     ${nP > 1 ? `<div class="glpg">${Array.from({ length: nP }, (_, i) => `<button class="press ${i === recPage ? 'on' : ''}" data-rp="${i}">${i + 1}</button>`).join('')}</div>` : ''}</div>`;
   $$('#recList [data-rp]').forEach(b => b.onclick = () => { recPage = +b.dataset.rp; renderMeals(); $('#s-meals').scrollTo({ top: 0, behavior: 'smooth' }); sfx.tap(); buzz(); });
   fitRec();
   $('#recAdd').onclick = () => $('#newRec').click();
-  $$('#recList .rec').forEach(b => b.onclick = () => openRecipe(b.dataset.id));
+  $$('#recList .rec').forEach(b => b.onclick = e => { const f = e.target.closest('[data-fav]'), qa = e.target.closest('[data-qa]');
+    if (f) { const r = S.recipes.find(x => x.id === f.dataset.fav); r.fav = !r.fav; save(); renderMeals(); buzz(); sfx.tap(); return; }
+    if (qa) { recQuickAdd(qa.dataset.qa); return; }
+    openRecipe(b.dataset.id); });
+  const qi = $('#recQ'); if (qi) { if (recQF) { qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); }
+    qi.oninput = () => { recQ = qi.value; recPage = 0; recQF = true; clearTimeout(renderMeals.t); renderMeals.t = setTimeout(renderMeals, 200); }; qi.onblur = () => { recQF = false; }; }
+  $$('#recList [data-rs]').forEach(b => b.onclick = () => { recSort = b.dataset.rs; recPage = 0; renderMeals(); sfx.tap(); buzz(); });
 };
+let recQ = '', recSort = 'az', recQF = false;
+const slotNow = () => { const h = new Date().getHours(); return h < 11 ? 'breakfast' : h < 15 ? 'lunch' : h < 18 ? 'snack' : 'dinner'; };
+const recQuickAdd = id => { const r = S.recipes.find(x => x.id === id); if (!r) return; const SL = { breakfast: 'Petit-déj', lunch: 'Midi', snack: 'Collation', dinner: 'Soir' };
+  xlPick(`Ajouter « ${r.name} »`, Object.entries(SL).map(([k, l]) => [k, l, k === slotNow() ? 'maintenant' : '']), slotNow(), sl => {
+    const { per } = recTotals(r), d = day(), entry = { id: uid(), slot: sl, name: r.name, recipeId: r.id, portions: 1, kcal: Math.round(per.kcal), p: +per.p.toFixed(1), c: +per.c.toFixed(1), f: +per.f.toFixed(1) };
+    d.meals.push(entry); syncCalories(d); save(); renderNutrition(); renderMeals(); toast(`+${fmt(entry.kcal)} kcal · ${SL[sl]}`); buzz('success'); }); };
 RENDER.meals = renderMeals;
 $('#newRec').onclick = () => openRecipe(null);
+$('#rDup').onclick = () => { const src = S.recipes.find(x => x.id === draft.id); if (!src) return; const c = { ...JSON.parse(JSON.stringify(src)), id: uid(), name: src.name + ' (copie)', fav: false };
+  S.recipes.push(c); save(); closeOv('recModal'); renderMeals(); setTimeout(() => openRecipe(c.id), 380); toast('Recette dupliquée ✓'); buzz('success'); };
 
 let draft = null;
 const blankIng = () => ({ name:'', qty:'', unit:'g', pw:'', kcal:'', p:'', c:'', f:'' });
@@ -3860,7 +3893,7 @@ const openRecipe = id => {
   const r = id && S.recipes.find(x=>x.id===id);
   draft = r ? JSON.parse(JSON.stringify(r)) : { id:null, name:'', emoji:'🍽️', portions:1, ingredients:[blankIng()] };
   $('#recTitle').textContent = r ? 'Modifier la recette' : 'Nouvelle recette';
-  $('#rName').value = draft.name; $('#rDel').classList.toggle('hidden', !r);
+  $('#rName').value = draft.name; $('#rDel').classList.toggle('hidden', !r); $('#rDup').classList.toggle('hidden', !r);
   const own = Object.values(S.foods).map(f => f.name), ownN = new Set(own.map(norm));
   $('#foodList').innerHTML = own.concat(BASE.filter(b => !ownN.has(b.n)).map(b => b.name)).map(n=>`<option value="${esc(n)}"></option>`).join('');
   renderEmojis(); renderIngs(); updateTotals();
