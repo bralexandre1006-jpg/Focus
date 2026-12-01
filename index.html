@@ -1273,7 +1273,7 @@ body.kb .modal .mfoot{padding:6px 14px 6px!important}body.kb .modal .mfoot .btn{
 /* ===== Stats muscu tenant sur un écran ===== */
 #s-gstats{display:flex;flex-direction:column}
 #s-gstats>*{flex-shrink:0}
-body.navhide #s-gstats{padding-bottom:calc(var(--sb) + 14px)!important}
+body.navhide:not(.navshow) #s-gstats{padding-bottom:calc(var(--sb) + 14px)!important}
 #s-gstats .head{margin-bottom:8px!important}#s-gstats .head h1{font-size:clamp(24px,3.6vh,32px)}
 #s-gstats .card.gs-prog{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;margin-bottom:0!important}
 #s-gstats .gs-prog #gsProg{flex:1;display:flex;flex-direction:column;min-height:0}
@@ -5410,8 +5410,8 @@ let wChartClose = null;
 $('#wExp').onclick = openWChart;
 { const pk = document.createElement('button'); pk.id = 'navPeek'; pk.className = 'press'; pk.setAttribute('aria-label', 'Afficher la barre');
   pk.innerHTML = '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>'; document.body.appendChild(pk);
-  pk.onclick = () => { const on = document.body.classList.toggle('navshow'); buzz(); sfx.tap(); };
-  const upd = () => { const g = cur === 'gstats'; document.body.classList.toggle('navhide', g); if (!g) document.body.classList.remove('navshow'); };
+  pk.onclick = () => { document.body.classList.toggle('navshow'); buzz(); sfx.tap(); setTimeout(() => requestAnimationFrame(recLayout), 60); };
+  const upd = () => { const g = cur === 'gstats', B = document.body.classList; if (g && !B.contains('navhide')) B.add('navshow'); B.toggle('navhide', g); if (!g) B.remove('navshow'); };
   window.__navUpd = upd; }
 { let base = innerHeight; const kb = () => { const h = window.visualViewport ? visualViewport.height : innerHeight; if (h > base) base = h; document.body.classList.toggle('kb', base - h > 140); };
   (window.visualViewport || window).addEventListener('resize', kb); addEventListener('orientationchange', () => setTimeout(() => { base = window.visualViewport ? visualViewport.height : innerHeight; kb(); }, 400));
