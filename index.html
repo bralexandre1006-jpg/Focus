@@ -1051,6 +1051,10 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 #s-stats #chSteps .cv{position:absolute;bottom:calc(18px + (100% - 18px) * var(--h,0));font-size:10px;font-weight:800;color:var(--mut);transform:translateY(-4px);white-space:nowrap}
 #s-stats #chSteps .cv.ok{color:var(--acc)}
 #s-stats #chSteps .c i{max-width:30px!important}
+#s-stats #chSteps .c i.ghost{position:absolute;bottom:18px;left:50%;transform:translateX(-50%)!important;width:100%;max-width:30px;height:calc((100% - 18px) * var(--gh));background:transparent!important;border:1.5px dashed rgba(255,255,255,.22);border-bottom:0;border-radius:7px 7px 0 0;transition:none;opacity:1!important}
+#s-stats #chSteps{position:relative}
+#s-stats #chSteps .avl{position:absolute;left:0;right:0;bottom:calc(18px + (100% - 18px - 16px) * var(--ah));border-top:1.5px solid color-mix(in srgb,var(--acc) 55%,transparent);pointer-events:none;z-index:2}
+#s-stats #chSteps .avl span{position:absolute;left:0;top:-15px;font-size:9.5px;font-weight:800;color:var(--acc);background:var(--card);padding:0 4px;border-radius:4px}
 #s-stats .card.c-wk{display:none!important}
 #s-stats .card.c-wgt{flex:2 1 0!important}
 #s-stats .wval{fill:#9FE6A2;font-size:10.5px;font-weight:800}
@@ -4146,7 +4150,12 @@ const renderStats = () => {
       <div><small>Record</small><b>${dv[bi] ? kTxt(dv[bi]) : '—'}</b><em>${dv[bi] ? parseKey(curK[bi]).toLocaleDateString('fr-BE', { weekday: 'short', day: 'numeric' }).replace('.', '') : ''}</em></div>
       <div><small>Objectif</small><b>${stHit}<span>/${curK.length} j</span></b></div>
       <div><small>Distance</small><b>${km >= 100 ? fmt(km) : f1(km)}<span> km</span></b><em>${fmt(kc)} kcal</em></div>`;
-    if (period !== 'year') { const vs = sS.vals, mx = Math.max(...vs), mxA = Math.max(1, ...vs, G.steps * 1.12); $$('#chSteps .c').forEach((c, i) => { const v = vs[i]; if (!v || (period === 'month' && v !== mx)) return;
+    if (period !== 'year') { const vs = sS.vals, mx = Math.max(...vs), mxA = Math.max(1, ...vs, G.steps * 1.12), [qa, qb] = rangeFor(period, pOff + 1), pks = eachDay(qa, qb), pvs = pks.map(k => (S.days[k] && S.days[k].steps) || 0);
+      const ch = $('#chSteps'), nz = vs.filter(Boolean), av = nz.length ? nz.reduce((a, b) => a + b, 0) / nz.length : 0;
+      $$('#chSteps .c').forEach((c, i) => { const pv = pvs[i]; if (pv && period === 'week') c.insertAdjacentHTML('afterbegin', `<i class="ghost" style="--gh:${Math.min(1, pv / mxA).toFixed(3)}"></i>`); });
+      { let st0 = 0; for (let i = 0; i < 400; i++) { const k = addDays(today(), -i), v = (S.days[k] && S.days[k].steps) || 0; if (v >= G.steps) st0++; else if (i > 0) break; }
+        const ob = $('#stStepsK div:nth-child(3)'); if (ob) ob.insertAdjacentHTML('beforeend', `<em>série ${st0} j</em>`); }
+      $$('#chSteps .c').forEach((c, i) => { const v = vs[i]; if (!v || (period === 'month' && v !== mx)) return;
       c.insertAdjacentHTML('afterbegin', `<b class="cv ${v >= G.steps ? 'ok' : ''}" style="--h:${(v / mxA).toFixed(3)}">${v >= 1000 ? (Math.round(v / 100) / 10).toString().replace('.', ',') + 'k' : v}</b>`); }); } }
   const ca = sumField(curK,'calories'), caP = sumField(prevK,'calories');
   countTo($('#stCal'), ca); trendEl($('#trCal'), ca, caP, true);
