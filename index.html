@@ -1273,7 +1273,14 @@ body.kb .modal .mfoot{padding:6px 14px 6px!important}body.kb .modal .mfoot .btn{
 /* ===== Stats muscu tenant sur un écran ===== */
 #s-gstats{display:flex;flex-direction:column}
 #s-gstats>*{flex-shrink:0}
-body.navhide:not(.navshow) #s-gstats{padding-bottom:calc(var(--sb) + 14px)!important}
+#s-gstats{padding-bottom:calc(var(--sb) + var(--gsnav, 168px))!important;overflow-y:auto}
+#s-gstats .card.gs-prog{overflow:hidden}
+.gpx-ch u{position:absolute;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:var(--card);box-shadow:0 0 0 1.6px rgba(255,255,255,.75);pointer-events:none}
+.gpx-ch u s{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);text-decoration:none;font-size:9.5px;font-weight:800;color:rgba(255,255,255,.6);opacity:0}
+.gpx-ch u.on{background:#fff}.gpx-ch u.on s,.gpx-ch u:last-of-type s{opacity:1}
+.gpx-m button{white-space:nowrap}
+.gpx-lg{display:flex;gap:14px;justify-content:center;font-size:11.5px;font-weight:800;color:var(--mut);margin:-2px 0 8px}
+.gpx-lg span{display:flex;align-items:center;gap:6px}.gpx-lg i{width:14px;height:3px;border-radius:2px;background:var(--c)}.gpx-lg i.r{background:repeating-linear-gradient(90deg,rgba(255,255,255,.8) 0 4px,transparent 4px 7px)}
 #s-gstats .head{margin-bottom:8px!important}#s-gstats .head h1{font-size:clamp(24px,3.6vh,32px)}
 #s-gstats .card.gs-prog{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;margin-bottom:0!important}
 #s-gstats .gs-prog #gsProg{flex:1;display:flex;flex-direction:column;min-height:0}
@@ -1292,7 +1299,7 @@ body.navhide:not(.navshow) #s-gstats{padding-bottom:calc(var(--sb) + 14px)!impor
 body.navhide:not(.navshow) .tabbar{transform:translateX(calc(100% + 40px))!important;opacity:0!important;pointer-events:none!important}
 body.navhide:not(.navshow) .gymbar{transform:translate3d(calc(-50% + 100vw),0,0)!important;opacity:0!important;pointer-events:none!important}
 body.navhide:not(.navshow) .gneck{opacity:0!important}
-#navPeek{position:fixed;right:0;bottom:calc(var(--sb) + 22px);z-index:60;width:24px;height:46px;border-radius:16px 0 0 16px;background:color-mix(in srgb,var(--acc) 90%,transparent);color:#0B0B0F;display:grid;place-items:center;
+#navPeek{display:none!important;position:fixed;right:0;bottom:calc(var(--sb) + 22px);z-index:60;width:24px;height:46px;border-radius:16px 0 0 16px;background:color-mix(in srgb,var(--acc) 90%,transparent);color:#0B0B0F;display:grid;place-items:center;
   transform:translateX(110%);transition:transform .45s cubic-bezier(.3,1.3,.4,1);box-shadow:-6px 0 20px rgba(0,0,0,.35)}
 #navPeek svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}
 body.navhide #navPeek{transform:none}
@@ -5411,7 +5418,7 @@ $('#wExp').onclick = openWChart;
 { const pk = document.createElement('button'); pk.id = 'navPeek'; pk.className = 'press'; pk.setAttribute('aria-label', 'Afficher la barre');
   pk.innerHTML = '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>'; document.body.appendChild(pk);
   pk.onclick = () => { document.body.classList.toggle('navshow'); buzz(); sfx.tap(); setTimeout(() => requestAnimationFrame(recLayout), 60); };
-  const upd = () => { const g = cur === 'gstats', B = document.body.classList; if (g && !B.contains('navhide')) B.add('navshow'); B.toggle('navhide', g); if (!g) B.remove('navshow'); };
+  const upd = () => { const B = document.body.classList; B.remove('navhide'); B.remove('navshow'); };
   window.__navUpd = upd; }
 { let base = innerHeight; const kb = () => { const h = window.visualViewport ? visualViewport.height : innerHeight; if (h > base) base = h; document.body.classList.toggle('kb', base - h > 140); };
   (window.visualViewport || window).addEventListener('resize', kb); addEventListener('orientationchange', () => setTimeout(() => { base = window.visualViewport ? visualViewport.height : innerHeight; kb(); }, 400));
@@ -5611,17 +5618,20 @@ const renderGstats = () => {
   if ($('#gsExS')) $('#gsExS').onchange = e => { gsEx = e.target.value; gsSel = null; renderGstats(); sfx.tap(); buzz(); };
   const pg = $('#gsProg');
   if (!gsEx) { pg.innerHTML = '<div class="empty" style="padding:12px 0">Lance une séance pour suivre ta progression</div>'; }
-  else { const H = exHist(gsEx).slice(-20), col = catColor(freq[gsEx].cat), M = { kg: ['Charge', x => x.kg, ' kg'], e1: ['1RM', x => x.e1, ' kg'], vol: ['Volume', x => x.vol, ' kg'], r: ['Reps', x => x.mr, ''] }, mf = M[gsM][1];
+  else { const H = exHist(gsEx).slice(-20), col = catColor(freq[gsEx].cat), M = { kg: ['Charge + reps', x => x.kg, ' kg'], e1: ['1RM', x => x.e1, ' kg'], vol: ['Volume', x => x.vol, ' kg'], r: ['Reps', x => x.mr, ''] }, mf = M[gsM][1];
     const sel = gsSel != null && gsSel < H.length ? gsSel : H.length - 1, pr = H.reduce((m, x) => x.e1 > m.e1 ? x : m, H[0]), f4 = H.filter(x => x.t >= Date.now() - 28 * 864e5), tr = f4.length > 1 ? mf(f4.at(-1)) - mf(f4[0]) : null;
     const V = H.map(mf), lo = Math.min(...V), hi = Math.max(...V), rg = hi - lo || 1, W = 320, Hh = 150, X = i => H.length > 1 ? 10 + i / (H.length - 1) * (W - 20) : W / 2, Y = v => Hh - 16 - (v - lo) / rg * (Hh - 36);
     const d = H.map((x, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(V[i]).toFixed(1)).join(' '), s0 = H[sel], s1 = H[sel - 1];
+    const RV = H.map(x => x.r), rlo = Math.min(...RV), rhi = Math.max(...RV), YR = v => rhi === rlo ? Hh * .55 : Hh - 22 - (v - rlo) / (rhi - rlo) * (Hh - 48), RP = gsM === 'kg' && H.length > 1 ? H.map((x, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + YR(x.r).toFixed(1)).join(' ') : '';
     const fx = v => gsM === 'r' ? Math.round(v) : kgTxt(Math.round(v * 10) / 10), dv = s1 ? mf(s0) - mf(s1) : null, drp = s1 ? s0.r - s1.r : null;
     pg.innerHTML = `<div class="seg2 gpx-m">${Object.entries(M).map(([k, v]) => `<button data-gm="${k}" class="${k === gsM ? 'on' : ''}">${v[0]}</button>`).join('')}</div>
       <div class="gpx-sel" style="--c:${col}"><div><small>${new Date(s0.t).toLocaleDateString('fr-BE', { weekday: 'short', day: 'numeric', month: 'short' })}</small><b>${fx(mf(s0))}<i>${M[gsM][2]}</i></b></div>
         <div class="gpx-d"><span>${kgTxt(s0.kg)} kg × ${s0.r}</span>${s1 ? `<em class="${dv > 0 ? 'up' : dv < 0 ? 'dn' : ''}">${dv > 0 ? '+' : dv < 0 ? '−' : '±'}${fx(Math.abs(dv))}${M[gsM][2]}</em>${gsM === 'kg' && drp ? `<em class="${drp > 0 ? 'up' : 'dn'}">${drp > 0 ? '+' : '−'}${Math.abs(drp)} rép.</em>` : ''}` : '<em>1re séance</em>'}</div></div>
       ${H.length > 1 ? `<div class="gpx-ch" style="--c:${col}"><svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none"><defs><linearGradient id="gpxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".3"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
-        <path d="${d} L${X(H.length - 1)} ${Hh} L${X(0)} ${Hh} Z" fill="url(#gpxg)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><line x1="${X(sel)}" x2="${X(sel)}" y1="0" y2="${Hh}" stroke="rgba(255,255,255,.15)" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/></svg>
-        ${H.map((x, i) => `<i data-gp="${i}" class="${i === sel ? 'on' : ''}" style="left:${X(i) / W * 100}%;top:${Y(V[i]) / Hh * 100}%"></i>`).join('')}</div>` : '<div class="empty" style="padding:10px 0">Encore une séance pour voir la courbe</div>'}
+        <path d="${d} L${X(H.length - 1)} ${Hh} L${X(0)} ${Hh} Z" fill="url(#gpxg)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><line x1="${X(sel)}" x2="${X(sel)}" y1="0" y2="${Hh}" stroke="rgba(255,255,255,.15)" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>${RP ? `<path d="${RP}" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>` : ''}</svg>
+        ${RP ? H.map((x, i) => `<u class="${i === sel ? 'on' : ''}" style="left:${X(i) / W * 100}%;top:${YR(x.r) / Hh * 100}%"><s>${x.r}</s></u>`).join('') : ''}
+        ${H.map((x, i) => `<i data-gp="${i}" class="${i === sel ? 'on' : ''}" style="left:${X(i) / W * 100}%;top:${Y(V[i]) / Hh * 100}%"></i>`).join('')}</div>
+        ${RP ? `<div class="gpx-lg" style="--c:${col}"><span><i></i>Charge (kg)</span><span><i class="r"></i>Répétitions</span></div>` : ''}` : '<div class="empty" style="padding:10px 0">Encore une séance pour voir la courbe</div>'}
       <div class="gpx-k"><div><small>Record</small><b>${kgTxt(pr.kg)} × ${pr.r}</b><span>1RM ${kgTxt(Math.round(pr.e1))} kg</span></div><div><small>Depuis le début</small><b>${H.length > 1 ? `${mf(H.at(-1)) - mf(H[0]) >= 0 ? '+' : '−'}${fx(Math.abs(mf(H.at(-1)) - mf(H[0])))}${M[gsM][2]}` : '—'}</b><span>${H.length} séances</span></div><div><small>4 semaines</small><b class="${tr > 0 ? 'up' : tr < 0 ? 'dn' : ''}">${tr != null ? `${tr >= 0 ? '+' : '−'}${fx(Math.abs(tr))}${M[gsM][2]}` : '—'}</b><span>tendance</span></div></div>`;
     $$('#gsProg [data-gm]').forEach(bt => bt.onclick = () => { gsM = bt.dataset.gm; renderGstats(); sfx.tap(); buzz(); });
     $$('#gsProg [data-gp]').forEach(bt => bt.onclick = () => { gsSel = +bt.dataset.gp; renderGstats(); buzz(); }); }
@@ -5651,7 +5661,10 @@ const gsMoreDraw = () => { const el = $('#gsMore'); if (!el) return; const now =
   const T = (l, v, sub, c) => `<div style="--c:${c}"><small>${l}</small><b>${v}</b><span>${sub}</span></div>`;
   el.innerHTML = T('Séances', w7.length, `7 j · ${w30.length} sur 30 j`, '#7C8CFF') + T('Volume 30 j', fmtKg(v30), dv == null ? '—' : `${dv >= 0 ? '+' : ''}${dv} % vs mois d'avant`, '#B88CFF') + T('Records', prs, 'battus sur 30 j', '#FFC44A')
     + T('Régularité', weekStreak(), `semaine${weekStreak() > 1 ? 's' : ''} d'affilée`, '#3DDC84') + T('Séries 30 j', sets(w30), dur ? `${dur} min / séance` : '—', '#FF8A4C') + T('Favori', top ? esc(top[0]) : '—', top ? `${top[1]} séries` : '', '#FF5C8A'); };
-const gsTabSet = t => { gsTab = t; if (t === 'rec') requestAnimationFrame(recLayout); const sc = $('#s-gstats'); sc.classList.toggle('t-rec', t === 'rec'); sc.classList.toggle('t-prog', t === 'prog'); $$('#gsTab [data-gt]').forEach(b => b.classList.toggle('on', b.dataset.gt === t)); $('#gsTab').classList.toggle('r', t === 'prog'); sc.scrollTop = 0; };
+const gsFit = () => { const sc = $('#s-gstats'); if (!sc) return; let top = innerHeight; ['.gymbar', '.tabbar'].forEach(q => { const e = $(q); if (!e) return; const r = e.getBoundingClientRect(); if (r.height && r.top < innerHeight && getComputedStyle(e).opacity !== '0') top = Math.min(top, r.top); });
+  sc.style.setProperty('padding-bottom', Math.max(16, innerHeight - top + 10) + 'px', 'important'); recLayout(); };
+addEventListener('resize', () => setTimeout(gsFit, 50));
+const gsTabSet = t => { gsTab = t; requestAnimationFrame(gsFit); setTimeout(gsFit, 450); const sc = $('#s-gstats'); sc.classList.toggle('t-rec', t === 'rec'); sc.classList.toggle('t-prog', t === 'prog'); $$('#gsTab [data-gt]').forEach(b => b.classList.toggle('on', b.dataset.gt === t)); $('#gsTab').classList.toggle('r', t === 'prog'); sc.scrollTop = 0; };
 $$('#gsTab [data-gt]').forEach(b => b.onclick = () => { if (b.dataset.gt === gsTab) return; gsTabSet(b.dataset.gt); sfx.tap(); buzz(); });
 RENDER.gstats = () => { renderGstats(); recDraw(); gsMoreDraw(); gsTabSet(gsTab); };
 
