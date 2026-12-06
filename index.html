@@ -3481,7 +3481,9 @@ $('#mTog').onclick = () => {
   // à la fermeture, on attend la fin de l'animation avant de remesurer l'accueil
   clearTimeout(fitT); if (mealsOpen) fitHome(); else fitT = setTimeout(fitHome, 600);
   sfx.tap(); buzz();
-  if (mealsOpen) setTimeout(() => $('#nutCard').scrollIntoView({ behavior:'smooth', block:'start' }), 150);
+  if (mealsOpen) { const show = () => { const c = $('#nutCard'), sc = c.closest('.screen'), nb = $('#tabbar'); if (!sc || !nb) return; const r = c.getBoundingClientRect(), lim = nb.getBoundingClientRect().top - 12;
+      const dy = Math.min(r.bottom - lim, r.top - 12); if (dy > 2) sc.scrollTo({ top: sc.scrollTop + dy, behavior: 'smooth' }); };
+    setTimeout(show, 150); setTimeout(show, 650); }
 };
 
 /* ---------- AJOUT REPAS ---------- */
