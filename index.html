@@ -2665,6 +2665,9 @@ body.lite .card::before{background:radial-gradient(circle,rgba(var(--tint),.5),r
 body.lite .card{border:1px solid rgba(var(--tint),.55)!important;box-shadow:0 10px 28px rgba(0,0,0,.3),0 0 0 1px rgba(var(--tint),.12),0 0 16px rgba(var(--tint),.22),inset 0 0 12px rgba(var(--tint),.08)}
 #s-today .c-steps .qcorner{width:34px!important;height:34px!important;font-size:16px!important}#s-today .c-steps .qcorner svg{width:17px;height:17px}#s-today .c-steps .qcorner.qbadge{right:54px!important}
 #s-today .c-steps #burnQ{color:#000!important;opacity:1!important}
+body.lite.oldcard .card{background-image:linear-gradient(150deg,rgba(var(--tint),.13) 0%,rgba(var(--tint),.03) 45%,transparent 100%);border:1px solid rgba(var(--tint),.12)!important;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+body.lite.oldcard .card::before{background:radial-gradient(circle,rgba(var(--tint),.22),rgba(var(--tint),0) 68%)}
+body.oldcard #s-today .c-steps #burnQ{color:var(--txt)!important}
 </style>
 </head>
 <body>
@@ -2920,6 +2923,7 @@ body.lite .card{border:1px solid rgba(var(--tint),.55)!important;box-shadow:0 10
       <div class="lbl-s">Couleur</div>
       <div class="accents" id="accents"></div>
       <div class="hidden"><div class="icsty" id="icSty"></div></div>
+      <div class="srow"><div class="l">Ancien design<small style="display:block;color:var(--mut);font-size:12px;font-weight:700;margin-top:2px">Encadrés et lumière d'avant</small></div><button class="tgl" id="tOld"></button></div>
       <div class="srow hidden"><div class="l">Mode performance<small style="display:block;color:var(--mut);font-size:12px;font-weight:700;margin-top:2px">Retire lueurs et halos pour plus de fluidité</small></div><button class="tgl" id="tPerf"></button></div>
       <div class="srow" id="gradRow"><div class="l">Couleurs des cartes</div><button class="tgl" id="tGrad"></button></div>
       <div class="srow hidden"><div class="l">Séance : un exercice à la fois</div><button class="tgl" id="tWoOne"></button></div>
@@ -5242,6 +5246,8 @@ const applyLite = () => {
   $('#gradRow').classList.toggle('hidden', !S.settings.lite);
   setTimeout(moveInd, 30);
 };
+{ const t = $('#tOld'), ap = () => { document.body.classList.toggle('oldcard', !!S.settings.oldCard); t.classList.toggle('on', !!S.settings.oldCard); }; ap();
+  t.onclick = () => { S.settings.oldCard = !S.settings.oldCard; save(); ap(); sfx.tap(); buzz(); }; }
 $('#tPerf').onclick = () => { S.settings.perf = !S.settings.perf; save(); $('#tPerf').classList.toggle('on', S.settings.perf); applyLite(); sfx.tap(); buzz(); };
 $('#tWoSets').onclick = () => { S.settings.woSets = !S.settings.woSets; save(); $('#tWoSets').classList.toggle('on', S.settings.woSets); if (woCur()) woNav(); sfx.tap(); buzz(); };
 $$('#tRestIn button').forEach(b => b.onclick = () => { S.settings.restIn = b.dataset.v; save(); $$('#tRestIn button').forEach(x => x.classList.toggle('on', x === b)); if (woCur()) woNav(); sfx.tap(); buzz(); });
