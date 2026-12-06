@@ -590,7 +590,6 @@ public class FocusWidget extends AppWidgetProvider {
                     for (int i = 1; i <= peak; i++) { float l0 = i > 1 ? lens[i - 2] : 0, seg = lens[i - 1] - l0;
                         if (tg >= lens[i - 1]) { ex = P[i][0]; ey = P[i][1]; done.lineTo(ex, ey); }
                         else { float q = (tg - l0) / seg; ex = P[i - 1][0] + (P[i][0] - P[i - 1][0]) * q; ey = P[i - 1][1] + (P[i][1] - P[i - 1][1]) * q; done.lineTo(ex, ey); break; } }
-                    x.drawPath(done, glow(round(stroke(fg, 3 * k)), 8)); x.drawCircle(ex, ey, 5 * k, fill(fg));
                     float[] pk = P[peak]; x.drawLine(pk[0], pk[1], pk[0], pk[1] - 16 * k, stroke(fg, 1.5f * k));
                     Path fl = new Path(); fl.moveTo(pk[0], pk[1] - 16 * k); fl.lineTo(pk[0] + 10 * k, pk[1] - 12 * k); fl.lineTo(pk[0], pk[1] - 8 * k); fl.close(); x.drawPath(fl, fill(fg));
                     if (small) t(compact(v), 14 * k, 46 * k, 40 * k, fg, Paint.Align.LEFT, true, -k, W * .58f);
