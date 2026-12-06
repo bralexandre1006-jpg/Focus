@@ -446,12 +446,12 @@ html.mono body{filter:grayscale(1)}
 #splash.out{opacity:0;pointer-events:none}
 #splash::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 22%,transparent),transparent);opacity:0;animation:spBg 1.1s ease .2s both}
 @keyframes spBg{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-.sp-in{position:relative;display:grid;place-items:center;width:150px;height:150px;transition:transform .5s cubic-bezier(.4,0,.2,1),opacity .4s ease,filter .4s ease}
+.sp-in{position:relative;display:grid;place-items:center;width:230px;height:230px;transition:transform .5s cubic-bezier(.4,0,.2,1),opacity .4s ease,filter .4s ease}
 #splash.out .sp-in{transform:scale(1.18);opacity:0;filter:blur(6px)}
 .sp-ring{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--acc);opacity:0;transform:scale(.4);animation:spRing 1s cubic-bezier(.2,.7,.3,1) .72s both}
 .sp-ring.r2{animation-delay:.86s;border-width:1px}
 @keyframes spRing{0%{opacity:0;transform:scale(.45)}15%{opacity:.55}100%{opacity:0;transform:scale(2.3)}}
-.sp-logo{position:relative;z-index:2;width:84px;height:105px;color:var(--acc);overflow:visible;animation:spPop .55s cubic-bezier(.34,1.56,.64,1) .66s both}
+.sp-logo{position:relative;z-index:2;width:136px;height:170px;color:var(--acc);overflow:visible;animation:spPop .55s cubic-bezier(.34,1.56,.64,1) .66s both}
 @keyframes spPop{0%{transform:scale(1);filter:drop-shadow(0 0 0 transparent)}45%{transform:scale(1.08)}100%{transform:scale(1);filter:drop-shadow(0 0 26px color-mix(in srgb,var(--acc) 45%,transparent))}}
 .sp-a,.sp-b{fill-opacity:0;stroke-width:7;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
 .sp-a{animation:spDraw .55s cubic-bezier(.65,0,.35,1) .05s forwards,spFill .3s ease .48s forwards}
