@@ -276,14 +276,6 @@ body.lite .hx-wk{border-radius:22px}
 .lnsm{fill:none;stroke:#fff;stroke-opacity:.55;stroke-width:2;stroke-dasharray:5 5;stroke-linecap:round}
 .weta{font-size:13px;color:var(--mut);margin:4px 0 10px;line-height:1.4}.weta b{color:#fff}
 .recbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.recbtns .btn{font-size:14px;padding:0 8px}
-.accents{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;padding:4px 0}
-.ac-ar{width:44px;height:44px;border-radius:14px;background:var(--card2);display:grid;place-items:center;flex-shrink:0;color:var(--txt)}
-.ac-ar svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.ac-st{flex:1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;row-gap:4px}
-.ac-st i{border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2))}
-.ac-st i.sd{width:30px;height:30px;opacity:.35}.ac-st i.mn{width:66px;height:66px;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--a1)}
-.ac-st i.mn.in-r{animation:acR .35s cubic-bezier(.2,.9,.3,1.2)}.ac-st i.mn.in-l{animation:acL .35s cubic-bezier(.2,.9,.3,1.2)}
-@keyframes acR{from{transform:translateX(24px) scale(.7);opacity:.3}}@keyframes acL{from{transform:translateX(-24px) scale(.7);opacity:.3}}
 .bgths{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
 .bgths button{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:0;background:none;font-size:13px;font-weight:800;color:var(--mut)}
 .bgths i{display:flex;flex-direction:column;gap:5px;height:92px;padding:10px 9px;border-radius:16px;background:var(--t0);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1);transition:box-shadow .2s,transform .3s var(--spring)}
@@ -291,7 +283,15 @@ body.lite .hx-wk{border-radius:22px}
 .bgths em:nth-child(1){height:30px;position:relative}.bgths em:nth-child(1)::after{content:"";position:absolute;left:7px;top:8px;width:40%;height:5px;border-radius:3px;background:var(--acc)}
 .bgths em:nth-child(2){height:14px;width:80%;background:var(--t2)}.bgths em:nth-child(3){height:14px;width:60%;background:var(--t2)}
 .bgths button.on i{box-shadow:inset 0 0 0 2px var(--acc);transform:scale(1.02)}.bgths button.on{color:var(--txt)}
-.ac-st b{grid-column:1/-1;font-size:15px;margin-top:6px}.ac-st small{grid-column:1/-1;font-size:11px;color:var(--mut);font-weight:800}
+.accents{position:relative;margin-bottom:6px}
+.ac-rail{display:flex;align-items:center;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.ac-rail::-webkit-scrollbar{display:none}
+.ac-pad{flex:0 0 calc(50% - 36px)}
+.ac-sw{flex:0 0 72px;height:72px;display:grid;place-items:center;scroll-snap-align:center;background:none;padding:0}
+.ac-sw i{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));transition:transform .25s var(--spring),box-shadow .25s;opacity:.55}
+.ac-sw[data-a=mono] i{background:linear-gradient(135deg,#fff 50%,#9A9AA5 50%)}
+.ac-sw.near i,.ac-sw.on i{opacity:1}.ac-sw.on i{transform:scale(1.32);box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--a1)}
+.ac-nm{text-align:center;margin-top:2px}.ac-nm b{display:block;font-size:15px}.ac-nm small{font-size:11px;color:var(--mut);font-weight:800}
 html.mono body{filter:grayscale(1)}
 
 .bkinfo{font-size:13px;color:var(--mut);margin-top:12px;line-height:1.4}.bkinfo b{color:#fff}
@@ -976,8 +976,7 @@ body .card{background-color:var(--card)!important}
 /* décors posés sur les encadrés */
 body[data-th] :is(#s-today,#s-stats)>.card{position:relative}
 body[data-th=noel] :is(#s-today,#s-stats)>.card::after,body[data-th=halloween] :is(#s-today,#s-stats)>.card::after,body[data-th=ete] :is(#s-today,#s-stats)>.card::after,body[data-th=espace] :is(#s-today,#s-stats)>.card::after{content:"";position:absolute;inset:-9px;pointer-events:none;z-index:3;background-repeat:no-repeat}
-body[data-th=noel] :is(#s-today,#s-stats)>.card::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath fill='%23F4F7FA' d='M0 0h200v5c-6 0-7 6-13 6s-6-4-11-4-6 7-13 7-7-6-12-6-6 4-11 4-6-5-12-5-6 6-13 6-6-4-11-4-7 5-12 5-6-6-12-6-6 4-11 4-6-5-12-5-7 7-13 7-6-5-11-5-6 4-12 4-6-6-12-6S7 9 0 9z'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 30'%3E%3Cpath fill='%232E8B57' d='M20 16C14 6 6 6 2 4c3 4 1 7 4 9-3 1-4 3-3 5 4-2 9-1 17-2zM20 16c6-10 14-10 18-12-3 4-1 7-4 9 3 1 4 3 3 5-4-2-9-1-17-2z'/%3E%3Ccircle cx='17' cy='18' r='4' fill='%23D83A3A'/%3E%3Ccircle cx='23' cy='18' r='4' fill='%23E84848'/%3E%3Ccircle cx='20' cy='23' r='4' fill='%23C92F2F'/%3E%3C/svg%3E");background-size:calc(100% - 40px) 10px,26px 20px;background-position:20px 9px,calc(100% - 22px) 14px}
-body[data-th=noel] :is(#s-today,#s-stats)>.card:nth-of-type(3n+2)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath fill='%23F4F7FA' d='M0 0h200v5c-6 0-7 6-13 6s-6-4-11-4-6 7-13 7-7-6-12-6-6 4-11 4-6-5-12-5-6 6-13 6-6-4-11-4-7 5-12 5-6-6-12-6-6 4-11 4-6-5-12-5-7 7-13 7-6-5-11-5-6 4-12 4-6-6-12-6S7 9 0 9z'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 40'%3E%3Cpath d='M8 38V12a6 6 0 0 1 12 0' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M8 38V12a6 6 0 0 1 12 0' fill='none' stroke='%23D83A3A' stroke-width='5' stroke-linecap='round' stroke-dasharray='4 4'/%3E%3C/svg%3E");background-size:calc(100% - 40px) 10px,12px 20px;background-position:20px 9px,calc(100% - 28px) 13px}
+body[data-th=noel] :is(#s-today,#s-stats)>.card::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath fill='%23F4F7FA' d='M0 0h200v5c-6 0-7 6-13 6s-6-4-11-4-6 7-13 7-7-6-12-6-6 4-11 4-6-5-12-5-6 6-13 6-6-4-11-4-7 5-12 5-6-6-12-6-6 4-11 4-6-5-12-5-7 7-13 7-6-5-11-5-6 4-12 4-6-6-12-6S7 9 0 9z'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 26'%3E%3Cg fill='%232E8B57'%3E%3Cpath d='M10 2l7 10h-4l6 8H1l6-8H3z'/%3E%3Cpath d='M30 6l6 8h-3l5 7H22l5-7h-3z' fill='%233AA36A'/%3E%3Cpath d='M50 0l8 11h-4l7 9H39l7-9h-4z'/%3E%3C/g%3E%3Cg fill='%237A4B2A'%3E%3Crect x='9' y='20' width='2' height='4'/%3E%3Crect x='29' y='21' width='2' height='4'/%3E%3Crect x='49' y='20' width='2' height='4'/%3E%3C/g%3E%3Cg fill='%23F4F7FA'%3E%3Cpath d='M10 2l2.4 3.4h-4.8zM30 6l2 2.8h-4zM50 0l2.6 3.8h-5.2z'/%3E%3C/g%3E%3Ccircle cx='12' cy='15' r='1' fill='%23FFD84A'/%3E%3Ccircle cx='52' cy='14' r='1' fill='%23FF5C6C'/%3E%3Ccircle cx='28' cy='17' r='1' fill='%23FFD84A'/%3E%3C/svg%3E");background-size:calc(100% - 40px) 10px,36px 15px;background-position:20px 9px,calc(100% - 26px) 13px}
 body[data-th=noel] :is(#s-today,#s-stats)>.card{box-shadow:inset 0 0 0 1px rgba(216,58,58,.22)}
 body[data-th=halloween] :is(#s-today,#s-stats)>.card::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='rgba(255,255,255,.22)' stroke-width='1'%3E%3Cpath d='M60 0L0 18M60 0L18 42M60 0L42 60M60 0v60M60 0H0'/%3E%3Cpath d='M46 0q4 8 14 10M32 0q6 16 28 18M18 0q10 26 42 30M5 0q14 36 55 44'/%3E%3C/svg%3E");background-size:58px 58px;background-position:calc(100% - 9px) 9px}
 body[data-th=halloween] :is(#s-today,#s-stats)>.card:nth-of-type(3n+2)::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='rgba(255,255,255,.22)' stroke-width='1'%3E%3Cpath d='M60 0L0 18M60 0L18 42M60 0L42 60M60 0v60M60 0H0'/%3E%3Cpath d='M46 0q4 8 14 10M32 0q6 16 28 18M18 0q10 26 42 30M5 0q14 36 55 44'/%3E%3C/svg%3E");background-size:46px 46px;background-position:calc(100% - 9px) 9px}
@@ -6405,7 +6404,8 @@ const ACCENTS = { lime:['#D7FF3A','#7BE07E'], vert:['#3DDC84','#4FE3D0'], menthe
 const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(',');
 let accOrig = null;
 const applyAccent = () => {
-  const k = ACCENTS[S.settings.accent] ? S.settings.accent : 'lime', [c1, c2] = ACCENTS[k];
+  const xm = (() => { const d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate(); return S.settings.bgTh === 'noel' && md >= 1201 && md <= 1226; })();
+  const k = xm ? 'rouge' : ACCENTS[S.settings.accent] ? S.settings.accent : 'lime', [c1, c2] = ACCENTS[k];
   ACC1 = c1; document.documentElement.classList.toggle('mono', k === 'mono');
   if (!accOrig) { if (k === 'lime') return; accOrig = { st: $$('style').map(el => [el, el.textContent]), at: [] };
     $$('[fill],[stroke],[stop-color],[style]').forEach(el => ['fill', 'stroke', 'stop-color', 'style'].forEach(a => { const v = el.getAttribute(a); if (v && /d7ff3a|215,\s*255,\s*58|7be07e/i.test(v)) accOrig.at.push([el, a, v]); })); }
@@ -6502,12 +6502,15 @@ $('#mShare').onclick = async () => {
 /* réglages */
 const renderFeat = () => {
   S.settings.f ||= {};
-  { const ks = Object.keys(ACCENTS), cur = ACCENTS[S.settings.accent] ? S.settings.accent : 'lime', ix = ks.indexOf(cur), at = d => ks[(ix + d + ks.length) % ks.length], sw = (k, c) => `<i class="${c}" style="--a1:${ACCENTS[k][0]};--a2:${ACCENTS[k][1]}"></i>`;
-    $('#accents').innerHTML = `<button class="press ac-ar" data-ad="-1" aria-label="Couleur précédente"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><div class="ac-st">${sw(at(-1), 'sd')}${sw(cur, 'mn')}${sw(at(1), 'sd')}<b>${cur[0].toUpperCase() + cur.slice(1)}</b><small>${ix + 1} / ${ks.length}</small></div><button class="press ac-ar" data-ad="1" aria-label="Couleur suivante"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>`;
-    const pick = d => { const k = at(d); S.settings.accent = k; if (S.sync && S.sync.on && !FB_URL.startsWith('__')) fbSend('PATCH', { accent: k }); save(); applyAccent(); renderFeat(); const m = $('#accents .mn'); if (m) m.classList.add(d > 0 ? 'in-r' : 'in-l'); sfx.tap(); buzz(); rendered.history = rendered.stats = null; };
-    $$('#accents [data-ad]').forEach(b => b.onclick = () => pick(+b.dataset.ad));
-    const st = $('#accents .ac-st'); let x0 = null; st.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-    st.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) pick(dx < 0 ? 1 : -1); }, { passive: true }); }
+  { const ks = Object.keys(ACCENTS), cur = ACCENTS[S.settings.accent] ? S.settings.accent : 'lime', nm = k => k[0].toUpperCase() + k.slice(1), xm = S.settings.bgTh === 'noel' && typeof thCur === 'function' && thCur() === 'noel';
+    $('#accents').innerHTML = `<div class="ac-rail" id="acRail"><i class="ac-pad"></i>${ks.map(k => `<button class="ac-sw ${k === cur ? 'on' : ''}" data-a="${k}" style="--a1:${ACCENTS[k][0]};--a2:${ACCENTS[k][1]}" aria-label="${nm(k)}"><i></i></button>`).join('')}<i class="ac-pad"></i></div><div class="ac-nm"><b id="acNm">${nm(cur)}</b><small>${xm ? 'Rouge pendant le thème Noël' : 'Fais glisser pour changer'}</small></div>`;
+    const rail = $('#acRail'), sws = [...rail.querySelectorAll('.ac-sw')], W0 = () => sws[1].offsetLeft - sws[0].offsetLeft;
+    const pick = k => { if (S.settings.accent === k) return; S.settings.accent = k; sws.forEach(x => x.classList.toggle('on', x.dataset.a === k)); $('#acNm').textContent = nm(k);
+      if (S.sync && S.sync.on && !FB_URL.startsWith('__')) fbSend('PATCH', { accent: k }); save(); applyAccent(); sfx.tap(); buzz(); rendered.history = rendered.stats = null; };
+    requestAnimationFrame(() => { rail.scrollLeft = ks.indexOf(cur) * W0(); });
+    let tm = 0; rail.addEventListener('scroll', () => { const i = Math.max(0, Math.min(ks.length - 1, Math.round(rail.scrollLeft / W0()))); sws.forEach((x, j) => x.classList.toggle('near', j === i));
+      clearTimeout(tm); tm = setTimeout(() => pick(ks[i]), 140); }, { passive: true });
+    sws.forEach((x, j) => x.onclick = () => rail.scrollTo({ left: j * W0(), behavior: 'smooth' })); }
   $('#sndList').innerHTML = RSND.map(([k, t]) => `<button class="press ${restSnd() === k ? 'on' : ''}" data-snd="${k}">${t}</button>`).join('');
   $$('#sndList [data-snd]').forEach(b => b.onclick = () => { S.settings.restSnd = b.dataset.snd; save(); $$('#sndList button').forEach(x => x.classList.toggle('on', x === b));
     if (P.StepCounter && P.StepCounter.restPreview) P.StepCounter.restPreview({ sound: b.dataset.snd }).catch(() => {}); else buzz(); });
@@ -6555,19 +6558,19 @@ const thDeco = () => { const bg = $('#thBg'), fx = $('#thFx'); if (!bg || !fx) r
   const rnd = (a, b) => a + Math.random() * (b - a), n = (c, f) => Array.from({ length: c }, (_, i) => f(i)).join('');
   let B = '', F = '';
   if (k === 'espace') {
-    B = `<i class="st s1"></i><i class="st s2"></i><i class="st s3"></i><span class="planet">${TH_SVG.planet}</span>`;
-    F = `<i class="shoot"></i><i class="shoot sh2"></i><span class="astro">${TH_SVG.astro}</span><button class="th-tap ufo" aria-label="OVNI">${TH_SVG.ufo}<i class="beam"></i></button>`;
+    B = `<i class="st s1"></i><i class="st s2"></i><i class="st s3"></i>`;
+    F = `<i class="shoot"></i><i class="shoot sh2"></i><button class="th-tap ufo" aria-label="OVNI">${TH_SVG.ufo}<i class="beam"></i></button>`;
   } else if (k === 'halloween') {
     B = `<span class="moon">${TH_SVG.moon}</span><span class="pump">${TH_SVG.pumpkin}</span>`;
     F = `${n(3, i => `<span class="bat b${i}">${TH_SVG.bat}</span>`)}<span class="ghost">${TH_SVG.ghost}</span><span class="web">${TH_SVG.web}</span><div class="th-hang"><i class="thr"></i><button class="th-tap spider" aria-label="Araignée">${TH_SVG.spider}</button></div>`;
   } else if (k === 'noel') {
-    B = `<span class="tree">${TH_SVG.tree}</span>`;
+    B = '';
     F = `<span class="sleigh">${TH_SVG.sleigh}</span>` + `<div class="th-hang"><i class="thr"></i><button class="th-tap orn" aria-label="Boule de Noël">${TH_SVG.ball}</button></div>`;
   } else if (k === 'ete') {
     B = `<i class="sunset"></i><span class="palm">${TH_SVG.palm}</span><i class="wave"></i><i class="wave w2"></i>`;
     F = `<span class="gull">${TH_SVG.gull}</span><span class="gull g2">${TH_SVG.gull}</span><button class="th-tap sun" aria-label="Soleil">${TH_SVG.sun}</button>`;
   }
-  const PK = { halloween: [['👻', 'pr', 52], ['🦇', 'pl', 34], ['🐈‍⬛', 'pb', 0]], noel: [['🦌', 'pb', 0]], ete: [['🦀', 'pb', 0], ['🐬', 'pr', 46], ['🍦', 'pl', 30]], espace: [['👽', 'pr', 48], ['🛸', 'pl', 32], ['☄️', 'pb', 0]] }[k] || [];
+  const PK = { halloween: [['👻', 'pr', 52], ['🦇', 'pl', 34], ['🐈‍⬛', 'pb', 0]], noel: [], ete: [['🦀', 'pb', 0], ['🐬', 'pr', 46], ['🍦', 'pl', 30]], espace: [] }[k] || [];
   F += PK.map(([e, c, t]) => `<button class="peek ${c}" style="${c === 'pb' ? 'left:0;bottom:calc(var(--sb) + 104px)' : (c === 'pr' ? 'right:0' : 'left:0') + ';top:' + t + '%'}" aria-label="Surprise">${e}</button>`).join('');
   bg.innerHTML = B; fx.innerHTML = F;
   fx.querySelectorAll('.peek').forEach(pk => pk.onclick = () => { if (pk.classList.contains('got')) return; pk.classList.add('got'); thBurst(pk, k); S.settings.thEggs = (S.settings.thEggs || 0) + 1; save(); buzz('success'); setTimeout(() => pk.classList.remove('got'), 4000); });
@@ -6583,7 +6586,7 @@ const thBurst = (el, k) => { const r0 = el.getBoundingClientRect(), fx = $('#thF
 const applyBgTh = () => { const t = BGTH[thCur()], R = document.documentElement.style; ['--bg', '--bg2', '--card', '--card2', '--line'].forEach((v, i) => R.setProperty(v, t[i + 1]));
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', t[1]);
   const el = $('#bgThs'); if (el) { el.innerHTML = Object.entries(BGTH).filter(([k]) => thOk(k)).map(([k, v]) => `<button class="press ${thCur() === k ? 'on' : ''}" data-bt="${k}" style="--t0:${v[1]};--t1:${v[3]};--t2:${v[4]}"><i><em></em><em></em><em></em></i><span>${v[0]}</span></button>`).join('');
-    el.querySelectorAll('[data-bt]').forEach(b => b.onclick = () => { S.settings.bgTh = b.dataset.bt; save(); applyBgTh(); sfx.tap(); buzz(); }); }
+    el.querySelectorAll('[data-bt]').forEach(b => b.onclick = () => { S.settings.bgTh = b.dataset.bt; save(); applyBgTh(); applyAccent(); rendered.history = rendered.stats = null; sfx.tap(); buzz(); }); }
   if (document.body.dataset.th !== thCur()) thDeco(); };
 applyBgTh();
 const launchExtras = () => {
