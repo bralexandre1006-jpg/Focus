@@ -2232,21 +2232,32 @@ body.mopen.mopen.mopen #s-today{padding-bottom:calc(var(--sb) + 96px)!important}
 .wd.pr{font-size:10.5px}
 .wpr{font-size:22px;line-height:1;display:inline-block;filter:drop-shadow(0 2px 8px rgba(255,180,60,.5));animation:prIn .6s var(--spring)}
 @keyframes prIn{0%{transform:scale(0) rotate(-20deg)}60%{transform:scale(1.25) rotate(6deg)}100%{transform:none}}
-.wo-intro{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:var(--bg);opacity:0;pointer-events:none;visibility:hidden}
+.wo-intro{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:var(--bg);opacity:0;pointer-events:none;visibility:hidden;overflow:hidden}
 .wo-intro>div{text-align:center}
-.wo-intro span{display:block;width:96px;height:120px;margin:0 auto 26px;color:var(--acc)}
+.wo-intro span{display:block;width:104px;height:130px;margin:0 auto 28px;color:var(--acc)}
 .wo-intro span svg{width:100%;height:100%;overflow:visible}
-.wo-intro .wi-a,.wo-intro .wi-b{fill:currentColor;fill-opacity:0;stroke:currentColor;stroke-width:7;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
-.wo.intro .wi-a{animation:spDraw .5s cubic-bezier(.65,0,.35,1) .05s forwards,spFill .3s ease .42s forwards}
-.wo.intro .wi-b{animation:spDraw .5s cubic-bezier(.65,0,.35,1) .14s forwards,spFill .3s ease .5s forwards}
-.wo-intro b{display:block;font-size:30px;letter-spacing:-.03em;padding:0 24px}
-.wo-intro small{display:block;margin-top:6px;font-size:17px;color:var(--acc);font-weight:800}
-.wo.intro .wo-intro{visibility:visible;animation:intOut 1.8s var(--ease) both}
-.wo.intro .wo-intro span{animation:intIc .9s cubic-bezier(.34,1.56,.64,1) both}
-.wo.intro .wo-intro b{animation:liteIn .6s .4s var(--spring) both}
-.wo.intro .wo-intro small{animation:liteIn .6s .52s var(--spring) both}
-@keyframes intOut{0%{opacity:0}12%,70%{opacity:1}100%{opacity:0}}
-@keyframes intIc{0%{transform:translateY(10px) scale(.9)}60%{transform:scale(1)}80%{transform:scale(1.06)}100%{transform:none}}
+.wo-intro .wi-a,.wo-intro .wi-b{fill:currentColor;opacity:0}
+.wo-intro .wi-sh{fill:#fff;opacity:.55;transform:translateX(-260px)}
+.wo-intro b{display:flex;flex-wrap:wrap;justify-content:center;font-size:32px;letter-spacing:-.03em;padding:0 24px;line-height:1.15}
+.wo-intro b i{display:inline-block;overflow:hidden;font-style:normal;padding-bottom:4px}
+.wo-intro b i em{display:inline-block;font-style:normal;transform:translateY(110%)}
+.wo-intro hr{width:64px;height:3px;margin:16px auto 0;border:0;border-radius:3px;background:var(--acc);transform:scaleX(0)}
+.wo.intro .wo-intro{visibility:visible;animation:intBg 1.9s linear both}
+.wo.intro .wo-intro>div{animation:intOut 1.9s cubic-bezier(.4,0,.2,1) both}
+.wo.intro .wo-intro span{animation:intHit .5s cubic-bezier(.34,1.56,.64,1) .5s both}
+.wo.intro .wi-a{animation:intA .5s cubic-bezier(.2,.8,.25,1) .05s both}
+.wo.intro .wi-b{animation:intB .5s cubic-bezier(.2,.8,.25,1) .14s both}
+.wo.intro .wi-sh{animation:intSh .6s cubic-bezier(.5,0,.3,1) .72s both}
+.wo.intro .wo-intro b i em{animation:intL .55s cubic-bezier(.2,.9,.25,1) calc(.62s + var(--i) * .022s) both}
+.wo.intro .wo-intro hr{animation:intLn .6s cubic-bezier(.2,.9,.25,1) .95s both}
+@keyframes intBg{0%{opacity:0}7%,84%{opacity:1}100%{opacity:0}}
+@keyframes intOut{0%,78%{transform:none;opacity:1;filter:none}100%{transform:scale(1.14);opacity:0;filter:blur(6px)}}
+@keyframes intA{0%{opacity:0;transform:translate(700px,-460px) rotate(28deg)}100%{opacity:1;transform:none}}
+@keyframes intB{0%{opacity:0;transform:translate(-700px,460px) rotate(28deg)}100%{opacity:1;transform:none}}
+@keyframes intHit{0%{transform:none}35%{transform:scale(.9)}100%{transform:none}}
+@keyframes intSh{to{transform:translateX(820px)}}
+@keyframes intL{to{transform:none}}
+@keyframes intLn{to{transform:none}}
 /* récap fin de séance */
 .wsum{position:fixed;inset:0;z-index:170;background:radial-gradient(circle at 50% 25%,rgba(61,220,132,.22),transparent 60%),#0B0B0F;display:flex;align-items:center;justify-content:center;padding:calc(var(--st) + 20px) 20px calc(var(--sb) + 20px);
   opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
@@ -2973,7 +2984,7 @@ body.perf .wo-intro span{box-shadow:none!important}
   </div>
   <div class="wo-prog"><i id="woProg"></i></div>
   <div class="wo-b" id="woBody"></div>
-  <div class="wo-intro" id="woIntro"><div><span><svg viewBox="287 123 535 670"><path class="wi-a" pathLength="1" d="M305 427 L772 173 L772 290 C772 365 720 427 655 427 Z"/><path class="wi-b" pathLength="1" d="M272 495 L772 495 L692 578 C648 622 588 642 532 612 L532 808 C522 760 498 705 455 665 Z"/></svg></span><b id="woIntroN"></b><small>C'est parti</small></div></div>
+  <div class="wo-intro" id="woIntro"><div><span><svg viewBox="287 123 535 670"><path class="wi-a" pathLength="1" d="M305 427 L772 173 L772 290 C772 365 720 427 655 427 Z"/><path class="wi-b" pathLength="1" d="M272 495 L772 495 L692 578 C648 622 588 642 532 612 L532 808 C522 760 498 705 455 665 Z"/><defs><clipPath id="wiClip"><path d="M305 427 L772 173 L772 290 C772 365 720 427 655 427 Z"/><path d="M272 495 L772 495 L692 578 C648 622 588 642 532 612 L532 808 C522 760 498 705 455 665 Z"/></clipPath></defs><g clip-path="url(#wiClip)"><g transform="skewX(-18)"><rect class="wi-sh" x="200" y="80" width="120" height="800"/></g></g></svg></span><b id="woIntroN"></b><hr></div></div>
   <div class="rest" id="rest"><div class="rest-p" id="restP"></div>
     <div class="rest-i"><small id="restL">Repos</small><b id="restT">0:00</b></div>
     <button class="press" data-r="-15">−15</button><button class="press" data-r="15">+15</button>
@@ -5438,8 +5449,8 @@ const startWorkout = async rid => {
   woEdit = null;
   S.activeWo = { id: uid(), rid: r.id, name: r.name, start: Date.now(), ex: r.ex.map(e => ({ xid: e.id, lib: e.lib, memo: lastMemo(e.name), name: e.name, cat: e.cat, uni: e.uni, repMin: e.repMin, repMax: e.repMax, note: e.note, cfg: e.cfg || '', rest: e.rest ?? 90, target: e.sets,
     sets: Array.from({ length: e.sets }, () => ({ kg:'', reps:'', repsR:'', note:'', done:false })) })) };
-  save(); renderWo(); $('#woIntroN').textContent = r.name; const wo = $('#wo'); wo.classList.remove('intro'); void wo.offsetWidth; wo.classList.add('intro');
-  setTimeout(() => wo.classList.remove('intro'), 1900); showWo(); sfx.win(); buzz('success'); renderSession();
+  save(); renderWo(); $('#woIntroN').innerHTML = String(r.name || '').split(' ').map((w, k, a) => `<i>${[...w].map((c, j) => `<em style="--i:${a.slice(0, k).join(' ').length + j}">${esc(c)}</em>`).join('')}${k < a.length - 1 ? `<em style="--i:${a.slice(0, k + 1).join(' ').length}">&nbsp;</em>` : ''}</i>`).join(''); const wo = $('#wo'); wo.classList.remove('intro'); void wo.offsetWidth; wo.classList.add('intro');
+  setTimeout(() => wo.classList.remove('intro'), 2000); showWo(); sfx.win(); buzz('success'); renderSession();
 };
 const editWorkout = id => {
   const w = S.workouts.find(x => x.id === id); if (!w) return;
