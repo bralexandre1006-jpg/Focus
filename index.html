@@ -2640,9 +2640,26 @@ body.perf .wo-intro span{box-shadow:none!important}
 #s-today .c-steps .qcorner.qbadge{right:46px!important}
 body.lite .card{background-image:linear-gradient(150deg,rgba(var(--tint),.24) 0%,rgba(var(--tint),.08) 50%,transparent 100%);border-color:rgba(var(--tint),.2)}
 body.lite .card::before{background:radial-gradient(circle,rgba(var(--tint),.34),rgba(var(--tint),0) 68%)}
-body.lite #s-today{padding-bottom:calc(var(--sb) + 104px)}
+body.lite #s-today{padding-bottom:calc(var(--sb) + 86px)}
 #s-today .c-steps .sdet{grid-template-columns:.9fr .95fr 1.25fr;gap:5px}
 #s-today .c-steps .sch{padding:9px 8px;gap:5px}#s-today .c-steps .sch small{overflow:visible;text-overflow:clip;font-size:10px}
+
+#s-today.tight>.card{padding-top:12px!important;padding-bottom:12px!important;margin-bottom:7px!important}
+#s-today.tight>#nutCard{margin-bottom:0!important}
+#s-today.tight .c-steps h3{margin-bottom:4px}
+#s-today.tight .c-steps .ring{width:88px!important;height:88px!important}
+#s-today.tight .c-steps .ring .mid b{font-size:18px}
+#s-today.tight .c-steps .lsteps b{font-size:32px!important}
+#s-today.tight .c-steps .sbar{margin-top:8px}
+#s-today.tight .c-steps .sdet{margin-top:9px}
+#s-today.tight .c-steps .sch{padding:7px 8px}
+#s-today.tight .wbig b{font-size:34px}
+#s-today.tight .wcard .inrow{margin-top:8px}
+#s-today.tight .wcard .field input,#s-today.tight .wcard .wbtn{height:44px;min-height:0}
+#s-today.tight2 .c-wk h3,#s-today.tight2 .c-nut h3{margin-bottom:4px}
+#s-today.tight2 .c-steps .ring{width:76px!important;height:76px!important}
+#s-today.tight2 .c-steps .lsteps b{font-size:28px!important}
+#s-today.tight2 .wfoot{display:none}
 </style>
 </head>
 <body>
@@ -6625,6 +6642,11 @@ const applyBgTh = () => { const t = BGTH[thCur()], R = document.documentElement.
     el.querySelectorAll('[data-bt]').forEach(b => b.onclick = () => { S.settings.bgTh = b.dataset.bt; save(); applyBgTh(); applyAccent(); rendered.history = rendered.stats = null; sfx.tap(); buzz(); }); }
   if (document.body.dataset.th !== thCur()) thDeco(); };
 applyBgTh();
+{ const st = $('#s-today'); if (st && window.ResizeObserver) { let busy = 0;
+  const fit = () => { if (busy || !st.offsetParent) return; busy = 1; const was = st.className; st.classList.remove('tight', 'tight2');
+    if (st.scrollHeight > st.clientHeight + 1) { st.classList.add('tight'); if (st.scrollHeight > st.clientHeight + 1) st.classList.add('tight2'); }
+    if (was !== st.className && st.scrollTop) st.scrollTop = 0; busy = 0; };
+  const ro = new ResizeObserver(() => requestAnimationFrame(fit)); ro.observe(st); [...st.children].forEach(c => ro.observe(c)); } }
 const launchExtras = () => {
   autoBackup(); pushWidget();
   const prevM = (() => { const n = new Date(), a = new Date(n.getFullYear(), n.getMonth() - 1, 1); return a.getFullYear() + '-' + a.getMonth(); })();
