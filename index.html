@@ -1169,6 +1169,16 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 #s-stats .sk4 small{display:block;font-size:9px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #s-stats .sk4 b{display:block;font-size:15px;letter-spacing:-.03em;white-space:nowrap}#s-stats .sk4 b span{font-size:10.5px;color:var(--mut);letter-spacing:0}
 #s-stats .sk4 em{display:block;font-style:normal;font-size:9.5px;color:var(--mut);white-space:nowrap}
+/* ===== Poids v2 ===== */
+#s-stats .card.c-wgt{flex:0 0 auto!important;height:auto!important}#s-stats #stPoids{flex:none;overflow:visible}
+#s-stats .pw-ch,.pw-ch{flex:none!important;height:150px;min-height:150px!important;margin:4px 0 0}
+.pw-my{stroke:rgba(255,255,255,.3);stroke-dasharray:2 4}.pw-tgt{font-size:9.5px!important}
+#stPoids .pw-sub{display:flex;gap:6px;margin:10px 0 6px}#stPoids .pw-sub span{flex:1;padding:6px 9px;border-radius:11px;background:rgba(255,255,255,.04);font-size:11px;color:var(--mut);font-weight:700;white-space:nowrap}
+#stPoids .pw-sub small{display:block;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}#stPoids .pw-sub b{font-size:14px;color:var(--txt);letter-spacing:-.02em}
+#s-stats .c-wgt .pz-k.pw-k{margin-top:10px}#s-stats .c-wgt .pw-k div{height:auto;padding:9px 10px;display:block;border-radius:13px}
+#s-stats .c-wgt .pw-k small{font-size:9.5px}#s-stats .c-wgt .pw-k b{font-size:18px;margin-top:2px}#s-stats .c-wgt .pw-k b span{font-size:11px}#s-stats .c-wgt .pw-k b.up{color:var(--ok)}#s-stats .c-wgt .pw-k b.dn{color:var(--bad)}
+#s-stats .c-wgt .pw-k em{display:block}#s-stats .c-wgt .pw-k u{position:static;height:4px;border-radius:3px;margin-top:6px}
+.pz-tip em.dn{color:var(--bad)}
 /* ===== Stats des pas v2 ===== */
 .c-steps:has(#stPas){flex:0 0 auto!important;height:auto!important}
 .c-steps>.statnum,.c-steps>.statsub,.c-steps>.sk4,.c-steps>.strec,.c-steps>#chSteps{display:none!important}
@@ -1229,7 +1239,7 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 #s-stats #chSteps .avl{position:absolute;left:0;right:0;bottom:calc(18px + (100% - 18px - 16px) * var(--ah));border-top:1.5px solid color-mix(in srgb,var(--acc) 55%,transparent);pointer-events:none;z-index:2}
 #s-stats #chSteps .avl span{position:absolute;left:0;top:-15px;font-size:9.5px;font-weight:800;color:var(--acc);background:var(--card);padding:0 4px;border-radius:4px}
 #s-stats .card.c-wk{display:none!important}
-#s-stats .card.c-wgt{flex:2 1 0!important}
+#s-stats .card.c-wgt{flex:0 0 auto!important}
 #s-stats .wval{fill:#9FE6A2;font-size:10.5px;font-weight:800}
 #s-stats .wsvg .ln{stroke-width:2.5}
 .wk4{display:none}#s-stats .wk4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
@@ -4520,7 +4530,7 @@ const pasDraw = (st, stP, curK) => { const el = $('#stPas'); if (!el) return; co
     <div class="pz-sub"><span><b>${fmt(st)}</b> pas</span><span><b>${km >= 100 ? fmt(km) : f1(km)}</b> km</span><span><b>${fmt(Math.round(stepKcal(st)))}</b> kcal</span></div>
     <div class="pz-cv"><div class="pz-plot">
       ${ticks.map(t => `<i class="pz-gr" style="bottom:${y(t)}%"></i>`).join('')}
-      <i class="pz-gl2" style="bottom:${y(gl)}%"><span>Obj. ${kk(gl)}</span></i>${avg ? `<i class="pz-av" style="bottom:${y(avg)}%"><span>Moy.</span></i>` : ''}
+      ${avg ? `<i class="pz-av" style="bottom:${y(avg)}%"><span>Moy.</span></i>` : ''}
       <div class="pz-bars">${items.map((x, i) => `<button class="pz-b ${i === sel ? 'on' : ''} ${x.fut ? 'fut' : ''} ${x.td ? 'td' : ''} ${x.v >= gl ? 'ok' : ''}" data-pz="${i}"><i style="height:${y(x.v)}%"></i></button>`).join('')}</div>${tip}</div>
       <div class="pz-ax">${ticks.map(t => `<span style="bottom:${y(t)}%">${kk(t)}</span>`).join('')}</div></div>
     <div class="pz-xl">${items.map((x, i) => `<span class="${x.td || i === sel ? 'on' : ''}">${x.l}</span>`).join('')}</div>
@@ -4582,40 +4592,48 @@ const streak = () => {
   return n;
 };
 let wSel = null, wSig = '';
-const poidsDraw = () => { const el = $('#stPoids'); if (!el || !el.offsetParent) return; const [a, b] = rangeFor(period, pOff), sig = period + pOff; if (sig !== wSig) { wSig = sig; wSel = null; }
-  const ks = Object.keys(S.days).filter(k => S.days[k].weight && parseKey(k) >= a && parseKey(k) <= b).sort();
-  if (!ks.length) { el.innerHTML = '<div class="pw-empty">Aucune pesée sur cette période</div>'; return; }
-  const G = goals(), vals = ks.map(k => +S.days[k].weight), last = vals.at(-1), df = +(last - vals[0]).toFixed(1), wantDown = (G.target || 0) < (G.start || last);
-  const good = d => !d ? '' : (d < 0) === wantDown ? 'up' : 'dn', sg = v => { v = Math.round(v * 10) / 10; return (v > 0 ? '+' : v < 0 ? '−' : '±') + f1(Math.abs(v)); }, my = vals.reduce((x, y) => x + y, 0) / vals.length;
-  const allW = Object.keys(S.days).filter(k => S.days[k].weight).sort(), avg7 = k => { const t = parseKey(k).getTime(), v = allW.filter(x => { const u = parseKey(x).getTime(); return u <= t && u > t - 7 * 864e5; }).map(x => +S.days[x].weight); return v.reduce((x, y) => x + y, 0) / v.length; };
-  const sel = wSel != null && ks[wSel] ? wSel : null, dl = k => parseKey(k).toLocaleDateString('fr-BE', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '');
-  const xs = ks.map(k => parseKey(k).getTime() / 6048e5), mx0 = xs.reduce((x, y) => x + y, 0) / xs.length, den = xs.reduce((t, x) => t + (x - mx0) ** 2, 0);
-  const slope = ks.length >= 3 && xs.at(-1) - xs[0] >= 3 / 7 && den > 1e-9 ? xs.reduce((t, x, i) => t + (x - mx0) * (vals[i] - my), 0) / den : null;
-  const tg = G.target, st0 = G.start || +S.days[allW[0]].weight, rem = tg ? last - tg : null, prog = tg && st0 && Math.abs(st0 - tg) > .05 ? Math.max(0, Math.min(1, (st0 - last) / (st0 - tg))) : null;
-  const pd = sel ? vals[sel] - vals[sel - 1] : null;
-  el.innerHTML = `<div class="pz-top"><div><b>${f1(sel != null ? vals[sel] : last)}<span> kg</span></b><small>${sel != null ? dl(ks[sel]) : 'dernière pesée · ' + dl(ks.at(-1))}</small></div>
-      ${sel != null ? (pd != null ? `<em class="${good(+pd.toFixed(1))}">${sg(pd)} kg</em>` : '') : ks.length > 1 ? `<em class="${good(df)}">${df < 0 ? '▼' : df > 0 ? '▲' : '='} ${f1(Math.abs(df))} kg</em>` : ''}</div>
+const poidsDraw = () => { const el = $('#stPoids'); if (!el || !el.offsetParent) return; const [a, b] = rangeFor(period, pOff), sig = period + pOff, yr = period === 'year'; if (sig !== wSig) { wSig = sig; wSel = null; }
+  const ks0 = Object.keys(S.days).filter(k => S.days[k].weight && parseKey(k) >= a && parseKey(k) <= b).sort();
+  if (!ks0.length) { el.innerHTML = '<div class="pw-empty">Aucune pesée sur cette période</div>'; return; }
+  const G = goals(), raw = ks0.map(k => +S.days[k].weight), last = raw.at(-1), df = +(last - raw[0]).toFixed(1), wantDown = (G.target || 0) < (G.start || last);
+  const good = d => !d ? '' : (d < 0) === wantDown ? 'up' : 'dn', sg = v => { v = Math.round(v * 10) / 10; return (v > 0 ? '+' : v < 0 ? '−' : '±') + f1(Math.abs(v)); }, my = raw.reduce((x, y) => x + y, 0) / raw.length;
+  const dl = k => parseKey(k).toLocaleDateString('fr-BE', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '');
+  /* en vue année : une moyenne par semaine pour une courbe lisible */
+  const pts = yr ? Object.values(ks0.reduce((o, k) => { const w = weekKey(k); (o[w] ||= { k: w, v: [], ks: [] }).v.push(+S.days[k].weight); o[w].ks.push(k); return o; }, {})).map(g => ({ k: g.ks[Math.floor(g.ks.length / 2)], v: g.v.reduce((x, y) => x + y, 0) / g.v.length, n: g.v.length, w: g.k }))
+    : ks0.map((k, i) => ({ k, v: raw[i], n: 1 }));
+  const xs = ks0.map(k => parseKey(k).getTime() / 6048e5), mx0 = xs.reduce((x, y) => x + y, 0) / xs.length, den = xs.reduce((t, x) => t + (x - mx0) ** 2, 0);
+  const slope = ks0.length >= 3 && xs.at(-1) - xs[0] >= 3 / 7 && den > 1e-9 ? xs.reduce((t, x, i) => t + (x - mx0) * (raw[i] - my), 0) / den : null;
+  const allW = Object.keys(S.days).filter(k => S.days[k].weight).sort(), tg = G.target, st0 = G.start || +S.days[allW[0]].weight, rem = tg ? last - tg : null, prog = tg && st0 && Math.abs(st0 - tg) > .05 ? Math.max(0, Math.min(1, (st0 - last) / (st0 - tg))) : null;
+  const sel = wSel != null && pts[wSel] ? wSel : null, mn = Math.min(...raw), mxv = Math.max(...raw);
+  el.innerHTML = `<div class="pz-top"><div><b>${f1(last)}<span> kg</span></b><small>dernière pesée · ${dl(ks0.at(-1))}</small></div>
+      ${ks0.length > 1 ? `<em class="${good(df)}">${df < 0 ? '▼' : df > 0 ? '▲' : '='} ${f1(Math.abs(df))} kg<span>sur la période</span></em>` : ''}</div>
+    <div class="pz-sub pw-sub"><span><small>Moy.</small><b>${f1(my)}</b> kg</span><span><small>Min</small><b>${f1(mn)}</b> kg</span><span><small>Max</small><b>${f1(mxv)}</b> kg</span></div>
     <div class="pw-ch" id="pwCh"></div>
-    <div class="pz-k"><div><small>Moy.</small><b>${f1(my)}<span> kg</span></b><em>${ks.length} pesée${ks.length > 1 ? 's' : ''}</em></div>
-      <div><small>Par sem.</small><b>${slope == null ? '—' : sg(slope)}${slope == null ? '' : '<span> kg</span>'}</b><em>${slope == null ? 'trop peu de pesées' : 'par semaine'}</em></div>
-      <div><small>${tg ? 'Reste → ' + f1(tg).replace(',0', '') : 'Objectif'}</small><b>${!tg ? '—' : Math.abs(rem) < .15 ? '✓' : f1(Math.abs(rem)) + '<span> kg</span>'}</b>${prog != null && Math.abs(rem) >= .15 ? `<u><i style="width:${Math.round(prog * 100)}%"></i></u>` : `<em>${!tg ? 'à définir' : 'atteint'}</em>`}</div></div>`;
-  const ch = $('#pwCh'), W = Math.round(ch.clientWidth) || 320, H = Math.round(ch.clientHeight) || 140, pl = 10, pr = 34, pt = 12, pb = 20, T = today();
+    <div class="pz-k pw-k"><div><small>Par semaine</small><b class="${slope == null ? '' : good(+slope.toFixed(1))}">${slope == null ? '—' : sg(slope)}${slope == null ? '' : '<span> kg</span>'}</b><em>${slope == null ? 'trop peu de pesées' : 'tendance'}</em></div>
+      <div><small>${tg ? 'Reste → ' + f1(tg).replace(',0', '') : 'Objectif'}</small><b>${!tg ? '—' : Math.abs(rem) < .15 ? '✓' : f1(Math.abs(rem)) + '<span> kg</span>'}</b>${prog != null && Math.abs(rem) >= .15 ? `<u><i style="width:${Math.round(prog * 100)}%"></i></u>` : `<em>${!tg ? 'à définir' : 'atteint'}</em>`}</div>
+      <div><small>Pesées</small><b>${ks0.length}</b><em>${yr ? 'cette année' : period === 'month' ? 'ce mois' : 'cette semaine'}</em></div></div>`;
+  const ch = $('#pwCh'), W = Math.round(ch.clientWidth) || 320, H = 150, pl = 6, pr = 34, pt = 12, pb = 20, T = today();
   const ta = a.getTime(), tb = Math.max(ta + 864e5, parseKey(key(b)).getTime()), X = k => pl + (parseKey(k).getTime() - ta) / (tb - ta) * (W - pl - pr);
-  const tgIn = tg && Math.abs(tg - my) < 3; let lo = Math.min(...vals), hi = Math.max(...vals); if (tgIn) { lo = Math.min(lo, tg); hi = Math.max(hi, tg); }
-  const spn = Math.max(.6, hi - lo), stp = [.1, .2, .5, 1, 2, 5].find(x => spn / x <= 2.5) || 5; lo = Math.floor((lo - spn * .15) / stp) * stp; hi = Math.ceil((hi + spn * .15) / stp) * stp;
+  const vals = pts.map(x => x.v), tgIn = tg && Math.abs(tg - my) < 3; let lo = Math.min(...vals), hi = Math.max(...vals); if (tgIn) { lo = Math.min(lo, tg); hi = Math.max(hi, tg); }
+  const spn = Math.max(.6, hi - lo), stp = [.1, .2, .5, 1, 2, 5].find(x => spn / x <= 3) || 5; lo = Math.floor((lo - spn * .12) / stp) * stp; hi = Math.ceil((hi + spn * .12) / stp) * stp;
   const Y = v => pt + (1 - (v - lo) / (hi - lo)) * (H - pt - pb);
   let g = ''; for (let v = lo; v <= hi + 1e-9; v += stp) { const y = Y(v).toFixed(1); g += `<line class="pw-g" x1="${pl}" x2="${W - pr}" y1="${y}" y2="${y}"/><text class="pw-t" x="${W - pr + 6}" y="${(+y + 3.5).toFixed(1)}">${f1(v).replace(',0', '')}</text>`; }
-  if (period === 'year') for (let m = 0; m < 12; m++) g += `<text class="pw-t" x="${X(key(new Date(a.getFullYear(), m, 1))).toFixed(1)}" y="${H - 4}">${'JFMAMJJASOND'[m]}</text>`;
+  if (yr) for (let m = 0; m < 12; m++) g += `<text class="pw-t" x="${(X(key(new Date(a.getFullYear(), m, 15)))).toFixed(1)}" y="${H - 4}" text-anchor="middle">${'JFMAMJJASOND'[m]}</text>`;
   else eachDay(a, b).forEach((k, i) => { if (period === 'week' || i === 0 || (i + 1) % 5 === 0) g += `<text class="pw-t ${k === T ? 'td' : ''}" x="${X(k).toFixed(1)}" y="${H - 4}" text-anchor="middle">${period === 'week' ? DAYS[i] : i + 1}</text>`; });
-  if (tgIn) { const y = Y(tg).toFixed(1); g += `<line class="pw-tg" x1="${pl}" x2="${W - pr}" y1="${y}" y2="${y}"/><text class="pw-t pw-tgt" x="${pl}" y="${(+y - 5).toFixed(1)}">objectif</text>`; }
-  const P = ks.map((k, i) => [X(k), Y(vals[i])]), sm = pts => pts.map(([x, y], i) => { if (!i) return `M${x.toFixed(1)},${y.toFixed(1)}`; const [x0, y0] = pts[i - 1], cx = ((x0 + x) / 2).toFixed(1); return ` C${cx},${y0.toFixed(1)} ${cx},${y.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}`; }).join('');
-  const av = feat('smooth') && ks.length >= 3 ? `<path class="pw-av" d="${sm(ks.map((k, i) => [P[i][0], Y(avg7(k))]))}"/>` : '';
+  if (tgIn) { const y = Y(tg).toFixed(1); g += `<line class="pw-tg" x1="${pl}" x2="${W - pr}" y1="${y}" y2="${y}"/><text class="pw-t pw-tgt" x="${pl + 2}" y="${(+y - 5).toFixed(1)}">Objectif</text>`; }
+  { const y = Y(my).toFixed(1); g += `<line class="pw-my" x1="${pl}" x2="${W - pr}" y1="${y}" y2="${y}"/><text class="pw-t" x="${pl + 2}" y="${(+y - 5).toFixed(1)}">Moy.</text>`; }
+  const P = pts.map(x => [X(x.k), Y(x.v)]), sm = q => q.map(([x, y], i) => { if (!i) return `M${x.toFixed(1)},${y.toFixed(1)}`; const [x0, y0] = q[i - 1], cx = ((x0 + x) / 2).toFixed(1); return ` C${cx},${y0.toFixed(1)} ${cx},${y.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}`; }).join('');
   const si = sel != null ? `<line class="pw-gd" x1="${P[sel][0].toFixed(1)}" x2="${P[sel][0].toFixed(1)}" y1="${pt - 4}" y2="${H - pb}"/>` : '';
-  ch.innerHTML = `<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="pwG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--grn)" stop-opacity=".28"/><stop offset="1" style="stop-color:var(--grn)" stop-opacity="0"/></linearGradient></defs>${g}${si}
-    ${P.length > 1 ? `<path d="${sm(P)} L${P.at(-1)[0].toFixed(1)},${H - pb} L${P[0][0].toFixed(1)},${H - pb} Z" fill="url(#pwG)"/>` : ''}${av}<path class="pw-ln" d="${sm(P)}"/>
-    ${P.map(([x, y], i) => P.length <= 45 || i === sel ? `<circle class="pw-d ${i === sel ? 'on' : ''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i === sel ? 6 : P.length > 20 ? 2.6 : 3.6}"/>` : '').join('')}</svg>`;
+  const tip = sel == null ? '' : (() => { const x = pts[sel], pv = sel ? pts[sel - 1].v : null, d = pv != null ? x.v - pv : null, lft = Math.min(80, Math.max(20, P[sel][0] / W * 100));
+    return `<div class="pz-tip" style="left:${lft}%;top:-8px"><b>${f1(x.v)}<span> kg${yr ? ' moy.' : ''}</span></b><small>${yr ? 'semaine du ' + parseKey(x.w).toLocaleDateString('fr-BE', { day: 'numeric', month: 'short' }).replace('.', '') : dl(x.k)}</small>
+      ${d != null ? `<em class="${good(+d.toFixed(1)) === 'up' ? 'up' : good(+d.toFixed(1)) === 'dn' ? 'dn' : ''}">${sg(d)} kg vs ${yr ? 'sem. préc.' : 'pesée préc.'}</em>` : '<em>Première pesée de la période</em>'}${tg ? `<i>${Math.abs(x.v - tg) < .15 ? 'Objectif atteint' : f1(Math.abs(x.v - tg)) + ' kg de l\'objectif'}</i>` : ''}</div>`; })();
+  ch.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="height:${H}px"><defs><linearGradient id="pwG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--grn)" stop-opacity=".28"/><stop offset="1" style="stop-color:var(--grn)" stop-opacity="0"/></linearGradient></defs>${g}${si}
+    ${P.length > 1 ? `<path d="${sm(P)} L${P.at(-1)[0].toFixed(1)},${H - pb} L${P[0][0].toFixed(1)},${H - pb} Z" fill="url(#pwG)"/>` : ''}<path class="pw-ln" d="${sm(P)}"/>
+    ${P.map(([x, y], i) => P.length <= 40 || i === sel ? `<circle class="pw-d ${i === sel ? 'on' : ''}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i === sel ? 6 : P.length > 20 ? 2.6 : 3.6}"/>` : '').join('')}</svg>${tip}`;
   ch.firstChild.onclick = e => { const r0 = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r0.left) * W / r0.width; let bi = 0; P.forEach((q, i) => { if (Math.abs(q[0] - x) < Math.abs(P[bi][0] - x)) bi = i; });
-    wSel = wSel === bi ? null : bi; poidsDraw(); sfx.tap(); buzz(); }; };
+    wSel = wSel === bi ? null : bi; poidsDraw(); sfx.tap(); buzz(); };
+  { let x0 = null, y0 = 0; ch.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    ch.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4 && (dx > 0 || pOff > 0)) setPOff(pOff + (dx > 0 ? 1 : -1)); }, { passive: true }); } };
 const renderWeightStats = () => { try { poidsDraw(); } catch (e) {}
   const [a, b] = rangeFor(period, pOff), ks = Object.keys(S.days).filter(k=>S.days[k].weight && parseKey(k)>=a && parseKey(k)<=b).sort(), el = $('#chW');
   if (!ks.length) { $('#stW').textContent='—'; $('#trW').className='trend flat'; $('#trW').textContent='—'; $('#stWSub').textContent='';
