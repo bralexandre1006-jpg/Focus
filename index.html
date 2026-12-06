@@ -1170,8 +1170,8 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 #s-stats .sk4 b{display:block;font-size:15px;letter-spacing:-.03em;white-space:nowrap}#s-stats .sk4 b span{font-size:10.5px;color:var(--mut);letter-spacing:0}
 #s-stats .sk4 em{display:block;font-style:normal;font-size:9.5px;color:var(--mut);white-space:nowrap}
 /* ===== Poids v2 ===== */
-#s-stats .card.c-wgt{flex:0 0 auto!important;height:auto!important}#s-stats #stPoids{flex:none;overflow:visible}
-#s-stats .pw-ch,.pw-ch{flex:none!important;height:150px;min-height:150px!important;margin:4px 0 0}
+#s-stats .card.c-wgt{flex:1 0 auto!important;height:auto!important}#s-stats #stPoids{flex:1 0 auto;display:flex;flex-direction:column;overflow:visible}
+#s-stats .pw-ch,.pw-ch{flex:1 0 150px!important;min-height:150px!important;margin:4px 0 0}
 .pw-my{stroke:rgba(255,255,255,.3);stroke-dasharray:2 4}.pw-tgt{font-size:9.5px!important}
 #stPoids .pw-sub{display:flex;gap:6px;margin:10px 0 6px}#stPoids .pw-sub span{flex:1;padding:6px 9px;border-radius:11px;background:rgba(255,255,255,.04);font-size:11px;color:var(--mut);font-weight:700;white-space:nowrap}
 #stPoids .pw-sub small{display:block;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.04em}#stPoids .pw-sub b{font-size:14px;color:var(--txt);letter-spacing:-.02em}
@@ -1239,7 +1239,7 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 #s-stats #chSteps .avl{position:absolute;left:0;right:0;bottom:calc(18px + (100% - 18px - 16px) * var(--ah));border-top:1.5px solid color-mix(in srgb,var(--acc) 55%,transparent);pointer-events:none;z-index:2}
 #s-stats #chSteps .avl span{position:absolute;left:0;top:-15px;font-size:9.5px;font-weight:800;color:var(--acc);background:var(--card);padding:0 4px;border-radius:4px}
 #s-stats .card.c-wk{display:none!important}
-#s-stats .card.c-wgt{flex:0 0 auto!important}
+#s-stats .card.c-wgt{flex:1 0 auto!important}
 #s-stats .wval{fill:#9FE6A2;font-size:10.5px;font-weight:800}
 #s-stats .wsvg .ln{stroke-width:2.5}
 .wk4{display:none}#s-stats .wk4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
@@ -4612,7 +4612,7 @@ const poidsDraw = () => { const el = $('#stPoids'); if (!el || !el.offsetParent)
     <div class="pz-k pw-k"><div><small>Par semaine</small><b class="${slope == null ? '' : good(+slope.toFixed(1))}">${slope == null ? '—' : sg(slope)}${slope == null ? '' : '<span> kg</span>'}</b><em>${slope == null ? 'trop peu de pesées' : 'tendance'}</em></div>
       <div><small>${tg ? 'Reste → ' + f1(tg).replace(',0', '') : 'Objectif'}</small><b>${!tg ? '—' : Math.abs(rem) < .15 ? '✓' : f1(Math.abs(rem)) + '<span> kg</span>'}</b>${prog != null && Math.abs(rem) >= .15 ? `<u><i style="width:${Math.round(prog * 100)}%"></i></u>` : `<em>${!tg ? 'à définir' : 'atteint'}</em>`}</div>
       <div><small>Pesées</small><b>${ks0.length}</b><em>${yr ? 'cette année' : period === 'month' ? 'ce mois' : 'cette semaine'}</em></div></div>`;
-  const ch = $('#pwCh'), W = Math.round(ch.clientWidth) || 320, H = 150, pl = 6, pr = 34, pt = 12, pb = 20, T = today();
+  const ch = $('#pwCh'), W = Math.round(ch.clientWidth) || 320, H = Math.max(150, Math.round(ch.clientHeight) || 150), pl = 6, pr = 34, pt = 12, pb = 20, T = today();
   const ta = a.getTime(), tb = Math.max(ta + 864e5, parseKey(key(b)).getTime()), X = k => pl + (parseKey(k).getTime() - ta) / (tb - ta) * (W - pl - pr);
   const vals = pts.map(x => x.v), tgIn = tg && Math.abs(tg - my) < 3; let lo = Math.min(...vals), hi = Math.max(...vals); if (tgIn) { lo = Math.min(lo, tg); hi = Math.max(hi, tg); }
   const spn = Math.max(.6, hi - lo), stp = [.1, .2, .5, 1, 2, 5].find(x => spn / x <= 3) || 5; lo = Math.floor((lo - spn * .12) / stp) * stp; hi = Math.ceil((hi + spn * .12) / stp) * stp;
