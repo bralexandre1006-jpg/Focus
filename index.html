@@ -1160,6 +1160,7 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 .cred div{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-top:1px solid var(--line);font-size:14px}.cred div:first-child{border:0}.cred span{color:var(--mut);font-size:12.5px;text-align:right}
 /* Stats générales : tout sur un écran, s'adapte à la hauteur du téléphone */
 #s-stats{display:flex;flex-direction:column;overflow-y:auto;padding-bottom:calc(var(--sb) + 96px)!important}
+#s-stats{padding-bottom:calc(var(--sb) + 82px)!important}#s-stats .card.c-wgt{margin-bottom:0!important}
 #s-stats>*{flex-shrink:0}
 #s-stats .head{margin-bottom:8px!important}#s-stats .head h1{font-size:clamp(24px,4.2vh,32px)}
 #s-stats .seg{margin-bottom:8px}#s-stats .pnav{margin:0 0 8px}
@@ -2617,6 +2618,26 @@ body.perf .wo-intro span{box-shadow:none!important}
 .wo-b.one .wnv.nx{flex:0 0 auto;padding:0 22px}
 .wo-b.one .wls{width:48px;height:48px;border-radius:15px}
 .wo-b.one .wo-quit{margin-top:6px;height:34px;font-size:12px}
+
+#s-today .card.c-steps{padding-bottom:14px}
+#s-today .c-steps h3{margin-bottom:10px}
+#s-today .c-steps .ring-wrap{gap:18px;align-items:center}
+#s-today .c-steps .ring{width:104px!important;height:104px!important;margin:-2px!important}
+#s-today .c-steps .ring .mid b{font-size:21px}
+#s-today .c-steps .ring .glw{opacity:.45}
+#s-today .c-steps .lsteps{margin:0!important}
+#s-today .c-steps .lsteps b{font-size:40px!important;line-height:.95;letter-spacing:-.05em}
+#s-today .c-steps .lsteps span{font-size:12.5px;font-weight:700;margin-top:5px}
+#s-today .c-steps .sbar{height:7px;border-radius:5px;background:rgba(255,255,255,.07);margin-top:12px;overflow:hidden;max-width:220px}
+#s-today .c-steps .sbar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--acc2,var(--acc)),var(--acc));box-shadow:0 0 12px rgba(var(--tint),.5);transition:width .9s var(--ease)}
+#s-today .c-steps .sdet{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:14px;padding-right:0}
+#s-today .c-steps .sch{display:flex;align-items:center;gap:6px;padding:9px 10px;border-radius:13px;background:rgba(255,255,255,.045);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04);white-space:nowrap;min-width:0;overflow:hidden}
+#s-today .c-steps .sch svg{width:15px;height:15px;flex-shrink:0}
+#s-today .c-steps .sch.c1 svg{color:var(--cal)}#s-today .c-steps .sch.c2 svg{color:#5AB8FF}#s-today .c-steps .sch.c3 svg{color:var(--acc)}
+#s-today .c-steps .sch b{font-size:15px;letter-spacing:-.02em;color:var(--txt)}
+#s-today .c-steps .sch small{font-size:10.5px;color:var(--mut);font-weight:700;overflow:hidden;text-overflow:ellipsis}
+#s-today .c-steps .qcorner{top:12px!important;bottom:auto!important;right:12px!important;width:28px!important;height:28px!important;font-size:13px!important}
+#s-today .c-steps .qcorner.qbadge{right:46px!important}
 </style>
 </head>
 <body>
@@ -2662,10 +2683,11 @@ body.perf .wo-intro span{box-shadow:none!important}
           <div class="big">Objectif</div>
           <div class="val" id="stepGoalTxt">8 000</div>
           <div class="lsteps"><b id="stepsBig">0</b><span id="stepsOf">sur 8 000 pas</span></div>
+          <div class="sbar"><i id="stepsBar"></i></div>
           <div class="pill" id="pedoPill"><span class="dot"></span><span id="pedoTxt">Capteur…</span></div>
         </div>
       </div>
-      <div class="burn"><svg class="bfl" viewBox="0 0 24 24"><path fill="currentColor" d="M12.6 2.2c.4 2.6-.6 4.3-2 5.9-1.5 1.7-3.6 3.5-3.6 6.9A5 5 0 0 0 12 20a5 5 0 0 0 5-5c0-1.6-.6-2.9-1.4-3.9-.2 1.2-.8 2.1-1.8 2.6.5-3-1-6.6-1.2-11.5zM12 22a7 7 0 0 1-7-7c0-4.2 2.6-6.5 4.1-8.2C10.6 5.2 11.5 4 11.2 1.4L11 0l1.3.6c3.9 1.9 7.7 6.8 7.7 14.4a7 7 0 0 1-8 7z" opacity="0"/><path fill="currentColor" d="M13 1.5c.6 3.2-.9 5-2.3 6.6C9 10 7 11.8 7 15a5 5 0 0 0 10 0c0-1.9-.8-3.4-1.8-4.4-.1 1.4-.8 2.4-1.9 3 .6-3.5-.6-7.2-.3-12.1z"/></svg><b id="burnK">0</b><small>kcal<span class="bw"> brûlées</span></small><small id="burnD">0 km</small></div>
+      <div class="sdet"><span class="sch c1"><svg class="bfl" viewBox="0 0 24 24"><path fill="currentColor" d="M12.6 2.2c.4 2.6-.6 4.3-2 5.9-1.5 1.7-3.6 3.5-3.6 6.9A5 5 0 0 0 12 20a5 5 0 0 0 5-5c0-1.6-.6-2.9-1.4-3.9-.2 1.2-.8 2.1-1.8 2.6.5-3-1-6.6-1.2-11.5zM12 22a7 7 0 0 1-7-7c0-4.2 2.6-6.5 4.1-8.2C10.6 5.2 11.5 4 11.2 1.4L11 0l1.3.6c3.9 1.9 7.7 6.8 7.7 14.4a7 7 0 0 1-8 7z" opacity="0"/><path fill="currentColor" d="M13 1.5c.6 3.2-.9 5-2.3 6.6C9 10 7 11.8 7 15a5 5 0 0 0 10 0c0-1.9-.8-3.4-1.8-4.4-.1 1.4-.8 2.4-1.9 3 .6-3.5-.6-7.2-.3-12.1z"/></svg><b id="burnK">0</b><small>kcal</small></span><span class="sch c2"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2" fill="currentColor"/></svg><b id="burnD">0 km</b></span><span class="sch c3"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 20l5-6 4 3 7-9M14 8h6v6"/></svg><b id="stepsLeft">0</b><small id="stepsLeftU">reste</small></span></div>
       <button class="qbtn qcorner" id="burnQ" aria-label="Comment c'est calculé ?">?</button>
       <button class="qbtn qcorner qbadge" id="badgeBtn" aria-label="Badges"><svg viewBox="0 0 24 24" width="12" height="12"><path fill="currentColor" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V17h3v3H8v-3h3v-2.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3zm0 4H6v1a2 2 0 0 0 1 1.7V7zm10 0v2.7A2 2 0 0 0 18 8V7h-1z"/></svg></button>
     </div>
@@ -3642,6 +3664,7 @@ const renderSteps = () => {
   $('#stepsBig').classList.toggle('done', s >= g);
   countTo($('#burnK'), Math.round(stepKcal(s)));
   $('#burnD').textContent = f1(stepKm(s)) + ' km';
+  { const sb = $('#stepsBar'); if (sb) sb.style.width = Math.min(100, s / g * 100) + '%'; const sl = $('#stepsLeft'); if (sl) { sl.textContent = s >= g ? '✓' : fmt(g - s); $('#stepsLeftU').textContent = s >= g ? 'atteint' : 'reste'; } }
   const off = 326.7 * (1 - Math.min(1, s/g)); $('#ringFg').style.strokeDashoffset = off; $('#ringGl').style.strokeDashoffset = off;
 };
 
@@ -6567,13 +6590,13 @@ const thDeco = () => { const bg = $('#thBg'), fx = $('#thFx'); if (!bg || !fx) r
   let B = '', F = '';
   if (k === 'espace') {
     B = `<i class="st s1"></i><i class="st s2"></i><i class="st s3"></i>`;
-    F = `<i class="shoot"></i><i class="shoot sh2"></i><button class="th-tap ufo" aria-label="OVNI">${TH_SVG.ufo}<i class="beam"></i></button>`;
+    F = `<i class="shoot"></i><i class="shoot sh2"></i>`;
   } else if (k === 'halloween') {
     B = `<span class="moon">${TH_SVG.moon}</span><span class="pump">${TH_SVG.pumpkin}</span>`;
     F = `${n(3, i => `<span class="bat b${i}">${TH_SVG.bat}</span>`)}<span class="ghost">${TH_SVG.ghost}</span><span class="web">${TH_SVG.web}</span><div class="th-hang"><i class="thr"></i><button class="th-tap spider" aria-label="Araignée">${TH_SVG.spider}</button></div>`;
   } else if (k === 'noel') {
     B = '';
-    F = `<span class="sleigh">${TH_SVG.sleigh}</span>` + `<div class="th-hang"><i class="thr"></i><button class="th-tap orn" aria-label="Boule de Noël">${TH_SVG.ball}</button></div>`;
+    F = `<span class="sleigh">${TH_SVG.sleigh}</span>`;
   } else if (k === 'ete') {
     B = `<i class="sunset"></i><span class="palm">${TH_SVG.palm}</span><i class="wave"></i><i class="wave w2"></i>`;
     F = `<span class="gull">${TH_SVG.gull}</span><span class="gull g2">${TH_SVG.gull}</span><button class="th-tap sun" aria-label="Soleil">${TH_SVG.sun}</button>`;
