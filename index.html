@@ -277,10 +277,10 @@ body.lite .hx-wk{border-radius:22px}
 .weta{font-size:13px;color:var(--mut);margin:4px 0 10px;line-height:1.4}.weta b{color:#fff}
 .recbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.recbtns .btn{font-size:14px;padding:0 8px}
 .accents{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:6px}
-.xl-mg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.xl-mt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px 12px;border-radius:20px;background:var(--card)}
-.xl-mb{height:96px;display:grid;place-items:center;margin-bottom:4px}.xl-mb svg{height:96px;width:auto}
-.xl-mt b{font-size:15px}.xl-mt small{font-size:12px;color:var(--mut);font-weight:700}
+.xl-mg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-bottom:96px}
+.xl-mt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:18px;background:var(--card);min-width:0}
+.xl-mb{height:70px;display:grid;place-items:center;margin-bottom:4px}.xl-mb svg{height:70px;width:auto}
+.xl-mt b{font-size:13.5px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.xl-mt small{font-size:11px;color:var(--mut);font-weight:700}
 .xl-back{display:flex;align-items:center;gap:6px;width:100%;height:46px;padding:0 14px 0 10px;margin-bottom:10px;border-radius:14px;background:var(--card);color:var(--mut);font-weight:800;font-size:14px}
 .xl-back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .xl-back b{margin-left:auto;color:var(--acc);font-size:15px}
@@ -5997,7 +5997,7 @@ const renderExlib = async () => { const el = $('#xlList');
   $('#xlM b').textContent = xlF.m || 'Tous'; $('#xlE b').textContent = xlF.e || 'Tous'; $('#xlM').classList.toggle('on', !!xlF.m); $('#xlE').classList.toggle('on', !!xlF.e);
   if (!xlF.m && !xlF.q.trim()) { const cs = [...new Set(EXL.ex.filter(x => !xlF.e || x.eq === xlF.e).map(x => x.cat))].sort((a, b) => xlCount('cat', b) - xlCount('cat', a));
     const side = c => ['Dos', 'Trapèzes', 'Lombaires', 'Triceps', 'Fessiers', 'Ischios', 'Mollets'].includes(c) ? 'p' : 'a', hl = c => m => (BODY_OF[c] || []).includes(m) ? ACC1 : bodyBase(m);
-    el.innerHTML = `<div class="xl-mg">${cs.map(c => `<button class="xl-mt press" data-mc="${esc(c)}"><span class="xl-mb">${bodySvg(side(c), hl(c), 52)}</span><b>${esc(c)}</b><small>${xlCount('cat', c)} exercices</small></button>`).join('')}</div>`;
+    el.innerHTML = `<div class="xl-mg">${cs.map(c => `<button class="xl-mt press" data-mc="${esc(c)}"><span class="xl-mb">${bodySvg(side(c), hl(c), 52)}</span><b>${esc(c)}</b><small>${xlCount('cat', c)} exos</small></button>`).join('')}</div>`;
     el.querySelectorAll('[data-mc]').forEach(b => b.onclick = () => { xlF.m = b.dataset.mc; renderExlib(); $('#s-exlib').scrollTo({ top: 0 }); sfx.tap(); buzz(); }); exOffUI(); return; }
   xlFilter(); xlN = 40;
   el.innerHTML = (xlF.m ? `<button class="xl-back press" id="xlBack"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Tous les muscles<b>${esc(xlF.m)}</b></button>` : '') + (xlRes.length ? xlRes.slice(0, xlN).map(xlRow).join('') + '<div class="xl-more"></div>' : '<div class="empty" style="padding:30px 0">Aucun exercice trouvé</div>');
