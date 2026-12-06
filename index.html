@@ -1237,6 +1237,19 @@ body.kb .modal .mfoot{padding:6px 14px 6px!important}body.kb .modal .mfoot .btn{
 .bx-tag.off{box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);background:var(--card2)}.bx-tag.off b,.bx-tag.off small{opacity:.45}.bx-tag.off small em{color:var(--dim)}
 .bx-f{text-align:center;font-size:12px;color:var(--mut);margin-top:6px}.bx-f b{color:var(--txt)}
 /* ===== Recettes v3 : grille ===== */
+#recList .rpage{gap:10px}
+#recList .rgrid{flex:1 1 auto;min-height:0}#recList .rgrid.meas{flex:none;grid-template-rows:none!important}#recList .rgrid.meas .rt{height:auto}
+.rt-f{margin-top:auto!important}
+#recList .rpage>.rpg{margin-top:0}
+.rpg{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:14px;height:44px}
+.rpg button{width:44px;height:44px;border-radius:14px;background:var(--card);display:grid;place-items:center;color:var(--txt)}
+.rpg button:disabled{opacity:.3}
+.rpg button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.rpg span{display:flex;gap:7px;align-items:center}
+.rpg i{width:7px;height:7px;border-radius:4px;background:rgba(255,255,255,.2);transition:width .3s ease,background .3s}
+.rpg i.on{width:22px;background:var(--acc)}
+.rgrid.in-r{animation:rgR .32s cubic-bezier(.2,.9,.3,1)}.rgrid.in-l{animation:rgL .32s cubic-bezier(.2,.9,.3,1)}
+@keyframes rgR{from{opacity:0;transform:translateX(40px)}}@keyframes rgL{from{opacity:0;transform:translateX(-40px)}}
 .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .rt{position:relative;display:flex;flex-direction:column;align-items:stretch!important;justify-content:flex-start!important;gap:8px;width:100%;padding:12px;border-radius:22px;text-align:left;min-width:0;
   background:linear-gradient(165deg,color-mix(in srgb,var(--rc) 13%,var(--card)) 0%,var(--card) 70%);border:1px solid color-mix(in srgb,var(--rc) 16%,transparent);transition:transform .15s ease}
@@ -1257,7 +1270,6 @@ body.kb .modal .mfoot{padding:6px 14px 6px!important}body.kb .modal .mfoot .btn{
 .rt-k b{font-size:22px;font-weight:800;letter-spacing:-.035em}.rt-k small{font-size:11px;color:var(--mut);font-weight:700;margin-left:3px}
 .rt-add{width:36px;height:36px;border-radius:12px;background:var(--acc);color:#0B0B0F;display:grid;place-items:center}
 .rt-add svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
-#recList .rt{content-visibility:auto;contain-intrinsic-size:auto 200px}
 /* ===== Recettes v2 ===== */
 #recList .rcard{flex:1 0 auto!important;min-height:0!important;gap:12px!important;padding:16px!important;border-radius:24px!important}
 #recList .rtop{align-items:flex-start;padding-right:40px}
@@ -3907,19 +3919,23 @@ const fitRec = () => requestAnimationFrame(() => {
   const acH = ac ? ac.offsetHeight + (parseFloat(getComputedStyle(ac).marginBottom) || 0) : 0;
   const h = nav.getBoundingClientRect().top - 12 - top - acH - 10;
   pg.style.minHeight = Math.max(0, h) + 'px';
+  const g = pg.querySelector('.rgrid'), t = g && g.querySelector('.rt'); if (!t) return;
+  g.classList.add('meas'); const hd = pg.querySelector('.rhead'), th = t.offsetHeight; g.classList.remove('meas'); if (th < 60 || h < 200) return; const gap = 10, avail = h - hd.offsetHeight - 10 - 54;
+  const rows = Math.max(1, Math.floor((avail + gap) / (th + gap))), n = rows * 2; g.style.gridTemplateRows = `repeat(${rows}, minmax(0, 1fr))`;
+  if (n !== recRPP) { const first = recPage * recRPP; recRPP = n; recPage = Math.floor(first / n); renderMeals(); }
 });
 addEventListener('resize', fitRec);
-let recPage = 0;
+let recPage = 0, recRPP = 4;
 const renderMeals = () => {
   renderFoods();
   const el = $('#recList');
   const uses = {}, last = {}; Object.entries(S.days).forEach(([dk, d]) => (d.meals || []).forEach(m => { if (m.recipeId) { uses[m.recipeId] = (uses[m.recipeId] || 0) + 1; if (!last[m.recipeId] || dk > last[m.recipeId]) last[m.recipeId] = dk; } }));
   const ago = k => { if (!k) return ''; const n = Math.round((parseKey(today()) - parseKey(k)) / 864e5); return n <= 0 ? "aujourd'hui" : n === 1 ? 'hier' : n < 30 ? `il y a ${n} j` : `il y a ${Math.round(n / 30)} mois`; };
-  const q = norm(recQ.trim()), TT = r => recTotals(r).per;
+  recQ = ''; recSort = 'az'; const q = '', TT = r => recTotals(r).per;
   let recs = S.recipes.filter(r => (recSort !== 'fav' || r.fav) && (recSort !== 'rec' || last[r.id])).filter(r => !q || norm(r.name + ' ' + r.ingredients.map(i => i.name).join(' ')).includes(q));
   const SRT = { az: (a, b) => a.name.localeCompare(b.name, 'fr'), use: (a, b) => (uses[b.id] || 0) - (uses[a.id] || 0), pro: (a, b) => TT(b).p - TT(a).p, kcal: (a, b) => TT(a).kcal - TT(b).kcal, fav: (a, b) => a.name.localeCompare(b.name, 'fr'), rec: (a, b) => (last[b.id] || '').localeCompare(last[a.id] || '') };
   recs.sort((a, b) => (!!b.fav - !!a.fav) || (SRT[recSort] || SRT.az)(a, b));
-  const RPP = 20, nP = Math.max(1, Math.ceil(recs.length / RPP)); recPage = Math.min(recPage, nP - 1);
+  const RPP = recRPP, nP = Math.max(1, Math.ceil(recs.length / RPP)); recPage = Math.min(recPage, nP - 1);
   const cards = recs.slice(recPage * RPP, recPage * RPP + RPP).map(r => { const {per} = recTotals(r), k = E2K[(r.emoji || '').replace(/️/g, '')] || 'plate', col = (ICO.k[k] || ['', '#FFB347'])[1], u = uses[r.id] || 0;
     const ep = (per.p || 0) * 4, ec = (per.c || 0) * 4, ef = (per.f || 0) * 9, et = ep + ec + ef || 1;
     const seg = (v, c) => v > 0 ? `<i style="flex:${(v / et).toFixed(3)};background:${c}"></i>` : '';
@@ -3933,11 +3949,16 @@ const renderMeals = () => {
       <div class="rt-f"><div class="rt-k"><b>${fmt(per.kcal)}</b><small>kcal</small></div><span class="rt-add" data-qa="${r.id}" aria-label="Ajouter au repas"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></div></button>`; }).join('');
   el.innerHTML = `<div class="rpage"><div class="rhead"><div><h2>Mes recettes</h2><small>${recs.length} recette${recs.length > 1 ? 's' : ''}</small></div>
     <button id="recAdd" aria-label="Nouvelle recette"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
-    ${S.recipes.length > 1 ? `<label class="rsrch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="recQ" placeholder="Rechercher une recette ou un ingrédient" value="${esc(recQ)}" autocomplete="off"></label>
+    ${false ? `<label class="rsrch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="recQ" placeholder="Rechercher une recette ou un ingrédient" value="${esc(recQ)}" autocomplete="off"></label>
       <div class="rsort">${[['az', 'A–Z'], ['fav', '★ Favoris'], ['rec', 'Récentes'], ['use', 'Plus utilisées'], ['pro', 'Protéinées'], ['kcal', 'Légères']].map(([k, l]) => `<button class="${recSort === k ? 'on' : ''}" data-rs="${k}">${l}</button>`).join('')}</div>` : ''}
     ${cards ? `<div class="rgrid">${cards}</div>` : (S.recipes.length ? '<div class="rempty">Aucune recette trouvée</div>' : '<div class="rempty">Crée tes plats une fois avec leurs ingrédients.<br>Ensuite, un tap suffit pour les ajouter à ta journée.</div>')}
-    ${nP > 1 ? `<div class="glpg">${Array.from({ length: nP }, (_, i) => `<button class="press ${i === recPage ? 'on' : ''}" data-rp="${i}">${i + 1}</button>`).join('')}</div>` : ''}</div>`;
-  $$('#recList [data-rp]').forEach(b => b.onclick = () => { recPage = +b.dataset.rp; renderMeals(); $('#s-meals').scrollTo({ top: 0, behavior: 'smooth' }); sfx.tap(); buzz(); });
+    ${nP > 1 ? `<div class="rpg"><button class="press" data-rpd="-1" ${recPage ? '' : 'disabled'} aria-label="Page précédente"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span>${Array.from({ length: nP }, (_, i) => `<i class="${i === recPage ? 'on' : ''}" data-rp="${i}"></i>`).join('')}</span><button class="press" data-rpd="1" ${recPage < nP - 1 ? '' : 'disabled'} aria-label="Page suivante"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>` : ''}</div>`;
+  const rgo = d => { const n = Math.max(0, Math.min(nP - 1, recPage + d)); if (n === recPage) return; recPage = n; recDir = d; renderMeals(); sfx.tap(); buzz(); };
+  $$('#recList [data-rpd]').forEach(b => b.onclick = () => rgo(+b.dataset.rpd));
+  { const g = $('#recList .rgrid'); if (g) { if (recDir) { g.classList.add(recDir > 0 ? 'in-r' : 'in-l'); recDir = 0; } let x0 = null, y0 = 0;
+    g.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    g.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) rgo(dx < 0 ? 1 : -1); }, { passive: true }); } }
+  $$('#recList [data-rp]').forEach(b => b.onclick = () => { const d = +b.dataset.rp - recPage; if (d) { recPage += d; recDir = Math.sign(d); renderMeals(); sfx.tap(); buzz(); } });
   fitRec();
   $('#recAdd').onclick = () => $('#newRec').click();
   $$('#recList .rec').forEach(b => b.onclick = e => { const f = e.target.closest('[data-fav]'), qa = e.target.closest('[data-qa]');
@@ -3948,7 +3969,7 @@ const renderMeals = () => {
     qi.oninput = () => { recQ = qi.value; recPage = 0; recQF = true; clearTimeout(renderMeals.t); renderMeals.t = setTimeout(renderMeals, 200); }; qi.onblur = () => { recQF = false; }; }
   $$('#recList [data-rs]').forEach(b => b.onclick = () => { recSort = b.dataset.rs; recPage = 0; renderMeals(); sfx.tap(); buzz(); });
 };
-let recQ = '', recSort = 'az', recQF = false;
+let recQ = '', recSort = 'az', recQF = false, recDir = 0;
 const slotNow = () => { const h = new Date().getHours(); return h < 11 ? 'breakfast' : h < 15 ? 'lunch' : h < 18 ? 'snack' : 'dinner'; };
 const recQuickAdd = id => { const r = S.recipes.find(x => x.id === id); if (!r) return; const SL = { breakfast: 'Petit-déj', lunch: 'Midi', snack: 'Collation', dinner: 'Soir' }; let pq = 1;
   const { per } = recTotals(r), draw = () => { $('#rqaK').textContent = fmt(Math.round(per.kcal * pq)) + ' kcal'; $$('#rqaP [data-pq]').forEach(b => b.classList.toggle('on', +b.dataset.pq === pq)); };
@@ -5467,7 +5488,7 @@ $('#wExp').onclick = openWChart;
 { const pk = document.createElement('button'); pk.id = 'navPeek'; pk.className = 'press'; pk.setAttribute('aria-label', 'Afficher la barre');
   pk.innerHTML = '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>'; document.body.appendChild(pk);
   pk.onclick = () => { document.body.classList.toggle('navshow'); buzz(); sfx.tap(); setTimeout(() => requestAnimationFrame(recLayout), 60); };
-  const upd = () => { const B = document.body.classList; B.remove('navhide'); B.remove('navshow'); if (cur === 'history') { requestAnimationFrame(histFit); setTimeout(histFit, 450); } if (cur === 'gstats') setTimeout(gsFit, 450); };
+  const upd = () => { const B = document.body.classList; B.remove('navhide'); B.remove('navshow'); if (cur === 'history') { requestAnimationFrame(histFit); setTimeout(histFit, 450); } if (cur === 'gstats') setTimeout(gsFit, 450); if (cur === 'meals') setTimeout(fitRec, 450); };
   window.__navUpd = upd; }
 { let base = innerHeight; const kb = () => { const h = window.visualViewport ? visualViewport.height : innerHeight; if (h > base) base = h; document.body.classList.toggle('kb', base - h > 140); };
   (window.visualViewport || window).addEventListener('resize', kb); addEventListener('orientationchange', () => setTimeout(() => { base = window.visualViewport ? visualViewport.height : innerHeight; kb(); }, 400));
