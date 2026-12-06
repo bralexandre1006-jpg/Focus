@@ -945,6 +945,65 @@ body.lite .acc-h small{font-size:12px}
 body.lite.nograd .card{background:var(--card);border-color:transparent;box-shadow:none}
 body.lite .card::before{display:none!important}
 #s-settings .acc-h h3 i{display:none}
+body .card{background-color:var(--card)!important}
+#thBg,#thFx{position:fixed;inset:0;pointer-events:none;overflow:hidden}#thBg{z-index:0}#thFx{z-index:45}
+#thBg>*,#thFx>*{position:absolute}#thBg svg,#thFx svg{display:block;width:100%;height:100%}
+.th-tap{pointer-events:auto;background:none;padding:0}
+.th-hang{left:56%;top:-2px;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:thSw 3.2s ease-in-out infinite alternate}
+.th-hang .thr{display:block;width:1px;height:calc(var(--st) + 4px);background:rgba(255,255,255,.35)}
+.th-hang .th-tap{width:34px;height:40px;margin-top:-2px}
+.th-hang .th-tap.hit{animation:thDrop 1s cubic-bezier(.3,1.4,.5,1)}
+@keyframes thSw{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes thDrop{0%{transform:none}35%{transform:translateY(46px)}100%{transform:none}}
+.th-bp{position:fixed!important;font-style:normal;font-size:22px;z-index:46;pointer-events:none;animation:thBp 1.5s cubic-bezier(.2,.7,.4,1) both}
+@keyframes thBp{0%{transform:translate(-50%,-50%) scale(.3);opacity:0}15%{opacity:1}100%{transform:translate(calc(-50% + var(--tx)),calc(-50% + var(--ty))) rotate(var(--r)) scale(1);opacity:0}}
+/* espace */
+#thBg .st{left:0;top:0;width:1px;height:1px;border-radius:50%;background:transparent}
+#thBg .s1{box-shadow:23px 40px #fff,80px 120px #fff,150px 60px #fff,220px 180px #fff,300px 90px #fff,380px 30px #fff,60px 260px #fff,140px 330px #fff,260px 300px #fff,350px 250px #fff,30px 420px #fff,190px 470px #fff,320px 430px #fff,400px 520px #fff,90px 560px #fff,240px 600px #fff,360px 650px #fff,20px 700px #fff,170px 740px #fff,300px 790px #fff,400px 860px #fff,110px 880px #fff,230px 820px #fff;opacity:.6;animation:thTw 3s ease-in-out infinite alternate}
+#thBg .s2{width:2px;height:2px;box-shadow:45px 90px #CFE3FF,200px 30px #fff,330px 150px #FFE7C2,120px 210px #fff,260px 380px #CFE3FF,50px 480px #fff,380px 400px #fff,160px 620px #FFE7C2,300px 700px #fff,70px 800px #CFE3FF,390px 760px #fff;opacity:.85;animation:thTw 4.4s ease-in-out 1s infinite alternate}
+#thBg .s3{box-shadow:12px 150px #fff,100px 20px #fff,270px 110px #fff,340px 330px #fff,200px 400px #fff,15px 610px #fff,280px 540px #fff,130px 690px #fff,260px 900px #fff,350px 960px #fff,40px 1000px #fff;opacity:.4}
+@keyframes thTw{from{opacity:.25}to{opacity:.9}}
+#thFx .shoot{top:12%;left:110%;width:110px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff,transparent);transform:rotate(-24deg);animation:thShoot 11s linear 3s infinite}
+#thFx .shoot.sh2{top:38%;animation-duration:17s;animation-delay:9s}
+@keyframes thShoot{0%{transform:translate(0,0) rotate(-24deg);opacity:0}2%{opacity:1}9%{transform:translate(-560px,250px) rotate(-24deg);opacity:0}100%{opacity:0;transform:translate(-560px,250px) rotate(-24deg)}}
+#thBg .planet{right:-60px;bottom:16%;width:220px;height:220px;opacity:.55;animation:thBob 14s ease-in-out infinite alternate}
+#thFx .astro{left:-60px;top:46%;width:34px;height:40px;opacity:.8;animation:thDrift 70s linear 6s infinite}
+@keyframes thBob{to{transform:translateY(-18px) rotate(4deg)}}
+@keyframes thDrift{0%{transform:translate(0,0) rotate(0)}40%{transform:translate(520px,-160px) rotate(260deg)}100%{transform:translate(520px,-160px) rotate(260deg)}}
+#thFx .ufo{left:56%;top:calc(var(--st) - 8px);width:42px;height:28px;animation:thHov 2.6s ease-in-out infinite alternate}
+#thFx .ufo .beam{position:absolute;left:50%;top:70%;width:30px;height:0;transform:translateX(-50%);background:linear-gradient(rgba(159,231,255,.5),transparent);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}
+#thFx .ufo.hit{animation:thAbd 2.4s cubic-bezier(.5,0,.3,1)}#thFx .ufo.hit .beam{animation:thBeam 2.4s ease}
+@keyframes thHov{to{transform:translateY(5px)}}
+@keyframes thBeam{0%,100%{height:0}15%,40%{height:70px}50%{height:0}}
+@keyframes thAbd{0%,45%{transform:none}70%{transform:translate(260px,-90px) scale(.4)}71%{transform:translate(-260px,-90px) scale(.4)}100%{transform:none}}
+/* halloween */
+#thBg .moon{right:22px;top:calc(var(--st) + 70px);width:70px;height:70px;opacity:.28}
+#thFx .bat{top:18%;left:-70px;width:44px;height:20px;opacity:.75;animation:thBat 19s linear infinite}
+#thFx .bat.b1{top:30%;width:30px;animation-delay:6s;animation-duration:23s}#thFx .bat.b2{top:9%;width:24px;animation-delay:13s;animation-duration:27s}
+@keyframes thBat{0%{transform:translate(0,0)}25%{transform:translate(260px,-30px)}50%{transform:translate(520px,20px)}100%{transform:translate(520px,20px)}}
+#thFx .bat svg{animation:thFlap .25s ease-in-out infinite alternate}@keyframes thFlap{to{transform:scaleY(.55)}}
+#thBg .pump{left:10px;bottom:calc(var(--sb) + 96px);width:48px;height:44px;opacity:.5}
+#thFx .ghost{right:-50px;top:58%;width:34px;height:40px;opacity:.35;animation:thGhost 40s ease-in-out 12s infinite}
+@keyframes thGhost{0%{transform:translate(0,0)}20%{transform:translate(-240px,-40px)}35%{transform:translate(-460px,10px)}100%{transform:translate(-460px,10px)}}
+#thFx .web{left:-6px;top:-6px;width:74px;height:74px;opacity:.16}
+/* noël */
+#thFx .sn{top:-10px;width:var(--z);height:var(--z);border-radius:50%;background:#fff;opacity:.7;animation:thSnow var(--d) linear var(--w) infinite backwards}
+@keyframes thSnow{from{transform:translate(0,-10px)}to{transform:translate(var(--x),105vh)}}
+#thBg .tree{right:12px;bottom:calc(var(--sb) + 96px);width:44px;height:52px;opacity:.45}
+#thFx .sleigh{left:-140px;top:14%;width:120px;height:34px;opacity:.5;animation:thSleigh 36s linear 5s infinite}
+@keyframes thSleigh{0%{transform:translate(0,0)}22%{transform:translate(680px,-50px)}100%{transform:translate(680px,-50px)}}
+/* été */
+#thBg .sunset{left:0;right:0;top:0;height:46%;background:linear-gradient(rgba(255,140,90,.10),transparent)}
+#thBg .palm{left:-26px;bottom:calc(var(--sb) + 70px);width:110px;height:130px;opacity:.5}
+#thFx .gull{right:-50px;top:20%;width:34px;height:14px;opacity:.6;animation:thGull 21s linear infinite}#thFx .gull.g2{top:26%;width:24px;animation-delay:4s}
+@keyframes thGull{0%{transform:translate(0,0)}35%{transform:translate(-480px,-30px)}100%{transform:translate(-480px,-30px)}}
+#thBg .wave{left:-10%;right:-10%;bottom:-30px;height:80px;border-radius:50%;background:rgba(90,184,255,.07);animation:thWave 7s ease-in-out infinite alternate}#thBg .wave.w2{bottom:-46px;background:rgba(79,227,208,.06);animation-duration:9s}
+@keyframes thWave{to{transform:translateX(24px)}}
+#thFx .sun{left:55%;top:calc(var(--st) - 14px);width:40px;height:40px;animation:thSpin 30s linear infinite}
+#thFx .sun .shades{opacity:0;transition:opacity .25s}#thFx .sun.cool .shades{opacity:1}
+#thFx .sun.hit{animation:thSpin 30s linear infinite,thPop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes thSpin{to{rotate:360deg}}@keyframes thPop{50%{scale:1.3}}
+@media (prefers-reduced-motion:reduce){#thBg *,#thFx *{animation:none!important}}
 body.lite.nograd .mac{background:var(--card2)}
 /* stats : barres */
 .chart{position:relative;touch-action:pan-y}
@@ -2496,6 +2555,7 @@ body.perf .wo-intro span{box-shadow:none!important}
     <g clip-path="url(#spClip)"><g transform="skewX(-18)"><rect class="sp-sh" x="200" y="80" width="170" height="800" fill="url(#spShG)"/></g></g>
   </svg>
 </div></div>
+<div id="thBg" aria-hidden="true"></div><div id="thFx"></div>
 <div class="app pre">
   <!-- JOUR -->
   <section class="screen on" id="s-today">
@@ -5050,7 +5110,7 @@ const accInfo = () => {
   $('#accProfI').textContent = S.profile.name || '';
 };
 S.settings.lite = true; S.settings.perf = true; S.settings.icons = 'pk'; S.settings.woOne = true; S.settings.woSets = true; S.settings.restIn = 'band'; S.settings.restSnd = 'systeme'; S.settings.hc = false;
-if (!['noir', 'amoled', 'nuit'].includes(S.settings.bgTh)) S.settings.bgTh = 'noir';
+if (!['noir', 'amoled', 'nuit', 'espace', 'halloween', 'noel', 'ete'].includes(S.settings.bgTh)) S.settings.bgTh = 'noir';
 applyLite();
 $('#tRecap').onclick = async () => {
   S.settings.recap = S.settings.recap === false; save(); $('#tRecap').classList.toggle('on', S.settings.recap);
@@ -6376,11 +6436,66 @@ $('#verTxt').textContent = APP_VER;
 { const rs = RENDER.settings; RENDER.settings = () => { rs(); renderFeat(); }; }
 applyAccent();
 const BGTH = { noir: ['Noir', '#0B0B0F', '#141419', '#18181F', '#22222B', '#2A2A35'], amoled: ['AMOLED', '#000000', '#08080A', '#0F0F12', '#19191E', '#232329'], nuit: ['Nuit', '#0A0E1A', '#111727', '#161D30', '#1F273D', '#2A334B'],
+  espace: ['Espace', '#05060F', '#0B0D1C', '#101326', '#181C33', '#222842'], halloween: ['Halloween', '#0E0912', '#160E1C', '#1C1224', '#271A31', '#33223F'],
+  noel: ['Noël', '#07110D', '#0D1A14', '#12211A', '#1A2D24', '#24392F'], ete: ['Été', '#0A1418', '#0F1D22', '#14252B', '#1C3038', '#273D46'] };
+/* thèmes de saison : visibles seulement pendant leur période */
+const thOk = k => { const d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate();
+  return k === 'halloween' ? md >= 1001 && md <= 1031 : k === 'noel' ? md >= 1201 && md <= 1226 : k === 'ete' ? md >= 621 && md <= 901 : !!BGTH[k]; };
+const thCur = () => thOk(S.settings.bgTh) ? S.settings.bgTh : 'noir';
+const TH_SVG = {
+  spider: '<svg viewBox="0 0 40 40"><g fill="none" stroke="#9B7BB0" stroke-width="2" stroke-linecap="round"><path d="M15 18l-8-6-4 4M15 21l-10-1-3 5M15 24l-8 4-2 6M25 18l8-6 4 4M25 21l10-1 3 5M25 24l8 4 2 6"/></g><ellipse cx="20" cy="22" rx="7" ry="8" fill="#1A1220" stroke="#9B7BB0" stroke-width="2"/><circle cx="20" cy="13" r="4.5" fill="#1A1220" stroke="#9B7BB0" stroke-width="2"/><circle cx="18.4" cy="12.6" r="1.2" fill="#FF9A3C"/><circle cx="21.6" cy="12.6" r="1.2" fill="#FF9A3C"/></svg>',
+  web: '<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="1"><path d="M0 0L100 30M0 0L70 70M0 0L30 100M0 0L100 0M0 0L0 100"/><path d="M0 22Q12 14 20 0M0 45Q26 32 42 0M0 70Q40 50 65 0M0 95Q55 70 90 0"/></svg>',
+  bat: '<svg viewBox="0 0 64 28"><path fill="#140C18" stroke="#6E4F82" stroke-width="1.2" d="M32 10c-2-4-1-7 0-8 1 1 2 4 0 8 2-1 4-1 5 1 4-6 13-9 25-6-5 2-7 6-7 11-4-3-9-2-12 2-3-2-6-2-8 0-1-2-2-3-3-3s-2 1-3 3c-2-2-5-2-8 0-3-4-8-5-12-2 0-5-2-9-7-11 12-3 21 0 25 6 1-2 3-2 5-1z"/></svg>',
+  ghost: '<svg viewBox="0 0 40 46"><path fill="#F2EEF7" d="M20 2C10 2 4 10 4 20v24l6-5 5 5 5-5 5 5 5-5 6 5V20C36 10 30 2 20 2z"/><circle cx="14" cy="19" r="3" fill="#1A1220"/><circle cx="26" cy="19" r="3" fill="#1A1220"/><ellipse cx="20" cy="29" rx="3" ry="4" fill="#1A1220"/></svg>',
+  pumpkin: '<svg viewBox="0 0 48 44"><path fill="#3C7A3A" d="M22 2h5l-1 8h-4z"/><ellipse cx="15" cy="26" rx="12" ry="15" fill="#E8741E"/><ellipse cx="33" cy="26" rx="12" ry="15" fill="#E8741E"/><ellipse cx="24" cy="26" rx="11" ry="16" fill="#FF8A2A"/><path fill="#2A1404" d="M15 21l5 4h-6zM33 21l-5 4h6zM14 31q10 7 20 0l-3 1-2 3-2-3-3 3-2-3-3 3-2-3z"/></svg>',
+  ball: '<svg viewBox="0 0 30 46"><path d="M15 0v9" stroke="#C9A64A" stroke-width="2"/><rect x="11" y="8" width="8" height="5" rx="1.5" fill="#C9A64A"/><circle cx="15" cy="28" r="14" fill="#D83A3A"/><path d="M3 24q12 6 24 0M3 31q12 6 24 0" stroke="#F4D06F" stroke-width="2" fill="none"/><circle cx="10" cy="22" r="3" fill="#fff" opacity=".35"/></svg>',
+  tree: '<svg viewBox="0 0 40 48"><path fill="#2E8B57" d="M20 3l11 15h-6l9 12h-7l9 12H4l9-12H6l9-12H9z"/><rect x="17" y="42" width="6" height="6" fill="#7A4B2A"/><circle cx="16" cy="24" r="2" fill="#F4D06F"/><circle cx="24" cy="33" r="2" fill="#D83A3A"/><circle cx="14" cy="38" r="2" fill="#5AB8FF"/><path fill="#F4D06F" d="M20 0l1.5 3h3l-2.4 2 1 3L20 6.3 16.9 8l1-3-2.4-2h3z"/></svg>',
+  sleigh: '<svg viewBox="0 0 120 34"><g fill="#E9F2EE" opacity=".9"><path d="M78 20h30q6 0 8-6h3q-1 10-11 10H80z"/><path d="M86 8h18l2 12H84z"/><circle cx="96" cy="5" r="4"/><path d="M10 18l6-8 4 2 10-2 3-6 2 7 6 1 3 6-6 1-4 6-2-5-14 1-3 5z"/><path d="M46 18l6-8 4 2 10-2 3-6 2 7 6 1 3 6-6 1-4 6-2-5-14 1-3 5z"/><path d="M24 17h56" stroke="#E9F2EE" stroke-width="1" fill="none"/></g></svg>',
+  sun: '<svg viewBox="0 0 48 48"><g stroke="#FFC94A" stroke-width="3" stroke-linecap="round"><path d="M24 2v6M24 40v6M2 24h6M40 24h6M8.5 8.5l4 4M35.5 35.5l4 4M8.5 39.5l4-4M35.5 12.5l4-4"/></g><circle cx="24" cy="24" r="11" fill="#FFC94A"/><circle cx="20" cy="22" r="1.6" fill="#7A4B12"/><circle cx="28" cy="22" r="1.6" fill="#7A4B12"/><path d="M19.5 27.5q4.5 4 9 0" stroke="#7A4B12" stroke-width="1.8" fill="none" stroke-linecap="round"/><g class="shades"><path d="M14 20h20" stroke="#111" stroke-width="1.6"/><rect x="14.5" y="19.5" width="8" height="5.5" rx="2.5" fill="#111"/><rect x="25.5" y="19.5" width="8" height="5.5" rx="2.5" fill="#111"/></g></svg>',
+  gull: '<svg viewBox="0 0 40 16"><path d="M2 10q9-9 18 2 9-11 18-2" fill="none" stroke="#E9F2F6" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  palm: '<svg viewBox="0 0 120 140"><path d="M66 140q-6-60 4-100" stroke="#3A2A1C" stroke-width="7" fill="none"/><g fill="#17423A"><path d="M70 40q-30-20-60 4 30-6 60-4z"/><path d="M70 40q-10-34-44-36 26 12 44 36z"/><path d="M70 40q26-26 50-14-28 0-50 14z"/><path d="M70 40q30 4 44 30-20-20-44-30z"/><path d="M70 40q-26 6-38 34 16-24 38-34z"/></g></svg>',
+  ufo: '<svg viewBox="0 0 48 30"><path d="M16 12q8-14 16 0z" fill="#9FE7FF" opacity=".85"/><ellipse cx="24" cy="15" rx="22" ry="7" fill="#AEB6C8"/><ellipse cx="24" cy="13" rx="14" ry="3" fill="#D7DDEA"/><circle cx="10" cy="16" r="1.6" fill="#7CF5C8"/><circle cx="18" cy="18" r="1.6" fill="#FFD84A"/><circle cx="30" cy="18" r="1.6" fill="#FF7AB8"/><circle cx="38" cy="16" r="1.6" fill="#7CF5C8"/></svg>',
+  planet: '<svg viewBox="0 0 200 200"><defs><linearGradient id="thPl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8C7BFF"/><stop offset="1" stop-color="#2A1F6B"/></linearGradient></defs><ellipse cx="100" cy="100" rx="96" ry="22" fill="none" stroke="#C9B8FF" stroke-opacity=".35" stroke-width="6" transform="rotate(-18 100 100)"/><circle cx="100" cy="100" r="54" fill="url(#thPl)"/><path d="M60 84q40-10 80 6M52 104q48-8 96 4" stroke="#fff" stroke-opacity=".1" stroke-width="7" fill="none"/><path d="M8 118a96 22 -18 0 0 184 -36" fill="none" stroke="#C9B8FF" stroke-opacity=".55" stroke-width="6" transform="rotate(0)"/></svg>',
+  moon: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#F3E6C8"/><circle cx="36" cy="40" r="7" fill="#DCCBA6"/><circle cx="60" cy="62" r="10" fill="#DCCBA6"/><circle cx="62" cy="32" r="4" fill="#DCCBA6"/></svg>',
+  astro: '<svg viewBox="0 0 40 48"><rect x="8" y="18" width="24" height="22" rx="8" fill="#E9EDF5"/><circle cx="20" cy="14" r="12" fill="#E9EDF5"/><rect x="11" y="8" width="18" height="11" rx="5.5" fill="#22304D"/><rect x="13" y="10" width="6" height="3" rx="1.5" fill="#9FE7FF" opacity=".7"/><rect x="2" y="22" width="8" height="14" rx="4" fill="#E9EDF5" transform="rotate(20 6 29)"/><rect x="30" y="20" width="8" height="14" rx="4" fill="#E9EDF5" transform="rotate(-30 34 27)"/><rect x="11" y="38" width="7" height="10" rx="3" fill="#E9EDF5"/><rect x="22" y="38" width="7" height="10" rx="3" fill="#E9EDF5"/><rect x="15" y="24" width="10" height="6" rx="2" fill="#FF7AB8"/></svg>',
 };
-const applyBgTh = () => { const t = BGTH[S.settings.bgTh] || BGTH.noir, R = document.documentElement.style; ['--bg', '--bg2', '--card', '--card2', '--line'].forEach((v, i) => R.setProperty(v, t[i + 1]));
+const TH_MSG = { halloween: ['Bouh !', 'Une araignée dans ta séance…', 'Des citrouilles, pas des calories', 'Même les squelettes font du gainage'],
+  noel: ['Ho ho ho !', 'Le père Noël compte aussi tes pas', 'Une bûche, ça se mérite', 'Ding dong !'],
+  ete: ['Lunettes de soleil activées', 'Objectif : sortir les abdos', 'Hydrate-toi !', 'Vive les vacances'],
+  espace: ['Ils sont parmi nous', 'Houston, on a un PR', 'Poids sur la Lune : ' + '⅙ du tien', 'Direction la galaxie'] };
+const TH_BURST = { halloween: ['🦇', '🕷️', '🎃', '👻'], noel: ['❄️', '🎁', '⭐', '🔔'], ete: ['🌴', '🍉', '🏖️', '🐚'], espace: ['⭐', '🪐', '🚀', '☄️'] };
+let thTaps = 0, thTapT = 0;
+const thDeco = () => { const bg = $('#thBg'), fx = $('#thFx'); if (!bg || !fx) return; const k = thCur(); document.body.dataset.th = k;
+  const rnd = (a, b) => a + Math.random() * (b - a), n = (c, f) => Array.from({ length: c }, (_, i) => f(i)).join('');
+  let B = '', F = '';
+  if (k === 'espace') {
+    B = `<i class="st s1"></i><i class="st s2"></i><i class="st s3"></i><span class="planet">${TH_SVG.planet}</span>`;
+    F = `<i class="shoot"></i><i class="shoot sh2"></i><span class="astro">${TH_SVG.astro}</span><button class="th-tap ufo" aria-label="OVNI">${TH_SVG.ufo}<i class="beam"></i></button>`;
+  } else if (k === 'halloween') {
+    B = `<span class="moon">${TH_SVG.moon}</span><span class="pump">${TH_SVG.pumpkin}</span>`;
+    F = `${n(3, i => `<span class="bat b${i}">${TH_SVG.bat}</span>`)}<span class="ghost">${TH_SVG.ghost}</span><span class="web">${TH_SVG.web}</span><div class="th-hang"><i class="thr"></i><button class="th-tap spider" aria-label="Araignée">${TH_SVG.spider}</button></div>`;
+  } else if (k === 'noel') {
+    B = `<span class="tree">${TH_SVG.tree}</span>`;
+    F = `<span class="sleigh">${TH_SVG.sleigh}</span>` + n(18, i => `<i class="sn" style="left:${rnd(0, 100).toFixed(1)}%;--d:${rnd(7, 14).toFixed(1)}s;--w:${rnd(-.5, 14).toFixed(1)}s;--z:${rnd(3, 7).toFixed(1)}px;--x:${rnd(-30, 30).toFixed(0)}px"></i>`) + `<div class="th-hang"><i class="thr"></i><button class="th-tap orn" aria-label="Boule de Noël">${TH_SVG.ball}</button></div>`;
+  } else if (k === 'ete') {
+    B = `<i class="sunset"></i><span class="palm">${TH_SVG.palm}</span><i class="wave"></i><i class="wave w2"></i>`;
+    F = `<span class="gull">${TH_SVG.gull}</span><span class="gull g2">${TH_SVG.gull}</span><button class="th-tap sun" aria-label="Soleil">${TH_SVG.sun}</button>`;
+  }
+  bg.innerHTML = B; fx.innerHTML = F;
+  const t = fx.querySelector('.th-tap'); if (t) t.onclick = () => { const now = Date.now(); thTaps = now - thTapT < 900 ? thTaps + 1 : 1; thTapT = now;
+    t.classList.remove('hit'); void t.offsetWidth; t.classList.add('hit'); if (k === 'ete') t.classList.toggle('cool');
+    if (thTaps >= 5) { thTaps = 0; thBurst(t, k); toast('Easter egg trouvé !'); buzz('success'); } else { toast(TH_MSG[k][Math.floor(Math.random() * TH_MSG[k].length)]); sfx.tap(); buzz(); } };
+  const hi = { halloween: [1031, 'Joyeux Halloween !'], noel: [1225, 'Joyeux Noël !'], ete: [621, "C'est l'été !"] }[k], d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate();
+  if (hi && hi[0] === md && S.settings.thHi !== today()) { S.settings.thHi = today(); save(); setTimeout(() => { toast(hi[1]); const tt = $('#thFx .th-tap'); if (tt) thBurst(tt, k); }, 2200); } };
+const thBurst = (el, k) => { const r0 = el.getBoundingClientRect(), fx = $('#thFx'), E = TH_BURST[k] || ['⭐'];
+  for (let i = 0; i < 16; i++) { const b = document.createElement('i'); b.className = 'th-bp'; b.textContent = E[i % E.length]; const a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 180;
+    b.style.cssText = `left:${r0.left + r0.width / 2}px;top:${r0.top + r0.height / 2}px;--tx:${Math.cos(a) * d}px;--ty:${Math.sin(a) * d + 120}px;--r:${Math.random() * 360 - 180}deg;animation-delay:${i * 18}ms`;
+    fx.appendChild(b); setTimeout(() => b.remove(), 1700); } };
+const applyBgTh = () => { const t = BGTH[thCur()], R = document.documentElement.style; ['--bg', '--bg2', '--card', '--card2', '--line'].forEach((v, i) => R.setProperty(v, t[i + 1]));
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', t[1]);
-  const el = $('#bgThs'); if (el) { el.innerHTML = Object.entries(BGTH).map(([k, v]) => `<button class="press ${(S.settings.bgTh || 'noir') === k ? 'on' : ''}" data-bt="${k}" style="--t0:${v[1]};--t1:${v[3]};--t2:${v[4]}"><i><em></em><em></em><em></em></i><span>${v[0]}</span></button>`).join('');
-    el.querySelectorAll('[data-bt]').forEach(b => b.onclick = () => { S.settings.bgTh = b.dataset.bt; save(); applyBgTh(); sfx.tap(); buzz(); }); } };
+  const el = $('#bgThs'); if (el) { el.innerHTML = Object.entries(BGTH).filter(([k]) => thOk(k)).map(([k, v]) => `<button class="press ${thCur() === k ? 'on' : ''}" data-bt="${k}" style="--t0:${v[1]};--t1:${v[3]};--t2:${v[4]}"><i><em></em><em></em><em></em></i><span>${v[0]}</span></button>`).join('');
+    el.querySelectorAll('[data-bt]').forEach(b => b.onclick = () => { S.settings.bgTh = b.dataset.bt; save(); applyBgTh(); sfx.tap(); buzz(); }); }
+  if (document.body.dataset.th !== thCur()) thDeco(); };
 applyBgTh();
 const launchExtras = () => {
   autoBackup(); pushWidget();
