@@ -4988,7 +4988,7 @@ const placeBridge = () => {
 };
 const moveGInd = () => { const t = $$('.gtab').find(x => x.dataset.go === cur), ind = $('#gInd'); ind.style.opacity = t ? 1 : 0; if (!t) return;
   ind.style.width = t.offsetWidth + 'px'; ind.style.transform = `translateX(${t.offsetLeft - 4}px)`; };
-const setGymOpen = open => { if (open) placeBridge(); document.body.classList.toggle('gymopen', open); $('#gymBtn').classList.toggle('on', open); setTimeout(moveGInd, 40); if (open) setTimeout(placeBridge, 560); };
+const setGymOpen = open => { if (open) placeBridge(); document.body.classList.toggle('gymopen', open); $('#gymBtn').classList.toggle('on', open); setTimeout(moveGInd, 40); if (open) setTimeout(placeBridge, 560); setTimeout(() => { if (cur === 'gstats') gsFit(); }, 700); };
 $('#gymBtn').onclick = () => {
   if (document.body.classList.contains('gymopen')) { setGymOpen(false); if (isGym(cur)) go(lastMain); else { sfx.tap(); buzz(); } }
   else { setGymOpen(true); go(isGym(cur) ? cur : 'routines'); }
