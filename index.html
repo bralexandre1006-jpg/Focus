@@ -1038,7 +1038,7 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 #s-stats .line{flex:1;min-height:64px;position:relative}#s-stats .card.c-wgt{flex:1.25 1 0}#s-stats .card.c-wgt .statsub{display:none}#s-stats .line svg{position:absolute;inset:6px 0 0;width:100%;height:calc(100% - 6px)!important;margin:0}
 #s-stats .whint{display:none}
 #s-stats .card.c-nut{display:none!important}
-#s-stats .card.c-steps{flex:1.5 1 0!important;background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%),var(--card)!important}
+#s-stats .card.c-steps{flex:0 0 auto!important;background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%),var(--card)!important}
 #s-stats .card.c-wgt{flex:1.15 1 0!important}
 #s-stats .c-steps .statnum b{font-size:clamp(30px,5vh,42px)!important}
 #s-stats .c-steps .statsub{display:none!important}
@@ -1047,6 +1047,36 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 #s-stats .sk4 small{display:block;font-size:9px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #s-stats .sk4 b{display:block;font-size:15px;letter-spacing:-.03em;white-space:nowrap}#s-stats .sk4 b span{font-size:10.5px;color:var(--mut);letter-spacing:0}
 #s-stats .sk4 em{display:block;font-style:normal;font-size:9.5px;color:var(--mut);white-space:nowrap}
+/* ===== Stats des pas v2 ===== */
+.c-steps:has(#stPas){flex:0 0 auto!important;height:auto!important}
+.c-steps>.statnum,.c-steps>.statsub,.c-steps>.sk4,.c-steps>.strec,.c-steps>#chSteps{display:none!important}
+.pz-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-top:4px}
+.pz-top b{display:block;font-size:40px;font-weight:800;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.pz-top small{display:block;font-size:12.5px;color:var(--mut);font-weight:700;margin-top:4px}.pz-top small::first-letter{text-transform:uppercase}
+.pz-top em{font-style:normal;font-size:12px;font-weight:800;padding:5px 9px;border-radius:9px;background:rgba(255,255,255,.06);color:var(--mut);white-space:nowrap}
+.pz-top em.up{color:var(--ok);background:rgba(61,220,132,.12)}.pz-top em.dn{color:var(--bad);background:rgba(255,77,106,.12)}
+.pz-sub{font-size:12px;color:var(--mut);font-weight:700;margin:8px 0 12px}
+.pz-ch{position:relative;display:flex;align-items:stretch;gap:6px;height:170px;padding-top:14px}
+.pz-ch.month{gap:2px}.pz-ch.year{gap:5px}
+.pz-gl{position:absolute;left:0;right:0;bottom:calc(20px + (100% - 34px) * var(--g));border-top:1.5px dashed color-mix(in srgb,var(--acc) 55%,transparent);pointer-events:none;z-index:2}
+.pz-gl span{position:absolute;right:0;top:-16px;font-size:9.5px;font-weight:800;color:var(--acc);background:var(--card);padding:0 4px;border-radius:4px}
+.pz-c{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;padding:0;background:none}
+.pz-c i{position:relative;display:block;width:100%;max-width:34px;height:calc((100% - 20px) * var(--h));min-height:3px;border-radius:8px 8px 4px 4px;background:rgba(255,255,255,.13);transition:height .5s var(--ease),background .2s}
+.pz-ch.month .pz-c i{border-radius:3px 3px 1px 1px}
+.pz-c i.ok{background:linear-gradient(180deg,var(--acc),color-mix(in srgb,var(--acc) 55%,#5FE3A0))}
+.pz-c i s{position:absolute;bottom:100%;left:50%;transform:translate(-50%,-3px);text-decoration:none;font-style:normal;font-size:10px;font-weight:800;color:var(--mut);white-space:nowrap}
+.pz-c i.ok s{color:var(--acc)}
+.pz-c span{height:14px;font-size:10.5px;font-weight:800;color:var(--mut)}
+.pz-c.td span{color:var(--txt)}
+.pz-c.fut i{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12);min-height:0;height:0}
+.pz-c.on i{box-shadow:0 0 0 2px var(--txt)}.pz-c.on span{color:var(--txt)}
+.pz-ch:has(.pz-c.on) .pz-c:not(.on) i{opacity:.45}
+.pz-k{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.pz-k div{padding:9px 10px;border-radius:13px;background:rgba(255,255,255,.04);min-width:0}
+.pz-k small{display:block;font-size:9.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pz-k b{display:block;font-size:18px;font-weight:800;letter-spacing:-.03em;margin-top:2px}.pz-k b span{font-size:11px;color:var(--mut)}
+.pz-k em{display:block;font-style:normal;font-size:10.5px;color:var(--mut);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pz-k em::first-letter{text-transform:uppercase}
+.pz-k u{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.08);margin-top:5px;overflow:hidden}.pz-k u i{display:block;height:100%;background:var(--acc);border-radius:2px}
 #s-stats #chSteps{padding-top:16px;box-sizing:border-box}#s-stats #chSteps .c{position:relative}
 #s-stats #chSteps .cv{position:absolute;bottom:calc(18px + (100% - 18px) * var(--h,0));font-size:10px;font-weight:800;color:var(--mut);transform:translateY(-4px);white-space:nowrap}
 #s-stats #chSteps .cv.ok{color:var(--acc)}
@@ -2010,7 +2040,7 @@ body.lite .wgym{padding:9px 12px;border-radius:14px}
 .wopill:active{transform:scale(.97)}
 .wp-live{position:relative;width:44px;height:44px;border-radius:14px;background:rgba(215,255,58,.14);display:grid;place-items:center;flex-shrink:0}
 .wp-live svg{width:24px;height:24px;fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;transform:rotate(-20deg)}
-.wp-live i{position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px var(--acc);animation:wpl 1.8s ease-out infinite}
+.wp-live i{display:none}
 @keyframes wpl{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.35);opacity:0}}
 .wp-t{flex:1;min-width:0}
 .wp-t small{display:block;font-size:11px;color:var(--acc);text-transform:uppercase;letter-spacing:.07em}
@@ -2019,7 +2049,7 @@ body.lite .wgym{padding:9px 12px;border-radius:14px}
 .wopill .wp-clock{font-size:22px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--acc)}
 .wopill.resting .wp-clock{color:#5AB8FF}.wopill.resting .wp-t small{color:#5AB8FF}
 .wp-go{width:36px;height:36px;border-radius:12px;background:var(--acc);display:grid;place-items:center;flex-shrink:0}
-.wp-go svg{width:18px;height:18px;fill:none;stroke:#0B0B0F;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:wpg 1.8s ease-in-out infinite}
+.wp-go svg{width:18px;height:18px;fill:none;stroke:#0B0B0F;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 @keyframes wpg{0%,100%{transform:none}50%{transform:translateY(-3px)}}
 .wp-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.06)}
 .wp-bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#D7FF3A,#5FE3A0);transform-origin:0 50%;transform:scaleX(0);transition:transform .6s var(--ease)}
@@ -2046,7 +2076,7 @@ body.lite.gymopen .wopill{bottom:calc(var(--sb) + 146px)}
 .rtc::after{content:"";position:absolute;width:220px;height:220px;right:-90px;top:-110px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 30%,transparent),transparent 65%);pointer-events:none}
 .rtc:active{transform:scale(.97)}
 .rtc .rtplay{position:relative;z-index:1}
-.rtc .rtplay::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 2px var(--acc);animation:wpl 2.2s ease-out infinite}
+
 .rtc .rtplay:active{transform:scale(.9)}
 .rtmeta{display:flex;gap:12px;margin-top:10px;color:var(--mut);font-size:13px;font-weight:700}
 .rtmeta span{display:flex;align-items:center;gap:5px}
@@ -2498,6 +2528,7 @@ body.perf .wo-intro span{box-shadow:none!important}
       <div class="sk4" id="stStepsK"></div>
       <div class="strec hidden" id="stStepsRec"></div>
       <div class="chart" id="chSteps"></div>
+      <div id="stPas"></div>
     </div>
     <div class="card c-nut">
       <h3><i style="background:var(--cal)"></i>Calories</h3>
@@ -4284,6 +4315,27 @@ const pLabel = () => { const [a, b] = rangeFor(period, pOff), y = a.getFullYear(
 const firstDay = () => Object.keys(S.days).sort()[0] || today();
 const setPOff = v => { pOff = Math.max(0, v); sfx.tap(); buzz(); renderStats(); const l = $('#pLbl'); l.classList.remove('sw'); void l.offsetWidth; l.classList.add('sw'); };
 $('#pPrev').onclick = () => setPOff(pOff + 1); $('#pNext').onclick = () => setPOff(pOff - 1);
+let pasSel = null, pasSig = '';
+const pasDraw = (st, stP, curK) => { const el = $('#stPas'); if (!el) return; const G = goals(), gl = G.steps, [a, b] = rangeFor(period, pOff), yr = period === 'year', T = today(), sv = k => (S.days[k] && S.days[k].steps) || 0;
+  const sig = period + pOff; if (sig !== pasSig) { pasSig = sig; pasSel = null; }
+  const items = yr ? Array.from({ length: 12 }, (_, m) => { const ks = eachDay(new Date(a.getFullYear(), m, 1), new Date(a.getFullYear(), m + 1, 0)).filter(k => k <= T), n = ks.filter(k => sv(k)).length;
+      return { l: 'JFMAMJJASOND'[m], v: n ? ks.reduce((t, k) => t + sv(k), 0) / n : 0, d: 'moy. en ' + new Date(a.getFullYear(), m, 1).toLocaleDateString('fr-BE', { month: 'long' }), fut: !ks.length }; })
+    : eachDay(a, b).map((k, i) => ({ k, v: sv(k), l: period === 'week' ? DAYS[i] : (i === 0 || (i + 1) % 5 === 0 ? String(i + 1) : ''), d: parseKey(k).toLocaleDateString('fr-BE', { weekday: 'long', day: 'numeric', month: 'short' }), fut: k > T, td: k === T }));
+  const past = items.filter(x => !x.fut), nz = past.filter(x => x.v), avg = yr ? (nz.length ? nz.reduce((t, x) => t + x.v, 0) / nz.length : 0) : st / Math.max(1, curK.length);
+  const hit = yr ? curK.filter(k => sv(k) >= gl).length : past.filter(x => x.v >= gl).length, nd = yr ? curK.length : past.length;
+  const best = past.reduce((m, x) => x.v > (m ? m.v : 0) ? x : m, null), mx = Math.max(gl * 1.15, ...items.map(x => x.v), 1);
+  let streak = 0; for (let i = 0; i < 400; i++) { const v = sv(addDays(T, -i)); if (v >= gl) streak++; else if (i > 0) break; }
+  const dp = stP ? Math.round((st - stP) / stP * 100) : null, km = stepKm(st), sel = pasSel != null && items[pasSel] ? items[pasSel] : null;
+  const kk = v => v >= 1000 ? (Math.round(v / 100) / 10).toString().replace('.', ',') + 'k' : String(Math.round(v));
+  el.innerHTML = `<div class="pz-top"><div><b>${fmt(Math.round(sel ? sel.v : avg))}</b><small>${sel ? esc(sel.d) : 'pas / jour en moyenne'}</small></div>
+      ${sel ? `<em class="${sel.v >= gl ? 'up' : ''}">${sel.v >= gl ? '✓ objectif' : fmt(Math.max(0, gl - Math.round(sel.v))) + ' restants'}</em>` : dp != null ? `<em class="${dp > 0 ? 'up' : dp < 0 ? 'dn' : ''}">${dp > 0 ? '▲' : dp < 0 ? '▼' : '='} ${Math.abs(dp)} %</em>` : ''}</div>
+    <div class="pz-sub">${fmt(st)} pas · ${km >= 100 ? fmt(km) : f1(km)} km · ${fmt(Math.round(stepKcal(st)))} kcal</div>
+    <div class="pz-ch ${period}" style="--g:${(gl / mx).toFixed(3)}"><div class="pz-gl"><span>${kk(gl)}</span></div>
+      ${items.map((x, i) => `<button class="pz-c ${i === pasSel ? 'on' : ''} ${x.fut ? 'fut' : ''} ${x.td ? 'td' : ''}" data-pz="${i}"><i class="${x.v >= gl ? 'ok' : ''}" style="--h:${(x.v / mx).toFixed(3)}">${period === 'week' && x.v ? `<s>${kk(x.v)}</s>` : ''}</i><span>${x.l}</span></button>`).join('')}</div>
+    <div class="pz-k"><div><small>Objectif atteint</small><b>${hit}<span>/${nd} j</span></b><u><i style="width:${nd ? Math.round(hit / nd * 100) : 0}%"></i></u></div>
+      <div><small>Série en cours</small><b>${streak}<span> j</span></b><em>${streak ? 'à l\'objectif' : 'à relancer'}</em></div>
+      <div><small>Meilleur ${yr ? 'mois' : 'jour'}</small><b>${best ? kk(best.v) : '—'}</b><em>${best ? (yr ? best.d.replace('moy. en ', '') : parseKey(best.k).toLocaleDateString('fr-BE', { weekday: 'short', day: 'numeric' }).replace('.', '')) : ''}</em></div></div>`;
+  $$('#stPas [data-pz]').forEach(bt => bt.onclick = () => { const i = +bt.dataset.pz; if (items[i].fut) return; pasSel = pasSel === i ? null : i; pasDraw(st, stP, curK); sfx.tap(); buzz(); }); };
 const renderStats = () => {
   $('#pLbl').textContent = pLabel(); $('#pNext').disabled = !pOff; $('#pPrev').disabled = key(rangeFor(period, pOff)[0]) <= firstDay();
   const pl = {week:'cette semaine',month:'ce mois-ci',year:'cette année'}[period];
@@ -4310,6 +4362,7 @@ const renderStats = () => {
         const ob = $('#stStepsK div:nth-child(3)'); if (ob) ob.insertAdjacentHTML('beforeend', `<em>série ${st0} j</em>`); }
       $$('#chSteps .c').forEach((c, i) => { const v = vs[i]; if (!v || (period === 'month' && v !== mx)) return;
       c.insertAdjacentHTML('afterbegin', `<b class="cv ${v >= G.steps ? 'ok' : ''}" style="--h:${(v / mxA).toFixed(3)}">${v >= 1000 ? (Math.round(v / 100) / 10).toString().replace('.', ',') + 'k' : v}</b>`); }); } }
+  pasDraw(st, stP, curK);
   const ca = sumField(curK,'calories'), caP = sumField(prevK,'calories');
   countTo($('#stCal'), ca); trendEl($('#trCal'), ca, caP, true);
   const calDays = curK.filter(k=>S.days[k]&&S.days[k].calories).length;
