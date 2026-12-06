@@ -276,7 +276,7 @@ body.lite .hx-wk{border-radius:22px}
 .lnsm{fill:none;stroke:#fff;stroke-opacity:.55;stroke-width:2;stroke-dasharray:5 5;stroke-linecap:round}
 .weta{font-size:13px;color:var(--mut);margin:4px 0 10px;line-height:1.4}.weta b{color:#fff}
 .recbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.recbtns .btn{font-size:14px;padding:0 8px}
-.accents{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:6px}
+.accents{display:grid;grid-template-columns:repeat(5,1fr);gap:12px 6px;margin-bottom:6px;padding:4px 0}
 .xl-mg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .xl-mt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 8px;border-radius:20px;background:var(--card);min-width:0;min-height:0;overflow:hidden}
 .xl-mb{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;margin-bottom:4px}.xl-mb svg{height:100%;max-height:200px;width:auto}
@@ -286,15 +286,23 @@ body.lite .hx-wk{border-radius:22px}
 .xl-back{display:flex;align-items:center;gap:6px;width:100%;height:46px;padding:0 14px 0 10px;margin-bottom:10px;border-radius:14px;background:var(--card);color:var(--mut);font-weight:800;font-size:14px}
 .xl-back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .xl-back b{margin-left:auto;color:var(--acc);font-size:15px}
-.bgths{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
-.bgths button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:14px;background:var(--card2);font-size:12px;font-weight:800;color:var(--mut)}
-.bgths i{width:30px;height:30px;border-radius:10px;border:1.5px solid rgba(255,255,255,.18)}
-.bgths button.on{color:var(--txt);box-shadow:inset 0 0 0 2px var(--acc)}
+.bgths{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
+.bgths button{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:0;background:none;font-size:13px;font-weight:800;color:var(--mut)}
+.bgths i{display:flex;flex-direction:column;gap:5px;height:92px;padding:10px 9px;border-radius:16px;background:var(--t0);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.1);transition:box-shadow .2s,transform .3s var(--spring)}
+.bgths em{display:block;border-radius:6px;background:var(--t1)}
+.bgths em:nth-child(1){height:30px;position:relative}.bgths em:nth-child(1)::after{content:"";position:absolute;left:7px;top:8px;width:40%;height:5px;border-radius:3px;background:var(--acc)}
+.bgths em:nth-child(2){height:14px;width:80%;background:var(--t2)}.bgths em:nth-child(3){height:14px;width:60%;background:var(--t2)}
+.bgths button.on i{box-shadow:inset 0 0 0 2px var(--acc);transform:scale(1.02)}.bgths button.on{color:var(--txt)}
 .topfade{background:linear-gradient(var(--bg) 70%,transparent)!important}
-.accents button{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--a1),var(--a2));transition:transform .3s var(--spring),box-shadow .2s}
-.accents button[data-a=mono]{background:linear-gradient(135deg,#fff 50%,#0B0B0F 50%);border:1.5px solid rgba(255,255,255,.35)}
+.accents button{display:flex;flex-direction:column;align-items:center;gap:6px;width:auto;height:auto;background:none;min-width:0}
+.accents button i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));transition:transform .3s var(--spring),box-shadow .2s}
+.accents button i svg{width:22px;height:22px;fill:none;stroke:#0B0B0F;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.4);transition:opacity .2s,transform .3s var(--spring)}
+.accents button span{font-size:11px;font-weight:800;color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.accents button.on i{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--a1);transform:scale(1.04)}
+.accents button.on i svg{opacity:1;transform:none}.accents button.on span{color:var(--txt)}
+.accents button[data-a=mono] i{background:linear-gradient(135deg,#fff 50%,#9A9AA5 50%)}
 html.mono body{filter:grayscale(1)}
-.accents button.on{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--a1);transform:scale(1.06)}
+
 .bkinfo{font-size:13px;color:var(--mut);margin-top:12px;line-height:1.4}.bkinfo b{color:#fff}
 .story{position:fixed;inset:0;z-index:300;background:#0B0B0F;display:flex;flex-direction:column;padding:calc(var(--st) + 10px) 22px calc(var(--sb) + 22px);opacity:0;pointer-events:none;transform:scale(1.04);transition:opacity .35s,transform .45s var(--ease);-webkit-user-select:none;user-select:none}
 .story.on{opacity:1;pointer-events:auto;transform:none}
@@ -944,7 +952,8 @@ body.lite .acc-h small{font-size:12px}
 
 /* couleurs des cartes désactivées */
 body.lite.nograd .card{background:var(--card);border-color:transparent;box-shadow:none}
-body.lite.nograd .card::before{display:none}
+body.lite .card::before{display:none!important}
+#s-settings .acc-h h3 i{display:none}
 body.lite.nograd .mac{background:var(--card2)}
 /* stats : barres */
 .chart{position:relative;touch-action:pan-y}
@@ -2706,7 +2715,7 @@ body.perf .wo-intro span{box-shadow:none!important}
         <div class="seg2" id="pAltNext"><button data-n="0">Aujourd'hui</button><button data-n="1">Demain</button></div></div>
       <div class="hint hidden" id="pgHint">Un programme est en cours : ses objectifs de pas, calories, protéines et jours de séance remplacent ceux-ci. Arrête-le pour revenir à tes réglages.</div>
     </div></div></div>
-<div class="card acc" id="accPg">
+<div class="card acc hidden" id="accPg">
       <button class="acc-h"><h3><i style="background:var(--spt)"></i>Programme</h3><small></small><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="acc-b"><div class="acc-i">
       <div id="pgSet"></div>
@@ -2722,27 +2731,25 @@ body.perf .wo-intro span{box-shadow:none!important}
 <div class="card acc" id="accLook">
       <button class="acc-h"><h3><i style="background:var(--acc)"></i>Apparence</h3><small id="accExpI"></small><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="acc-b"><div class="acc-i">
-      <div class="lbl-s" style="margin-top:0">Couleur de l'app</div>
-      <div class="accents" id="accents"></div>
-      <div class="lbl-s">Thème</div>
+      <div class="lbl-s" style="margin-top:0">Thème</div>
       <div class="bgths" id="bgThs"></div>
-      <div class="lbl-s">Style d'emoji</div>
-      <div class="icsty" id="icSty"></div>
-      <div class="srow"><div class="l">Mode performance<small style="display:block;color:var(--mut);font-size:12px;font-weight:700;margin-top:2px">Retire lueurs et halos pour plus de fluidité</small></div><button class="tgl" id="tPerf"></button></div>
+      <div class="lbl-s">Couleur</div>
+      <div class="accents" id="accents"></div>
+      <div class="hidden"><div class="icsty" id="icSty"></div></div>
+      <div class="srow hidden"><div class="l">Mode performance<small style="display:block;color:var(--mut);font-size:12px;font-weight:700;margin-top:2px">Retire lueurs et halos pour plus de fluidité</small></div><button class="tgl" id="tPerf"></button></div>
       <div class="srow" id="gradRow"><div class="l">Couleurs des cartes</div><button class="tgl" id="tGrad"></button></div>
-      <div class="srow"><div class="l">Séance : un exercice à la fois</div><button class="tgl" id="tWoOne"></button></div>
-      <div class="srow"><div class="l">Séance : ajouter / retirer des séries</div><button class="tgl" id="tWoSets"></button></div>
-      <div class="srow"><div class="l">Minuteur de repos</div><div class="seg2" id="tRestIn"><button data-v="ring">Anneau</button><button data-v="band">Bandeau</button><button data-v="bar">En bas</button></div></div>
+      <div class="srow hidden"><div class="l">Séance : un exercice à la fois</div><button class="tgl" id="tWoOne"></button></div>
+      <div class="srow hidden"><div class="l">Séance : ajouter / retirer des séries</div><button class="tgl" id="tWoSets"></button></div>
+      <div class="srow hidden"><div class="l">Minuteur de repos</div><div class="seg2" id="tRestIn"><button data-v="ring">Anneau</button><button data-v="band">Bandeau</button><button data-v="bar">En bas</button></div></div>
     </div></div></div>
 <div class="card acc" id="accExp">
       <button class="acc-h"><h3><i style="background:var(--spt)"></i>Sons et vibrations</h3><small></small><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="acc-b"><div class="acc-i">
       <div class="srow"><div class="l">Sons</div><button class="tgl" id="tSound"></button></div>
       <div class="srow"><div class="l">Vibrations</div><button class="tgl" id="tHaptic"></button></div>
-      <div class="lbl-s">Son de fin du minuteur</div>
-      <div class="sndl" id="sndList"></div>
+      <div class="hidden"><div class="sndl" id="sndList"></div></div>
     </div></div></div>
-<div class="card acc" id="accFeat">
+<div class="card acc hidden" id="accFeat">
       <button class="acc-h"><h3><i style="background:var(--acc)"></i>Fonctionnalités</h3><small id="accFeatI"></small><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="acc-b"><div class="acc-i">
       <div id="featList"></div>
@@ -2752,20 +2759,15 @@ body.perf .wo-intro span{box-shadow:none!important}
       <button class="acc-h"><h3><i style="background:var(--acc)"></i>Synchro PC</h3><small id="syncI"></small><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="acc-b"><div class="acc-i">
       <div class="srow"><div class="l">Envoyer mes données au logiciel PC</div><button class="tgl" id="tSync"></button></div>
-      <div class="synccode hidden" id="syncBox"><small>Ton code à taper sur le PC</small><b id="syncCode"></b><button class="btn ghost full press" id="syncCopy" style="margin:8px 0 0">Copier le code</button></div>
+      <div class="synccode hidden" id="syncBox"><b id="syncCode"></b><button class="btn ghost full press" id="syncCopy" style="margin:8px 0 0">Copier le code</button></div>
       <button class="btn full press hidden" id="syncBat" style="margin-top:10px">Autoriser la synchro téléphone fermé</button>
-      <div class="hint" id="syncInfo">Tes pas, repas, poids et séances s'affichent en direct dans le logiciel Focus pour Windows.</div>
+      <div class="hint hidden" id="syncInfo">Tes pas, repas, poids et séances s'affichent en direct dans le logiciel Focus pour Windows.</div>
       </div></div>
     </div>
 <div class="card acc" id="accData">
       <button class="acc-h"><h3><i style="background:var(--cal)"></i>Données et sauvegarde</h3><small></small><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="acc-b"><div class="acc-i">
-      <div class="srow"><div class="l">Balance (Health Connect)</div><button class="tgl" id="tHC"></button></div>
-      <button class="btn ghost full press" id="hcNow" style="margin:0 0 6px">Récupérer mes pesées</button>
-      <div class="bkinfo" id="hcInfo" style="margin-bottom:10px"></div>
-      <button class="btn ghost full press" id="hcOpen" style="margin:0 0 10px">Ouvrir Health Connect</button>
-      <div class="srow"><div class="l">Podomètre</div><span class="sval" id="pdState">—</span></div>
-      <div class="srow"><div class="l">Pas aujourd'hui</div><span class="sval" id="pdToday">—</span></div>
+      <div class="hidden"><button class="tgl" id="tHC"></button><button id="hcNow"></button><div id="hcInfo"></div><button id="hcOpen"></button><span id="pdState"></span><span id="pdToday"></span></div>
       <div class="bkinfo" id="bkInfo"></div>
       <button class="btn ghost full press" id="bkNow" style="margin:10px 0">Sauvegarder maintenant</button>
       <button class="btn ghost full press" id="exp" style="margin-bottom:10px">⬆︎ Exporter en JSON</button>
@@ -5056,7 +5058,8 @@ const accInfo = () => {
   $('#accRemI').textContent = n ? `${n} actif${n > 1 ? 's' : ''}` : 'Aucun';
   $('#accProfI').textContent = S.profile.name || '';
 };
-S.settings.lite = true;
+S.settings.lite = true; S.settings.perf = true; S.settings.icons = 'pk'; S.settings.woOne = true; S.settings.woSets = true; S.settings.restIn = 'band'; S.settings.restSnd = 'systeme'; S.settings.hc = false;
+if (!['noir', 'amoled', 'nuit'].includes(S.settings.bgTh)) S.settings.bgTh = 'noir';
 applyLite();
 $('#tRecap').onclick = async () => {
   S.settings.recap = S.settings.recap === false; save(); $('#tRecap').classList.toggle('on', S.settings.recap);
@@ -6260,7 +6263,7 @@ const FEATS = [
   ['monthRec','Bilan du mois','Ouvert au début de chaque mois'],
   ['news','Nouveautés','Fenêtre après chaque mise à jour'] ];
 const FEAT_OFF = ['fnTok'];
-function feat(k) { const v = S.settings.f && S.settings.f[k]; return v === undefined ? !FEAT_OFF.includes(k) : v !== false; }
+function feat(k) { return true; }
 const ACCENTS = { lime:['#D7FF3A','#7BE07E'], vert:['#3DDC84','#4FE3D0'], menthe:['#7CF5C8','#5AB8FF'], cyan:['#4FE3D0','#5AB8FF'], bleu:['#5AB8FF','#7C8CFF'], indigo:['#8C9EFF','#B88CFF'], violet:['#B88CFF','#FF7AD9'], rose:['#FF7AB8','#FFB86B'], rouge:['#FF5C6C','#FF9A5C'], orange:['#FFB347','#FF6B4A'], jaune:['#FFD84A','#FFB347'], sable:['#E8C9A0','#C9A27A'], mono:['#FFFFFF','#BDBDC6'] };
 const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(',');
 let accOrig = null;
@@ -6362,8 +6365,8 @@ $('#mShare').onclick = async () => {
 /* réglages */
 const renderFeat = () => {
   S.settings.f ||= {};
-  $('#accents').innerHTML = Object.entries(ACCENTS).map(([k, c]) => `<button data-a="${k}" class="${(S.settings.accent || 'lime') === k ? 'on' : ''}" style="--a1:${c[0]};--a2:${c[1]}" aria-label="${k}"></button>`).join('');
-  $$('#accents [data-a]').forEach(b => b.onclick = () => { S.settings.accent = b.dataset.a; if (S.sync && S.sync.on && !FB_URL.startsWith('__')) fbSend('PATCH', { accent: b.dataset.a }); save(); applyAccent(); renderFeat(); sfx.tap(); buzz(); rendered.history = rendered.stats = null; });
+  $('#accents').innerHTML = Object.entries(ACCENTS).map(([k, c]) => `<button data-a="${k}" class="press ${(S.settings.accent || 'lime') === k ? 'on' : ''}" style="--a1:${c[0]};--a2:${c[1]}" aria-label="${k}"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span>${k[0].toUpperCase() + k.slice(1)}</span></button>`).join('');
+  $$('#accents [data-a]').forEach(b => b.onclick = () => { S.settings.accent = b.dataset.a; $$('#accents [data-a]').forEach(x => x.classList.toggle('on', x === b)); if (S.sync && S.sync.on && !FB_URL.startsWith('__')) fbSend('PATCH', { accent: b.dataset.a }); save(); applyAccent(); renderFeat(); sfx.tap(); buzz(); rendered.history = rendered.stats = null; });
   $('#sndList').innerHTML = RSND.map(([k, t]) => `<button class="press ${restSnd() === k ? 'on' : ''}" data-snd="${k}">${t}</button>`).join('');
   $$('#sndList [data-snd]').forEach(b => b.onclick = () => { S.settings.restSnd = b.dataset.snd; save(); $$('#sndList button').forEach(x => x.classList.toggle('on', x === b));
     if (P.StepCounter && P.StepCounter.restPreview) P.StepCounter.restPreview({ sound: b.dataset.snd }).catch(() => {}); else buzz(); });
@@ -6378,17 +6381,16 @@ $('#verTxt').textContent = APP_VER;
 { const rs = RENDER.settings; RENDER.settings = () => { rs(); renderFeat(); }; }
 applyAccent();
 const BGTH = { noir: ['Noir', '#0B0B0F', '#141419', '#18181F', '#22222B', '#2A2A35'], amoled: ['AMOLED', '#000000', '#08080A', '#0F0F12', '#19191E', '#232329'], nuit: ['Nuit', '#0A0E1A', '#111727', '#161D30', '#1F273D', '#2A334B'],
-  graphite: ['Graphite', '#131416', '#1B1C1F', '#212226', '#2B2C31', '#36373D'], prune: ['Prune', '#100A14', '#18101E', '#1F1527', '#2A1E33', '#352841'], foret: ['Forêt', '#08100D', '#0F1915', '#14201B', '#1C2B24', '#26372F'], cafe: ['Café', '#120E0B', '#1A1511', '#211B16', '#2C241E', '#382E26'] };
+};
 const applyBgTh = () => { const t = BGTH[S.settings.bgTh] || BGTH.noir, R = document.documentElement.style; ['--bg', '--bg2', '--card', '--card2', '--line'].forEach((v, i) => R.setProperty(v, t[i + 1]));
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', t[1]);
-  const el = $('#bgThs'); if (el) { el.innerHTML = Object.entries(BGTH).map(([k, v]) => `<button class="press ${(S.settings.bgTh || 'noir') === k ? 'on' : ''}" data-bt="${k}"><i style="background:linear-gradient(135deg,${v[1]} 50%,${v[4]} 50%)"></i><span>${v[0]}</span></button>`).join('');
+  const el = $('#bgThs'); if (el) { el.innerHTML = Object.entries(BGTH).map(([k, v]) => `<button class="press ${(S.settings.bgTh || 'noir') === k ? 'on' : ''}" data-bt="${k}" style="--t0:${v[1]};--t1:${v[3]};--t2:${v[4]}"><i><em></em><em></em><em></em></i><span>${v[0]}</span></button>`).join('');
     el.querySelectorAll('[data-bt]').forEach(b => b.onclick = () => { S.settings.bgTh = b.dataset.bt; save(); applyBgTh(); sfx.tap(); buzz(); }); } };
 applyBgTh();
 const launchExtras = () => {
   autoBackup(); pushWidget();
   const prevM = (() => { const n = new Date(), a = new Date(n.getFullYear(), n.getMonth() - 1, 1); return a.getFullYear() + '-' + a.getMonth(); })();
-  if (feat('news') && S.seenVer !== APP_VER) setTimeout(() => openNews(false), 1100);
-  else if (!S.seenVer) S.seenVer = APP_VER;
+  S.seenVer = APP_VER;
   if (feat('monthRec') && S.monthSeen !== prevM && monthData(1).ks.length >= 5 && new Date().getDate() <= 7 && !(feat('news') && S.seenVer !== APP_VER)) { S.monthSeen = prevM; save(); setTimeout(() => monthStory(1), 1300); }
 };
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { autoBackup(); pushWidget(); } });
