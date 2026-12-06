@@ -943,7 +943,6 @@ body.lite .acc-h small{font-size:12px}
 
 /* couleurs des cartes désactivées */
 body.lite.nograd .card{background:var(--card);border-color:transparent;box-shadow:none}
-body.lite .card::before{display:none!important}
 #s-settings .acc-h h3 i{display:none}
 .xl-mg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .xl-mt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 8px;border-radius:20px;background:var(--card);min-width:0;min-height:0;overflow:hidden}
@@ -1222,6 +1221,7 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 #s-stats .pw-ch,.pw-ch{flex:1 1 0!important;min-height:70px!important}
 #s-stats .c-steps .pz-top b,#s-stats .c-wgt .pz-top b{font-size:32px}
 #s-stats #stPas .pz-sub{margin:8px 0 8px}#s-stats #stPoids .pw-sub{margin:8px 0 4px}#s-stats .c-wgt .pz-k.pw-k{margin-top:6px}#s-stats .c-wgt .pw-k div{padding:7px 10px}#s-stats .c-wgt .pw-k b{font-size:16px}
+@media (max-height:780px){#s-stats .c-steps .pz-top b,#s-stats .c-wgt .pz-top b{font-size:26px}#s-stats .c-wgt .pz-top em{margin-top:8px}#s-stats #stPas .pz-sub{margin:5px 0}#s-stats #stPoids .pw-sub{margin:5px 0 2px}#stPas .pz-sub span,#stPoids .pw-sub span{padding:4px 8px}#s-stats .c-wgt .pw-k em,#s-stats .c-wgt .pw-k u{display:none}#s-stats .c-wgt .pw-k div{padding:5px 9px}#s-stats .c-wgt .pw-k b{font-size:14.5px}#s-stats .pz-cv,#s-stats .pw-ch,.pw-ch{min-height:54px!important}#s-stats .card.c-steps,#s-stats .card.c-wgt{margin-bottom:8px}}
 /* ===== Stats des pas v2 ===== */
 .c-steps:has(#stPas){height:auto!important}
 .c-steps>.statnum,.c-steps>.statsub,.c-steps>.sk4,.c-steps>.strec,.c-steps>#chSteps{display:none!important}
@@ -2440,7 +2440,6 @@ body.mopen.mopen.mopen #s-today{padding-bottom:calc(var(--sb) + 96px)!important}
 .tab svg{transition:none!important;transform:none!important}
 .tab.on,body.lite .tab.on{color:#0B0B0F!important}
 /* mode performance (option) : plus de halos, de lueurs ni de reflets qui tournent en boucle */
-body.perf .card::before{display:none!important}
 body.perf #ringGl,body.perf .ring .glw{display:none!important}
 body.perf .toplogo{filter:none!important}
 body.perf .bar i::after,body.perf .wbar i::after,body.perf .pgbar i::after{display:none!important}
