@@ -1194,6 +1194,27 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 .pz-c.on i{box-shadow:0 0 0 2px var(--txt)}.pz-c.on span{color:var(--txt)}
 .pz-ch:has(.pz-c.on) .pz-c:not(.on) i{opacity:.45}
 .pz-k{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.pz-top em span{display:block;font-size:9.5px;font-weight:700;opacity:.75;margin-top:1px;text-align:right}
+#stPas .pz-sub{display:flex;gap:6px;margin:10px 0 12px}#stPas .pz-sub span{flex:1;padding:7px 9px;border-radius:11px;background:rgba(255,255,255,.04);font-size:11px;white-space:nowrap}#stPas .pz-sub b{font-size:14px;color:var(--txt);letter-spacing:-.02em}
+.pz-cv{display:flex;gap:6px;height:160px;padding-top:6px}
+.pz-plot{position:relative;flex:1;min-width:0}
+.pz-gr{position:absolute;left:0;right:0;border-top:1px solid rgba(255,255,255,.06)}
+.pz-gl2,.pz-av,.pz-gr{font-style:normal}.pz-gl2,.pz-av{position:absolute;left:0;right:0;z-index:2;pointer-events:none}
+.pz-gl2{border-top:1.5px dashed color-mix(in srgb,var(--acc) 70%,transparent)}.pz-av{border-top:1px dotted rgba(255,255,255,.35)}
+.pz-gl2 span,.pz-av span{font-style:normal;position:absolute;left:0;top:-15px;font-size:9px;font-weight:800;padding:0 5px;border-radius:5px;background:var(--card);color:var(--acc)}.pz-av span{left:auto;right:0;color:var(--mut)}
+.pz-bars{position:absolute;inset:0;display:flex;align-items:flex-end;gap:5px}.pz-ch.month,.pz-bars:has(>:nth-child(20)){gap:2px}
+.pz-b{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;padding:0;background:none}
+.pz-b i{display:block;width:100%;max-width:30px;min-height:3px;border-radius:7px 7px 3px 3px;background:rgba(255,255,255,.14);transition:height .5s var(--ease),opacity .2s}
+.pz-bars:has(>:nth-child(20)) .pz-b i{border-radius:3px 3px 1px 1px}
+.pz-b.ok i{background:linear-gradient(180deg,var(--acc),color-mix(in srgb,var(--acc) 55%,#5FE3A0))}
+.pz-b.td i{box-shadow:inset 0 0 0 1.5px var(--txt)}.pz-b.fut i{background:none;min-height:0}
+.pz-bars:has(.on) .pz-b:not(.on) i{opacity:.35}
+.pz-ax{position:relative;width:26px;flex-shrink:0}.pz-ax span{position:absolute;right:0;transform:translateY(50%);font-size:9.5px;font-weight:800;color:var(--mut)}
+.pz-xl{display:flex;gap:5px;margin:6px 32px 0 0}.pz-xl span{flex:1;min-width:0;text-align:center;font-size:10.5px;font-weight:800;color:var(--mut)}.pz-xl span.on{color:var(--txt)}
+.pz-bars:has(>:nth-child(20))~*,.pz-xl:has(>:nth-child(20)){gap:2px}
+.pz-tip{position:absolute;z-index:4;transform:translateX(-50%);min-width:138px;padding:8px 10px;border-radius:13px;background:var(--card2);box-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08);pointer-events:none;animation:wdin .25s var(--spring)}
+.pz-tip b{display:block;font-size:17px;letter-spacing:-.03em}.pz-tip b span{font-size:10.5px;color:var(--mut)}.pz-tip small{display:block;font-size:10.5px;color:var(--mut);font-weight:700}.pz-tip small::first-letter{text-transform:uppercase}
+.pz-tip em{display:block;font-style:normal;font-size:11px;font-weight:800;margin-top:4px;color:var(--mut)}.pz-tip em.up{color:var(--ok)}.pz-tip i{display:block;font-style:normal;font-size:10.5px;color:var(--mut);font-weight:700}
 .pz-k div{padding:9px 10px;border-radius:13px;background:rgba(255,255,255,.04);min-width:0}
 .pz-k small{display:block;font-size:9.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pz-k b{display:block;font-size:18px;font-weight:800;letter-spacing:-.03em;margin-top:2px}.pz-k b span{font-size:11px;color:var(--mut)}
@@ -4480,24 +4501,35 @@ $('#pPrev').onclick = () => setPOff(pOff + 1); $('#pNext').onclick = () => setPO
 let pasSel = null, pasSig = '';
 const pasDraw = (st, stP, curK) => { const el = $('#stPas'); if (!el) return; const G = goals(), gl = G.steps, [a, b] = rangeFor(period, pOff), yr = period === 'year', T = today(), sv = k => (S.days[k] && S.days[k].steps) || 0;
   const sig = period + pOff; if (sig !== pasSig) { pasSig = sig; pasSel = null; }
-  const items = yr ? Array.from({ length: 12 }, (_, m) => { const ks = eachDay(new Date(a.getFullYear(), m, 1), new Date(a.getFullYear(), m + 1, 0)).filter(k => k <= T), n = ks.filter(k => sv(k)).length;
-      return { l: 'JFMAMJJASOND'[m], v: n ? ks.reduce((t, k) => t + sv(k), 0) / n : 0, d: 'moy. en ' + new Date(a.getFullYear(), m, 1).toLocaleDateString('fr-BE', { month: 'long' }), fut: !ks.length }; })
+  const items = yr ? Array.from({ length: 12 }, (_, m) => { const ks = eachDay(new Date(a.getFullYear(), m, 1), new Date(a.getFullYear(), m + 1, 0)).filter(k => k <= T), n = ks.filter(k => sv(k)).length, tot = ks.reduce((t, k) => t + sv(k), 0);
+      return { l: 'JFMAMJJASOND'[m], v: n ? tot / n : 0, tot, hit: ks.filter(k => sv(k) >= gl).length, nd: ks.length, d: new Date(a.getFullYear(), m, 1).toLocaleDateString('fr-BE', { month: 'long' }), fut: !ks.length }; })
     : eachDay(a, b).map((k, i) => ({ k, v: sv(k), l: period === 'week' ? DAYS[i] : (i === 0 || (i + 1) % 5 === 0 ? String(i + 1) : ''), d: parseKey(k).toLocaleDateString('fr-BE', { weekday: 'long', day: 'numeric', month: 'short' }), fut: k > T, td: k === T }));
   const past = items.filter(x => !x.fut), nz = past.filter(x => x.v), avg = yr ? (nz.length ? nz.reduce((t, x) => t + x.v, 0) / nz.length : 0) : st / Math.max(1, curK.length);
   const hit = yr ? curK.filter(k => sv(k) >= gl).length : past.filter(x => x.v >= gl).length, nd = yr ? curK.length : past.length;
-  const best = past.reduce((m, x) => x.v > (m ? m.v : 0) ? x : m, null), mx = Math.max(gl * 1.15, ...items.map(x => x.v), 1);
+  const best = past.reduce((m, x) => x.v > (m ? m.v : 0) ? x : m, null);
   let streak = 0; for (let i = 0; i < 400; i++) { const v = sv(addDays(T, -i)); if (v >= gl) streak++; else if (i > 0) break; }
-  const dp = stP ? Math.round((st - stP) / stP * 100) : null, km = stepKm(st), sel = pasSel != null && items[pasSel] ? items[pasSel] : null;
-  const kk = v => v >= 1000 ? (Math.round(v / 100) / 10).toString().replace('.', ',') + 'k' : String(Math.round(v));
-  el.innerHTML = `<div class="pz-top"><div><b>${fmt(Math.round(sel ? sel.v : avg))}</b><small>${sel ? esc(sel.d) : 'pas / jour en moyenne'}</small></div>
-      ${sel ? `<em class="${sel.v >= gl ? 'up' : ''}">${sel.v >= gl ? '✓ objectif' : fmt(Math.max(0, gl - Math.round(sel.v))) + ' restants'}</em>` : dp != null ? `<em class="${dp > 0 ? 'up' : dp < 0 ? 'dn' : ''}">${dp > 0 ? '▲' : dp < 0 ? '▼' : '='} ${Math.abs(dp)} %</em>` : ''}</div>
-    <div class="pz-sub">${fmt(st)} pas · ${km >= 100 ? fmt(km) : f1(km)} km · ${fmt(Math.round(stepKcal(st)))} kcal</div>
-    <div class="pz-ch ${period}" style="--g:${(gl / mx).toFixed(3)}"><div class="pz-gl"></div>
-      ${items.map((x, i) => `<button class="pz-c ${i === pasSel ? 'on' : ''} ${x.fut ? 'fut' : ''} ${x.td ? 'td' : ''}" data-pz="${i}"><i class="${x.v >= gl ? 'ok' : ''}" style="--h:${(x.v / mx).toFixed(3)}">${period === 'week' && x.v ? `<s>${kk(x.v)}</s>` : ''}</i><span>${x.l}</span></button>`).join('')}</div>
+  const dp = stP ? Math.round((st - stP) / stP * 100) : null, km = stepKm(st);
+  const kk = v => v >= 1000 ? (Math.round(v / 100) / 10).toString().replace('.', ',').replace(',0', '') + 'k' : String(Math.round(v));
+  const top = Math.max(gl * 1.1, ...items.map(x => x.v), 1), stp = [1000, 2000, 2500, 5000, 10000, 20000].find(x => top / x <= 4) || 25000, mx = Math.ceil(top / stp) * stp;
+  const ticks = Array.from({ length: mx / stp + 1 }, (_, i) => i * stp), y = v => (v / mx * 100).toFixed(2), n = items.length, sel = pasSel != null && items[pasSel] && !items[pasSel].fut ? pasSel : null;
+  const tip = sel == null ? '' : (() => { const x = items[sel], pc = Math.round(x.v / gl * 100), lft = Math.min(84, Math.max(16, (sel + .5) / n * 100));
+    return `<div class="pz-tip" style="left:${lft}%;top:-6px"><b>${fmt(Math.round(x.v))}<span> pas${yr ? '/j' : ''}</span></b><small>${esc(x.d)}</small>
+      <em class="${x.v >= gl ? 'up' : ''}">${yr ? `${x.hit}/${x.nd} j à l'objectif` : x.v >= gl ? `Objectif ✓ · ${pc} %` : `${pc} % · ${fmt(gl - Math.round(x.v))} restants`}</em><i>${f1(stepKm(yr ? x.tot : x.v))} km · ${fmt(Math.round(stepKcal(yr ? x.tot : x.v)))} kcal</i></div>`; })();
+  el.innerHTML = `<div class="pz-top"><div><b>${fmt(Math.round(avg))}</b><small>pas / jour en moyenne</small></div>
+      ${dp != null ? `<em class="${dp > 0 ? 'up' : dp < 0 ? 'dn' : ''}">${dp > 0 ? '▲' : dp < 0 ? '▼' : '='} ${Math.abs(dp)} %<span>vs ${period === 'week' ? 'sem.' : period === 'month' ? 'mois' : 'année'} préc.</span></em>` : ''}</div>
+    <div class="pz-sub"><span><b>${fmt(st)}</b> pas</span><span><b>${km >= 100 ? fmt(km) : f1(km)}</b> km</span><span><b>${fmt(Math.round(stepKcal(st)))}</b> kcal</span></div>
+    <div class="pz-cv"><div class="pz-plot">
+      ${ticks.map(t => `<i class="pz-gr" style="bottom:${y(t)}%"></i>`).join('')}
+      <i class="pz-gl2" style="bottom:${y(gl)}%"><span>Obj. ${kk(gl)}</span></i>${avg ? `<i class="pz-av" style="bottom:${y(avg)}%"><span>Moy.</span></i>` : ''}
+      <div class="pz-bars">${items.map((x, i) => `<button class="pz-b ${i === sel ? 'on' : ''} ${x.fut ? 'fut' : ''} ${x.td ? 'td' : ''} ${x.v >= gl ? 'ok' : ''}" data-pz="${i}"><i style="height:${y(x.v)}%"></i></button>`).join('')}</div>${tip}</div>
+      <div class="pz-ax">${ticks.map(t => `<span style="bottom:${y(t)}%">${kk(t)}</span>`).join('')}</div></div>
+    <div class="pz-xl">${items.map((x, i) => `<span class="${x.td || i === sel ? 'on' : ''}">${x.l}</span>`).join('')}</div>
     <div class="pz-k"><div><small>Objectif</small><b>${hit}<span>/${nd} j</span></b><u><i style="width:${nd ? Math.round(hit / nd * 100) : 0}%"></i></u></div>
-      <div><small>Série</small><b>${streak}<span> j</span></b><em>${streak ? 'à l\'objectif' : 'à relancer'}</em></div>
-      <div><small>Record</small><b>${best ? kk(best.v) : '—'}</b><em>${best ? (yr ? best.d.replace('moy. en ', '') : parseKey(best.k).toLocaleDateString('fr-BE', { weekday: 'short', day: 'numeric' }).replace('.', '')) : ''}</em></div></div>`;
-  $$('#stPas [data-pz]').forEach(bt => bt.onclick = () => { const i = +bt.dataset.pz; if (items[i].fut) return; pasSel = pasSel === i ? null : i; pasDraw(st, stP, curK); sfx.tap(); buzz(); }); };
+      <div><small>Série</small><b>${streak}<span> j</span></b><em>${streak ? 'à l\'objectif' : 'aujourd\'hui ?'}</em></div>
+      <div><small>Record</small><b>${best ? kk(best.v) : '—'}</b><em>${best ? (yr ? best.d : parseKey(best.k).toLocaleDateString('fr-BE', { weekday: 'short', day: 'numeric' }).replace('.', '')) : ''}</em></div></div>`;
+  $$('#stPas [data-pz]').forEach(bt => bt.onclick = () => { const i = +bt.dataset.pz; if (items[i].fut) return; pasSel = pasSel === i ? null : i; pasDraw(st, stP, curK); sfx.tap(); buzz(); });
+  { const pl = el.querySelector('.pz-plot'); let x0 = null, y0 = 0; pl.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    pl.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4 && (dx > 0 || pOff > 0)) setPOff(pOff + (dx > 0 ? 1 : -1)); }, { passive: true }); } };
 const renderStats = () => {
   $('#pLbl').textContent = pLabel(); $('#pNext').disabled = !pOff; $('#pPrev').disabled = key(rangeFor(period, pOff)[0]) <= firstDay();
   const pl = {week:'cette semaine',month:'ce mois-ci',year:'cette année'}[period];
