@@ -6562,7 +6562,7 @@ const thDeco = () => { const bg = $('#thBg'), fx = $('#thFx'); if (!bg || !fx) r
     F = `${n(3, i => `<span class="bat b${i}">${TH_SVG.bat}</span>`)}<span class="ghost">${TH_SVG.ghost}</span><span class="web">${TH_SVG.web}</span><div class="th-hang"><i class="thr"></i><button class="th-tap spider" aria-label="Araignée">${TH_SVG.spider}</button></div>`;
   } else if (k === 'noel') {
     B = `<span class="tree">${TH_SVG.tree}</span>`;
-    F = `<span class="sleigh">${TH_SVG.sleigh}</span>` + n(18, i => `<i class="sn" style="left:${rnd(0, 100).toFixed(1)}%;--d:${rnd(7, 14).toFixed(1)}s;--w:${rnd(-.5, 14).toFixed(1)}s;--z:${rnd(3, 7).toFixed(1)}px;--x:${rnd(-30, 30).toFixed(0)}px"></i>`) + `<div class="th-hang"><i class="thr"></i><button class="th-tap orn" aria-label="Boule de Noël">${TH_SVG.ball}</button></div>`;
+    F = `<span class="sleigh">${TH_SVG.sleigh}</span>` + `<div class="th-hang"><i class="thr"></i><button class="th-tap orn" aria-label="Boule de Noël">${TH_SVG.ball}</button></div>`;
   } else if (k === 'ete') {
     B = `<i class="sunset"></i><span class="palm">${TH_SVG.palm}</span><i class="wave"></i><i class="wave w2"></i>`;
     F = `<span class="gull">${TH_SVG.gull}</span><span class="gull g2">${TH_SVG.gull}</span><button class="th-tap sun" aria-label="Soleil">${TH_SVG.sun}</button>`;
