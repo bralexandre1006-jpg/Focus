@@ -945,6 +945,12 @@ body.lite .acc-h small{font-size:12px}
 body.lite.nograd .card{background:var(--card);border-color:transparent;box-shadow:none}
 body.lite .card::before{display:none!important}
 #s-settings .acc-h h3 i{display:none}
+#xpL .rec-info h5{margin:16px 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.rec-eq{margin:6px 0 8px;padding:10px 12px;border-radius:12px;background:var(--card2);font:700 15px/1.3 ui-monospace,Menlo,monospace;text-align:center;letter-spacing:-.01em}
+.rec-tb{width:100%;border-collapse:collapse;margin:8px 0 4px;font-size:13px}.rec-tb th{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);text-align:left;padding:0 0 6px}
+.rec-tb td{padding:7px 0;border-top:1px solid var(--line);font-weight:700}.rec-tb td+td,.rec-tb th+th{text-align:right}
+.rec-lg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 10px}.rec-lg span{padding:9px 6px;border-radius:12px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);font-size:11px;font-weight:800;text-align:center;display:flex;flex-direction:column;gap:2px}.rec-lg b{font-size:14px}
+.rec-n{font-size:12px!important;color:var(--mut)!important}.rec-sp{margin-top:12px}.rec-sp small{display:block;font-size:12px;font-weight:800;color:var(--mut);margin-bottom:6px}
 body .card{background-color:var(--card)!important}
 #thBg,#thFx{position:fixed;inset:0;pointer-events:none;overflow:hidden}#thBg{z-index:0}#thFx{z-index:45}
 #thBg>*,#thFx>*{position:absolute}#thBg svg,#thFx svg{display:block;width:100%;height:100%}
@@ -1734,7 +1740,7 @@ body.lite .c-steps .burn .bw{display:inline}
 .ib-tbl b{white-space:nowrap}
 .ib-tbl div+div{border-top:1px solid var(--line)}
 .ib-tbl span{color:var(--mut)}
-.ib-tbl .tot b{color:var(--cal)}
+.ib-tbl .tot{background:none;border-radius:0;padding:11px 0;margin:0}.ib-tbl .tot b{color:var(--cal)}
 .ib-note{color:var(--mut);font-size:12px;line-height:1.45;padding:4px 4px 0}
 .tag.tb{background:rgba(255,255,255,.07);color:var(--mut);text-transform:none;letter-spacing:0;font-weight:700}
 .qhint{color:var(--mut);font-size:13px;line-height:1.45;padding:10px 4px 2px}
@@ -6147,31 +6153,28 @@ const openEx = async (id, onPick) => { await exLoad(); const x = EXL.byId[id]; i
 /* Récupération : modèle de fatigue par muscle.
    Chaque série ajoute de la fatigue (plus la charge est proche de ton max sur l'exercice, plus elle pèse ; muscles secondaires = moitié),
    puis la fatigue diminue de façon exponentielle avec une constante qui dépend de la taille du muscle et de ta fréquence d'entraînement. */
-const REC_TAU = { Quadriceps: 30, Ischios: 30, Fessiers: 30, Dos: 28, Lombaires: 32, Pecs: 26, Jambes: 30, 'Épaules': 24, 'Trapèzes': 24, Adducteurs: 24, Biceps: 20, Triceps: 20, 'Avant-bras': 18, Mollets: 18, Abdos: 18, Obliques: 18 };
-const REC_TH = 2.2;
-/* Récupération : chaque séance crée une « dette » de récupération par muscle.
-   Durée nécessaire = base du muscle (petit 44 h, moyen 60 h, gros 72 h) × dose de la séance (séries × intensité vs ton record), ajustée selon ta fréquence.
-   La dette se résorbe linéairement : juste après la séance le muscle est rouge, puis orange, puis vert quand la durée est écoulée. */
-const REC_BASE = { Quadriceps: 48, Ischios: 48, Fessiers: 48, Dos: 48, Lombaires: 48, Jambes: 48, Pecs: 48, 'Épaules': 20, 'Trapèzes': 20, Adducteurs: 20, Biceps: 20, Triceps: 20, 'Avant-bras': 20, Mollets: 20, Abdos: 20, Obliques: 20 };
-const REC_BIG = ['Quadriceps', 'Ischios', 'Fessiers', 'Dos', 'Lombaires', 'Jambes', 'Pecs'];
-const recRules = () => { const R0 = S.settings.recRules || {}; return { big: R0.big || 48, small: R0.small || 20, one: R0.one || 24, sizes: R0.sizes || {} }; };
-const recSize = (c, rr = recRules()) => rr.sizes[c] || (REC_BIG.includes(c) ? 'big' : 'small');
-const recH = (c, rr = recRules()) => recSize(c, rr) === 'big' ? rr.big : rr.small;
-const recModel = () => { const RR = recRules(); const now = Date.now(), H = 36e5, byName = {}; if (EXL) EXL.ex.forEach(x => { byName[exKey(x.fr)] = x; });
-  const ws = [...S.workouts].filter(w => w.start >= now - 35 * 864e5).sort((a, b) => a.start - b.start), best = {}, SES = {}, freq = {};
-  S.workouts.filter(w => w.start < now - 35 * 864e5).forEach(w => w.ex.forEach(e => { const k = exKey(e.name); e.sets.forEach(st => { best[k] = Math.max(best[k] || 0, e1rm(st)); }); }));
-  ws.forEach(w => { const t = w.end || (w.start + (w.min || 0) * 6e4), age = Math.max(0, (now - t) / H), dose = {}, rels = {};
+/* Récupération : modèle bi-exponentiel simplifié.
+   Dose d'une séance par muscle : D = Σ rôle × (0,35 + 0,65 × intensité relative²), intensité = 1RM estimé de la série / meilleur 1RM.
+   Fatigue induite : F = 1 − e^(−D/4) (rendements décroissants). Fatigue résiduelle : F × e^(−t/τ), τ propre à chaque muscle,
+   ajusté par l'effet de répétition (fréquence sur 28 j) et la vitesse de récupération choisie. Séances cumulées : 1 − Π(1 − Fᵢ e^(−tᵢ/τ)). */
+const REC_TAU = { Quadriceps: 28, Ischios: 30, Fessiers: 26, Dos: 22, Lombaires: 26, Pecs: 22, Jambes: 28, 'Épaules': 18, 'Trapèzes': 16, Adducteurs: 20, Biceps: 15, Triceps: 16, 'Avant-bras': 11, Mollets: 12, Abdos: 11, Obliques: 11 };
+const REC_BASE = REC_TAU, REC_OK = .9, REC_SPD = { lente: [1.25, 'Lente'], normale: [1, 'Normale'], rapide: [.8, 'Rapide'] };
+const recK = () => (REC_SPD[(S.settings.recPro || {}).spd] || REC_SPD.normale)[0];
+const recModel = () => { const now = Date.now(), H = 36e5, byName = {}, K = recK(); if (EXL) EXL.ex.forEach(x => { byName[exKey(x.fr)] = x; });
+  const ws = [...S.workouts].filter(w => w.start >= now - 42 * 864e5).sort((a, b) => a.start - b.start), best = {}, SES = {}, hist = {};
+  S.workouts.filter(w => w.start < now - 42 * 864e5).forEach(w => w.ex.forEach(e => { const k = exKey(e.name); e.sets.forEach(st => { best[k] = Math.max(best[k] || 0, e1rm(st)); }); }));
+  ws.forEach(w => { const t = w.end || (w.start + (w.min || 0) * 6e4), dose = {}, rels = {};
     w.ex.forEach(e => { const k = exKey(e.name), lx = (e.lib && EXL && EXL.byId[e.lib]) || byName[k], cats = [[e.cat || 'Autre', 1], ...((lx && lx.sc) || []).filter(c => c !== e.cat).map(c => [c, .5])];
-      e.sets.forEach(st => { const r = num(st.reps) + (e.uni ? num(st.repsR) : 0); if (!r) return; const e1 = e1rm(st), ref = Math.max(best[k] || 0, e1) || 1, rel = num(st.kg) ? Math.min(1.1, e1 / ref) : .7;
-        const load = .55 + .75 * rel * rel; best[k] = Math.max(best[k] || 0, e1);
-        cats.forEach(([c, m]) => { if (!REC_BASE[c]) return; dose[c] = (dose[c] || 0) + load * m; if (m === 1) (rels[c] ||= []).push(rel); }); }); });
-    Object.entries(dose).forEach(([c, D]) => { (SES[c] ||= []).push({ age, D, t, sets: (rels[c] || []).length, rel: rels[c] }); if (rels[c]) (freq[c] ||= new Set()).add(new Date(t).toDateString()); }); });
-  const out = {}; Object.entries(SES).forEach(([c, L]) => { const fq = freq[c] ? freq[c].size / 5 : 0, fqk = Math.min(1.1, Math.max(.85, 1.1 - .05 * fq));
-    let fat = 0, left = 0, last = 0, sets = 0, rl = [];
-    L.forEach(x => { const H0 = recH(c, RR), need = x.sets <= 1 ? Math.min(H0, RR.one) : H0, rem = Math.max(0, 1 - x.age / need);
-      fat = Math.max(fat, rem); if (rem > 0) left = Math.max(left, need - x.age); if (x.sets) last = Math.max(last, x.t); if (x.age <= 96) { sets += x.sets; rl = rl.concat(x.rel || []); } });
-    fat = Math.min(1, fat); if (!last && fat < .05) return;
-    out[c] = { f: fat, fq, rdy: fat < .02 ? 1 : 1 - fat, left: fat < .02 ? 0 : left, sets, rel: rl.length ? rl.reduce((a, b) => a + b, 0) / rl.length : null, last: last || L.at(-1).t }; });
+      e.sets.forEach(st => { const r = num(st.reps) + (e.uni ? num(st.repsR) : 0); if (!r) return; const e1 = e1rm(st), ref = Math.max(best[k] || 0, e1) || 1, rel = num(st.kg) ? Math.min(1.05, e1 / ref) : .7;
+        const load = .35 + .65 * rel * rel; best[k] = Math.max(best[k] || 0, e1);
+        cats.forEach(([c, m]) => { if (!REC_TAU[c]) return; dose[c] = (dose[c] || 0) + load * m; if (m === 1) (rels[c] ||= []).push(rel); }); }); });
+    Object.entries(dose).forEach(([c, D]) => { const prev = (hist[c] || []).filter(x => x > t - 28 * 864e5).length, ad = prev >= 6 ? .85 : prev >= 3 ? .95 : prev === 0 ? 1.15 : 1;
+      (SES[c] ||= []).push({ t, F: 1 - Math.exp(-D / 4), tau: REC_TAU[c] * ad * K, sets: (rels[c] || []).length, rel: rels[c] }); (hist[c] ||= []).push(t); }); });
+  const resid = (Ls, at) => 1 - Ls.reduce((P, x) => { const age = (at - x.t) / H; return age < 0 ? P : P * (1 - x.F * Math.exp(-age / x.tau)); }, 1);
+  const out = {}; Object.entries(SES).forEach(([c, Ls]) => { const fr = resid(Ls, now); let last = 0, sets = 0, rl = [];
+    Ls.forEach(x => { if (x.sets) last = Math.max(last, x.t); if (now - x.t <= 96 * H) { sets += x.sets; rl = rl.concat(x.rel || []); } });
+    if (!last && fr < .05) return; let left = 0; if (1 - fr < REC_OK) { while (left < 336 && 1 - resid(Ls, now + left * H) < REC_OK) left++; }
+    out[c] = { f: fr, rdy: 1 - fr, left, sets, rel: rl.length ? rl.reduce((a, b) => a + b, 0) / rl.length : null, last: last || Ls.at(-1).t }; });
   return out; };
 const infoSheet = (t, html) => { $('#xpT').textContent = t; $('#xpL').innerHTML = `<div class="rec-info">${html}</div>`; openOv('exPick'); sfx.tap(); buzz(); };
 const REC_FRONT = ['Pecs', 'Épaules', 'Biceps', 'Avant-bras', 'Abdos', 'Quadriceps', 'Adducteurs'], REC_BACK = ['Trapèzes', 'Dos', 'Triceps', 'Lombaires', 'Fessiers', 'Ischios', 'Mollets'], REC_MERGE = { Obliques: 'Abdos', Jambes: 'Quadriceps' };
@@ -6197,14 +6200,14 @@ const recLayout = () => { const V0 = $('#bxV'); if (!V0 || !V0.clientHeight || !
     const ln = l.querySelector('.bx-ln'); ln.setAttribute('viewBox', `0 0 ${W} ${H}`); ln.innerHTML = lines.join(''); }); };
 addEventListener('resize', () => requestAnimationFrame(recLayout));
 const recDraw = async () => { const el = $('#gsRec'); if (!el) return; try { await exLoad(); } catch (e) { el.innerHTML = '<div class="empty">Indisponible</div>'; return; }
-  const R = recModel(), colOf = p => p >= 1 ? '#3DDC84' : p >= .5 ? '#FFB347' : '#FF5C70', BM = {};
+  const R = recModel(), colOf = p => p >= REC_OK ? '#3DDC84' : p >= .6 ? '#FFB347' : '#FF5C70', BM = {};
   Object.entries(R).forEach(([c, v]) => (BODY_OF[c] || []).forEach(b => { if (BM[b] == null || v.rdy < BM[b]) BM[b] = v.rdy; }));
   const cf = m => BM[m] != null ? colOf(BM[m]) : bodyBase(m);
   const aT = Date.now() - 7 * 864e5, bT = Date.now() + 1, ser = {};
   S.workouts.filter(w => w.start >= aT && w.start < bT).forEach(w => w.ex.forEach(e => { const c = REC_MERGE[e.cat] || e.cat; ser[c] = (ser[c] || 0) + e.sets.length; }));
   Object.entries(REC_MERGE).forEach(([f, t]) => { if (R[f] && (!R[t] || R[f].rdy < R[t].rdy)) R[t] = R[f]; });
   const front = REC_FRONT;
-  const tl = v => v.left <= 0 ? '✓' : v.left < 24 ? `${Math.max(1, Math.round(v.left))} h` : `${(Math.round(v.left / 12) / 2).toString().replace('.', ',')} j`;
+  const tl = v => v.left <= 0 ? `${Math.round(v.rdy * 100)} %` : v.left < 24 ? `${Math.max(1, Math.round(v.left))} h` : `${(Math.round(v.left / 12) / 2).toString().replace('.', ',')} j`;
   const chip = c => { const v = R[c], n = ser[c] || 0, col = v ? colOf(v.rdy) : '#4A4A56', on = v || n;
     return `<div class="rm ${on ? '' : 'off'}" style="--c:${col}"><b>${esc(c)}</b><small><span>${n} série${n > 1 ? 's' : ''}</span><em>${v ? tl(v) : '—'}</em></small></div>`; };
   const rv = Object.values(R).filter(v => v.last), sc = rv.length ? Math.round(rv.reduce((t, v) => t + v.rdy, 0) / rv.length * 100) : 100;
@@ -6218,22 +6221,17 @@ const recDraw = async () => { const el = $('#gsRec'); if (!el) return; try { awa
   $$('#gsRec [data-rs]').forEach(b => b.onclick = () => setSide(b.dataset.rs)); $$('#bxV .bx-b').forEach(b => b.onclick = () => setSide(recSide === 'a' ? 'p' : 'a'));
   requestAnimationFrame(recLayout);
   $('#recHowI').onclick = recInfo; };
-const recInfo = () => { const rr = recRules(), bigs = Object.keys(REC_BASE).filter(c => c !== 'Jambes' && c !== 'Obliques' && recSize(c, rr) === 'big'), smalls = Object.keys(REC_BASE).filter(c => c !== 'Jambes' && c !== 'Obliques' && recSize(c, rr) !== 'big');
-  infoSheet('Calcul de la récupération', `<p>Après une séance, un muscle a besoin de <b>${rr.big} h</b> s'il est gros (${bigs.join(', ').toLowerCase()}) et de <b>${rr.small} h</b> s'il est petit (${smalls.join(', ').toLowerCase()}). Si tu n'as fait qu'<b>une seule série</b>, ${rr.one} h maximum suffisent.</p>
-    <p>Les muscles secondaires d'un exercice (ex. triceps au développé) comptent comme une série.</p><p>Juste après la séance le muscle est <b>rouge</b>, puis <b>orange</b> à mi-récupération, et <b>vert</b> quand il est prêt.</p>
-    <button class="btn full press" id="recRulesB" style="margin-top:6px">Personnaliser mes règles</button>`);
-  $('#recRulesB').onclick = recRulesEdit; };
-const recRulesEdit = () => { const rr = JSON.parse(JSON.stringify(recRules())), ms = Object.keys(REC_BASE).filter(c => c !== 'Jambes' && c !== 'Obliques');
-  const draw = () => { $('#xpT').textContent = 'Mes règles de récupération';
-    const st = (k, l, sub) => `<div class="rr-row"><div><b>${l}</b><small>${sub}</small></div><div class="stp"><button class="press" data-rk="${k}" data-d="-2">−</button><b>${rr[k]} h</b><button class="press" data-rk="${k}" data-d="2">+</button></div></div>`;
-    $('#xpL').innerHTML = `<div class="rr">${st('big', 'Gros muscles', 'repos après une séance')}${st('small', 'Petits muscles', 'repos après une séance')}${st('one', 'Une seule série', 'repos maximum')}
-      <div class="rr-l">Taille de chaque muscle</div><div class="rr-m">${ms.map(c => `<button class="press ${recSize(c, rr) === 'big' ? 'big' : ''}" data-mc="${esc(c)}"><span>${esc(c)}</span><em>${recSize(c, rr) === 'big' ? 'Gros' : 'Petit'}</em></button>`).join('')}</div>
-      <div class="rr-f"><button class="btn ghost press" id="rrReset">Par défaut</button><button class="btn press" id="rrSave">Enregistrer</button></div></div>`;
-    $$('#xpL [data-rk]').forEach(b => b.onclick = () => { const k = b.dataset.rk; rr[k] = Math.max(4, Math.min(120, rr[k] + +b.dataset.d)); draw(); buzz(); });
-    $$('#xpL [data-mc]').forEach(b => b.onclick = () => { const c = b.dataset.mc; rr.sizes[c] = recSize(c, rr) === 'big' ? 'small' : 'big'; draw(); buzz(); });
-    $('#rrReset').onclick = () => { delete S.settings.recRules; save(); closeOv('exPick'); recDraw(); toast('Règles par défaut ✓'); sfx.tap(); buzz(); };
-    $('#rrSave').onclick = () => { S.settings.recRules = rr; save(); closeOv('exPick'); recDraw(); toast('Règles enregistrées ✓'); sfx.win && sfx.win(); buzz('success'); }; };
-  draw(); };
+const recInfo = () => { const K = recK(), sp = (S.settings.recPro || {}).spd || 'normale', F8 = 1 - Math.exp(-8 * .9 / 4), ms = Object.keys(REC_TAU).filter(c => c !== 'Jambes' && c !== 'Obliques').sort((a, b) => REC_TAU[b] - REC_TAU[a]);
+  infoSheet('Modèle de récupération', `<p>L'état de chaque muscle est estimé à partir de tes séances des 6 dernières semaines, avec un modèle de <b>fatigue résiduelle à décroissance exponentielle</b>.</p>
+    <h5>1 · Dose de la séance</h5><p>Chaque série effective compte selon son <b>intensité relative</b> : 1RM estimé de la série (Epley) ÷ ton meilleur 1RM sur l'exercice.</p><div class="rec-eq">D = Σ rôle × (0,35 + 0,65 × I²)</div><p>Muscle principal : rôle 1. Muscle synergiste (ex. triceps au développé couché) : 0,5.</p>
+    <h5>2 · Fatigue induite</h5><div class="rec-eq">F = 1 − e<sup>−D/4</sup></div><p>Rendements décroissants : 4 séries lourdes ≈ 60 % de fatigue, 8 ≈ 85 %, au-delà de 12 la fatigue n'augmente presque plus.</p>
+    <h5>3 · Décroissance</h5><div class="rec-eq">Fatigue(t) = F × e<sup>−t/τ</sup></div><p>La constante <b>τ</b> dépend du volume musculaire, de la typologie des fibres et des dommages excentriques (ischios, quadriceps). Plusieurs séances se cumulent : 1 − Π(1 − Fᵢ e<sup>−tᵢ/τ</sup>).</p>
+    <table class="rec-tb"><tr><th>Muscle</th><th>τ</th><th>90 % après 8 séries</th></tr>${ms.map(c => { const t = REC_TAU[c] * K; return `<tr><td>${esc(c)}</td><td>${Math.round(t)} h</td><td>${Math.round(t * Math.log(F8 / (1 - REC_OK)))} h</td></tr>`; }).join('')}</table>
+    <h5>4 · Adaptation</h5><p><b>Effet de répétition</b> : un muscle travaillé 6 fois ou plus sur 28 jours récupère 15 % plus vite (5 % dès 3 fois) ; après une longue pause, 15 % plus lentement.</p>
+    <h5>5 · Lecture</h5><div class="rec-lg"><span style="--c:#3DDC84"><b>≥ 90 %</b>Récupéré</span><span style="--c:#FFB347"><b>60 – 90 %</b>En récupération</span><span style="--c:#FF5C70"><b>&lt; 60 %</b>Fatigue élevée</span></div>
+    <p class="rec-n">Estimation d'après la littérature (synthèse protéique élevée 24 – 48 h, retour de la force en 48 – 72 h après un travail excentrique intense). Le sommeil, l'apport en protéines et le stress modulent ta récupération réelle.</p>
+    <div class="rec-sp"><small>Ta vitesse de récupération</small><div class="seg2">${Object.entries(REC_SPD).map(([k, v]) => `<button data-sp="${k}" class="${sp === k ? 'on' : ''}">${v[1]}</button>`).join('')}</div></div>`);
+  $$('#xpL [data-sp]').forEach(b => b.onclick = () => { S.settings.recPro = Object.assign(S.settings.recPro || {}, { spd: b.dataset.sp }); save(); recDraw(); recInfo(); buzz(); }); };
 /* depuis l'éditeur de routine */
 $('#rtLibEx').onclick = () => { go('exlib'); closeOv('rtModal'); xlPickMode = true; toast('Touche un exercice puis « Choisir cet exercice »'); };
 let xlPickMode = false;
