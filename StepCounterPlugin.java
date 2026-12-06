@@ -185,6 +185,8 @@ public class StepCounterPlugin extends Plugin implements SensorEventListener {
         e.putString("w7d", call.getString("w7d", ""));
         e.putString("mo", call.getString("mo", ""));
         e.putString("moKey", call.getString("moKey", ""));
+        e.putInt("wk", call.getInt("wk", 0));
+        e.putBoolean("tdTom", call.getBoolean("tdTom", true));
         e.putLong("refTotal", lastTotal);
         e.putFloat("kpp", (float) call.getData().optDouble("kpp", 0.04));
         e.apply();

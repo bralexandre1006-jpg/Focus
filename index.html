@@ -6248,7 +6248,7 @@ const pushWidget = () => { if (!feat('widget') || !P.StepCounter || !P.StepCount
   const n = new Date(), mon = new Date(n.getFullYear(), n.getMonth(), n.getDate() - wd(n)), ks = Array.from({ length: 7 }, (_, i) => key(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i)));
   P.StepCounter.setWidget({ steps: Math.round(d.steps || 0), stepGoal: Math.round(G.steps || 0), kcal: Math.round(d.calories || 0), kcalGoal: Math.round(G.kcal || 0), kpp: stepKcal(1000) / 1000, date: today(),
     s7: ks.map(k => Math.round((S.days[k] || {}).steps || 0)).join(','), k7: ks.map(k => Math.round((S.days[k] || {}).calories || 0)).join(','), w7d: ks[0],
-    moKey: today().slice(0, 7), mo: Array.from({ length: new Date().getDate() }, (_, i) => Math.round((S.days[today().slice(0, 8) + String(i + 1).padStart(2, '0')] || {}).steps || 0)).join(',') }).catch(() => {}); };
+    wk: d.workout === true ? 1 : d.off ? 3 : !isTDay(today()) ? 2 : 0, tdTom: isTDay(key(new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1))), moKey: today().slice(0, 7), mo: Array.from({ length: new Date().getDate() }, (_, i) => Math.round((S.days[today().slice(0, 8) + String(i + 1).padStart(2, '0')] || {}).steps || 0)).join(',') }).catch(() => {}); };
 window.__qw = () => { clearTimeout(qwT); qwT = setTimeout(pushWidget, 1500); };
 /* sauvegarde hebdo */
 const doBackup = async (force) => {

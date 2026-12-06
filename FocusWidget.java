@@ -74,8 +74,8 @@ public class FocusWidget extends AppWidgetProvider {
             SharedPreferences p = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
             Cfg f = new Cfg();
             f.metric = p.getInt("m_" + id, kind == 0 ? 0 : 2);
-            f.style = Math.max(0, Math.min(49, p.getInt("s_" + id, 0)));
-            if (kept(f.style) < 0) f.style = 0;
+            f.style = Math.max(0, Math.min(49, p.getInt("s_" + id, 29)));
+            if (kept(f.style) < 0) f.style = 29;
             f.col = Math.max(0, Math.min(16, p.getInt("c2_" + id, 3)));
             f.bg = p.getInt("b_" + id, 85);
             f.shape = p.getInt("h_" + id, 0);
@@ -94,7 +94,7 @@ public class FocusWidget extends AppWidgetProvider {
         SharedPreferences p = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         String today = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
         boolean fresh = today.equals(p.getString("date", ""));
-        int[] r = new int[60];
+        int[] r = new int[61];
         float kpp = p.getFloat("kpp", 0.04f);
         r[0] = fresh ? p.getInt("steps", 0) : 0; r[1] = Math.max(1, p.getInt("stepGoal", 8000)); r[2] = fresh ? p.getInt("kcal", 0) : 0; r[3] = Math.max(1, p.getInt("kcalGoal", 2000)) + Math.max(0, Math.round((r[0] - r[1]) * kpp));
         java.util.Calendar cal = java.util.Calendar.getInstance(); r[4] = (cal.get(java.util.Calendar.DAY_OF_WEEK) + 5) % 7;
@@ -111,6 +111,7 @@ public class FocusWidget extends AppWidgetProvider {
         String[] mo = moKey.equals(p.getString("moKey", "")) ? p.getString("mo", "").split(",") : new String[0];
         for (int i = 0; i < dom && i < 31; i++) try { r[29 + i] = i < mo.length ? Integer.parseInt(mo[i].trim()) : 0; } catch (Exception e) {}
         r[28 + dom] = r[0];
+        r[60] = fresh ? p.getInt("wk", 0) : (p.getBoolean("tdTom", true) ? 0 : 2);
         return r;
     }
 
@@ -475,7 +476,7 @@ public class FocusWidget extends AppWidgetProvider {
     static boolean wideDesign(int id) { return id == 6 || id == 7 || (id >= 25 && id <= 27) || id >= 41; }
 
     static class Dz {
-        int[] mo = new int[0]; boolean small, kc; Canvas x; float W, H, k, f; int v, g, ke, kg, kv, kp, ti, fg, mut, inv, glowC; int[] w7; String lbl, unit, sub, pct; Th T;
+        int[] mo = new int[0]; boolean small, kc; Canvas x; float W, H, k, f; int v, g, ke, kg, kv, kp, ti, fg, mut, inv, glowC; int[] w7; String lbl, unit, sub, pct, wk; Th T;
         int a(float al) { return T.a(al); }
         Paint fill(int c) { Paint p = new Paint(Paint.ANTI_ALIAS_FLAG); p.setColor(c); return p; }
         Paint stroke(int c, float w) { Paint p = fill(c); p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(w); return p; }
@@ -718,8 +719,8 @@ public class FocusWidget extends AppWidgetProvider {
                         t(pct, cx, H - 16 * k, 20 * k, fg, Paint.Align.CENTER, true, 0, W * .8f); break; } t("TICKET DU JOUR", cx, 30 * k, 9 * k, mut, Paint.Align.CENTER, true, 2.5f * k, 0);
                     Paint ds = stroke(a(.25f), k); ds.setPathEffect(new DashPathEffect(new float[] { 3 * k, 3 * k }, 0));
                     x.drawLine(p, 42 * k, W - p, 42 * k, ds); x.drawLine(p, H - 46 * k, W - p, H - 46 * k, ds);
-                    String[][] rows = kc ? new String[][] { { "Kcal", fmt(v) }, { "Objectif", sub } }
-                        : new String[][] { { "Pas", fmt(v) }, { "Distance", sub }, { "Calories mangées", fmt(ke) } };
+                    String[][] rows = kc ? new String[][] { { "Kcal", fmt(v) }, { "Objectif", sub }, { "Séance", wk } }
+                        : new String[][] { { "Pas", fmt(v) }, { "Distance", sub }, { "Calories mangées", fmt(ke) }, { "Séance", wk } };
                     float rs = rows.length > 3 ? 15.5f * k : 18 * k, r0 = rows.length > 3 ? 60 * k : 64 * k;
                     for (int i = 0; i < rows.length; i++) { float y = r0 + i * rs; tl(rows[i][0], p, y, 10.5f * k, mut, false); t(rows[i][1], W - p, y, 10.5f * k, fg, Paint.Align.RIGHT, true, 0, 0); }
                     t("TOTAL  " + fmt(v), cx, H - 22 * k, 13 * k, fg, Paint.Align.CENTER, true, k, W * .9f); break; }
@@ -875,7 +876,7 @@ public class FocusWidget extends AppWidgetProvider {
         int id = f.style - 7; Th T = A.T; Dz z = new Dz(); z.T = T;
         boolean kc = f.metric == 1;
         z.kc = kc; z.kv = f.kv; z.kp = f.kp; z.ke = v[2]; z.kg = Math.max(1, v[3]);
-        z.v = kc ? v[2] : v[0]; z.g = Math.max(1, kc ? v[3] : v[1]); z.ti = Math.max(0, Math.min(6, v[4]));
+        z.v = kc ? v[2] : v[0]; z.g = Math.max(1, kc ? v[3] : v[1]); z.ti = Math.max(0, Math.min(6, v[4])); z.wk = v.length > 60 ? (v[60] == 1 ? "Faite" : v[60] == 2 ? "Jour de repos" : v[60] == 3 ? "Jour off" : "Pas faite") : "Pas faite";
         z.w7 = kc ? java.util.Arrays.copyOfRange(v, 12, 19) : java.util.Arrays.copyOfRange(v, 5, 12);
         z.f = Math.max(0, Math.min(1, z.v / (float) z.g)); z.pct = Math.round(z.f * 100) + " %";
         z.lbl = kc ? "KCAL" : "PAS"; z.unit = kc ? "kcal" : "pas";
