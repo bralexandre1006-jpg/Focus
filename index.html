@@ -277,10 +277,12 @@ body.lite .hx-wk{border-radius:22px}
 .weta{font-size:13px;color:var(--mut);margin:4px 0 10px;line-height:1.4}.weta b{color:#fff}
 .recbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.recbtns .btn{font-size:14px;padding:0 8px}
 .accents{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:6px}
-.xl-mg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-bottom:96px}
-.xl-mt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:18px;background:var(--card);min-width:0}
-.xl-mb{height:70px;display:grid;place-items:center;margin-bottom:4px}.xl-mb svg{height:70px;width:auto}
-.xl-mt b{font-size:13.5px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.xl-mt small{font-size:11px;color:var(--mut);font-weight:700}
+.xl-mg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.xl-mt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px 8px;border-radius:20px;background:var(--card);min-width:0;min-height:0;overflow:hidden}
+.xl-mb{flex:1;min-height:0;max-height:110px;display:grid;place-items:center;margin-bottom:4px}.xl-mb svg{height:100%;max-height:110px;width:auto}
+.xl-mt b{font-size:15px}.xl-mt small{font-size:12px;color:var(--mut);font-weight:700}
+.xl-mg.in-r{animation:rgR .32s cubic-bezier(.2,.9,.3,1)}.xl-mg.in-l{animation:rgL .32s cubic-bezier(.2,.9,.3,1)}
+#xlList .rpg{margin-top:10px}
 .xl-back{display:flex;align-items:center;gap:6px;width:100%;height:46px;padding:0 14px 0 10px;margin-bottom:10px;border-radius:14px;background:var(--card);color:var(--mut);font-weight:800;font-size:14px}
 .xl-back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .xl-back b{margin-left:auto;color:var(--acc);font-size:15px}
@@ -5272,7 +5274,7 @@ const placeBridge = () => {
 };
 const moveGInd = () => { const t = $$('.gtab').find(x => x.dataset.go === cur), ind = $('#gInd'); ind.style.opacity = t ? 1 : 0; if (!t) return;
   ind.style.width = t.offsetWidth + 'px'; ind.style.transform = `translateX(${t.offsetLeft - 4}px)`; };
-const setGymOpen = open => { if (open) placeBridge(); document.body.classList.toggle('gymopen', open); $('#gymBtn').classList.toggle('on', open); setTimeout(moveGInd, 40); if (open) setTimeout(placeBridge, 560); setTimeout(() => { if (cur === 'gstats') gsFit(); }, 700); };
+const setGymOpen = open => { if (open) placeBridge(); document.body.classList.toggle('gymopen', open); $('#gymBtn').classList.toggle('on', open); setTimeout(moveGInd, 40); if (open) setTimeout(placeBridge, 560); setTimeout(() => { if (cur === 'gstats') gsFit(); if (cur === 'exlib') xlMFit(); }, 700); };
 $('#gymBtn').onclick = () => {
   if (document.body.classList.contains('gymopen')) { setGymOpen(false); if (isGym(cur)) go(lastMain); else { sfx.tap(); buzz(); } }
   else { setGymOpen(true); go(isGym(cur) ? cur : 'routines'); }
@@ -5702,7 +5704,7 @@ $('#wExp').onclick = openWChart;
 { const pk = document.createElement('button'); pk.id = 'navPeek'; pk.className = 'press'; pk.setAttribute('aria-label', 'Afficher la barre');
   pk.innerHTML = '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>'; document.body.appendChild(pk);
   pk.onclick = () => { document.body.classList.toggle('navshow'); buzz(); sfx.tap(); setTimeout(() => requestAnimationFrame(recLayout), 60); };
-  const upd = () => { const B = document.body.classList; B.remove('navhide'); B.remove('navshow'); if (cur === 'history') { requestAnimationFrame(histFit); setTimeout(histFit, 450); } if (cur === 'gstats') setTimeout(gsFit, 450); if (cur === 'meals') setTimeout(fitRec, 450); };
+  const upd = () => { const B = document.body.classList; B.remove('navhide'); B.remove('navshow'); if (cur === 'history') { requestAnimationFrame(histFit); setTimeout(histFit, 450); } if (cur === 'gstats') setTimeout(gsFit, 450); if (cur === 'meals') setTimeout(fitRec, 450); if (cur === 'exlib') setTimeout(xlMFit, 450); };
   window.__navUpd = upd; }
 { let base = innerHeight; const kb = () => { const h = window.visualViewport ? visualViewport.height : innerHeight; if (h > base) base = h; document.body.classList.toggle('kb', base - h > 140); };
   (window.visualViewport || window).addEventListener('resize', kb); addEventListener('orientationchange', () => setTimeout(() => { base = window.visualViewport ? visualViewport.height : innerHeight; kb(); }, 400));
@@ -5981,7 +5983,16 @@ const exStats = x => { const ks = [exKey(x.fr), exKey(x.en)]; let n = 0, best = 
   S.workouts.forEach(w => w.ex.forEach(e => { if (e.lib !== x.id && !ks.includes(exKey(e.name))) return; const ok = e.sets.filter(st => num(st.reps) > 0); if (!ok.length) return; n++;
     ok.forEach(st => { if (!best || num(st.kg) > num(best.kg) || (num(st.kg) === num(best.kg) && +st.reps > +best.reps)) best = st; e1 = Math.max(e1, e1rm(st)); }); }));
   return { n, best, e1 }; };
-let xlF = { m: '', e: '', q: '' }, xlN = 40, xlRes = [];
+let xlF = { m: '', e: '', q: '' }, xlN = 40, xlRes = [], xlMP = 0, xlMPP = 6, xlMDir = 0;
+/* tuiles des muscles : autant de lignes entières que l'écran en montre, le reste en pages */
+const xlMFit = () => { const sc = $('#s-exlib'), g = sc && sc.querySelector('.xl-mg'); if (!g || !g.offsetParent) return;
+  let lim = innerHeight; ['.gymbar', '.tabbar'].forEach(q => { const e = $(q); if (!e) return; const r0 = e.getBoundingClientRect(); if (r0.height && r0.top < innerHeight && getComputedStyle(e).opacity !== '0') lim = Math.min(lim, r0.top); });
+  let y = 0, n = g; while (n && n !== sc) { y += n.offsetTop; n = n.offsetParent; }
+  const pg = sc.querySelector('#xlList .rpg'), avail = lim - 12 - (y - sc.scrollTop) - (pg ? pg.offsetHeight + 10 : 54);
+  const rows = Math.max(1, Math.floor((avail + 10) / (180 + 10))), per = rows * 2;
+  if (per !== xlMPP) { const first = xlMP * xlMPP; xlMPP = per; xlMP = Math.floor(first / per); renderExlib(); return; }
+  g.style.gridTemplateRows = `repeat(${rows},minmax(0,1fr))`; g.style.height = Math.max(180, avail) + 'px'; };
+addEventListener('resize', () => requestAnimationFrame(xlMFit));
 const xlFilter = () => { const q = norm(xlF.q.trim()); xlRes = EXL.ex.filter(x => (!xlF.m || x.cat === xlF.m) && (!xlF.e || x.eq === xlF.e) && (!q || q.split(' ').every(w => x.k.includes(w))));
   if (!q) { const mine = new Set(S.routines.flatMap(r => r.ex.map(e => e.lib).filter(Boolean))); xlRes.sort((a, b) => (mine.has(b.id) - mine.has(a.id)) || (!!a.ty - !!b.ty) || a.fr.localeCompare(b.fr, 'fr')); } };
 const xlRow = x => { const st = exStats(x);
@@ -5997,7 +6008,14 @@ const renderExlib = async () => { const el = $('#xlList');
   $('#xlM b').textContent = xlF.m || 'Tous'; $('#xlE b').textContent = xlF.e || 'Tous'; $('#xlM').classList.toggle('on', !!xlF.m); $('#xlE').classList.toggle('on', !!xlF.e);
   if (!xlF.m && !xlF.q.trim()) { const cs = [...new Set(EXL.ex.filter(x => !xlF.e || x.eq === xlF.e).map(x => x.cat))].sort((a, b) => xlCount('cat', b) - xlCount('cat', a));
     const side = c => ['Dos', 'Trapèzes', 'Lombaires', 'Triceps', 'Fessiers', 'Ischios', 'Mollets'].includes(c) ? 'p' : 'a', hl = c => m => (BODY_OF[c] || []).includes(m) ? ACC1 : bodyBase(m);
-    el.innerHTML = `<div class="xl-mg">${cs.map(c => `<button class="xl-mt press" data-mc="${esc(c)}"><span class="xl-mb">${bodySvg(side(c), hl(c), 52)}</span><b>${esc(c)}</b><small>${xlCount('cat', c)} exos</small></button>`).join('')}</div>`;
+    const nP = Math.max(1, Math.ceil(cs.length / xlMPP)); xlMP = Math.max(0, Math.min(xlMP, nP - 1));
+    el.innerHTML = `<div class="xl-mg">${cs.slice(xlMP * xlMPP, (xlMP + 1) * xlMPP).map(c => `<button class="xl-mt press" data-mc="${esc(c)}"><span class="xl-mb">${bodySvg(side(c), hl(c), 80)}</span><b>${esc(c)}</b><small>${xlCount('cat', c)} exercices</small></button>`).join('')}</div>${nP > 1 ? `<div class="rpg"><button class="press" data-xd="-1" ${xlMP ? '' : 'disabled'} aria-label="Page précédente"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><span>${Array.from({ length: nP }, (_, i) => `<i class="${i === xlMP ? 'on' : ''}"></i>`).join('')}</span><button class="press" data-xd="1" ${xlMP < nP - 1 ? '' : 'disabled'} aria-label="Page suivante"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>` : ''}`;
+    const xgo = d => { const n = Math.max(0, Math.min(nP - 1, xlMP + d)); if (n === xlMP) return; xlMP = n; xlMDir = d; renderExlib(); sfx.tap(); buzz(); };
+    el.querySelectorAll('[data-xd]').forEach(b => b.onclick = () => xgo(+b.dataset.xd));
+    { const g = el.querySelector('.xl-mg'); if (xlMDir) { g.classList.add(xlMDir > 0 ? 'in-r' : 'in-l'); xlMDir = 0; } let x0 = null, y0 = 0;
+      g.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+      g.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) xgo(dx < 0 ? 1 : -1); }, { passive: true }); }
+    xlMFit(); requestAnimationFrame(xlMFit);
     el.querySelectorAll('[data-mc]').forEach(b => b.onclick = () => { xlF.m = b.dataset.mc; renderExlib(); $('#s-exlib').scrollTo({ top: 0 }); sfx.tap(); buzz(); }); exOffUI(); return; }
   xlFilter(); xlN = 40;
   el.innerHTML = (xlF.m ? `<button class="xl-back press" id="xlBack"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Tous les muscles<b>${esc(xlF.m)}</b></button>` : '') + (xlRes.length ? xlRes.slice(0, xlN).map(xlRow).join('') + '<div class="xl-more"></div>' : '<div class="empty" style="padding:30px 0">Aucun exercice trouvé</div>');
