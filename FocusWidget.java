@@ -64,13 +64,18 @@ public class FocusWidget extends AppWidgetProvider {
     }
 
     /** Réglages d'un widget : données, style, couleurs, fond, forme. */
+    /** Styles proposés (index dans la liste complète) : Cadran, Jauge, Segments, Sommet, Empreintes, Minimal, Aiguille, Vague, Étoiles, Ticket, Lune, Courbe. */
+    static final int[] KEEP = { 0, 1, 8, 10, 11, 12, 16, 20, 27, 29, 36, 39 };
+    static int kept(int s) { for (int i = 0; i < KEEP.length; i++) if (KEEP[i] == s) return i; return -1; }
+
     static class Cfg {
         int metric, style, bg, shape, col, kv, kp, al;
         static Cfg load(Context c, int id, int kind) {
             SharedPreferences p = c.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
             Cfg f = new Cfg();
             f.metric = p.getInt("m_" + id, kind == 0 ? 0 : 2);
-            f.style = Math.max(0, Math.min(49, p.getInt("s_" + id, kind == 3 ? 3 : 0)));
+            f.style = Math.max(0, Math.min(49, p.getInt("s_" + id, 0)));
+            if (kept(f.style) < 0) f.style = 0;
             f.col = Math.max(0, Math.min(16, p.getInt("c2_" + id, 3)));
             f.bg = p.getInt("b_" + id, 85);
             f.shape = p.getInt("h_" + id, 0);
@@ -713,8 +718,10 @@ public class FocusWidget extends AppWidgetProvider {
                         t(pct, cx, H - 16 * k, 20 * k, fg, Paint.Align.CENTER, true, 0, W * .8f); break; } t("TICKET DU JOUR", cx, 30 * k, 9 * k, mut, Paint.Align.CENTER, true, 2.5f * k, 0);
                     Paint ds = stroke(a(.25f), k); ds.setPathEffect(new DashPathEffect(new float[] { 3 * k, 3 * k }, 0));
                     x.drawLine(p, 42 * k, W - p, 42 * k, ds); x.drawLine(p, H - 46 * k, W - p, H - 46 * k, ds);
-                    String[][] rows = { { unit.equals("pas") ? "Pas" : "Kcal", fmt(v) }, { unit.equals("pas") ? "Distance" : "Objectif", sub }, { "Progression", pct } };
-                    for (int i = 0; i < 3; i++) { float y = 64 * k + i * 18 * k; tl(rows[i][0], p, y, 11 * k, mut, false); t(rows[i][1], W - p, y, 11 * k, fg, Paint.Align.RIGHT, true, 0, 0); }
+                    String[][] rows = kc ? new String[][] { { "Kcal", fmt(v) }, { "Objectif", sub }, { "Progression", pct } }
+                        : new String[][] { { "Pas", fmt(v) }, { "Distance", sub }, { "Calories mangées", fmt(ke) }, { "Progression", pct } };
+                    float rs = rows.length > 3 ? 15.5f * k : 18 * k, r0 = rows.length > 3 ? 60 * k : 64 * k;
+                    for (int i = 0; i < rows.length; i++) { float y = r0 + i * rs; tl(rows[i][0], p, y, 10.5f * k, mut, false); t(rows[i][1], W - p, y, 10.5f * k, fg, Paint.Align.RIGHT, true, 0, 0); }
                     t("TOTAL  " + fmt(v), cx, H - 22 * k, 13 * k, fg, Paint.Align.CENTER, true, k, W * .9f); break; }
                 case 23: { // Semaine +
                     float p = 18 * k, top = 50 * k, bh = H - top - 30 * k, bw = (W - 2 * p) / 7; int mx = Math.max(1, g); for (int q : w7) mx = Math.max(mx, q);

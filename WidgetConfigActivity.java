@@ -25,7 +25,7 @@ public class WidgetConfigActivity extends Activity {
     TextView bgVal, styleName, styleNum;
     java.util.List<String> styles;
     float dp;
-    LinearLayout root;
+    LinearLayout root, sommetBox;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -78,26 +78,31 @@ public class WidgetConfigActivity extends Activity {
         choices(new String[] { "Pas", "Repas", "Pas + brûlées" }, cfg.metric, i -> cfg.metric = i);
         styles = new java.util.ArrayList<>(java.util.Arrays.asList("Cadran", "Jauge", "Chiffre", "Semaine", "Batterie", "Points", "Gros chiffre"));
         styles.addAll(java.util.Arrays.asList(FocusWidget.DESIGN_NAMES));
-        section("Calories (style Sommet)");
+
+        LinearLayout main = root;
+        sommetBox = new LinearLayout(this); sommetBox.setOrientation(LinearLayout.VERTICAL); root.addView(sommetBox); root = sommetBox;
+        section("Calories (Sommet)");
         groupStart();
         String[][] kn = { { "Aucune", "Gros", "Discret" }, { "Sous les pas", "Barre", "Pastille" }, { "Anneau", "Bas droite", "Côte à côte" } };
         for (int r = 0; r < 3; r++) { final int kb = r * 3; choices(kn[r], cfg.kv >= kb && cfg.kv < kb + 3 ? cfg.kv - kb : -1, i -> cfg.kv = kb + i); }
         groupEnd();
-        section("Hauteur");
-        choices(new String[] { "Normale", "Alignée aux icônes" }, cfg.al, i -> cfg.al = i);
         section("Position des calories");
         choices(new String[] { "Gauche", "Droite" }, cfg.kp, i -> cfg.kp = i);
+        root = main;
+
         section("Thème");
         groupStart();
         for (int r = 0; r * 4 < FocusWidget.THEME_NAMES.length; r++) { final int tb = r * 4; String[] n = java.util.Arrays.copyOfRange(FocusWidget.THEME_NAMES, tb, Math.min(FocusWidget.THEME_NAMES.length, tb + 4)); choices(n, cfg.col >= tb && cfg.col < tb + 4 ? cfg.col - tb : -1, i -> cfg.col = tb + i); }
         groupEnd();
-        if (kind == 0 || kind == 1) {
-            section("Forme du fond");
-            choices(new String[] { "Arrondi", "Rond" }, cfg.shape, i -> cfg.shape = i);
-        }
-        section("Fond");
-        bgVal = label("", 14, 0xFF8E8E9E, true);
-        root.addView(bgVal);
+
+        section("Affichage");
+        groupStart(); choices(new String[] { "Hauteur normale", "Alignée aux icônes" }, cfg.al, i -> cfg.al = i); groupEnd();
+        if (kind == 0 || kind == 1) { groupStart(); choices(new String[] { "Fond arrondi", "Fond rond" }, cfg.shape, i -> cfg.shape = i); groupEnd(); }
+        LinearLayout fr = new LinearLayout(this); fr.setOrientation(LinearLayout.HORIZONTAL); fr.setGravity(Gravity.CENTER_VERTICAL);
+        fr.setPadding(0, px(10), 0, 0);
+        TextView fl = label("Opacité du fond", 14, Color.WHITE, true); fr.addView(fl, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        bgVal = label("", 14, 0xFF8E8E9E, true); fr.addView(bgVal);
+        root.addView(fr);
         SeekBar sb = new SeekBar(this);
         sb.setMax(100); sb.setProgress(cfg.bg);
         sb.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
@@ -130,7 +135,7 @@ public class WidgetConfigActivity extends Activity {
     TextView arrow(String t, int dir) {
         TextView a = label(t, 28, Color.WHITE, true); a.setGravity(Gravity.CENTER); a.setPadding(0, 0, 0, px(4));
         GradientDrawable g = new GradientDrawable(); g.setShape(GradientDrawable.OVAL); g.setColor(0xFF1C1C23); a.setBackground(g);
-        a.setOnClickListener(v -> { int n = styles.size(); cfg.style = ((cfg.style + dir) % n + n) % n; refresh(); });
+        a.setOnClickListener(v -> { int n = FocusWidget.KEEP.length, i = Math.max(0, FocusWidget.kept(cfg.style)); cfg.style = FocusWidget.KEEP[((i + dir) % n + n) % n]; refresh(); });
         return a;
     }
 
@@ -188,7 +193,8 @@ public class WidgetConfigActivity extends Activity {
 
     // regroupe les demandes rapprochées (curseur, défilement) en un seul dessin
     void refresh() {
-        if (styleName != null && cfg.style < styles.size()) { styleName.setText(styles.get(cfg.style)); styleNum.setText((cfg.style + 1) + " / " + styles.size()); }
+        if (styleName != null && cfg.style < styles.size()) { styleName.setText(styles.get(cfg.style)); styleNum.setText((Math.max(0, FocusWidget.kept(cfg.style)) + 1) + " / " + FocusWidget.KEEP.length); }
+        if (sommetBox != null) sommetBox.setVisibility(cfg.style == 10 ? View.VISIBLE : View.GONE);
         bgVal.setText(cfg.bg == 0 ? "Transparent" : cfg.bg + " %");
         ui.removeCallbacks(redraw); ui.postDelayed(redraw, shown == null ? 0 : 50);
     }
