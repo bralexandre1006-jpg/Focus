@@ -590,6 +590,7 @@ public class FocusWidget extends AppWidgetProvider {
                     for (int i = 1; i <= peak; i++) { float l0 = i > 1 ? lens[i - 2] : 0, seg = lens[i - 1] - l0;
                         if (tg >= lens[i - 1]) { ex = P[i][0]; ey = P[i][1]; done.lineTo(ex, ey); }
                         else { float q = (tg - l0) / seg; ex = P[i - 1][0] + (P[i][0] - P[i - 1][0]) * q; ey = P[i - 1][1] + (P[i][1] - P[i - 1][1]) * q; done.lineTo(ex, ey); break; } }
+                    x.drawPath(done, glow(round(stroke(fg, 3 * k)), 8)); x.drawCircle(ex, ey, 5 * k, fill(fg));
                     float[] pk = P[peak]; x.drawLine(pk[0], pk[1], pk[0], pk[1] - 16 * k, stroke(fg, 1.5f * k));
                     Path fl = new Path(); fl.moveTo(pk[0], pk[1] - 16 * k); fl.lineTo(pk[0] + 10 * k, pk[1] - 12 * k); fl.lineTo(pk[0], pk[1] - 8 * k); fl.close(); x.drawPath(fl, fill(fg));
                     if (small) t(compact(v), 14 * k, 46 * k, 40 * k, fg, Paint.Align.LEFT, true, -k, W * .58f);
@@ -717,8 +718,8 @@ public class FocusWidget extends AppWidgetProvider {
                         t(pct, cx, H - 16 * k, 20 * k, fg, Paint.Align.CENTER, true, 0, W * .8f); break; } t("TICKET DU JOUR", cx, 30 * k, 9 * k, mut, Paint.Align.CENTER, true, 2.5f * k, 0);
                     Paint ds = stroke(a(.25f), k); ds.setPathEffect(new DashPathEffect(new float[] { 3 * k, 3 * k }, 0));
                     x.drawLine(p, 42 * k, W - p, 42 * k, ds); x.drawLine(p, H - 46 * k, W - p, H - 46 * k, ds);
-                    String[][] rows = kc ? new String[][] { { "Kcal", fmt(v) }, { "Objectif", sub }, { "Progression", pct } }
-                        : new String[][] { { "Pas", fmt(v) }, { "Distance", sub }, { "Calories mangées", fmt(ke) }, { "Progression", pct } };
+                    String[][] rows = kc ? new String[][] { { "Kcal", fmt(v) }, { "Objectif", sub } }
+                        : new String[][] { { "Pas", fmt(v) }, { "Distance", sub }, { "Calories mangées", fmt(ke) } };
                     float rs = rows.length > 3 ? 15.5f * k : 18 * k, r0 = rows.length > 3 ? 60 * k : 64 * k;
                     for (int i = 0; i < rows.length; i++) { float y = r0 + i * rs; tl(rows[i][0], p, y, 10.5f * k, mut, false); t(rows[i][1], W - p, y, 10.5f * k, fg, Paint.Align.RIGHT, true, 0, 0); }
                     t("TOTAL  " + fmt(v), cx, H - 22 * k, 13 * k, fg, Paint.Align.CENTER, true, k, W * .9f); break; }
