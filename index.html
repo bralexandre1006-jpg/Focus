@@ -1196,6 +1196,23 @@ body.kb #addModal.on,body.kb #recModal.on{top:auto!important;max-height:calc(100
 body.kb .modal .mgrab{display:none}
 body.kb .modal .mhead{padding:6px 14px 2px!important}body.kb .modal .mhead h4{font-size:16px!important}body.kb .modal .mhead .x{width:32px;height:32px}
 body.kb #addModal .qtop,body.kb #addModal #addSeg,body.kb #addModal .qmode,body.kb #recModal .emojis,body.kb #recModal .tot{display:none!important}
+/* clavier ouvert dans « Ajouter » : on ne garde que l'essentiel */
+body.kb #addModal .mini-lbl{display:none!important}
+body.kb #addModal[data-f="name"] .g4,body.kb #addModal[data-f="name"] .qg,body.kb #addModal[data-f="name"] .qres,body.kb #addModal[data-f="name"] .qhint,body.kb #addModal[data-f="name"] .mfoot{display:none!important}
+body.kb #addModal[data-f="num"] #qRecent{display:none!important}
+body.kb #addModal .mbody{padding-top:4px!important}
+body.kb #addModal .field{height:44px!important;min-height:0!important;margin:0!important}body.kb #addModal .field input{font-size:15px!important}
+body.kb #addModal .flist{margin-top:8px!important;border-radius:14px}
+body.kb #addModal .flist .fh{padding:8px 12px 2px!important;font-size:10px}
+body.kb #addModal .fpick{padding:7px 12px!important;display:flex!important;flex-direction:row!important;align-items:baseline;gap:8px;min-width:0}
+body.kb #addModal .fpick b{flex:1;min-width:0;font-size:14px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.kb #addModal .fpick b .tag{display:none}
+body.kb #addModal .fpick small{flex-shrink:0;font-size:11.5px!important;margin:0!important;max-width:42%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.kb #addModal .fdel{width:34px!important;height:34px!important;font-size:13px}
+body.kb #addModal .fmore{padding:8px!important;font-size:12.5px}
+body.kb #addModal[data-f="num"] .g4{margin-top:8px}body.kb #addModal[data-f="num"] .g4 input{height:44px!important}
+body.kb #addModal[data-f="num"] .field.qg{margin-top:8px!important}
+body.kb #addModal[data-f="num"] .qres{margin-top:6px!important;padding:8px 10px!important;font-size:13px}
 body.kb .modal .mfoot{padding:6px 14px 6px!important}body.kb .modal .mfoot .btn{height:42px!important}body.kb .modal .mfoot .portion{display:none}
 /* historique muscu : mois */
 .glmo{display:flex;gap:6px;margin:0 0 10px}
@@ -5498,7 +5515,7 @@ $('#wExp').onclick = openWChart;
   window.__navUpd = upd; }
 { let base = innerHeight; const kb = () => { const h = window.visualViewport ? visualViewport.height : innerHeight; if (h > base) base = h; document.body.classList.toggle('kb', base - h > 140); };
   (window.visualViewport || window).addEventListener('resize', kb); addEventListener('orientationchange', () => setTimeout(() => { base = window.visualViewport ? visualViewport.height : innerHeight; kb(); }, 400));
-  document.addEventListener('focusin', e => { const t = e.target; if (!t.matches || !t.matches('.modal input, .modal textarea')) return; setTimeout(() => { try { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (x) {} }, 320); }); }
+  document.addEventListener('focusin', e => { const t = e.target, am = $('#addModal'); if (am && t.closest && t.closest('#addModal')) am.dataset.f = t.id === 'qName' || t.id === 'recSearch' ? 'name' : 'num'; if (!t.matches || !t.matches('.modal input, .modal textarea')) return; setTimeout(() => { try { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (x) {} }, 320); }); }
 const RSND = [['bip','Bip'],['cloche','Cloche'],['gong','Gong'],['sifflet','Sifflet'],['arcade','Arcade'],['systeme','Système'],['vibre','Vibreur']];
 const restSnd = () => S.settings.restSnd || 'bip';
 const nativeRest = () => P.StepCounter && P.StepCounter.restStart;
