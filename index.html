@@ -1054,6 +1054,7 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 #s-stats .chart{flex:1;height:auto!important;min-height:44px;margin-top:6px}
 #s-stats .line{flex:1;min-height:64px;position:relative}#s-stats .card.c-wgt{flex:1.25 1 0}#s-stats .card.c-wgt .statsub{display:none}#s-stats .line svg{position:absolute;inset:6px 0 0;width:100%;height:calc(100% - 6px)!important;margin:0}
 #s-stats .whint{display:none}
+#accFoods .chev{transform:rotate(-90deg)!important}#accFoods .acc-b{display:none!important}
 #s-stats .c-wgt>.statnum,#s-stats .c-wgt>.statsub,#s-stats .c-wgt>.weta,#s-stats .c-wgt>#chW,#s-stats .c-wgt>#stWK{display:none!important}
 #s-stats .card.c-wgt{display:flex;flex-direction:column}
 #stPoids{display:none}#s-stats #stPoids{flex:1;display:flex;flex-direction:column;min-height:0}
@@ -2450,8 +2451,7 @@ body.perf .wo-intro span{box-shadow:none!important}
 </svg>
 
 <div id="splash"><div class="sp-in">
-  <i class="sp-ring"></i><i class="sp-ring r2"></i>
-  <svg class="sp-logo" viewBox="287 123 535 670">
+    <svg class="sp-logo" viewBox="287 123 535 670">
     <defs><clipPath id="spClip"><path d="M305 427 L772 173 L772 290 C772 365 720 427 655 427 Z"/><path d="M272 495 L772 495 L692 578 C648 622 588 642 532 612 L532 808 C522 760 498 705 455 665 Z"/></clipPath>
       <linearGradient id="spShG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
     <path class="sp-a" fill="currentColor" stroke="currentColor" pathLength="1" d="M305 427 L772 173 L772 290 C772 365 720 427 655 427 Z"/>
@@ -3057,6 +3057,11 @@ body.perf .wo-intro span{box-shadow:none!important}
   <div class="mhead"><div style="min-width:0"><small class="xs-sub" id="xsSub"></small><h4 id="xsT"></h4></div><button class="x press" data-close>×</button></div>
   <div class="mbody" id="xsB"></div>
   <div class="mfoot" id="xsF"></div>
+</div>
+<div class="modal" id="foodsModal">
+  <div class="mgrab"></div>
+  <div class="mhead"><h4>Mes aliments</h4><button class="x press" data-close>×</button></div>
+  <div class="mbody" id="foodsBody"></div>
 </div>
 <div class="modal" id="exPick">
   <div class="mgrab"></div>
@@ -5001,7 +5006,8 @@ $('#tGrad').onclick = () => {
   applyLite(); sfx.tap(); buzz();
 };
 const setAcc = (id, open) => { const c = $('#' + id); c.classList.toggle('open', open); c.querySelector('.acc-h').setAttribute('aria-expanded', open); };
-$$('.acc').forEach(c => c.querySelector('.acc-h').onclick = () => { const o = !c.classList.contains('open'); setAcc(c.id, o); if (o && c.id === 'accFoods') followScroll(c, 900); sfx.tap(); buzz(); });
+{ const fb = $('#foodsBody'), ai = $('#accFoods .acc-i'); if (fb && ai) while (ai.firstChild) fb.appendChild(ai.firstChild); }
+$$('.acc').forEach(c => c.querySelector('.acc-h').onclick = () => { if (c.id === 'accFoods') { openOv('foodsModal'); sfx.tap(); buzz(); return; } const o = !c.classList.contains('open'); setAcc(c.id, o); sfx.tap(); buzz(); });
 const accInfo = () => {
   const n = S.settings.reminders.filter(r => r.on).length;
   $('#accRemI').textContent = n ? `${n} actif${n > 1 ? 's' : ''}` : 'Aucun';
