@@ -1069,6 +1069,16 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 .pw-d{fill:var(--card);stroke:var(--grn);stroke-width:2}.pw-d.on{fill:var(--grn);stroke:#fff;stroke-width:3}
 .pw-empty{flex:1;display:grid;place-items:center;color:var(--mut);font-weight:700;font-size:13px;min-height:120px}
 #s-stats .c-wgt .pz-k u i{background:var(--grn)}
+#s-stats .c-wgt .pz-k{gap:6px;margin-top:8px;flex-shrink:0}
+#s-stats .c-wgt .pz-k div{height:32px;padding:0 9px;display:flex;align-items:center;justify-content:space-between;gap:6px;border-radius:10px;position:relative;overflow:hidden}
+#s-stats .c-wgt .pz-k small{font-size:9px;letter-spacing:.02em;flex-shrink:1}
+#s-stats .c-wgt .pz-k b{font-size:13.5px;margin:0;white-space:nowrap;flex-shrink:0}#s-stats .c-wgt .pz-k b span{font-size:10px}
+#s-stats .c-wgt .pz-k em{display:none}
+#s-stats .c-wgt .pz-k u{position:absolute;left:0;right:0;bottom:0;margin:0;height:3px;border-radius:0}
+#s-stats #stPoids{overflow:hidden}#s-stats .c-wgt .pz-k{grid-template-columns:1fr 1.25fr 1fr}
+@media (max-height:860px){#s-stats .pz-ch{height:124px}#s-stats .c-steps .pz-top b{font-size:32px}#s-stats .pz-sub{margin:4px 0 8px}}#s-stats .pw-ch{min-height:0!important}
+#s-stats .c-wgt .pz-top small{margin-top:2px}
+@media (max-height:860px){#s-stats .c-wgt .pz-top b{font-size:28px}#s-stats .c-wgt .pz-top em{margin-top:12px}.pw-ch{min-height:56px}}
 #s-stats .card.c-nut{display:none!important}
 #s-stats .card.c-steps{flex:0 0 auto!important;background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%),var(--card)!important}
 #s-stats .card.c-wgt{flex:1.15 1 0!important}
@@ -4448,9 +4458,9 @@ const poidsDraw = () => { const el = $('#stPoids'); if (!el || !el.offsetParent)
   el.innerHTML = `<div class="pz-top"><div><b>${f1(sel != null ? vals[sel] : last)}<span> kg</span></b><small>${sel != null ? dl(ks[sel]) : 'dernière pesée · ' + dl(ks.at(-1))}</small></div>
       ${sel != null ? (pd != null ? `<em class="${good(+pd.toFixed(1))}">${sg(pd)} kg</em>` : '') : ks.length > 1 ? `<em class="${good(df)}">${df < 0 ? '▼' : df > 0 ? '▲' : '='} ${f1(Math.abs(df))} kg</em>` : ''}</div>
     <div class="pw-ch" id="pwCh"></div>
-    <div class="pz-k"><div><small>Moyenne</small><b>${f1(my)}<span> kg</span></b><em>${ks.length} pesée${ks.length > 1 ? 's' : ''}</em></div>
-      <div><small>Rythme</small><b>${slope == null ? '—' : sg(slope)}${slope == null ? '' : '<span> kg</span>'}</b><em>${slope == null ? 'trop peu de pesées' : 'par semaine'}</em></div>
-      <div><small>Objectif${tg ? ' ' + f1(tg) : ''}</small><b>${!tg ? '—' : Math.abs(rem) < .15 ? '✓' : f1(Math.abs(rem)) + '<span> kg</span>'}</b>${prog != null && Math.abs(rem) >= .15 ? `<u><i style="width:${Math.round(prog * 100)}%"></i></u>` : `<em>${!tg ? 'à définir' : 'atteint'}</em>`}</div></div>`;
+    <div class="pz-k"><div><small>Moy.</small><b>${f1(my)}<span> kg</span></b><em>${ks.length} pesée${ks.length > 1 ? 's' : ''}</em></div>
+      <div><small>Rythme</small><b>${slope == null ? '—' : sg(slope)}${slope == null ? '' : '<span>/sem</span>'}</b><em>${slope == null ? 'trop peu de pesées' : 'par semaine'}</em></div>
+      <div><small>${tg ? 'Obj. ' + f1(tg) : 'Objectif'}</small><b>${!tg ? '—' : Math.abs(rem) < .15 ? '✓' : f1(Math.abs(rem)) + '<span> kg</span>'}</b>${prog != null && Math.abs(rem) >= .15 ? `<u><i style="width:${Math.round(prog * 100)}%"></i></u>` : `<em>${!tg ? 'à définir' : 'atteint'}</em>`}</div></div>`;
   const ch = $('#pwCh'), W = Math.round(ch.clientWidth) || 320, H = Math.round(ch.clientHeight) || 140, pl = 10, pr = 34, pt = 12, pb = 20, T = today();
   const ta = a.getTime(), tb = Math.max(ta + 864e5, parseKey(key(b)).getTime()), X = k => pl + (parseKey(k).getTime() - ta) / (tb - ta) * (W - pl - pr);
   const tgIn = tg && Math.abs(tg - my) < 3; let lo = Math.min(...vals), hi = Math.max(...vals); if (tgIn) { lo = Math.min(lo, tg); hi = Math.max(hi, tg); }
