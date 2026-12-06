@@ -1236,6 +1236,28 @@ body.kb .modal .mfoot{padding:6px 14px 6px!important}body.kb .modal .mfoot .btn{
 .bx-tag.R{text-align:right}.bx-tag.R small{flex-direction:row-reverse}
 .bx-tag.off{box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);background:var(--card2)}.bx-tag.off b,.bx-tag.off small{opacity:.45}.bx-tag.off small em{color:var(--dim)}
 .bx-f{text-align:center;font-size:12px;color:var(--mut);margin-top:6px}.bx-f b{color:var(--txt)}
+/* ===== Recettes v3 : grille ===== */
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rt{position:relative;display:flex;flex-direction:column;align-items:stretch!important;justify-content:flex-start!important;gap:8px;width:100%;padding:12px;border-radius:22px;text-align:left;min-width:0;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--rc) 13%,var(--card)) 0%,var(--card) 70%);border:1px solid color-mix(in srgb,var(--rc) 16%,transparent);transition:transform .15s ease}
+.rt:active{transform:scale(.97)}
+.rt-h{display:flex;align-items:flex-start;justify-content:space-between}
+.rt-ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--rc) 20%,transparent)}
+.rt-ic svg{width:26px;height:26px}
+.rt-fav{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;margin:-2px -2px 0 0}
+.rt-fav svg{width:17px;height:17px;fill:none;stroke:rgba(255,255,255,.35);stroke-width:2;stroke-linejoin:round}.rt-fav.on svg{fill:#FFC44A;stroke:#FFC44A}
+.rt-n{font-size:15.5px;font-weight:800;letter-spacing:-.02em;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:37px}
+.rt-s{display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:var(--mut);margin-top:-4px;white-space:nowrap;overflow:hidden}
+.rt-s em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--pro);background:color-mix(in srgb,var(--pro) 15%,transparent);padding:2px 6px;border-radius:6px}
+.rt-m{display:flex;flex-direction:column;gap:4px}
+.rt-m div{display:grid;grid-template-columns:11px 1fr 26px;align-items:center;gap:6px;font-size:10.5px;font-weight:800;color:var(--mut)}
+.rt-m i{height:5px;border-radius:3px;background:rgba(255,255,255,.06);overflow:hidden}.rt-m u{display:block;height:100%;border-radius:3px}
+.rt-m b{text-align:right;color:var(--txt);font-size:11.5px}
+.rt-f{display:flex;align-items:center;justify-content:space-between;margin-top:2px}
+.rt-k b{font-size:22px;font-weight:800;letter-spacing:-.035em}.rt-k small{font-size:11px;color:var(--mut);font-weight:700;margin-left:3px}
+.rt-add{width:36px;height:36px;border-radius:12px;background:var(--acc);color:#0B0B0F;display:grid;place-items:center}
+.rt-add svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+#recList .rt{content-visibility:auto;contain-intrinsic-size:auto 200px}
 /* ===== Recettes v2 ===== */
 #recList .rcard{flex:1 0 auto!important;min-height:0!important;gap:12px!important;padding:16px!important;border-radius:24px!important}
 #recList .rtop{align-items:flex-start;padding-right:40px}
@@ -3902,17 +3924,18 @@ const renderMeals = () => {
     const ep = (per.p || 0) * 4, ec = (per.c || 0) * 4, ef = (per.f || 0) * 9, et = ep + ec + ef || 1;
     const seg = (v, c) => v > 0 ? `<i style="flex:${(v / et).toFixed(3)};background:${c}"></i>` : '';
     const lg = (lab, v, c) => `<span><i style="background:${c}"></i><b>${Math.round(v || 0)}</b>g ${lab}</span>`, hp = per.kcal > 0 && ep / per.kcal >= .3;
-    return `<button class="rcard rec" data-id="${r.id}" style="--rc:${col}"><div class="rwm">${icE(r.emoji)}</div><span class="rfav ${r.fav ? 'on' : ''}" data-fav="${r.id}" aria-label="Favori"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span>
-      <div class="rtop"><div class="ric">${icE(r.emoji)}</div><div class="rti"><b>${esc(r.name)}</b><small>${r.portions > 1 ? `pour ${r.portions} · ` : ''}${r.ingredients.length} ingr.${last[r.id] ? ` · ${ago(last[r.id])}` : ''}</small>
-        <div class="rtags">${u ? `<em>${u}×</em>` : ''}${hp ? '<em class="hp">Riche en prot.</em>' : ''}</div></div></div>
-      <div class="rbot"><div class="rkc"><b>${fmt(per.kcal)}</b><small>kcal / portion</small></div><span class="rqa" data-qa="${r.id}" aria-label="Ajouter au repas"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Ajouter</span></div>
-      <div><div class="rseg">${seg(ep, 'var(--pro)')}${seg(ec, 'var(--carb)')}${seg(ef, 'var(--fat)')}</div>
-      <div class="rleg">${lg('prot.', per.p, 'var(--pro)')}${lg('gluc.', per.c, 'var(--carb)')}${lg('lip.', per.f, 'var(--fat)')}</div></div></button>`; }).join('');
+    const mx = Math.max(per.p || 0, per.c || 0, per.f || 0, 1), mb = (l, v, c) => `<div><span>${l}</span><i><u style="width:${Math.round((v || 0) / mx * 100)}%;background:${c}"></u></i><b>${Math.round(v || 0)}</b></div>`;
+    return `<button class="rt rec" data-id="${r.id}" style="--rc:${col}">
+      <div class="rt-h"><div class="rt-ic">${icE(r.emoji)}</div><span class="rt-fav ${r.fav ? 'on' : ''}" data-fav="${r.id}" aria-label="Favori"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span></div>
+      <b class="rt-n">${esc(r.name)}</b>
+      <small class="rt-s">${hp ? '<em>Protéiné</em>' : ''}${u ? `${u}× · ` : ''}${last[r.id] ? ago(last[r.id]) : r.ingredients.length + ' ingr.'}</small>
+      <div class="rt-m">${mb('P', per.p, 'var(--pro)')}${mb('G', per.c, 'var(--carb)')}${mb('L', per.f, 'var(--fat)')}</div>
+      <div class="rt-f"><div class="rt-k"><b>${fmt(per.kcal)}</b><small>kcal</small></div><span class="rt-add" data-qa="${r.id}" aria-label="Ajouter au repas"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></div></button>`; }).join('');
   el.innerHTML = `<div class="rpage"><div class="rhead"><div><h2>Mes recettes</h2><small>${recs.length} recette${recs.length > 1 ? 's' : ''}</small></div>
     <button id="recAdd" aria-label="Nouvelle recette"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
     ${S.recipes.length > 1 ? `<label class="rsrch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="recQ" placeholder="Rechercher une recette ou un ingrédient" value="${esc(recQ)}" autocomplete="off"></label>
       <div class="rsort">${[['az', 'A–Z'], ['fav', '★ Favoris'], ['rec', 'Récentes'], ['use', 'Plus utilisées'], ['pro', 'Protéinées'], ['kcal', 'Légères']].map(([k, l]) => `<button class="${recSort === k ? 'on' : ''}" data-rs="${k}">${l}</button>`).join('')}</div>` : ''}
-    ${cards || (S.recipes.length ? '<div class="rempty">Aucune recette trouvée</div>' : '<div class="rempty">Crée tes plats une fois avec leurs ingrédients.<br>Ensuite, un tap suffit pour les ajouter à ta journée.</div>')}
+    ${cards ? `<div class="rgrid">${cards}</div>` : (S.recipes.length ? '<div class="rempty">Aucune recette trouvée</div>' : '<div class="rempty">Crée tes plats une fois avec leurs ingrédients.<br>Ensuite, un tap suffit pour les ajouter à ta journée.</div>')}
     ${nP > 1 ? `<div class="glpg">${Array.from({ length: nP }, (_, i) => `<button class="press ${i === recPage ? 'on' : ''}" data-rp="${i}">${i + 1}</button>`).join('')}</div>` : ''}</div>`;
   $$('#recList [data-rp]').forEach(b => b.onclick = () => { recPage = +b.dataset.rp; renderMeals(); $('#s-meals').scrollTo({ top: 0, behavior: 'smooth' }); sfx.tap(); buzz(); });
   fitRec();
@@ -5444,7 +5467,7 @@ $('#wExp').onclick = openWChart;
 { const pk = document.createElement('button'); pk.id = 'navPeek'; pk.className = 'press'; pk.setAttribute('aria-label', 'Afficher la barre');
   pk.innerHTML = '<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>'; document.body.appendChild(pk);
   pk.onclick = () => { document.body.classList.toggle('navshow'); buzz(); sfx.tap(); setTimeout(() => requestAnimationFrame(recLayout), 60); };
-  const upd = () => { const B = document.body.classList; B.remove('navhide'); B.remove('navshow'); };
+  const upd = () => { const B = document.body.classList; B.remove('navhide'); B.remove('navshow'); if (cur === 'history') { requestAnimationFrame(histFit); setTimeout(histFit, 450); } if (cur === 'gstats') setTimeout(gsFit, 450); };
   window.__navUpd = upd; }
 { let base = innerHeight; const kb = () => { const h = window.visualViewport ? visualViewport.height : innerHeight; if (h > base) base = h; document.body.classList.toggle('kb', base - h > 140); };
   (window.visualViewport || window).addEventListener('resize', kb); addEventListener('orientationchange', () => setTimeout(() => { base = window.visualViewport ? visualViewport.height : innerHeight; kb(); }, 400));
