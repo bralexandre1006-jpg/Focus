@@ -1182,7 +1182,7 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 .bdg.on .bdg-im::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);background-size:250% 100%;mix-blend-mode:overlay;animation:bdShine 4s ease-in-out infinite;animation-delay:var(--d);pointer-events:none;opacity:.7;inset:8%}
 @keyframes bdShine{0%,60%{background-position:120% 0}100%{background-position:-120% 0}}
 .bdg-im .bsvg,.bdet-im .bsvg{position:relative;width:100%;height:100%;display:block;overflow:visible}
-.bdg.on .bdg-im .bsvg{filter:drop-shadow(0 6px 14px color-mix(in srgb,var(--bc) 40%,transparent))}
+.bdg.on .bdg-im .bsvg{filter:none}.bdg.on .bdg-im::after{display:none}
 .bdg.lock .bdg-im img{filter:grayscale(1) brightness(.42) contrast(.9);opacity:.85}
 .bdg-lk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:rgba(11,11,15,.72);display:grid;place-items:center;box-shadow:0 0 0 1px rgba(255,255,255,.08)}
 .bdg-lk svg{width:15px;height:15px;fill:none;stroke:rgba(255,255,255,.75);stroke-width:2.2;stroke-linecap:round}
@@ -4935,16 +4935,11 @@ const bShape = (cat, f, sc) => { const T = sc === 1 ? '' : ` transform="translat
   if (cat === 'mois') return `<path d="M50 4 L88 15 C90 15.6 91 17 91 19 V47 C91 70 74 87 50 96 C26 87 9 70 9 47 V19 C9 17 10 15.6 12 15 Z" fill="${f}"${T}/>`;
   if (cat === 'total') return `<polygon points="${poly(12, 47, 42.5, -Math.PI / 2)}" fill="${f}" stroke="${f}" stroke-width="3" stroke-linejoin="round"${T}/>`;
   return `<polygon points="${poly(cat === 'semaine' ? 6 : 8, 45, 0, -Math.PI / 2 + (cat === 'annee' ? Math.PI / 8 : 0))}" fill="${f}" stroke="${f}" stroke-width="6" stroke-linejoin="round"${T}/>`; };
-const stepBadge = (cat, x, i, n) => { const t = Math.min(4, Math.round(i / Math.max(1, n - 1) * 4)), [m1, m2] = BTIER[t], c = BCOL[cat] || '#fff', id = 'bg' + cat + i;
-  const lab = x >= 1e6 ? String(+(x / 1e6).toFixed(1)).replace('.', ',') + 'M' : Math.round(x / 1e3) + 'k';
-  return `<svg class="bsvg" viewBox="0 0 100 100"><defs><linearGradient id="${id}m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${m1}"/><stop offset=".5" stop-color="${m2}"/><stop offset="1" stop-color="${m1}"/></linearGradient>
-    <radialGradient id="${id}f" cx=".5" cy=".28" r=".85"><stop offset="0" stop-color="${c}" stop-opacity=".5"/><stop offset=".6" stop-color="#17171F"/><stop offset="1" stop-color="#0E0E13"/></radialGradient></defs>
-    ${bShape(cat, `url(#${id}m)`, 1)}${bShape(cat, m2, .86)}${bShape(cat, `url(#${id}f)`, .8)}
-    <path d="M24 30 Q50 16 76 30" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2" stroke-linecap="round"/>
-    <g transform="translate(40.4 20) scale(.8)"><path d="${BICO[cat]}" fill="none" stroke="${m1}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></g>
-    <text x="50" y="${cat === 'mois' ? 62 : 63}" text-anchor="middle" font-size="${lab.length > 4 ? 18 : 21}" font-weight="900" fill="#fff" letter-spacing="-.5">${lab}</text>
-    <text x="50" y="75" text-anchor="middle" font-size="7.5" font-weight="800" fill="${m1}" letter-spacing="2">PAS</text>
-    ${Array.from({ length: t + 1 }, (_, j) => `<circle cx="${50 + (j - t / 2) * 5}" cy="83" r="1.4" fill="${m1}"/>`).join('')}</svg>`; };
+const stepBadge = (cat, x, i, n) => { const c = BCOL[cat] || '#fff', id = 'bg' + cat + i, lab = x >= 1e6 ? String(+(x / 1e6).toFixed(1)).replace('.', ',') + 'M' : Math.round(x / 1e3) + 'k';
+  return `<svg class="bsvg" viewBox="0 0 100 100"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".26"/><stop offset="1" stop-color="${c}" stop-opacity=".08"/></linearGradient></defs>
+    <circle cx="50" cy="50" r="44" fill="url(#${id})" stroke="${c}" stroke-width="3"/>
+    <text x="50" y="57" text-anchor="middle" font-size="${lab.length > 3 ? 23 : 26}" font-weight="900" fill="#fff" letter-spacing="-.5">${lab}</text>
+    <text x="50" y="72" text-anchor="middle" font-size="8" font-weight="800" fill="${c}" letter-spacing="1.5">PAS</text></svg>`; };
 const BIMG = (cat, x) => `badges/${cat}_${x >= 1e6 ? +(x / 1e6).toFixed(1) + 'M' : Math.round(x / 1e3) + 'k'}.webp`;
 let bTab = 'all';
 const fillBadges = () => {
@@ -4969,7 +4964,7 @@ const fillBadges = () => {
   const secs = G.map((g, gi) => { const nx = g.items.find(i => !i.n);
     return `<section class="bsec" style="--bc:${g.c};animation-delay:${.05 + gi * .06}s"><header><div><h5>${g.t}</h5><p>${g.lbl} <b>${fmt(g.bv)}</b>${g.cl ? ` · ${g.cl} <b>${fmt(g.cv)}</b>` : ''}</p></div><span class="bcnt"><b>${g.w}</b>/${g.list.length}</span></header>
       ${nx ? `<div class="bnx"><em><s style="width:${Math.round(nx.pr * 100)}%"></s></em><small>${kTxt(nx.x)} : ${Math.round(nx.pr * 100)} %</small></div>` : '<div class="bnx done">Catégorie complète ✓</div>'}
-      <div class="bgrid">${g.items.map(i => `<button class="bdg ${i.n ? 'on' : 'lock'}" data-g="${G.indexOf(g)}" data-x="${i.x}" style="--d:${(.08 + d++ * .03).toFixed(2)}s"><span class="bdg-im">${i.n ? stepBadge(g.id, i.x, g.list.indexOf(i.x), g.list.length) : '<i class="bq">?</i>'}</span>${i.n > 1 ? `<b class="bdg-n">×${i.n}</b>` : ''}<small>${i.n ? kTxt(i.x) : Math.round(i.pr * 100) + ' %'}</small></button>`).join('')}</div></section>`; }).join('');
+      <div class="bgrid">${g.items.map(i => `<button class="bdg ${i.n ? 'on' : 'lock'}" data-g="${G.indexOf(g)}" data-x="${i.x}" style="--d:${(.08 + d++ * .03).toFixed(2)}s"><span class="bdg-im">${i.n ? stepBadge(g.id, i.x, g.list.indexOf(i.x), g.list.length) : '<i class="bq">?</i>'}</span>${i.n > 1 ? `<b class="bdg-n">×${i.n}</b>` : ''}<small>${i.n ? '' : Math.round(i.pr * 100) + ' %'}</small></button>`).join('')}</div></section>`; }).join('');
   const bd = $('#badgeBody'); bd.innerHTML = hero + secs;
   requestAnimationFrame(() => requestAnimationFrame(() => { const f = bd.querySelector('.bh-ring .f'); if (f) f.style.strokeDashoffset = f.dataset.off;
     const num0 = bd.querySelector('[data-bc]'), t0 = performance.now(), run = t => { const k = Math.min(1, (t - t0) / 1000); num0.textContent = Math.round(won * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); }));
