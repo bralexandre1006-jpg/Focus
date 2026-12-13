@@ -876,7 +876,7 @@ public class FocusWidget extends AppWidgetProvider {
         int id = f.style - 7; Th T = A.T; Dz z = new Dz(); z.T = T;
         boolean kc = f.metric == 1;
         z.kc = kc; z.kv = f.kv; z.kp = f.kp; z.ke = v[2]; z.kg = Math.max(1, v[3]);
-        z.v = kc ? v[2] : v[0]; z.g = Math.max(1, kc ? v[3] : v[1]); z.ti = Math.max(0, Math.min(6, v[4])); z.wk = v.length > 60 ? (v[60] == 1 ? "Faite" : v[60] == 2 ? "Jour de repos" : v[60] == 3 ? "Jour off" : "Pas faite") : "Pas faite";
+        z.v = kc ? v[2] : v[0]; z.g = Math.max(1, kc ? v[3] : v[1]); z.ti = Math.max(0, Math.min(6, v[4])); z.wk = v.length > 60 ? (v[60] == 1 ? "Faite" : v[60] == 2 ? "Jour de repos" : v[60] == 3 ? "Jour off" : "Pas encore faite") : "Pas encore faite";
         z.w7 = kc ? java.util.Arrays.copyOfRange(v, 12, 19) : java.util.Arrays.copyOfRange(v, 5, 12);
         z.f = Math.max(0, Math.min(1, z.v / (float) z.g)); z.pct = Math.round(z.f * 100) + " %";
         z.lbl = kc ? "KCAL" : "PAS"; z.unit = kc ? "kcal" : "pas";

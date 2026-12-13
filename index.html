@@ -4864,7 +4864,7 @@ const renderHistory = () => {
   const weeks = []; ks.forEach(k => { const w = wkOf(k); if (!weeks.length || weeks.at(-1).w !== w) weeks.push({ w, ks: [] }); weeks.at(-1).ks.push(k); });
   const row = k => { const d = S.days[k], dt = parseKey(k), wdn = dt.toLocaleDateString('fr-BE', { weekday:'short' }).replace('.', '');
     if (d.off) { const o = offCat(d); return `<div class="hx-off" data-k="${k}" style="color:${o[1]};background-color:rgba(${o[2]},.1);border-color:rgba(${o[2]},.25)"><div class="hx-dt"><b>${dt.getDate()}</b><small>${wdn}</small></div>
-      <div class="hx-s"><b>${fmt(d.steps || 0)}</b><small>pas</small></div><span class="hx-tag" style="background:rgba(${o[2]},.18)">${o[0]}</span></div>`; }
+      <div class="hx-s"><b>${fmt(d.steps || 0)}</b><small>pas</small></div>${d.weight ? `<div class="hx-s"><b>${f1(d.weight)}</b><small>kg</small></div>` : ''}<span class="hx-tag" style="background:rgba(${o[2]},.18)">${o[0]}</span></div>`; }
     const t = sumMeals(d.meals || []), p = Math.round(t.p || 0), pw = d.weight ? lastW(k) : null, dk = pw != null ? Math.round((d.weight - pw) * 10) / 10 : null;
     const st = k === T0 ? 'tdy' : d.workout === true ? 'ok' : d.workout === false ? 'no' : '';
     return `<div class="hx-r" data-k="${k}"><div class="hx-dt ${st}"><b>${dt.getDate()}</b><small>${wdn}</small></div>
@@ -4873,7 +4873,7 @@ const renderHistory = () => {
       <div class="hx-v ${G.protein && p >= G.protein ? 'hp' : ''}"><b>${p ? p + ' g' : '—'}</b><small>prot</small></div>
       <div class="hx-w">${d.weight ? `<b>${f1(d.weight)}<i>kg</i></b>${dk != null ? `<small class="${dk > 0 ? 'up' : dk < 0 ? 'dn' : 'eq'}">${dk > 0 ? '+' : dk < 0 ? '−' : '±'}${f1(Math.abs(dk))}</small>` : ''}` : '<b class="hx-na">—</b>'}</div></div>`; };
   const week = (W, wi) => { const a = parseKey(W.w), b = new Date(a), cur = W.w === curW; b.setDate(a.getDate() + 6);
-    const kk = W.ks.filter(k => !S.days[k].off), stp = kk.map(k => S.days[k].steps || 0), cal = kk.map(k => S.days[k].calories).filter(Boolean), pr = kk.map(k => sumMeals(S.days[k].meals || []).p).filter(Boolean);
+    const kk = W.ks.filter(k => !S.days[k].off), stp = W.ks.map(k => S.days[k].steps || 0), cal = kk.map(k => S.days[k].calories).filter(Boolean), pr = kk.map(k => sumMeals(S.days[k].meals || []).p).filter(Boolean);
     const avg = v => v.length ? v.reduce((x, y) => x + y, 0) / v.length : 0;
     const days7 = eachDay(a, b), done = days7.filter(k => k <= T0 && S.days[k] && S.days[k].workout === true).length, plan = Math.max(done, days7.filter(k => isTDay(k)).length);
     const wk = W.ks.filter(k => S.days[k].weight).sort(), w0 = wk.length ? lastW(wk[0]) ?? S.days[wk[0]].weight : null, wd0 = wk.length && w0 != null ? Math.round((S.days[wk.at(-1)].weight - w0) * 10) / 10 : null;
@@ -6750,8 +6750,8 @@ const weekStory = () => {
   const [a, b] = recapRange(), now = new Date(), D = k => S.days[k] || {};
   const ks = eachDay(a, b).filter(k => parseKey(k) <= now && S.days[k]), pa = new Date(a); pa.setDate(a.getDate() - 7); const pb = new Date(a); pb.setDate(a.getDate() - 1);
   const pks = eachDay(pa, pb).filter(k => S.days[k]);
-  const on = ks.filter(k => !D(k).off), st = on.map(k => D(k).steps || 0), avgS = avgOf(st) || 0, pst = pks.filter(k => !D(k).off).map(k => D(k).steps || 0), pavgS = avgOf(pst);
-  const best = on.reduce((m, k) => (D(k).steps || 0) > (m ? D(m).steps : -1) ? k : m, null);
+  const on = ks.filter(k => !D(k).off), st = ks.map(k => D(k).steps || 0), avgS = avgOf(st) || 0, pst = pks.map(k => D(k).steps || 0), pavgS = avgOf(pst);
+  const best = ks.reduce((m, k) => (D(k).steps || 0) > (m ? D(m).steps : -1) ? k : m, null);
   const ws = ks.map(k => D(k).weight).filter(Boolean), pws = pks.map(k => D(k).weight).filter(Boolean), wAvg = avgOf(ws), pwAvg = avgOf(pws);
   const calK = on.filter(k => D(k).calories > 0), calAvg = avgOf(calK.map(k => D(k).calories)), calHit = calK.filter(k => D(k).calories <= (goalsOn(k).kcal + stepBonus(k)) * 1.05).length;
   const protAvg = avgOf(calK.map(k => sumMeals(D(k).meals || []).p).filter(Boolean)), pg = goals().protein;
