@@ -5292,9 +5292,9 @@ $('#tRecap').onclick = async () => {
 const setAlt = n => { const T = today(), a = addDays(T, n); S.profile.alt = (S.profile.alt || []).filter(x => x.from < T).concat({ from: T, anchor: a }); delete (S.shifts || {})[T]; };
 $$('#pSched button').forEach(b => b.onclick = () => {
   S.profile.schedule = b.dataset.s; if (b.dataset.s === 'alt' && !altSeg(today())) setAlt(0);
-  save(); renderSettings(); sfx.tap(); buzz(); toast(b.dataset.s === 'alt' ? 'Une séance tous les deux jours' : 'Jours fixes');
+  save(); renderSettings(); renderSession(); pushWidget(); sfx.tap(); buzz(); toast(b.dataset.s === 'alt' ? 'Une séance tous les deux jours' : 'Jours fixes');
 });
-$$('#pAltNext button').forEach(b => b.onclick = () => { setAlt(+b.dataset.n); save(); renderSettings(); sfx.tap(); buzz(); });
+$$('#pAltNext button').forEach(b => b.onclick = () => { setAlt(+b.dataset.n); save(); renderSettings(); renderSession(); pushWidget(); sfx.tap(); buzz(); });
 /* Synchro PC : résumé des données envoyé à Firebase, lu en direct par le logiciel Windows */
 const FB_URL = 'https://focus-74945-default-rtdb.europe-west1.firebasedatabase.app';
 const syncPayload = () => {
