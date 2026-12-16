@@ -2683,13 +2683,12 @@ body.oldcard #s-today .c-steps .sch.c2 b{font-size:11px;font-weight:600;color:va
 body.oldcard #s-today .c-steps .qcorner{top:auto!important;bottom:12px!important;width:32px!important;height:32px!important}
 body.oldcard #s-today .c-steps .qcorner.qbadge{right:52px!important}
 body.oldcard #s-today .c-steps .ring-wrap{padding-right:90px}
-.wst{display:inline-flex;align-items:center;gap:8px;padding:0 4px!important}.wst button{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.08);color:var(--txt);font-size:16px;font-weight:900;display:grid;place-items:center;padding:0}.wst button:disabled{opacity:.3}
-.wss{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:10px 12px;border-radius:13px;background:rgba(255,255,255,.04);color:var(--mut);font-size:13px;font-weight:800;text-align:left}.wss svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.wss.on{color:var(--acc);background:rgba(var(--tint,215,255,58),.1);box-shadow:inset 0 0 0 1.5px var(--acc)}
 #qRes:empty{display:none!important}
 body.oldcard #s-today .c-steps .sch.c1 svg{display:none!important}
 body.oldcard #s-today .c-steps .sdet{top:16px!important}
 #s-settings{display:flex;flex-direction:column}#s-settings>*{flex-shrink:0}#s-settings>.card.acc:not(.hidden){flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;min-height:64px}#s-settings .acc-h h3{font-size:14px}
 .hx-wk{background-color:var(--card)!important}
+#s-settings>.head{display:flex;align-items:flex-end;justify-content:space-between}.setver{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13px;font-weight:800;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.06);margin-bottom:4px}.setver svg{width:16px;height:16px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -2905,7 +2904,7 @@ body.oldcard #s-today .c-steps .sdet{top:16px!important}
   </section>
 
   <section class="screen" id="s-settings">
-    <div class="head"><div><div class="sub">Focus</div><h1>Réglages</h1></div></div>
+    <div class="head"><div><div class="sub">Focus</div><h1>Réglages</h1></div><div class="setver"><svg><use href="#logo"/></svg>v<span id="verTxt"></span></div></div>
 <div class="card acc" id="accProf">
       <button class="acc-h"><h3><i style="background:var(--grn)"></i>Profil</h3><small id="accProfI"></small><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="acc-b"><div class="acc-i">
@@ -2996,9 +2995,6 @@ body.oldcard #s-today .c-steps .sdet{top:16px!important}
         <div><b>Police</b><span>Plus Jakarta Sans · SIL Open Font License</span></div>
         <div><b>Analyse IA</b><span>Claude (Anthropic) · Gemini (Google)</span></div>
       </div></div></div></div>
-    <div style="text-align:center;color:var(--mut);font-size:13px;padding:10px 0">
-      <svg style="width:28px;height:28px;color:var(--mut);margin-bottom:6px"><use href="#logo"/></svg><br>Focus · v<span id="verTxt"></span>
-    </div>
   </section>
 </div>
 <div class="topfade"></div>
