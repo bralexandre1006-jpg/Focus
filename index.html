@@ -280,7 +280,6 @@ body.lite .hx-wk{border-radius:22px}
 body[data-th=prairie] #thBg{background:linear-gradient(180deg,rgba(4,10,36,.25) 0%,rgba(4,10,36,.1) 40%,rgba(2,6,22,.55) 100%),var(--prairie) center 60%/cover no-repeat}
 body[data-th=prairie] #thBg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 50% at 50% 0%,rgba(80,110,255,.18),transparent 70%);animation:prGlow 9s ease-in-out infinite alternate}
 @keyframes prGlow{from{opacity:.4}to{opacity:1}}
-body[data-th=prairie] .card{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px rgba(150,175,255,.1)}
 .bgths [data-bt=prairie] i{background:linear-gradient(180deg,transparent 30%,rgba(2,6,22,.5)),var(--prairie) center 60%/cover}
 .bgths{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
 .bgths button{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:0;background:none;font-size:13px;font-weight:800;color:var(--mut)}
@@ -2684,6 +2683,12 @@ body.oldcard #s-today .c-steps .sch.c2 b{font-size:11px;font-weight:600;color:va
 body.oldcard #s-today .c-steps .qcorner{top:auto!important;bottom:12px!important;width:32px!important;height:32px!important}
 body.oldcard #s-today .c-steps .qcorner.qbadge{right:52px!important}
 body.oldcard #s-today .c-steps .ring-wrap{padding-right:90px}
+#s-settings{display:flex;flex-direction:column;justify-content:safe center}
+.wst{display:inline-flex;align-items:center;gap:8px;padding:0 4px!important}.wst button{width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.08);color:var(--txt);font-size:16px;font-weight:900;display:grid;place-items:center;padding:0}.wst button:disabled{opacity:.3}
+.wss{display:flex;align-items:center;gap:8px;width:100%;margin-top:10px;padding:10px 12px;border-radius:13px;background:rgba(255,255,255,.04);color:var(--mut);font-size:13px;font-weight:800;text-align:left}.wss svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.wss.on{color:var(--acc);background:rgba(var(--tint,215,255,58),.1);box-shadow:inset 0 0 0 1.5px var(--acc)}
+#qRes:empty{display:none!important}
+body.oldcard #s-today .c-steps .sch.c1 svg{display:none!important}
+body.oldcard #s-today .c-steps .sdet{top:16px!important}
 </style>
 </head>
 <body>
@@ -2881,7 +2886,7 @@ body.oldcard #s-today .c-steps .ring-wrap{padding-right:90px}
 
   <section class="screen" id="s-exlib">
     <div class="head ptitle"><div><div class="sub">Musculation</div><h1>Exercices</h1></div></div>
-    <label class="xl-srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="xlQ" type="search" placeholder="Rechercher parmi 876 exercices" autocomplete="off"></label>
+    <label class="xl-srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="xlQ" type="search" placeholder="Rechercher un exercice" autocomplete="off"></label>
     <div class="xl-dds"><button class="xl-dd press" id="xlM"><small>Muscle</small><b>Tous</b><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><button class="xl-dd press" id="xlE"><small>Matériel</small><b>Tous</b><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
     <div class="xl-off" id="xlOff"></div>
     <div id="xlList"></div>
@@ -3092,13 +3097,13 @@ body.oldcard #s-today .c-steps .ring-wrap{padding-right:90px}
       <div class="seg2 qmode" id="qMode"><button class="on" data-q="100">Pour 100 g</button><button data-q="tot">Repas entier</button></div>
       <div class="mini-lbl" id="qValL">Valeurs pour 100 g</div>
       <div class="g4">
-        <label><small>kcal</small><input id="qKcal" type="text" inputmode="decimal" placeholder="0"></label>
-        <label><small>Prot.</small><input id="qP" type="text" inputmode="decimal" placeholder="0"></label>
-        <label><small>Gluc.</small><input id="qC" type="text" inputmode="decimal" placeholder="0"></label>
-        <label><small>Lip.</small><input id="qF" type="text" inputmode="decimal" placeholder="0"></label>
+        <label><small>kcal</small><input id="qKcal" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="0"></label>
+        <label><small>Prot.</small><input id="qP" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="0"></label>
+        <label><small>Gluc.</small><input id="qC" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="0"></label>
+        <label><small>Lip.</small><input id="qF" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="0"></label>
       </div>
       <div class="mini-lbl qg">Quantité mangée</div>
-      <label class="field qg"><input id="qGrams" type="text" inputmode="decimal" placeholder="100"><span>g</span></label>
+      <label class="field qg"><input id="qGrams" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="100"><span>g</span></label>
       <div class="qres" id="qRes"></div>
     </div>
   </div>
@@ -3956,7 +3961,7 @@ const qTotals = () => { const g = qTot ? null : num($('#qGrams').value) || 100, 
   return { g, kcal: Math.round(num($('#qKcal').value) * k), p: +(num($('#qP').value) * k).toFixed(1), c: +(num($('#qC').value) * k).toFixed(1), f: +(num($('#qF').value) * k).toFixed(1) }; };
 const renderQRes = () => {
   const t = qTotals(), el = $('#qRes');
-  if (!num($('#qKcal').value)) { el.innerHTML = qTot ? 'Indique les calories que tu estimes pour ce repas. Les macros sont facultatives.' : 'Remplis les calories pour 100 g, puis la quantité mangée.'; return; }
+  if (!num($('#qKcal').value)) { el.innerHTML = qTot ? 'Indique les calories que tu estimes pour ce repas. Les macros sont facultatives.' : ''; return; }
   if (qTot) { el.innerHTML = `Repas = <b>${fmt(t.kcal)} kcal</b><br>P ${Math.round(t.p)} g · G ${Math.round(t.c)} g · L ${Math.round(t.f)} g`; return; }
   el.innerHTML = `${fmt(t.g)} g = <b>${fmt(t.kcal)} kcal</b><br>P ${Math.round(t.p)} g · G ${Math.round(t.c)} g · L ${Math.round(t.f)} g`;
 };
@@ -3986,7 +3991,6 @@ const renderQuick = () => {
   if (base.length) html += `<div class="flist"><div class="fh">Base Focus</div>${base.map(b => `<div class="fitem">
       <button class="fpick" data-b="${esc(b.n)}"><b>${esc(b.name)}<span class="tag tb">${esc(b.cat)}</span></b><small>${fmt(b.kcal)} kcal · P ${f1(b.p)} · G ${f1(b.c)} · L ${f1(b.f)} / 100 g${b.pw ? ` · 1 pièce ≈ ${fmt(b.pw)} g` : ''}</small></button></div>`).join('')}</div>`;
   if (!q && !html) html = `<div class="qhint">Tape un aliment pour chercher parmi les ${BASE.length} aliments de la base, ou scanne un produit.</div>`;
-  else if (!q) html += `<div class="qhint">Tape un nom pour chercher aussi dans la base Focus (${BASE.length} aliments).</div>`;
   else if (!shown.length && !base.length && nq.length >= 2) html = `<div class="qhint">Rien dans la base : remplis les valeurs ci-dessous, Focus retiendra cet aliment.</div>`;
   el.innerHTML = html;
   $$('#qRecent [data-f]').forEach(b => b.onclick = () => pickFood(b.dataset.f));
@@ -5674,7 +5678,7 @@ const startWorkout = async rid => {
   const r = S.routines.find(x => x.id === rid); if (!r) return;
   if (S.activeWo && !(await confirmSheet('Une séance est déjà en cours', `« ${S.activeWo.name} » sera abandonnée.`, { yes:'Lancer quand même' }))) return;
   woEdit = null;
-  S.activeWo = { id: uid(), rid: r.id, name: r.name, start: Date.now(), ex: r.ex.map(e => ({ xid: e.id, lib: e.lib, memo: lastMemo(e.name), name: e.name, cat: e.cat, uni: e.uni, repMin: e.repMin, repMax: e.repMax, note: e.note, cfg: e.cfg || '', rest: e.rest ?? 90, target: e.sets,
+  S.activeWo = { id: uid(), rid: r.id, name: r.name, start: Date.now(), ex: r.ex.map(e => ({ xid: e.id, lib: e.lib, memo: lastMemo(e.name), name: e.name, cat: e.cat, uni: e.uni, repMin: e.repMin, repMax: e.repMax, note: e.note, cfg: e.cfg || '', rest: e.rest ?? 90, target: e.sets, ss: !!e.ss,
     sets: Array.from({ length: e.sets }, () => ({ kg:'', reps:'', repsR:'', note:'', done:false })) })) };
   save(); renderWo(); $('#woIntroN').innerHTML = String(r.name || '').split(' ').map((w, k, a) => `<i>${[...w].map((c, j) => `<em style="--i:${a.slice(0, k).join(' ').length + j}">${esc(c)}</em>`).join('')}${k < a.length - 1 ? `<em style="--i:${a.slice(0, k + 1).join(' ').length}">&nbsp;</em>` : ''}</i>`).join(''); const wo = $('#wo'); wo.classList.remove('intro'); void wo.offsetWidth; wo.classList.add('intro');
   setTimeout(() => wo.classList.remove('intro'), 2000); showWo(); sfx.win(); buzz('success'); renderSession();
@@ -5726,7 +5730,7 @@ const renderWo = () => {
     const cols = e.uni ? '<span>Kg</span><span>Gauche</span><span>Droite</span>' : '<span>Kg</span><span>Rép.</span>';
     return `<div class="wex" data-e="${ei}" data-n="${ei + 1}" style="--c:${catColor(e.cat)};animation-delay:${Math.min(ei * .05, .4)}s">
       <div class="wex-h"><span class="wex-i">${ei + 1}</span><div><b>${esc(e.name)}</b><span class="wcat">${esc(e.cat)}</span><em class="wnow">En cours</em></div><span class="wdone">✓</span></div>
-      <div class="wchips"><span>${e.target} série${e.target > 1 ? 's' : ''}</span><span>${e.repMin && e.repMax && e.repMin !== e.repMax ? `${e.repMin}–${e.repMax}` : (e.repMax || e.repMin || '?')} rép.${e.uni ? ' / côté' : ''}</span>${e.rest ? `<span>${ic('timer')} ${fmtRest(e.rest)}</span>` : ''}${e.cfg ? `<span class="wcfgc">${ic('gear')} ${esc(e.cfg)}</span>` : ''}</div>
+      <div class="wchips"><span class="wst"><button data-del="1" ${e.sets.length > 1 ? '' : 'disabled'} aria-label="Retirer une série">−</button>${e.sets.length} série${e.sets.length > 1 ? 's' : ''}<button data-add="1" aria-label="Ajouter une série">+</button></span><span>${e.repMin && e.repMax && e.repMin !== e.repMax ? `${e.repMin}–${e.repMax}` : (e.repMax || e.repMin || '?')} rép.${e.uni ? ' / côté' : ''}</span>${e.rest ? `<span>${ic('timer')} ${fmtRest(e.rest)}</span>` : ''}${e.cfg ? `<span class="wcfgc">${ic('gear')} ${esc(e.cfg)}</span>` : ''}</div>
       ${e.note ? `<div class="wtip">${esc(e.note)}</div>` : ''}
       <div class="wrow wlab ${e.uni ? 'uni' : ''}"><span></span>${cols}<span></span><span></span></div>
       ${e.sets.map((st, si) => { const p = prev && prev[si];
@@ -5739,7 +5743,7 @@ const renderWo = () => {
           <span class="wdc">${deltaOf(st, p, e.uni)}</span></div>
           <div class="wnt">${st.note ? `<span class="me">${esc(st.note)}</span>` : p && p.note ? `<span class="pv">Dernière fois : ${esc(p.note)}</span>` : ''}</div></div>`; }).join('')}
       <div class="wfill">${wFill(e, prev)}</div><div class="wrest"></div>
-      <div class="wex-f"><button data-add="1">+ Série</button>${e.sets.length > 1 ? '<button data-del="1">Retirer la dernière</button>' : ''}</div>
+      ${ei < w.ex.length - 1 ? `<button class="wss ${e.ss ? 'on' : ''}" data-ss="1"><svg viewBox="0 0 24 24"><path d="M7 4v10a4 4 0 0 0 4 4h8M15 14l4 4-4 4"/></svg>${e.ss ? 'Superset avec ' + esc(w.ex[ei + 1].name) : 'Enchaîner avec l\'exercice suivant (superset)'}</button>` : ''}
     </div>`; }).join('') + `<div class="wnav" id="woNav"></div><button class="wo-quit" id="woQuit">${woEdit ? 'Annuler les modifications' : 'Abandonner la séance'}</button>`;
   $$('#woBody .wex').forEach(box => { const e = w.ex[+box.dataset.e], prev = lastSetsFor(e.name, w.id);
     const mb = box.querySelector('[data-memo]'); if (mb) mb.onclick = () => openNote({ get note() { return e.memo || ''; }, set note(v) { e.memo = v; } }, null, () => { box.querySelector('.wfill').innerHTML = wFill(e, prev); woSave(); renderWo(); });
@@ -5754,7 +5758,8 @@ const renderWo = () => {
         row.querySelector('.wnt').innerHTML = st.note ? `<span class="me">${esc(st.note)}</span>` : p && p.note ? `<span class="pv">Dernière fois : ${esc(p.note)}</span>` : ''; woSave(); });
     });
     box.querySelector('[data-add]').onclick = () => { const l = e.sets.at(-1); e.sets.push({ kg: l ? l.kg : '', reps:'', repsR:'', note:'', done:false }); woSave(); renderWo(); sfx.tap(); buzz(); };
-    const d = box.querySelector('[data-del]'); if (d) d.onclick = () => { e.sets.pop(); woSave(); renderWo(); sfx.no(); buzz(); };
+    const d = box.querySelector('[data-del]'); if (d) d.onclick = () => { if (e.sets.length < 2) return; e.sets.pop(); woSave(); renderWo(); sfx.no(); buzz(); };
+    const ssb = box.querySelector('[data-ss]'); if (ssb) ssb.onclick = () => { e.ss = !e.ss; const rt = (S.routines || []).find(x => x.id === w.rid), rx = rt && rt.ex.find(x => x.id === e.xid); if (rx) { rx.ss = e.ss; save(); } woSave(); renderWo(); sfx.tap(); buzz(); toast(e.ss ? 'Superset : enchaîne sans repos' : 'Superset retiré'); };
   });
   woProgress(); $$('#woBody .wex').forEach(b => b.classList.toggle('complete', w.ex[+b.dataset.e].sets.every(x => x.done)));
   $$('#woBody .wex-h').forEach(h => h.onclick = () => { if (!$('#woBody').classList.contains('all1')) return; w.cur = +h.closest('.wex').dataset.e; woAll = false; woNav(0, true); sfx.tap(); buzz(); });
@@ -5852,6 +5857,11 @@ const markDone = (e, st, row, si, p, fromReps) => {
     if (e.sets.every(x => x.done) && !box.classList.contains('complete')) { box.classList.add('complete'); setTimeout(() => { tone([523, 659, 784], .09, 'sine', .08); }, 180); }
     woProgress(); woSave();
   }
+  if (!woEdit) { const w3 = woCur(), i3 = w3 ? w3.ex.indexOf(e) : -1;
+    if (i3 > -1) { const n3 = w3.ex[i3 + 1];
+      if (e.ss && n3 && n3.sets.some(y => !y.done)) { if (rest) stopRest(false); w3.cur = i3 + 1; woSave(); setTimeout(() => { if (woCur()) woNav(1, true); }, 380); return; }
+      if (i3 > 0 && w3.ex[i3 - 1].ss) { let h = i3; while (h > 0 && w3.ex[h - 1].ss) h--; const t = w3.ex.slice(h, i3 + 1).findIndex(x => x.sets.some(y => !y.done));
+        if (t > -1) { if (e.rest) startRest(e.rest, w3.ex[h + t].name, true); w3.cur = h + t; woSave(); setTimeout(() => { if (woCur()) woNav(-1, true); }, 380); return; } } } }
   if (e.rest && !woEdit) { const w2 = woCur(), i2 = w2 ? w2.ex.indexOf(e) : -1, nx = e.sets.every(x => x.done) && w2 ? w2.ex.slice(i2 + 1).concat(w2.ex.slice(0, Math.max(0, i2))).find(x => x.sets.some(y => !y.done)) : null;
     startRest(e.rest, nx ? nx.name : e.name, !!nx); }
 };
@@ -6202,7 +6212,9 @@ RENDER.gstats = () => { renderGstats(); recDraw(); gsMoreDraw(); gsTabSet(gsTab)
 const EXIMG = 'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/';
 let EXL = null, exLoading = null;
 const exLoad = () => EXL ? Promise.resolve(EXL) : (exLoading ||= new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = 'exlib.js';
-  sc.onload = () => { const L = window.FOCUS_EXLIB; EXL = { body: L.body, ex: L.ex.map(x => ({ id: x[0], fr: x[1], en: x[2], eq: x[3], cat: x[4], pm: x[5], sm: x[6], lv: x[7], ty: x[8], ins: x[9], sc: x[10], k: norm(x[1] + ' ' + x[2]) })) }; EXL.byId = Object.fromEntries(EXL.ex.map(x => [x.id, x])); ok(EXL); };
+  sc.onload = () => { const L = window.FOCUS_EXLIB; EXL = { body: L.body, ex: L.ex.map(x => ({ id: x[0], fr: x[1], en: x[2], eq: x[3], cat: x[4], pm: x[5], sm: x[6], lv: x[7], ty: x[8], ins: x[9], sc: x[10], k: norm(x[1] + ' ' + x[2]) })) }; EXL.byId = Object.fromEntries(EXL.ex.map(x => [x.id, x])); EXL.all = EXL.ex;
+    const XBAD = /chaîne|chain|band|volant|isométrique|avancé|guillotine|cubain|jm press|moulin|jeté/i;
+    EXL.ex = EXL.ex.filter(x => (x.ins || '').trim().length >= 20 && (!x.ty || x.ty === 'Powerlifting') && x.lv < 3 && !['Autre', 'Médecine-ball', 'Ballon', 'Rouleau', 'Kettlebell', 'Élastique'].includes(x.eq) && !XBAD.test(x.fr + ' ' + x.en)); ok(EXL); };
   sc.onerror = () => { exLoading = null; ko(new Error('exlib')); }; document.head.appendChild(sc); }));
 const BODY_OF = { Pecs: ['CHEST'], Dos: ['UPPER_BACK'], 'Trapèzes': ['TRAPEZIUS'], Lombaires: ['LOWER_BACK'], 'Épaules': ['FRONT_DELTOIDS', 'BACK_DELTOIDS'], Biceps: ['BICEPS'], Triceps: ['TRICEPS'], 'Avant-bras': ['FOREARM'], Abdos: ['ABS'], Obliques: ['OBLIQUES'], Quadriceps: ['QUADRICEPS'], Ischios: ['HAMSTRING'], Fessiers: ['GLUTEAL', 'ABDUCTOR'], Adducteurs: ['ABDUCTORS'], Mollets: ['CALVES', 'LEFT_SOLEUS', 'RIGHT_SOLEUS'], Jambes: ['QUADRICEPS', 'HAMSTRING', 'GLUTEAL', 'CALVES', 'LEFT_SOLEUS', 'RIGHT_SOLEUS'] };
 const bodySvg = (side, col, w, cls = '') => { if (!EXL) return ''; const D = side === 'a' ? EXL.body.a : EXL.body.p;
@@ -6289,11 +6301,12 @@ const exPrefetch = async () => { try { if (!S.routines.some(r => r.ex.some(e => 
   for (const r of S.routines) for (const e of r.ex) if (e.lib) { await exImg(e.lib, 0); await exImg(e.lib, 1); } } catch (e) {} };
 setTimeout(exPrefetch, 8000);
 /* fiche exercice */
-const exFr = (() => { try { return JSON.parse(localStorage.getItem('focus.exfr')) || {}; } catch (e) { return {}; } })();
+const exFrBad = t => /consignes|pouvez-vous|traduir|je n'ai pas/i.test(t || '');
+const exFr = (() => { try { const o = JSON.parse(localStorage.getItem('focus.exfr')) || {}; Object.keys(o).forEach(k => { if (exFrBad(o[k])) delete o[k]; }); return o; } catch (e) { return {}; } })();
 const exTrans = async x => { if (exFr[x.id]) return exFr[x.id]; if (CL_KEY.startsWith('__') || !navigator.onLine) return null;
   try { const rq = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': CL_KEY, 'anthropic-version': '2026-10-21', 'anthropic-dangerous-direct-browser-access': 'true' },
       body: JSON.stringify({ model: 'claude-haiku-5-5', max_tokens: 1200, messages: [{ role: 'user', content: `Traduis en français ces consignes d'exercice de musculation, une étape par ligne, phrases courtes et claires, tutoiement, sans numéros ni commentaire :\n\n${x.ins}` }] }) });
-    const j = await rq.json(); const t = (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('').trim(); if (!rq.ok || !t) return null;
+    const j = await rq.json(); const t = (j.content || []).filter(b => b.type === 'text').map(b => b.text).join('').trim(); if (!rq.ok || !t || exFrBad(t)) return null;
     exFr[x.id] = t; try { localStorage.setItem('focus.exfr', JSON.stringify(exFr)); } catch (e) {} return t; } catch (e) { return null; } };
 let xsCb = null;
 const openEx = async (id, onPick) => { await exLoad(); const x = EXL.byId[id]; if (!x) return; xsCb = onPick || null; const st = exStats(x), col = exMusCol(x), LV = ['', 'Débutant', 'Intermédiaire', 'Avancé'][x.lv];
@@ -6327,7 +6340,7 @@ const openEx = async (id, onPick) => { await exLoad(); const x = EXL.byId[id]; i
 const REC_TAU = { Quadriceps: 28, Ischios: 30, Fessiers: 26, Dos: 22, Lombaires: 26, Pecs: 22, Jambes: 28, 'Épaules': 18, 'Trapèzes': 16, Adducteurs: 20, Biceps: 15, Triceps: 16, 'Avant-bras': 11, Mollets: 12, Abdos: 11, Obliques: 11 };
 const REC_BASE = REC_TAU, REC_OK = .9, REC_SPD = { lente: [1.25, 'Lente'], normale: [1, 'Normale'], rapide: [.8, 'Rapide'] };
 const recK = () => (REC_SPD[(S.settings.recPro || {}).spd] || REC_SPD.normale)[0];
-const recModel = () => { const now = Date.now(), H = 36e5, byName = {}, K = recK(); if (EXL) EXL.ex.forEach(x => { byName[exKey(x.fr)] = x; });
+const recModel = () => { const now = Date.now(), H = 36e5, byName = {}, K = recK(); if (EXL) (EXL.all || EXL.ex).forEach(x => { byName[exKey(x.fr)] = x; });
   const ws = [...S.workouts].filter(w => w.start >= now - 42 * 864e5).sort((a, b) => a.start - b.start), best = {}, SES = {}, hist = {};
   S.workouts.filter(w => w.start < now - 42 * 864e5).forEach(w => w.ex.forEach(e => { const k = exKey(e.name); e.sets.forEach(st => { best[k] = Math.max(best[k] || 0, e1rm(st)); }); }));
   ws.forEach(w => { const t = w.end || (w.start + (w.min || 0) * 6e4), dose = {}, rels = {};
@@ -6607,7 +6620,7 @@ applyAccent();
 const BGTH = { noir: ['Noir', '#0B0B0F', '#141419', '#18181F', '#22222B', '#2A2A35'], amoled: ['AMOLED', '#000000', '#08080A', '#0F0F12', '#19191E', '#232329'], nuit: ['Nuit', '#0A0E1A', '#111727', '#161D30', '#1F273D', '#2A334B'],
   espace: ['Espace', '#05060F', '#0B0D1C', '#101326', '#181C33', '#222842'], halloween: ['Halloween', '#0E0912', '#160E1C', '#1C1224', '#271A31', '#33223F'],
   noel: ['Noël', '#150709', '#1D0B0E', '#261013', '#33171B', '#422024'], ete: ['Été', '#0A1418', '#0F1D22', '#14252B', '#1C3038', '#273D46'],
-  prairie: ['Prairie', '#040A24', 'rgba(8,16,52,.82)', 'rgba(10,18,58,.74)', 'rgba(40,58,130,.42)', 'rgba(130,160,255,.16)'] };
+  prairie: ['Prairie', '#040A24', '#081034', '#0B1438', '#16214D', '#25305E'] };
 /* thèmes de saison : visibles seulement pendant leur période */
 const thOk = k => { const d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate();
   return k === 'halloween' ? md >= 1001 && md <= 1031 : k === 'noel' ? md >= 1201 && md <= 1226 : k === 'ete' ? md >= 621 && md <= 901 : !!BGTH[k]; };
