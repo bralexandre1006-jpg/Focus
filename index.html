@@ -2689,6 +2689,7 @@ body.oldcard #s-today .c-steps .sdet{top:16px!important}
 #s-settings{display:flex;flex-direction:column}#s-settings>*{flex-shrink:0}#s-settings>.card.acc:not(.hidden){flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;min-height:64px}#s-settings .acc-h h3{font-size:14px}
 .hx-wk{background-color:var(--card)!important}
 #s-settings>.head{display:flex;align-items:flex-end;justify-content:space-between}.setver{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13px;font-weight:800;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.06);margin-bottom:4px}.setver svg{width:16px;height:16px;color:var(--mut)}
+.sethero{position:relative;height:96px;margin-bottom:12px}.setdeco{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}.setdeco svg{width:58px;height:58px;color:var(--acc);filter:drop-shadow(0 0 18px rgba(var(--tint,215,255,58),.45));position:relative;z-index:1}.setdeco i{position:absolute;border-radius:50%;border:1.5px solid var(--acc);opacity:.18}.setdeco i:nth-child(1){width:84px;height:84px}.setdeco i:nth-child(2){width:120px;height:120px;opacity:.1}.setdeco i:nth-child(3){width:160px;height:160px;opacity:.05}.sethero .setver{position:absolute;top:0;right:0}
 </style>
 </head>
 <body>
@@ -2904,7 +2905,7 @@ body.oldcard #s-today .c-steps .sdet{top:16px!important}
   </section>
 
   <section class="screen" id="s-settings">
-    <div class="head"><div><div class="sub">Focus</div><h1>Réglages</h1></div><div class="setver"><svg><use href="#logo"/></svg>v<span id="verTxt"></span></div></div>
+    <div class="head sethero"><div class="setdeco"><i></i><i></i><i></i><svg><use href="#logo"/></svg></div><div class="setver"><svg><use href="#logo"/></svg>v<span id="verTxt"></span></div></div>
 <div class="card acc" id="accProf">
       <button class="acc-h"><h3><i style="background:var(--grn)"></i>Profil</h3><small id="accProfI"></small><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="acc-b"><div class="acc-i">
@@ -5277,7 +5278,8 @@ $('#tGrad').onclick = () => {
 const setAcc = (id, open) => { const c = $('#' + id); c.classList.toggle('open', open); c.querySelector('.acc-h').setAttribute('aria-expanded', open); };
 { const x = $('#foodsModal [data-close]'); if (x) x.addEventListener('touchstart', e => { e.preventDefault(); closeOv('foodsModal'); sfx.tap(); buzz(); }, { passive: false }); }
 { const fb = $('#foodsBody'), ai = $('#accFoods .acc-i'); if (fb && ai) while (ai.firstChild) fb.appendChild(ai.firstChild); }
-$$('.acc').forEach(c => c.querySelector('.acc-h').onclick = () => { if (c.id === 'accFoods') { openOv('foodsModal'); sfx.tap(); buzz(); return; } const o = !c.classList.contains('open'); setAcc(c.id, o); sfx.tap(); buzz(); });
+$$('.acc').forEach(c => c.querySelector('.acc-h').onclick = () => { if (c.id === 'accFoods') { openOv('foodsModal'); sfx.tap(); buzz(); return; } const o = !c.classList.contains('open'); setAcc(c.id, o); sfx.tap(); buzz();
+  if (o && c.closest('#s-settings')) setTimeout(() => { const sc = $('#s-settings'), rc = c.getBoundingClientRect(), nv = $('.tabbar,#tabbar,nav'), lim = (nv ? nv.getBoundingClientRect().top : innerHeight - 100) - 20; if (rc.bottom > lim) sc.scrollBy({ top: Math.min(rc.bottom - lim, rc.top - 16), behavior: 'smooth' }); }, 560); });
 const accInfo = () => {
   const n = S.settings.reminders.filter(r => r.on).length;
   $('#accRemI').textContent = n ? `${n} actif${n > 1 ? 's' : ''}` : 'Aucun';
@@ -5741,7 +5743,7 @@ const renderWo = () => {
           <div class="wnt">${st.note ? `<span class="me">${esc(st.note)}</span>` : p && p.note ? `<span class="pv">Dernière fois : ${esc(p.note)}</span>` : ''}</div></div>`; }).join('')}
       <div class="wfill">${wFill(e, prev)}</div><div class="wrest"></div>
       <div class="wex-f"><button data-add="1">+ Série</button>${e.sets.length > 1 ? '<button data-del="1">Retirer la dernière</button>' : ''}</div>
-    </div>`; }).join('') + `<div class="wnav" id="woNav"></div><button class="wo-quit" id="woQuit">${woEdit ? 'Annuler les modifications' : 'Abandonner la séance'}</button>`;
+    </div>`; }).join('') + `<div class="wnav" id="woNav"></div><button class="wo-quit ${woEdit ? '' : 'hidden'}" id="woQuit">${woEdit ? 'Annuler les modifications' : 'Abandonner la séance'}</button>`;
   $$('#woBody .wex').forEach(box => { const e = w.ex[+box.dataset.e], prev = lastSetsFor(e.name, w.id);
     const mb = box.querySelector('[data-memo]'); if (mb) mb.onclick = () => openNote({ get note() { return e.memo || ''; }, set note(v) { e.memo = v; } }, null, () => { box.querySelector('.wfill').innerHTML = wFill(e, prev); woSave(); renderWo(); });
     box.querySelectorAll('.wset').forEach(row => { const si = +row.dataset.s, st = e.sets[si], p = prev && prev[si];
@@ -5790,7 +5792,7 @@ const evoInfo = (pts, i) => { const x = pts[i], y = pts[i - 1], dk = y ? Math.ro
   return `<span>${i === pts.length - 1 ? 'Dernière' : new Date(x.t).toLocaleDateString('fr-BE', { day: 'numeric', month: 'short' })} · <b>${kgTxt(x.kg)} kg × ${x.r}</b></span><span class="wf-dd">${y ? `${dk ? `<em class="${dk > 0 ? 'up' : 'dn'}">${dk > 0 ? '+' : '−'}${kgTxt(Math.abs(dk))} kg</em>` : ''}${dr ? `<em class="${dr > 0 ? 'up' : 'dn'}">${dr > 0 ? '+' : '−'}${Math.abs(dr)} rép.</em>` : ''}${!dk && !dr ? '<em>= identique</em>' : ''}` : '<em>1re séance</em>'}</span>`; };
 document.addEventListener('click', ev => { const d = ev.target.closest('.wf-dots i[data-pi]'); if (!d) return; const box = d.closest('.wf-evo'); let pts; try { pts = JSON.parse(box.dataset.pts); } catch (e) { return; }
   box.querySelectorAll('.wf-dots i').forEach(x => x.classList.toggle('l', x === d)); box.querySelector('.wf-ef').innerHTML = evoInfo(pts, +d.dataset.pi); buzz(); });
-const wFill = (e, prev) => (e.sets.length <= 2 ? wEvo(e) : '') + `<div class="wf-row"><button class="wf-c wf-n" data-memo="1"><small>Notes</small>${e.memo ? `<span>${esc(e.memo)}</span>` : '<span class="ph">Touche pour ajouter une note</span>'}</button></div>`;
+const wFill = (e, prev) => (e.sets.length <= 1 ? wEvo(e) : '') + `<div class="wf-row"><button class="wf-c wf-n" data-memo="1"><small>Notes</small>${e.memo ? `<span>${esc(e.memo)}</span>` : '<span class="ph">Touche pour ajouter une note</span>'}</button></div>`;
 const wRestDraw = () => { const on = !!rest; $('#wo').classList.toggle('resting', on); const els = $$('#woBody .wrest'); if (!on) { els.forEach(x => x.innerHTML = ''); return; }
   const left = Math.max(0, rest.end - Date.now()), pr = Math.max(0, left / rest.dur), C = 2 * Math.PI * 70;
   els.forEach(x => { if (!x.firstChild) x.innerHTML = `<div class="wr-ring"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="70" class="b"/><circle cx="80" cy="80" r="70" class="f" stroke-dasharray="${C}"/></svg><div><small>Repos</small><b>0:00</b><em></em></div></div>
