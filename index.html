@@ -2700,11 +2700,9 @@ body.oldcard #s-today .c-steps .sdet{top:16px!important}
 .hwk span i{position:relative;width:17px;height:17px;border-radius:50%;background:rgba(255,255,255,.07);display:grid;place-items:center}
 .hwk span.ok i{background:var(--acc)}.hwk span.ok i::before{content:"";width:6px;height:3px;border:solid #0B0B0F;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
 .hwk span.td{color:var(--txt)}.hwk span.td:not(.ok) i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--acc)}
-.hwk span i em{position:absolute;top:-7px;right:-7px;width:13px;height:13px;display:grid;place-items:center}.hwk span i em svg{width:13px;height:13px;overflow:visible}
 .c-steps,.c-wgt{isolation:isolate}
-.shr{position:absolute!important;left:0;right:0;bottom:0;height:42%;display:flex;align-items:flex-end;gap:4px;padding:0 14px;z-index:-1;pointer-events:none;-webkit-mask:linear-gradient(0deg,rgba(0,0,0,.9),transparent 95%);mask:linear-gradient(0deg,rgba(0,0,0,.9),transparent 95%)}
-.shr i{flex:1;border-radius:99px 99px 0 0;background:var(--acc);opacity:.2}.shr i.f{opacity:.05}
-.wspk{position:absolute!important;left:0;right:0;top:14px;height:78px;z-index:-1;pointer-events:none}
+.shr{position:absolute!important;left:0;right:0;bottom:8px;height:52%;z-index:-1;pointer-events:none;color:var(--acc);opacity:.28;-webkit-mask:linear-gradient(0deg,#000,transparent 95%),linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(0deg,#000,transparent 95%) intersect,linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent)}.shr svg{display:block;width:100%;height:100%;overflow:visible}
+.wspk{position:absolute!important;left:0;right:0;top:12px;height:56px;z-index:-1;pointer-events:none}
 .wspk svg{display:block;width:100%;height:100%;-webkit-mask:linear-gradient(90deg,transparent 2%,#000 35%,#000 60%,transparent 98%);mask:linear-gradient(90deg,transparent 2%,#000 35%,#000 60%,transparent 98%)}
 </style>
 </head>
@@ -2738,7 +2736,7 @@ body.oldcard #s-today .c-steps .sdet{top:16px!important}
     </div>
 
     <div class="card c-steps">
-      <div class="shr" id="stepsHr" aria-hidden="true"></div>
+      <div class="shr" aria-hidden="true"><svg viewBox="0 0 300 60" preserveAspectRatio="none"><path d="M11.5 42V55" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/><rect x="4.6" y="46" width="13.8" height="6" rx="2" fill="currentColor" stroke="currentColor" stroke-width="1.2" opacity="0.75"/><path d="M34.6 43V53" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/><rect x="27.7" y="46" width="13.8" height="3" rx="2" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><path d="M57.7 36V52" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/><rect x="50.8" y="40" width="13.8" height="9" rx="2" fill="currentColor" stroke="currentColor" stroke-width="1.2" opacity="0.75"/><path d="M80.8 37V47" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/><rect x="73.8" y="40" width="13.8" height="3" rx="2" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><path d="M103.8 30V46" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/><rect x="96.9" y="34" width="13.8" height="9" rx="2" fill="currentColor" stroke="currentColor" stroke-width="1.2" opacity="0.75"/><path d="M126.9 31V41" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/><rect x="120.0" y="34" width="13.8" height="3" rx="2" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><path d="M150.0 24V40" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/><rect x="143.1" y="28" width="13.8" height="9" rx="2" fill="currentColor" stroke="currentColor" stroke-width="1.2" opacity="0.75"/><path d="M173.1 25V35" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/><rect x="166.2" y="28" width="13.8" height="3" rx="2" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><path d="M196.2 18V34" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/><rect x="189.2" y="22" width="13.8" height="9" rx="2" fill="currentColor" stroke="currentColor" stroke-width="1.2" opacity="0.75"/><path d="M219.2 19V29" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/><rect x="212.3" y="22" width="13.8" height="3" rx="2" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><path d="M242.3 12V28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/><rect x="235.4" y="16" width="13.8" height="9" rx="2" fill="currentColor" stroke="currentColor" stroke-width="1.2" opacity="0.75"/><path d="M265.4 13V23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/><rect x="258.5" y="16" width="13.8" height="3" rx="2" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><path d="M288.5 6V22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/><rect x="281.5" y="10" width="13.8" height="9" rx="2" fill="currentColor" stroke="currentColor" stroke-width="1.2" opacity="0.75"/></svg></div>
       <h3><i style="background:var(--acc)"></i>Pas du jour</h3>
       <div class="ring-wrap">
         <div class="ring">
@@ -3721,33 +3719,26 @@ const toggleExo = (i, el) => {
 $('#wkShift').onclick = shiftSession; $('#wkUnshift').onclick = unshiftSession;
 $('#wkAnyway').onclick = e => { if ((S.routines || []).length) { if (S.routines.length === 1) startWorkout(S.routines[0].id); else openRtPick(); return; } const d = day(); d.workout = true; save(); renderSession(); sfx.win(); buzz('success'); burst($('#wkCard')); toast('Bien joué'); };
 
-const DBL = '<em><svg viewBox="0 0 24 24"><g stroke="var(--bg)" stroke-width="3" stroke-linecap="round" fill="none"><path d="M7 12h10"/><rect x="3.5" y="6" width="4" height="12" rx="1.5"/><rect x="16.5" y="6" width="4" height="12" rx="1.5"/><path d="M1.5 9.5v5M22.5 9.5v5"/></g><g fill="#B88CFF"><rect x="7" y="10.5" width="10" height="3" rx="1"/><rect x="3.5" y="6" width="4" height="12" rx="1.5"/><rect x="16.5" y="6" width="4" height="12" rx="1.5"/><rect x="0.5" y="8.5" width="3" height="7" rx="1.2"/><rect x="20.5" y="8.5" width="3" height="7" rx="1.2"/></g></svg></em>';
 const renderWeekDots = () => {
   const el = $('#hWeek'); if (!el) return;
   const t = today(), dw = (parseKey(t).getDay() + 6) % 7, mon = addDays(t, -dw);
   el.innerHTML = [...'LMMJVSD'].map((l, i) => { const k = addDays(mon, i), d = S.days[k] || {}, ok = k <= t && (d.steps || 0) >= goalsOn(k).steps, sp = k <= t && d.workout === true;
-    return `<span class="${ok ? 'ok' : ''} ${k === t ? 'td' : ''}"><i>${sp ? DBL : ''}</i>${l}</span>`; }).join('');
-};
-const renderStepsHr = (d, s) => {
-  const h = new Date().getHours(); d.hs = Array.isArray(d.hs) && d.hs.length === 24 ? d.hs : Array(24).fill(0);
-  if (s > d.hs[h]) d.hs[h] = s;
-  let prev = 0; const v = d.hs.map((c, i) => { if (i > h) return 0; const n = Math.max(0, Math.max(c, prev) - prev); prev = Math.max(prev, c); return n; });
-  const mx = Math.max(...v, 1);
-  $('#stepsHr').innerHTML = v.map((n, i) => `<i class="${i > h ? 'f' : ''}" style="height:${Math.max(4, n / mx * 100)}%"></i>`).join('');
+    return `<span class="${ok ? 'ok' : ''} ${k === t ? 'td' : ''}" data-sp="${sp ? 1 : 0}"><i></i>${l}</span>`; }).join('');
 };
 const renderWeightSpark = () => {
   const el = $('#wSpark'); if (!el) return;
-  const pts = Object.keys(S.days).filter(k => S.days[k].weight > 0).sort().slice(-14).map(k => S.days[k].weight);
+  const raw = Object.keys(S.days).filter(k => S.days[k].weight > 0).sort().slice(-14).map(k => S.days[k].weight);
+  const pts = raw.map((v, i) => { const a = raw.slice(Math.max(0, i - 1), i + 2); return a.reduce((x, y) => x + y, 0) / a.length; });
   if (pts.length < 2) { el.innerHTML = ''; return; }
-  const W = 300, H = 60, mn = Math.min(...pts), mx = Math.max(...pts), rg = mx - mn || 1;
-  const P = pts.map((v, i) => [+(i * W / (pts.length - 1)).toFixed(1), +(H - (6 + (mx === mn ? .5 : (v - mn) / rg) * (H - 14))).toFixed(1)]);
+  const W = 300, H = 60, md = (Math.min(...pts) + Math.max(...pts)) / 2, rg = Math.max(3, Math.max(...pts) - Math.min(...pts)), mn = md - rg / 2;
+  const P = pts.map((v, i) => [+(i * W / (pts.length - 1)).toFixed(1), +(H - (6 + (v - mn) / rg * (H - 14))).toFixed(1)]);
   let d = 'M' + P[0];
-  for (let i = 0; i < P.length - 1; i++) { const a = P[i - 1] || P[i], b = P[i], c = P[i + 1], e = P[i + 2] || c; d += ` C${(b[0] + (c[0] - a[0]) / 6).toFixed(1)} ${(b[1] + (c[1] - a[1]) / 6).toFixed(1)} ${(c[0] - (e[0] - b[0]) / 6).toFixed(1)} ${(c[1] - (e[1] - b[1]) / 6).toFixed(1)} ${c}`; }
+  for (let i = 0; i < P.length - 1; i++) { const b = P[i], c = P[i + 1], mx2 = ((b[0] + c[0]) / 2).toFixed(1); d += ` C${mx2} ${b[1]} ${mx2} ${c[1]} ${c}`; }
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="wspG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ADE80" stop-opacity=".16"/><stop offset="1" stop-color="#4ADE80" stop-opacity="0"/></linearGradient></defs><path d="${d} L${W} ${H} L0 ${H}Z" fill="url(#wspG)"/><path d="${d}" fill="none" stroke="#4ADE80" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
 };
 const renderSteps = () => {
   const s = day().steps || 0, g = goals().steps;
-  try { renderStepsHr(day(), s); renderWeekDots(); } catch (e) {}
+  try { renderWeekDots(); } catch (e) {}
   countTo($('#stepsNow'), s); countTo($('#stepsBig'), s);
   $('#stepGoalTxt').textContent = fmt(g);
   $('#stepsOf').textContent = `sur ${fmt(g)} pas`;
