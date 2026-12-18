@@ -2701,10 +2701,10 @@ body.oldcard #s-today .c-steps .sdet{top:16px!important}
 .hwk span.ok i{background:var(--acc)}.hwk span.ok i::before{content:"";width:6px;height:3px;border:solid #0B0B0F;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
 .hwk span.td{color:var(--txt)}.hwk span.td:not(.ok) i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--acc)}
 .c-steps,.c-wgt{isolation:isolate}
-.shr{position:absolute!important;left:0;right:0;bottom:0;height:30%;display:flex;align-items:flex-end;gap:5px;padding:0 12px;z-index:-1;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.shr{position:absolute!important;left:0;right:0;bottom:0;height:25%;display:flex;align-items:flex-end;gap:5px;padding:0 12px;z-index:-1;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
 .shr i{flex:1;border-radius:99px 99px 2px 2px;background:linear-gradient(0deg,transparent,color-mix(in srgb,var(--acc) 30%,transparent))}
-.wspk{position:absolute!important;left:0;right:0;top:12px;height:56px;z-index:-1;pointer-events:none}
-.wspk svg{display:block;width:100%;height:100%;-webkit-mask:linear-gradient(90deg,transparent 2%,#000 35%,#000 60%,transparent 98%);mask:linear-gradient(90deg,transparent 2%,#000 35%,#000 60%,transparent 98%)}
+.wspk.wspk{flex:0 0 112px;height:50px!important;min-height:0!important;margin:-4px 0!important;padding:0!important;align-self:center;pointer-events:none}.wspk:empty{visibility:hidden}
+.wspk svg{display:block;width:100%;height:100%;overflow:visible}.wspk text{font:800 8px "Plus Jakarta Sans",system-ui;fill:var(--mut);text-anchor:middle}
 body #s-today .c-steps .qcorner.qcorner,body.oldcard #s-today .c-steps .qcorner{top:76px!important;bottom:auto!important;width:28px!important;height:28px!important;font-size:14px!important}body #s-today .c-steps .qcorner.qbadge.qbadge,body.oldcard #s-today .c-steps .qcorner.qbadge{right:46px!important}
 body.oldcard #s-today .c-steps.card{display:grid!important;grid-template-columns:84px 1fr;grid-template-rows:auto auto auto;column-gap:16px;align-content:center}
 body.oldcard #s-today .c-steps.card>h3{grid-column:1/-1;margin-bottom:18px}
@@ -2719,10 +2719,10 @@ body.oldcard #s-today .c-steps.card .ring-info>:not(.lsteps){display:none!import
 body.oldcard #s-today .c-steps.card .lsteps{display:block!important;margin:0!important}
 body.oldcard #s-today .c-steps.card .lsteps b{font-size:38px!important;line-height:1}
 body.oldcard #s-today .c-steps.card .lsteps span{display:block;margin:4px 0 0!important;font-size:13px;font-weight:700;color:var(--mut)}
-body.oldcard #s-today .c-steps.card .sdet{position:absolute!important;top:54px!important;right:14px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;margin:0!important;padding:8px 10px!important;border-radius:14px;background:color-mix(in srgb,var(--card) 86%,#fff);box-shadow:0 4px 14px rgba(0,0,0,.25);min-width:96px}
+body.oldcard #s-today .c-steps.card .sdet{position:absolute!important;top:50px!important;right:14px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;margin:0!important;padding:6px 10px!important;border-radius:12px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);gap:3px!important;min-width:0}
 body.oldcard #s-today .c-steps.card .sch{display:flex!important;align-items:center;gap:5px;padding:0!important;background:none!important;box-shadow:none!important;border:0!important;white-space:nowrap}
 body.oldcard #s-today .c-steps.card .sch svg{display:block!important;width:13px!important;height:13px!important;margin:0!important}
-body.oldcard #s-today .c-steps.card .sch b{font-size:12px!important;font-weight:800!important;color:var(--txt)!important;margin:0!important;letter-spacing:0!important;line-height:1!important}
+body.oldcard #s-today .c-steps.card .sch b{font-size:11.5px!important;font-weight:800!important;color:var(--txt)!important;margin:0!important;letter-spacing:0!important;line-height:1!important}
 body.oldcard #s-today .c-steps.card .sch small{font-size:10px!important;font-weight:700!important;color:var(--mut)}
 body.oldcard #s-today .c-steps.card .sch small::after{content:none!important}
 body.oldcard #s-today .c-steps.card .qcorner{top:14px!important;bottom:auto!important}
@@ -2758,7 +2758,7 @@ body.oldcard #s-today .c-steps.card .qcorner{top:14px!important;bottom:auto!impo
     </div>
 
     <div class="card c-steps">
-      <div class="shr" aria-hidden="true"><i style="height:12%"></i><i style="height:20%"></i><i style="height:11%"></i><i style="height:7%"></i><i style="height:23%"></i><i style="height:34%"></i><i style="height:36%"></i><i style="height:55%"></i><i style="height:84%"></i><i style="height:90%"></i><i style="height:76%"></i><i style="height:69%"></i><i style="height:61%"></i><i style="height:36%"></i><i style="height:20%"></i><i style="height:29%"></i><i style="height:40%"></i><i style="height:42%"></i><i style="height:59%"></i><i style="height:91%"></i><i style="height:100%"></i><i style="height:100%"></i><i style="height:100%"></i><i style="height:96%"></i><i style="height:69%"></i><i style="height:41%"></i><i style="height:35%"></i><i style="height:31%"></i><i style="height:13%"></i><i style="height:7%"></i><i style="height:18%"></i><i style="height:17%"></i></div>
+      <div class="shr" aria-hidden="true"><i style="height:12%"></i><i style="height:19%"></i><i style="height:14%"></i><i style="height:17%"></i><i style="height:38%"></i><i style="height:60%"></i><i style="height:72%"></i><i style="height:87%"></i><i style="height:95%"></i><i style="height:77%"></i><i style="height:49%"></i><i style="height:39%"></i><i style="height:43%"></i><i style="height:49%"></i><i style="height:67%"></i><i style="height:98%"></i><i style="height:100%"></i><i style="height:96%"></i><i style="height:73%"></i><i style="height:57%"></i><i style="height:35%"></i><i style="height:14%"></i><i style="height:11%"></i><i style="height:14%"></i><i style="height:8%"></i><i style="height:6%"></i><i style="height:6%"></i><i style="height:6%"></i><i style="height:6%"></i><i style="height:6%"></i><i style="height:6%"></i><i style="height:6%"></i></div>
       <h3><i style="background:var(--acc)"></i>Pas du jour</h3>
       <div class="ring-wrap">
         <div class="ring">
@@ -2789,12 +2789,12 @@ body.oldcard #s-today .c-steps.card .qcorner{top:14px!important;bottom:auto!impo
     </div>
 
     <div class="card c-wgt wcard">
-      <div class="wspk" id="wSpark" aria-hidden="true"></div>
       <div class="wtop">
         <div>
           <h3>Mon poids</h3>
           <div class="wbig"><b id="wNow">—</b><span>kg</span></div>
         </div>
+        <div class="wspk" id="wSpark" aria-hidden="true"></div>
         <div class="wpct"><b id="wPct">0%</b><small id="wTarget"></small></div>
       </div>
       <div class="wbar"><i id="wBar"></i></div>
@@ -3749,14 +3749,14 @@ const renderWeekDots = () => {
 };
 const renderWeightSpark = () => {
   const el = $('#wSpark'); if (!el) return;
-  const raw = Object.keys(S.days).filter(k => S.days[k].weight > 0).sort().slice(-14).map(k => S.days[k].weight);
-  const pts = raw.map((v, i) => { const a = raw.slice(Math.max(0, i - 1), i + 2); return a.reduce((x, y) => x + y, 0) / a.length; });
-  if (pts.length < 2) { el.innerHTML = ''; return; }
-  const W = 300, H = 60, md = (Math.min(...pts) + Math.max(...pts)) / 2, rg = Math.max(3, Math.max(...pts) - Math.min(...pts)), mn = md - rg / 2;
-  const P = pts.map((v, i) => [+(i * W / (pts.length - 1)).toFixed(1), +(H - (6 + (v - mn) / rg * (H - 14))).toFixed(1)]);
-  let d = 'M' + P[0];
-  for (let i = 0; i < P.length - 1; i++) { const b = P[i], c = P[i + 1], mx2 = ((b[0] + c[0]) / 2).toFixed(1); d += ` C${mx2} ${b[1]} ${mx2} ${c[1]} ${c}`; }
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="wspG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ADE80" stop-opacity=".16"/><stop offset="1" stop-color="#4ADE80" stop-opacity="0"/></linearGradient></defs><path d="${d} L${W} ${H} L0 ${H}Z" fill="url(#wspG)"/><path d="${d}" fill="none" stroke="#4ADE80" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`;
+  const t = today(), mon = addDays(t, -((parseKey(t).getDay() + 6) % 7));
+  const ks = [...Array(7)].map((_, i) => addDays(mon, i)), ws = ks.map(k => (S.days[k] && S.days[k].weight > 0) ? S.days[k].weight : null), got = ws.filter(v => v != null);
+  if (!got.length) { el.innerHTML = ''; return; }
+  const W = 112, top = 6, bot = 40, mid = (Math.min(...got) + Math.max(...got)) / 2, rg = Math.max(1.5, Math.max(...got) - Math.min(...got));
+  const X = i => 6 + i * (W - 12) / 6, Y = v => +(bot - ((v - (mid - rg / 2)) / rg) * (bot - top)).toFixed(1);
+  const P = ws.map((v, i) => v == null ? null : [+X(i).toFixed(1), Y(v)]).filter(Boolean), li = ws.map((v, i) => v == null ? -1 : i).filter(i => i >= 0).at(-1);
+  let d = P.length > 1 ? 'M' + P[0] + P.slice(1).map((c, i) => { const b = P[i], m = ((b[0] + c[0]) / 2).toFixed(1); return ` C${m} ${b[1]} ${m} ${c[1]} ${c}`; }).join('') : '';
+  el.innerHTML = `<svg viewBox="0 0 ${W} 58">${d ? `<path d="${d}" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" opacity=".85"/>` : ''}${P.map((p, j) => `<circle cx="${p[0]}" cy="${p[1]}" r="${j === P.length - 1 ? 3.6 : 2.2}" fill="${j === P.length - 1 ? '#4ADE80' : 'var(--card)'}" stroke="#4ADE80" stroke-width="1.6"/>`).join('')}${[...'LMMJVSD'].map((l, i) => `<text x="${X(i).toFixed(1)}" y="56" ${ks[i] === t ? 'style="fill:var(--txt)"' : ''}>${l}</text>`).join('')}</svg>`;
 };
 const renderSteps = () => {
   const s = day().steps || 0, g = goals().steps;
