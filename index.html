@@ -3764,7 +3764,7 @@ const renderWeightSpark = () => {
 };
 const renderSteps = () => {
   const s = day().steps || 0, g = goals().steps;
-  try { renderWeekDots(); } catch (e) {}
+  try { goalsOn(today()); renderWeekDots(); } catch (e) {}
   countTo($('#stepsNow'), s); countTo($('#stepsBig'), s);
   $('#stepGoalTxt').textContent = fmt(g);
   $('#stepsOf').textContent = `Objectif ${fmt(g)}`;
@@ -4931,7 +4931,7 @@ const renderHistory = () => {
     const st = k === T0 ? 'tdy' : '', rc = k === T0 ? '' : miss === 0 ? 'g-ok' : miss === 1 ? 'g-mi' : 'g-no';
     return `<div class="hx-r ${rc}" data-k="${k}"><div class="hx-dt ${st}"><b>${dt.getDate()}</b><small>${wdn}</small></div>
       <div class="hx-v ${(d.steps || 0) >= goalsOn(k).steps ? 'hs' : ''}"><b>${fmt(d.steps || 0)}</b><small>/ ${fmt(goalsOn(k).steps)}</small></div>
-      <div class="hx-v ${d.calories > (G.kcal + stepBonus(k)) * 1.05 ? 'ov' : ''}"><b>${d.calories ? fmt(d.calories) : '—'}</b><small>kcal</small></div>
+      <div class="hx-v ${d.calories > (goalsOn(k).kcal + stepBonus(k)) * 1.05 ? 'ov' : ''}"><b>${d.calories ? fmt(d.calories) : '—'}</b><small>kcal</small></div>
       <div class="hx-v ${G.protein && p >= G.protein ? 'hp' : ''}"><b>${p ? p + ' g' : '—'}</b><small>prot</small></div>
       <div class="hx-w">${d.weight ? `<b>${f1(d.weight)}<i>kg</i></b>${dk != null ? `<small class="${dk > 0 ? 'up' : dk < 0 ? 'dn' : 'eq'}">${dk > 0 ? '+' : dk < 0 ? '−' : '±'}${f1(Math.abs(dk))}</small>` : ''}` : '<b class="hx-na">—</b>'}</div></div>`; };
   const week = (W, wi) => { const a = parseKey(W.w), b = new Date(a), cur = W.w === curW; b.setDate(a.getDate() + 6);
@@ -5006,8 +5006,10 @@ const recapRange = () => {
 const avgOf = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : null;
 const goalsOn = k => {
   const pi = progInfo(k), wk = pi && !pi.done ? pi.wk : null, p = S.profile;
-  return { steps:(wk && wk.steps) || p.stepGoal || 8000, kcal:(wk && wk.calories) || p.calGoal || 2200,
-    td: gymDays(pi) || p.trainingDays, target: wk && wk.targetWeight };
+  const g = { steps:(wk && wk.steps) || p.stepGoal || 8000, kcal:(wk && wk.calories) || p.calGoal || 2200,
+    td: gymDays(pi) || p.trainingDays, target: wk && wk.targetWeight }, d = S.days[k];
+  if (d) { if (k === today()) { d.sg = g.steps; d.cg = g.kcal; } else { if (d.sg) g.steps = d.sg; if (d.cg) g.kcal = d.cg; } }
+  return g;
 };
 const openRecap = () => {
   const [a, b] = recapRange(), now = new Date();
