@@ -4929,7 +4929,7 @@ const renderHistory = () => {
     const miss = [(d.steps || 0) < goalsOn(k).steps, !(d.weight > 0), isTDay(k) && d.workout !== true, !(d.calories > 0 || (d.meals || []).length)].filter(Boolean).length;
     const st = k === T0 ? 'tdy' : '', rc = k === T0 ? '' : miss === 0 ? 'g-ok' : miss === 1 ? 'g-mi' : 'g-no';
     return `<div class="hx-r ${rc}" data-k="${k}"><div class="hx-dt ${st}"><b>${dt.getDate()}</b><small>${wdn}</small></div>
-      <div class="hx-v ${(d.steps || 0) >= G.steps ? 'hs' : ''}"><b>${fmt(d.steps || 0)}</b><small>pas</small></div>
+      <div class="hx-v ${(d.steps || 0) >= goalsOn(k).steps ? 'hs' : ''}"><b>${fmt(d.steps || 0)}</b><small>/ ${fmt(goalsOn(k).steps)}</small></div>
       <div class="hx-v ${d.calories > (G.kcal + stepBonus(k)) * 1.05 ? 'ov' : ''}"><b>${d.calories ? fmt(d.calories) : '—'}</b><small>kcal</small></div>
       <div class="hx-v ${G.protein && p >= G.protein ? 'hp' : ''}"><b>${p ? p + ' g' : '—'}</b><small>prot</small></div>
       <div class="hx-w">${d.weight ? `<b>${f1(d.weight)}<i>kg</i></b>${dk != null ? `<small class="${dk > 0 ? 'up' : dk < 0 ? 'dn' : 'eq'}">${dk > 0 ? '+' : dk < 0 ? '−' : '±'}${f1(Math.abs(dk))}</small>` : ''}` : '<b class="hx-na">—</b>'}</div></div>`; };
