@@ -2728,6 +2728,7 @@ body.oldcard #s-today .c-steps.card .sch b{font-size:11.5px!important;font-weigh
 body.oldcard #s-today .c-steps.card .sch small{font-size:10px!important;font-weight:700!important;color:var(--mut)}
 body.oldcard #s-today .c-steps.card .sch small::after{content:none!important}
 body.oldcard #s-today .c-steps.card .qcorner{top:14px!important;bottom:auto!important}
+.hx-r.g-ok{background:rgba(61,220,132,.1)!important;border-color:rgba(61,220,132,.45)!important}.hx-r.g-mi{background:rgba(255,159,67,.1)!important;border-color:rgba(255,159,67,.45)!important}.hx-r.g-no{background:rgba(255,77,106,.1)!important;border-color:rgba(255,77,106,.42)!important}
 </style>
 </head>
 <body>
@@ -4926,8 +4927,8 @@ const renderHistory = () => {
       <div class="hx-s"><b>${fmt(d.steps || 0)}</b><small>pas</small></div>${d.weight ? `<div class="hx-s"><b>${f1(d.weight)}</b><small>kg</small></div>` : ''}<span class="hx-tag" style="background:rgba(${o[2]},.18)">${o[0]}</span></div>`; }
     const t = sumMeals(d.meals || []), p = Math.round(t.p || 0), pw = d.weight ? lastW(k) : null, dk = pw != null ? Math.round((d.weight - pw) * 10) / 10 : null;
     const miss = [(d.steps || 0) < goalsOn(k).steps, !(d.weight > 0), isTDay(k) && d.workout !== true, !(d.calories > 0 || (d.meals || []).length)].filter(Boolean).length;
-    const st = k === T0 ? 'tdy' : miss === 0 ? 'ok' : miss === 1 ? 'mi' : 'no';
-    return `<div class="hx-r" data-k="${k}"><div class="hx-dt ${st}"><b>${dt.getDate()}</b><small>${wdn}</small></div>
+    const st = k === T0 ? 'tdy' : '', rc = k === T0 ? '' : miss === 0 ? 'g-ok' : miss === 1 ? 'g-mi' : 'g-no';
+    return `<div class="hx-r ${rc}" data-k="${k}"><div class="hx-dt ${st}"><b>${dt.getDate()}</b><small>${wdn}</small></div>
       <div class="hx-v ${(d.steps || 0) >= G.steps ? 'hs' : ''}"><b>${fmt(d.steps || 0)}</b><small>pas</small></div>
       <div class="hx-v ${d.calories > (G.kcal + stepBonus(k)) * 1.05 ? 'ov' : ''}"><b>${d.calories ? fmt(d.calories) : '—'}</b><small>kcal</small></div>
       <div class="hx-v ${G.protein && p >= G.protein ? 'hp' : ''}"><b>${p ? p + ' g' : '—'}</b><small>prot</small></div>
