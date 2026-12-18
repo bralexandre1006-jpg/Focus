@@ -2706,15 +2706,15 @@ body.oldcard #s-today .c-steps .sdet{top:16px!important}
 .wspk.wspk{flex:0 0 112px;height:50px!important;min-height:0!important;margin:-4px 0!important;padding:0!important;align-self:center;pointer-events:none}.wspk:empty{visibility:hidden}
 .wspk svg{display:block;width:100%;height:100%;overflow:visible}.wspk text{font:800 8px "Plus Jakarta Sans",system-ui;fill:var(--mut);text-anchor:middle}
 body #s-today .c-steps .qcorner.qcorner,body.oldcard #s-today .c-steps .qcorner{top:76px!important;bottom:auto!important;width:28px!important;height:28px!important;font-size:14px!important}body #s-today .c-steps .qcorner.qbadge.qbadge,body.oldcard #s-today .c-steps .qcorner.qbadge{right:46px!important}
-body.oldcard #s-today .c-steps.card{display:grid!important;grid-template-columns:72px 1fr auto;grid-template-rows:auto auto auto;column-gap:14px;align-content:center;padding-bottom:32px!important}
-body.oldcard #s-today .c-steps.card>h3{grid-column:1/-1;margin-bottom:12px}
+body.oldcard #s-today .c-steps.card{display:grid!important;grid-template-columns:var(--rs) 1fr auto;grid-template-rows:auto auto auto;column-gap:16px;align-content:center;padding-bottom:31px!important;--rs:98px}
+body.oldcard #s-today .c-steps.card>h3{grid-column:2/-1;grid-row:1;margin-bottom:9px}
 body.oldcard #s-today .c-steps.card .ring-wrap{display:contents!important}
-body.oldcard #s-today .c-steps.card .ring{grid-column:1;grid-row:2/4;width:72px!important;height:72px!important;margin:0!important;align-self:center;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 10%,transparent) 0 52%,transparent 53%)}
-body.oldcard #s-today .c-steps.card .ring::after{content:"";position:absolute;left:31px;top:5px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 60%,transparent),0 0 10px var(--acc);transform-origin:5px 31px;transform:rotate(calc(var(--sa,0) * 360deg));transition:transform .9s var(--ease)}
+body.oldcard #s-today .c-steps.card .ring{grid-column:1;grid-row:1/4;width:var(--rs)!important;height:var(--rs)!important;margin:0!important;align-self:center;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 10%,transparent) 0 52%,transparent 53%)}
+body.oldcard #s-today .c-steps.card .ring::after{content:"";position:absolute;left:43px;top:7.6px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 60%,transparent),0 0 10px var(--acc);transform-origin:6px 41.4px;transform:rotate(calc(var(--sa,0) * 360deg));transition:transform .9s var(--ease)}
 body.oldcard #s-today .c-steps.card .ring .glw{display:none}
 body.oldcard #s-today .c-steps.card .ring .bgc{stroke:rgba(255,255,255,.06);stroke-width:10}
 body.oldcard #s-today .c-steps.card .ring .fgc{stroke-linecap:round;stroke-width:10}
-body.oldcard #s-today .c-steps.card .ring .mid .pct{font-size:18px!important;font-weight:800;letter-spacing:-.03em}body.oldcard #s-today .c-steps.card .ring .mid .pct small{font-size:10px;font-weight:800;color:var(--mut);margin-left:1px}
+body.oldcard #s-today .c-steps.card .ring .mid .pct{font-size:24px!important;font-weight:800;letter-spacing:-.03em}body.oldcard #s-today .c-steps.card .ring .mid .pct small{font-size:12px;font-weight:800;color:var(--mut);margin-left:1px}
 body.oldcard #s-today .c-steps.card .ring-info{grid-column:2;grid-row:2/4;align-self:center;padding:0!important}
 body.oldcard #s-today .c-steps.card .ring-info>:not(.lsteps){display:none!important}
 body.oldcard #s-today .c-steps.card .lsteps{display:block!important;margin:0!important}
