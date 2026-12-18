@@ -240,6 +240,7 @@ button{border:0;background:none;cursor:pointer}
 .hx-dt{width:44px;height:46px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;background:rgba(255,255,255,.05);flex-shrink:0}
 .hx-dt b{font-size:18px}.hx-dt small{font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;margin-top:3px;opacity:.65}
 .hx-dt.ok{background:linear-gradient(150deg,rgba(61,220,132,.35),rgba(61,220,132,.1));box-shadow:inset 0 0 0 1px rgba(61,220,132,.45);color:#7FF0B0}
+.hx-dt.mi{background:linear-gradient(150deg,rgba(255,159,67,.32),rgba(255,159,67,.08));box-shadow:inset 0 0 0 1px rgba(255,159,67,.45);color:#FFC48A}
 .hx-dt.no{background:linear-gradient(150deg,rgba(255,77,106,.3),rgba(255,77,106,.08));box-shadow:inset 0 0 0 1px rgba(255,77,106,.4);color:#FF8DA0}
 .hx-dt.tdy{background:linear-gradient(135deg,#D7FF3A,#7BE07E);color:#0B0B0F;box-shadow:none}
 .hx-v{line-height:1.05;min-width:0}.hx-v b{font-size:15.5px;display:block;font-variant-numeric:tabular-nums;white-space:nowrap}.hx-v small{font-size:9.5px;color:#6E6E7E;text-transform:uppercase;letter-spacing:.07em}
@@ -1301,8 +1302,8 @@ svg.xbody polygon{stroke:#0B0B0F;stroke-width:.6;stroke-linejoin:round}
 #s-stats .kpis{margin-top:4px}#s-stats .kpi b{font-size:clamp(17px,2.6vh,22px)}#s-stats .sdots{margin-top:8px;gap:4px}
 .c-wgt .wexp{position:absolute!important;top:12px;right:12px;left:auto;width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.07);display:grid;place-items:center;z-index:2}
 .c-wgt .wexp svg{width:15px;height:15px;fill:none;stroke:var(--txt);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.wfs{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:300;background:#0B0B0F;display:flex;flex-direction:column;opacity:0;transform-origin:0 0;overflow:hidden;transition:transform .42s cubic-bezier(.22,.9,.3,1),opacity .22s ease;padding:calc(var(--st) + 8px) 12px 10px;will-change:transform,opacity;backface-visibility:hidden;contain:layout paint style}
-.wfs.rot{width:100vh;height:100vw;padding:16px calc(var(--sb) + 16px) 10px calc(var(--st) + 14px)}
+.wfs{position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:300;background:#0B0B0F;display:flex;flex-direction:column;opacity:0;transform-origin:0 0;overflow:hidden;transition:transform .42s cubic-bezier(.22,.9,.3,1),opacity .22s ease;padding:calc(var(--st) + 8px) 4px 8px;will-change:transform,opacity;backface-visibility:hidden;contain:layout paint style}
+.wfs.rot{width:100vh;height:100vw;padding:10px var(--sb) 6px var(--st)}
 .wfs.on{opacity:1}
 .wfs-h{display:flex;align-items:center;gap:12px;flex-shrink:0;margin-bottom:6px}
 .wfs-t{flex:1;min-width:0;display:flex;align-items:baseline;gap:10px}.wfs-t b{font-size:24px;letter-spacing:-.03em}.wfs-t span{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -4904,8 +4905,8 @@ const wkTag = (k, d) => {
   if (!planned) return '<span><i class="ico hico i-rest"></i><b>Repos</b></span>';
   return d.workout === false ? '<span><i class="ico hico i-no"></i><b>Ratée</b></span>' : '';
 };
-const OFFC = { vac:['VACANCES','#5FE0D2','79,209,197'], mal:['MALADE','#FFB46B','255,159,67'], occ:['TROP OCCUPÉ','#7CC6FF','90,184,255'], fei:['FEIGNANT','#C8A6FF','184,140,255'], ble:['BLESSURE','#FF6B8A','255,77,106'] };
-const offCat = d => OFFC[d.off] || ['JOUR OFF','#5FE0D2','79,209,197'];
+const OFFC = { vac:['VACANCES','#C8A6FF','184,140,255'], mal:['MALADE','#C8A6FF','184,140,255'], occ:['TROP OCCUPÉ','#C8A6FF','184,140,255'], fei:['FEIGNANT','#C8A6FF','184,140,255'], ble:['BLESSURE','#C8A6FF','184,140,255'] };
+const offCat = d => OFFC[d.off] || ['JOUR OFF','#C8A6FF','184,140,255'];
 const hSpark = (vals, col, id) => { const pts0 = vals.map((v, i) => v == null ? null : [6 + i * 138 / 6, 0, v]).filter(Boolean); if (pts0.length < 2) return '';
   const mx = Math.max(1, ...pts0.map(p => p[2])), pts = pts0.map(p => [p[0], 40 - (p[2] / mx) * 32]);
   let d = `M${pts[0][0]},${pts[0][1]}`; for (let i = 1; i < pts.length; i++) { const [a, b] = pts[i - 1], [c, e] = pts[i], m = (a + c) / 2; d += ` C${m},${b} ${m},${e} ${c},${e}`; }
@@ -4924,7 +4925,8 @@ const renderHistory = () => {
     if (d.off) { const o = offCat(d); return `<div class="hx-off" data-k="${k}" style="color:${o[1]};background-color:rgba(${o[2]},.1);border-color:rgba(${o[2]},.25)"><div class="hx-dt"><b>${dt.getDate()}</b><small>${wdn}</small></div>
       <div class="hx-s"><b>${fmt(d.steps || 0)}</b><small>pas</small></div>${d.weight ? `<div class="hx-s"><b>${f1(d.weight)}</b><small>kg</small></div>` : ''}<span class="hx-tag" style="background:rgba(${o[2]},.18)">${o[0]}</span></div>`; }
     const t = sumMeals(d.meals || []), p = Math.round(t.p || 0), pw = d.weight ? lastW(k) : null, dk = pw != null ? Math.round((d.weight - pw) * 10) / 10 : null;
-    const st = k === T0 ? 'tdy' : d.workout === true ? 'ok' : d.workout === false ? 'no' : '';
+    const miss = [(d.steps || 0) < goalsOn(k).steps, !(d.weight > 0), isTDay(k) && d.workout !== true, !(d.calories > 0 || (d.meals || []).length)].filter(Boolean).length;
+    const st = k === T0 ? 'tdy' : miss === 0 ? 'ok' : miss === 1 ? 'mi' : 'no';
     return `<div class="hx-r" data-k="${k}"><div class="hx-dt ${st}"><b>${dt.getDate()}</b><small>${wdn}</small></div>
       <div class="hx-v ${(d.steps || 0) >= G.steps ? 'hs' : ''}"><b>${fmt(d.steps || 0)}</b><small>pas</small></div>
       <div class="hx-v ${d.calories > (G.kcal + stepBonus(k)) * 1.05 ? 'ov' : ''}"><b>${d.calories ? fmt(d.calories) : '—'}</b><small>kcal</small></div>
@@ -5944,8 +5946,8 @@ const openWChart = () => {
   const ini = rot ? `translate3d(${cr.left}px,${cr.top}px,0) scale(${cr.width / VH},${cr.height / VW}) rotate(0deg)` : `translate3d(${cr.left}px,${cr.top}px,0) scale(${cr.width / VW},${cr.height / VH})`, fin = rot ? `translate3d(${VW}px,0,0) scale(1,1) rotate(90deg)` : 'translate3d(0,0,0) scale(1,1)';
   ov.style.transform = ini; document.body.appendChild(ov);
   const cv = ov.querySelector('canvas'), box = ov.querySelector('.wfs-c'), ctx = cv.getContext('2d'), DPR = devicePixelRatio || 1, T0 = all[0].t, T1 = all.at(-1).t, DAY = 864e5;
-  let W = 0, H = 0, t0, t1, sel = -1, rng = 91, MAP = null;
-  const setR = n => { rng = n; const sp = n ? n * DAY : Math.max(14 * DAY, T1 - T0); t1 = T1 + sp * .04; t0 = t1 - sp * 1.08; if (!n) t0 = T0 - sp * .04; sel = -1; ov.querySelectorAll('[data-wr]').forEach(b => b.classList.toggle('on', +b.dataset.wr === n)); draw(); };
+  let W = 0, H = 0, t0, t1, sel = -1, rng = 91, MAP = null, yOff = 0, ySp = 1;
+  const setR = n => { rng = n; const sp = n ? n * DAY : Math.max(14 * DAY, T1 - T0); t1 = T1 + sp * .04; t0 = t1 - sp * 1.08; if (!n) t0 = T0 - sp * .04; sel = -1; yOff = 0; ov.querySelectorAll('[data-wr]').forEach(b => b.classList.toggle('on', +b.dataset.wr === n)); draw(); };
   const size = () => { W = box.clientWidth; H = box.clientHeight; cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + 'px'; cv.style.height = H + 'px'; draw(); };
   const pl = 10, pr = 58, pt = 18, pb = 30;
   const nice = sp => [.1, .2, .25, .5, 1, 2, 5, 10].find(x => sp / x <= 6) || 10;
@@ -5953,10 +5955,10 @@ const openWChart = () => {
   function draw() { if (!W) return; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
     const sp = t1 - t0, X = t => pl + (t - t0) / sp * (W - pl - pr), vis = all.filter(p => p.t >= t0 - sp * .1 && p.t <= t1 + sp * .1), inV = vis.length ? vis : all;
     let lo = Math.min(...inV.map(p => Math.min(p.v, p.a))), hi = Math.max(...inV.map(p => Math.max(p.v, p.a))); const G = goals();
-    const pad = Math.max(.3, (hi - lo) * .15); lo -= pad; hi += pad; const st = nice(hi - lo); lo = Math.floor(lo / st) * st; hi = Math.ceil(hi / st) * st;
+    const pad = Math.max(.3, (hi - lo) * .15); lo -= pad; hi += pad; const st = nice(hi - lo); lo = Math.floor(lo / st) * st + yOff; hi = Math.ceil(hi / st) * st + yOff; ySp = hi - lo;
     const Y = v => pt + (1 - (v - lo) / (hi - lo)) * (H - pt - pb); MAP = { X, Y };
     ctx.font = '600 11px Jakarta, system-ui'; ctx.textBaseline = 'middle';
-    for (let v = lo; v <= hi + 1e-9; v += st) { const y = Y(v); ctx.strokeStyle = 'rgba(255,255,255,.06)'; ctx.setLineDash([3, 5]); ctx.beginPath(); ctx.moveTo(pl, y); ctx.lineTo(W - pr, y); ctx.stroke(); ctx.setLineDash([]);
+    for (let v = Math.ceil(lo / st - 1e-9) * st; v <= hi + 1e-9; v += st) { const y = Y(v); ctx.strokeStyle = 'rgba(255,255,255,.06)'; ctx.setLineDash([3, 5]); ctx.beginPath(); ctx.moveTo(pl, y); ctx.lineTo(W - pr, y); ctx.stroke(); ctx.setLineDash([]);
       ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.textAlign = 'left'; ctx.fillText(f1(v), W - pr + 10, y); }
     if (G.target && G.target > lo && G.target < hi) { const y = Y(G.target); ctx.strokeStyle = 'rgba(107,211,110,.55)'; ctx.setLineDash([6, 6]); ctx.beginPath(); ctx.moveTo(pl, y); ctx.lineTo(W - pr, y); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = '#6BD36E'; ctx.textAlign = 'left'; ctx.fillText('objectif', W - pr + 10, y - 12); }
     // dates
@@ -5980,16 +5982,17 @@ const openWChart = () => {
       tip.innerHTML = `<b>${new Date(p.t).toLocaleDateString('fr-BE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</b><span>${f1(p.v)} kg${d0 != null ? ` · <em class="${d0 < 0 ? 'dn' : d0 > 0 ? 'up' : ''}">${d0 > 0 ? '+' : d0 < 0 ? '−' : '±'}${f1(Math.abs(d0))}</em> vs pesée précédente` : ''} · moy. 7 j ${f1(p.a)}</span>`;
       tip.style.left = (x > W / 2 ? 14 : W - pr - 14 - 260) + 'px'; tip.classList.add('on'); } else tip.classList.remove('on'); }
   const loc = e => { const r0 = box.getBoundingClientRect(); return rot ? { x: e.clientY - r0.top, y: r0.right - e.clientX } : { x: e.clientX - r0.left, y: e.clientY - r0.top }; };
-  const pts = new Map(); let mv = 0, pinch = null, lastTap = 0, panS = null;
+  const pts = new Map(); let mv = 0, pinch = null, lastTap = 0, panS = null, yDrag = null;
   const nearest = x => { const sp = t1 - t0, t = t0 + (x - pl) / (W - pl - pr) * sp; let bi = 0, bd = Infinity; all.forEach((p, i) => { const d = Math.abs(p.t - t); if (d < bd) { bd = d; bi = i; } }); return bi; };
   const clamp = () => { const sp = t1 - t0, minS = 7 * DAY, maxS = Math.max(30 * DAY, (T1 - T0) * 1.3); let s2 = Math.min(maxS, Math.max(minS, sp)), c = (t0 + t1) / 2; c = Math.min(T1 + s2 * .3, Math.max(T0 - s2 * .3, c)); t0 = c - s2 / 2; t1 = c + s2 / 2; };
   cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); const p = loc(e); pts.set(e.pointerId, p); mv = 0;
-    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), t0, t1, cx: (a.x + b.x) / 2 }; panS = null; } else panS = { x: p.x, t0, t1 }; });
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), t0, t1, cx: (a.x + b.x) / 2 }; panS = null; } else if (p.x > W - pr - 6) { panS = null; yDrag = { y: p.y, o: yOff }; } else panS = { x: p.x, t0, t1 }; });
   cv.addEventListener('pointermove', e => { if (!pts.has(e.pointerId)) return; const p = loc(e); pts.set(e.pointerId, p);
     if (pinch && pts.size === 2) { const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y), f = pinch.d / Math.max(10, d), sp0 = pinch.t1 - pinch.t0, tc = pinch.t0 + (pinch.cx - pl) / (W - pl - pr) * sp0, sp = sp0 * f;
       t0 = tc - (pinch.cx - pl) / (W - pl - pr) * sp; t1 = t0 + sp; clamp(); rng = -1; ov.querySelectorAll('[data-wr]').forEach(x => x.classList.remove('on')); draw(); mv = 99; return; }
+    if (yDrag) { const dy = p.y - yDrag.y; mv = Math.max(mv, Math.abs(dy)); yOff = yDrag.o + dy / Math.max(1, H - pt - pb) * ySp; draw(); return; }
     if (panS) { const dx = p.x - panS.x; mv = Math.max(mv, Math.abs(dx)); if (mv > 6) { const sp = panS.t1 - panS.t0, dt = -dx / (W - pl - pr) * sp; t0 = panS.t0 + dt; t1 = panS.t1 + dt; clamp(); if (sel >= 0) sel = nearest(p.x); draw(); } } });
-  const up = e => { const p = pts.get(e.pointerId); pts.delete(e.pointerId); if (pts.size < 2) pinch = null;
+  const up = e => { const p = pts.get(e.pointerId); pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (yDrag) { yDrag = null; if (mv > 6) return; }
     if (p && mv <= 6 && !pts.size) { const now = Date.now(); if (now - lastTap < 300) { setR(rng > 0 ? rng : 91); lastTap = 0; return; } lastTap = now; const ni = nearest(p.x), q = all[ni], dd = MAP ? Math.hypot(MAP.X(q.t) - p.x, MAP.Y(q.v) - p.y) : 0; sel = dd < 42 ? ni : -1; draw(); if (sel >= 0) buzz(); }
     if (!pts.size) panS = null; else { const q = [...pts.values()][0]; panS = { x: q.x, t0, t1 }; } };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
