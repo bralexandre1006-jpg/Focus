@@ -4412,18 +4412,19 @@ const renderFoods = () => {
 };
 $('#foodSearch').addEventListener('input', renderFoods);
 /* recettes : la page s'arrête pile au-dessus de la barre d'onglets */
-const fitRec = () => requestAnimationFrame(() => {
+const fitRecNow = () => {
   const sc = $('#s-meals'), pg = $('#recList .rpage'), nav = $('nav') || $('.nav') || $('.tabbar'), ac = $('#accFoods'); if (!sc || !pg || !nav) return;
-  pg.style.minHeight = ''; if (pg.querySelector('.rempty')) return;
+  if (!pg.offsetParent) return; if (pg.querySelector('.rempty')) { pg.style.minHeight = ''; return; }
   let top = 0, e = pg; while (e && e !== sc) { top += e.offsetTop; e = e.offsetParent; }
   const acH = ac ? ac.offsetHeight + (parseFloat(getComputedStyle(ac).marginBottom) || 0) : 0;
   const h = nav.getBoundingClientRect().top - 12 - top - acH - 10;
-  pg.style.minHeight = Math.max(0, h) + 'px';
+  const mh = Math.max(0, h) + 'px'; if (pg.style.minHeight !== mh) pg.style.minHeight = mh;
   const g = pg.querySelector('.rgrid'), t = g && g.querySelector('.rt'); if (!t) return;
   g.classList.add('meas'); const hd = pg.querySelector('.rhead'), th = t.offsetHeight; g.classList.remove('meas'); if (th < 60 || h < 200) return; const gap = 10, avail = h - hd.offsetHeight - 10 - 54;
-  const rows = Math.max(1, Math.floor((avail + gap) / (th + gap))), n = rows * 2; g.style.gridTemplateRows = `repeat(${rows}, minmax(0, 1fr))`;
+  const rows = Math.max(1, Math.floor((avail + gap) / (th + gap))), n = rows * 2, gt = `repeat(${rows}, minmax(0, 1fr))`; if (g.style.gridTemplateRows !== gt.replace('0,', '0px,')) g.style.gridTemplateRows = gt;
   if (n !== recRPP) { const first = recPage * recRPP; recRPP = n; recPage = Math.floor(first / n); renderMeals(); }
-});
+};
+const fitRec = () => requestAnimationFrame(fitRecNow);
 addEventListener('resize', fitRec);
 let recPage = 0, recRPP = 4;
 const renderMeals = () => {
@@ -4459,7 +4460,7 @@ const renderMeals = () => {
     g.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
     g.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) rgo(dx < 0 ? 1 : -1); }, { passive: true }); } }
   $$('#recList [data-rp]').forEach(b => b.onclick = () => { const d = +b.dataset.rp - recPage; if (d) { recPage += d; recDir = Math.sign(d); renderMeals(); sfx.tap(); buzz(); } });
-  fitRec();
+  fitRecNow();
   $('#recAdd').onclick = () => $('#newRec').click();
   $$('#recList .rec').forEach(b => b.onclick = e => { const f = e.target.closest('[data-fav]'), qa = e.target.closest('[data-qa]');
     if (f) { const r = S.recipes.find(x => x.id === f.dataset.fav); r.fav = !r.fav; save(); renderMeals(); buzz(); sfx.tap(); return; }
