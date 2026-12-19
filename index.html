@@ -2730,6 +2730,23 @@ body.oldcard #s-today .c-steps.card .sch small::after{content:none!important}
 body.oldcard #s-today .c-steps.card .qcorner{top:14px!important;bottom:auto!important}
 .hx-r.g-ok{background:linear-gradient(100deg,rgba(48,232,128,.26),rgba(48,232,128,.08))!important;border:1.5px solid #34E27F!important}.hx-r.g-mi{background:linear-gradient(100deg,rgba(255,154,46,.26),rgba(255,154,46,.08))!important;border:1.5px solid #FF9A2E!important}.hx-r.g-no{background:linear-gradient(100deg,rgba(255,64,96,.26),rgba(255,64,96,.08))!important;border:1.5px solid #FF4060!important}
 body.oldcard #s-today .c-steps.card .sdet{min-width:80px}body.oldcard #s-today .c-steps.card .lsteps b,body.oldcard #s-today .c-steps.card .sdet b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.hx-hero{align-items:center!important;gap:16px}.hbr{flex:1;max-width:230px;height:58px;display:flex;gap:6px}
+.hbr span{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.hbr div{position:relative;flex:1;width:100%;max-width:12px;display:flex;align-items:flex-end;border-radius:99px;background:rgba(255,255,255,.05)}
+.hbr i{width:100%;border-radius:99px;background:color-mix(in srgb,var(--c) 70%,transparent);transform-origin:bottom;animation:hbrUp .6s var(--ease) both}
+.hbr u{position:absolute;left:-5px;right:-5px;height:0;border-top:1.5px solid rgba(255,255,255,.18);border-radius:2px}
+.hbr .ok i{background:#34E27F}.hbr .of i{background:#C8A6FF}.hbr .na div{background:rgba(255,255,255,.03)}.hbr .na u{opacity:.4}
+.hbr em{font-style:normal;font-size:10px;font-weight:800;color:var(--mut);line-height:1}.hbr .td em{color:var(--txt,#fff)}
+@keyframes hbrUp{from{transform:scaleY(0)}}
+.hx-dt.wo-ok{background:#34E27F!important;color:#06210F!important}.hx-dt.wo-ok small{color:#06210F!important;opacity:.75}
+.hx-dt.wo-no{background:#FF4060!important;color:#fff!important}.hx-dt.wo-no small{color:#fff!important;opacity:.8}
+body.lite .wcard .wbtn,body.lite .wcard .xbtn{border-radius:14px;transition:transform .15s,background .2s}
+body.lite .wcard .wbtn{background:linear-gradient(180deg,rgba(80,225,130,.22),rgba(80,225,130,.1));color:#5BE68E;box-shadow:inset 0 0 0 1px rgba(91,230,142,.32),0 4px 12px -6px rgba(60,220,120,.5)}
+body.lite .wcard .xbtn{background:linear-gradient(180deg,rgba(255,77,106,.16),rgba(255,77,106,.06));color:#FF6580;box-shadow:inset 0 0 0 1px rgba(255,101,128,.25)}
+body.lite .wcard .wbtn .ck,body.lite .wcard .xbtn svg{width:21px;height:21px}.xbtn svg{width:22px;height:22px}
+body.oldcard #s-today .c-steps.card .sdet{transform:translateY(6px)}
+.wo:not(.on) .wlive::after{animation:none}
+.rfav,.rqa{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(11,11,15,.7)}
 </style>
 </head>
 <body>
@@ -2805,8 +2822,8 @@ body.oldcard #s-today .c-steps.card .sdet{min-width:80px}body.oldcard #s-today .
       <div class="wfoot"><span id="wDiff" class="m"></span><span id="wLeft" class="m"></span></div>
       <div class="inrow">
         <label class="field"><input id="wIn" type="text" inputmode="decimal" placeholder="Poids du jour"></label>
-        <button class="btn wbtn press" id="wSave" aria-label="Enregistrer le poids"><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lt">Enregistrer</span></button>
-        <button class="xbtn press" id="wDel" aria-label="Effacer le poids du jour">✕</button>
+        <button class="btn wbtn press" id="wSave" aria-label="Enregistrer le poids"><svg class="ck" viewBox="0 0 24 24"><path d="M5.5 12.8l4.2 4.2L18.5 7.6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lt">Enregistrer</span></button>
+        <button class="xbtn press" id="wDel" aria-label="Effacer le poids du jour"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
       </div>
     </div>
 
@@ -3448,7 +3465,7 @@ const EMOJIS = ['🍽️','🥗','🍝','🍗','🥩','🐟','🍳','🥣','🥪
 const pad = n => String(n).padStart(2,'0');
 const key = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const today = () => key(new Date());
-const fmt = n => Math.round(n).toLocaleString('fr-BE').replace(/ | /g,' ');
+const NF = new Intl.NumberFormat('fr-BE'), fmt = n => NF.format(Math.round(n)).replace(/ | /g,' ');
 const f1 = n => (Math.round(n*10)/10).toFixed(1).replace('.',',');
 const num = v => { const x = parseFloat(String(v ?? '').replace(',','.')); return isFinite(x) ? x : 0; };
 const wd = d => (d.getDay()+6)%7;
@@ -3574,7 +3591,7 @@ const buzz = (s='light') => {
 const PRESS = '.press,.tab,.days button,.tgl,.plus,.pick,.rec,.emojis button,.seg2 button';
 document.addEventListener('touchstart', e => { const b = e.target.closest(PRESS); if (b) b.classList.add('down'); }, {passive:true});
 document.addEventListener('touchstart', () => { try { if (S.settings.sound && !AC) { AC = new (window.AudioContext||window.webkitAudioContext)(); } } catch(e){} }, {passive:true, once:true});
-const up = () => $$('.down').forEach(b => b.classList.remove('down'));
+const up = () => { if (document.querySelector('.down')) $$('.down').forEach(b => b.classList.remove('down')); };
 document.addEventListener('touchend', up, {passive:true});
 document.addEventListener('touchcancel', up, {passive:true});
 document.addEventListener('touchmove', up, {passive:true});
@@ -4915,6 +4932,9 @@ const hSpark = (vals, col, id) => { const pts0 = vals.map((v, i) => v == null ? 
   return `<svg class="hsp" viewBox="0 0 150 46"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
     <path d="${d} L${pts.at(-1)[0]},46 L${pts[0][0]},46 Z" fill="url(#${id})"/><path class="hspl" d="${d}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round"/>
     ${pts.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${i === pts.length - 1 ? 3.5 : 2}" fill="${col}"/>`).join('')}</svg>`; };
+const hBars = (ks, col) => { const T0 = today(), v = ks.map(k => k > T0 || !S.days[k] ? null : S.days[k].steps || 0), g = ks.map(k => goalsOn(k).steps), mx = Math.max(1, ...v.filter(x => x != null), ...g) * 1.12;
+  return `<div class="hbr" style="--c:${col}">${ks.map((k, i) => { const x = v[i], d = S.days[k], c = x == null ? 'na' : d && d.off ? 'of' : x >= g[i] ? 'ok' : '';
+    return `<span class="${c} ${k === T0 ? 'td' : ''}"><div><u style="bottom:${g[i] / mx * 100}%"></u><i style="height:${x == null ? 0 : Math.max(6, x / mx * 100)}%;animation-delay:${i * .04}s"></i></div><em>${'LMMJVSD'[i]}</em></span>`; }).join('')}</div>`; };
 const renderHistory = () => {
   const T0 = today(), ks = Object.keys(S.days).filter(k=>{const d=S.days[k]; return d.weight||d.calories||d.steps||d.workout!=null||(d.off&&k<=T0);}).sort().reverse();
   const el = $('#histList');
@@ -4928,7 +4948,7 @@ const renderHistory = () => {
       <div class="hx-s"><b>${fmt(d.steps || 0)}</b><small>pas</small></div>${d.weight ? `<div class="hx-s"><b>${f1(d.weight)}</b><small>kg</small></div>` : ''}<span class="hx-tag" style="background:rgba(${o[2]},.18)">${o[0]}</span></div>`; }
     const t = sumMeals(d.meals || []), p = Math.round(t.p || 0), pw = d.weight ? lastW(k) : null, dk = pw != null ? Math.round((d.weight - pw) * 10) / 10 : null;
     const miss = [(d.steps || 0) < goalsOn(k).steps, !(d.weight > 0), isTDay(k) && d.workout !== true, !(d.calories > 0 || (d.meals || []).length)].filter(Boolean).length;
-    const st = k === T0 ? 'tdy' : '', rc = k === T0 ? '' : miss === 0 ? 'g-ok' : miss === 1 ? 'g-mi' : 'g-no';
+    const wo = d.workout === true ? 'wo-ok' : isTDay(k) && k < T0 ? 'wo-no' : '', st = k === T0 && !wo ? 'tdy' : wo, rc = miss === 0 ? 'g-ok' : k === T0 ? '' : miss === 1 ? 'g-mi' : 'g-no';
     return `<div class="hx-r ${rc}" data-k="${k}"><div class="hx-dt ${st}"><b>${dt.getDate()}</b><small>${wdn}</small></div>
       <div class="hx-v ${(d.steps || 0) >= goalsOn(k).steps ? 'hs' : ''}"><b>${fmt(d.steps || 0)}</b><small>/ ${fmt(goalsOn(k).steps)}</small></div>
       <div class="hx-v ${d.calories > (goalsOn(k).kcal + stepBonus(k)) * 1.05 ? 'ov' : ''}"><b>${d.calories ? fmt(d.calories) : '—'}</b><small>kcal</small></div>
@@ -4943,7 +4963,7 @@ const renderHistory = () => {
     const lbl = cur ? 'Cette semaine' : W.w === wkOf(addDays(curW, -1)) ? 'Semaine passée' : `${a.getDate()} ${a.toLocaleDateString('fr-BE', { month:'short' }).replace('.', '')} – ${b.getDate()} ${b.toLocaleDateString('fr-BE', { month:'short' }).replace('.', '')}`;
     const ok = plan && done >= plan;
     return `<div class="hx-wk ${cur ? '' : 'past'}" style="animation-delay:${Math.min(wi, 4) * .06}s"><div class="hx-h"><b>${lbl}</b><span class="hx-pill ${ok ? 'g' : ''}">${plan ? `${done}/${plan} séance${plan > 1 ? 's' : ''}` : 'Repos'}</span></div>
-      <div class="hx-hero"><div><b>${fmt(avg(stp))}</b><small>pas / jour</small></div>${hSpark(sv, cur ? ACC1 : '#A99BFF', 'hsg' + W.w)}</div>
+      <div class="hx-hero"><div><b>${fmt(avg(stp))}</b><small>pas / jour</small></div>${hBars(days7, cur ? ACC1 : '#A99BFF')}</div>
       <div class="hx-mini"><span>Kcal / jour<b>${cal.length ? fmt(avg(cal)) : '—'}</b></span><span>Prot / jour<b>${pr.length ? Math.round(avg(pr)) + ' g' : '—'}</b></span>
         ${(() => { if (!wk.length) return `<span>Poids moy.<b>—</b></span>`; const av = wk.reduce((t, k) => t + S.days[k].weight, 0) / wk.length;
           const pa = parseKey(W.w); pa.setDate(pa.getDate() - 7); const pk = key(pa), pw = Object.keys(S.days).filter(k => S.days[k].weight && k >= pk && k < W.w);
@@ -6109,21 +6129,20 @@ let glPage = 0, glWin = 0;
 const renderGlog = () => {
   const el = $('#glList'), list = [...S.workouts].sort((a, b) => b.start - a.start);
   if (!list.length) { el.innerHTML = '<div class="card"><div class="empty">Tes séances terminées apparaîtront ici.</div></div>'; return; }
-  const groups = {}; list.forEach(w => { const d = new Date(w.start), k = d.getFullYear() + '-' + d.getMonth(); (groups[k] ||= { d, items: [] }).items.push(w); });
-  const all = Object.values(groups); glPage = Math.min(glPage, all.length - 1);
-  const yNow = new Date().getFullYear(), mLbl = d => { const m = d.toLocaleDateString('fr-BE', { month: 'long' }); const M = m.charAt(0).toUpperCase() + m.slice(1); return d.getFullYear() !== yNow ? (M.length > 5 ? M.slice(0, 4) + '.' : M) + ' ' + String(d.getFullYear()).slice(2) : M; };
-  const NW = 3, wmax = Math.max(0, all.length - NW); glWin = Math.max(0, Math.min(glWin, wmax));
+  const now = new Date(), old = new Date(list.at(-1).start), maxBack = Math.max(0, (now.getFullYear() - old.getFullYear()) * 12 + now.getMonth() - old.getMonth());
+  glPage = Math.max(0, Math.min(glPage, maxBack));
+  const md = new Date(now.getFullYear(), now.getMonth() - glPage, 1), ml = md.toLocaleDateString('fr-BE', { month: 'long', year: 'numeric' });
+  const g0 = { d: md, items: list.filter(w => { const d = new Date(w.start); return d.getFullYear() === md.getFullYear() && d.getMonth() === md.getMonth(); }) };
   const AR = d => `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
-  const pager = all.length > 1 ? `<div class="glmo" id="glMo">${all.length > NW ? `<button class="glar press" data-gw="-1" ${glWin ? '' : 'disabled'} aria-label="Mois plus récents">${AR('M15 6l-6 6 6 6')}</button>` : ''}${all.slice(glWin, glWin + NW).map((g, j) => { const i = glWin + j; return `<button class="press ${i === glPage ? 'on' : ''}" data-pg="${i}">${mLbl(g.d)}<small>${g.items.length}</small></button>`; }).join('')}${all.length > NW ? `<button class="glar press" data-gw="1" ${glWin < wmax ? '' : 'disabled'} aria-label="Mois plus anciens">${AR('M9 6l6 6-6 6')}</button>` : ''}</div>` : '';
-  el.innerHTML = pager + [all[glPage]].map(g => `<div class="glm"><span>${g.d.toLocaleDateString('fr-BE', { month:'long', year:'numeric' })}</span><span>${g.items.length} entraînement${g.items.length > 1 ? 's' : ''}</span></div>
+  const pager = `<div class="hx-nav glnav"><button class="press" data-gw="1" ${glPage >= maxBack ? 'disabled' : ''} aria-label="Mois précédent">${AR('M15 6l-6 6 6 6')}</button><div><b>${ml.charAt(0).toUpperCase() + ml.slice(1)}</b></div><button class="press" data-gw="-1" ${glPage ? '' : 'disabled'} aria-label="Mois suivant">${AR('M9 6l6 6-6 6')}</button></div>`;
+  el.innerHTML = pager + (g0.items.length ? '' : '<div class="card"><div class="empty">Aucune séance ce mois-ci.</div></div>') + [g0].filter(x => x.items.length).map(g => `
     ${g.items.map(w => { const d = new Date(w.start);
       return `<div class="glr"><div class="gld"><small>${d.toLocaleDateString('fr-BE', { weekday:'short' }).replace('.', '')}</small><b>${String(d.getDate()).padStart(2, '0')}</b><small>${d.toLocaleDateString('fr-BE', { month:'short' }).replace('.', '')}</small></div>
         <div class="glsw" data-w="${w.id}"><div class="glacts"><button class="ga-ed" data-ed="${w.id}">Modifier</button><button class="ga-del" data-dl="${w.id}">Supprimer</button></div>
         <div class="glmv"><div class="card glc"><div class="glc-h"><b>${esc(w.name)}</b><span>${fmtDur(w.min)}</span></div>
         <div class="glmeta">${w.ex.length} exercice${w.ex.length > 1 ? 's' : ''} · ${woSets(w)} séries · ${fmtKg(woVol(w))}</div>
         <div class="glxs">${w.ex.map(e => `<span>${esc(e.name)}</span>`).join('')}</div></div></div></div></div>`; }).join('')}`).join('');
-  $$('#glList [data-gw]').forEach(b => b.onclick = () => { glWin += +b.dataset.gw; renderGlog(); sfx.tap(); buzz(); });
-  $$('#glList [data-pg]').forEach(b => b.onclick = () => { glPage = +b.dataset.pg; renderGlog(); $('#s-glog').scrollTo({ top: 0, behavior: 'smooth' }); sfx.tap(); buzz(); });
+  $$('#glList [data-gw]').forEach(b => b.onclick = () => { glPage += +b.dataset.gw; renderGlog(); $('#s-glog').scrollTo({ top: 0 }); sfx.tap(); buzz(); });
   $$('#glList .glsw').forEach(bindSwipe);
   $$('#glList [data-ed]').forEach(b => b.onclick = e => { e.stopPropagation(); closeSwipes(); editWorkout(b.dataset.ed); });
   $$('#glList [data-dl]').forEach(b => b.onclick = async e => { e.stopPropagation();
