@@ -2750,6 +2750,14 @@ body.oldcard #s-today .c-steps.card .sdet{transform:translateY(6px)}
 .hx-h b::before{display:none!important}.hx-one .hx-h{margin-top:-6px;margin-bottom:6px}
 body.oldcard #s-today .c-steps.card>h3>i{display:none!important}
 body.oldcard #s-today .c-steps.card>h3 .pjf{width:16px;height:16px;color:var(--acc);margin-right:-3px;flex:none;vertical-align:-2px}
+.hx-hr{display:flex;align-items:center;gap:7px}
+.hx-i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#C9C9D4;font:800 13px/1 Georgia,serif;font-style:italic}
+.ilg{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid rgba(255,255,255,.05)}.ilg:first-of-type{border-top:0}
+.ilg-k{flex:0 0 74px;display:flex;justify-content:center}.ilg p{flex:1;font-size:13.5px!important;line-height:1.4!important}.ilg p b{display:block;color:var(--txt,#fff);font-size:14px}
+.ilg-s{display:grid;place-items:center;width:46px;height:30px;border-radius:10px;border:1.5px solid}.ilg-s em{font-style:normal;font-weight:800;font-size:14px;color:#fff}
+.ilg-t{font-style:normal;font-weight:800;font-size:15px;white-space:nowrap}
+.ilg-b{display:flex;align-items:flex-end;gap:5px;height:30px}.ilg-b i{width:9px;border-radius:99px}
+.ilg-in{margin-bottom:6px;font-size:13.5px!important}
 </style>
 </head>
 <body>
@@ -3776,11 +3784,21 @@ const renderWeightSpark = () => {
   const t = today(), mon = addDays(t, -((parseKey(t).getDay() + 6) % 7));
   const ks = [...Array(7)].map((_, i) => addDays(mon, i)), ws = ks.map(k => (S.days[k] && S.days[k].weight > 0) ? S.days[k].weight : null), got = ws.filter(v => v != null);
   if (!got.length) { el.innerHTML = ''; return; }
-  const W = 112, top = 6, bot = 40, mid = (Math.min(...got) + Math.max(...got)) / 2, rg = Math.max(1.5, Math.max(...got) - Math.min(...got));
+  const W = 112, top = 8, bot = 38, lo0 = Math.min(...got), hi0 = Math.max(...got), mid = (lo0 + hi0) / 2, rg = Math.max(1.2, (hi0 - lo0) * 1.25);
   const X = i => 6 + i * (W - 12) / 6, Y = v => +(bot - ((v - (mid - rg / 2)) / rg) * (bot - top)).toFixed(1);
-  const P = ws.map((v, i) => v == null ? null : [+X(i).toFixed(1), Y(v)]).filter(Boolean), li = ws.map((v, i) => v == null ? -1 : i).filter(i => i >= 0).at(-1);
-  let d = P.length > 1 ? 'M' + P[0] + P.slice(1).map((c, i) => { const b = P[i], m = ((b[0] + c[0]) / 2).toFixed(1); return ` C${m} ${b[1]} ${m} ${c[1]} ${c}`; }).join('') : '';
-  el.innerHTML = `<svg viewBox="0 0 ${W} 58">${d ? `<path d="${d}" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" opacity=".85"/>` : ''}${P.map((p, j) => `<circle cx="${p[0]}" cy="${p[1]}" r="${j === P.length - 1 ? 3.6 : 2.2}" fill="${j === P.length - 1 ? '#4ADE80' : 'var(--card)'}" stroke="#4ADE80" stroke-width="1.6"/>`).join('')}${[...'LMMJVSD'].map((l, i) => `<text x="${X(i).toFixed(1)}" y="56" ${ks[i] === t ? 'style="fill:var(--txt)"' : ''}>${l}</text>`).join('')}</svg>`;
+  const P = ws.map((v, i) => v == null ? null : [+X(i).toFixed(1), Y(v)]).filter(Boolean);
+  const n = P.length, dx = [], m = [], sl = [];
+  for (let i = 0; i < n - 1; i++) { dx[i] = P[i + 1][0] - P[i][0]; sl[i] = (P[i + 1][1] - P[i][1]) / dx[i]; }
+  for (let i = 0; i < n; i++) m[i] = i === 0 ? sl[0] : i === n - 1 ? sl[n - 2] : sl[i - 1] * sl[i] <= 0 ? 0 : (sl[i - 1] + sl[i]) / 2;
+  let d = n > 1 ? `M${P[0]}` : '';
+  for (let i = 0; i < n - 1; i++) { const h = dx[i] / 3; d += ` C${(P[i][0] + h).toFixed(1)} ${(P[i][1] + m[i] * h).toFixed(1)} ${(P[i + 1][0] - h).toFixed(1)} ${(P[i + 1][1] - m[i + 1] * h).toFixed(1)} ${P[i + 1]}`; }
+  const up = n > 1 && ws.filter(v => v != null).at(-1) > ws.find(v => v != null), c = '#4ADE80', L = P.at(-1);
+  el.innerHTML = `<svg viewBox="0 0 ${W} 58"><defs><linearGradient id="wspG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".28"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs>
+    ${[...Array(7)].map((_, i) => `<line x1="${X(i).toFixed(1)}" x2="${X(i).toFixed(1)}" y1="${top - 2}" y2="${bot + 3}" stroke="rgba(255,255,255,${ks[i] === t ? .1 : .04})" stroke-width="1" stroke-linecap="round"/>`).join('')}
+    ${d ? `<path d="${d} L${L[0]} ${bot + 3} L${P[0][0]} ${bot + 3} Z" fill="url(#wspG)"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+    ${P.slice(0, -1).map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="1.9" fill="${c}"/>`).join('')}
+    <circle cx="${L[0]}" cy="${L[1]}" r="4.2" fill="var(--card,#16161D)" stroke="${c}" stroke-width="2.2"/>
+    ${[...'LMMJVSD'].map((l, i) => `<text x="${X(i).toFixed(1)}" y="56" ${ks[i] === t ? 'style="fill:var(--txt)"' : ''}>${l}</text>`).join('')}</svg>`;
 };
 const renderSteps = () => {
   const s = day().steps || 0, g = goals().steps;
@@ -3805,6 +3823,7 @@ const stepKcal = n => stepKm(n) * (lastWeight() || num(S.profile.weight) || 70) 
 const stepBonus = (k = today()) => { const st = (S.days[k] && S.days[k].steps) || 0, g = goalsOn(k).steps; return Math.max(0, Math.round(stepKcal(st - g))); };
 // Explication du calcul, avec tes propres chiffres
 const openBurnInfo = () => {
+  $('#infoModal h4').textContent = 'Calories de la marche';
   const d = day(), st = d.steps || 0, g = goals().steps, h = num(S.profile.height) || 170, w = lastWeight() || num(S.profile.weight) || 70;
   const f = S.profile.sex === 'f', strideCm = Math.round(strideM() * 100), km = stepKm(st), act = Math.round(stepKcal(st));
   const hours = km / 5, rest = Math.round(w * (f ? 0.9 : 1) * hours), bonus = stepBonus();
@@ -4938,6 +4957,31 @@ const hSpark = (vals, col, id) => { const pts0 = vals.map((v, i) => v == null ? 
 const hBars = (ks, col) => { const T0 = today(), v = ks.map(k => k > T0 || !S.days[k] ? null : S.days[k].steps || 0), g = ks.map(k => goalsOn(k).steps), mx = Math.max(1, ...v.filter(x => x != null), ...g) * 1.12;
   return `<div class="hbr" style="--c:${col}">${ks.map((k, i) => { const x = v[i], d = S.days[k], c = x == null ? 'na' : d && d.off ? 'of' : x >= g[i] ? 'ok' : '';
     return `<span class="${c} ${k === T0 ? 'td' : ''}"><div><u style="bottom:${g[i] / mx * 100}%"></u><i style="height:${x == null ? 0 : Math.max(6, x / mx * 100)}%;animation-delay:${i * .04}s"></i></div><em>${'LMMJVSD'[i]}</em></span>`; }).join('')}</div>`; };
+const openHistInfo = () => {
+  const sw = (bg, bd, t) => `<i class="ilg-s" style="background:${bg};border-color:${bd}">${t || ''}</i>`;
+  const row = (s, b, p) => `<div class="ilg"><div class="ilg-k">${s}</div><p><b>${b}</b>${p}</p></div>`;
+  $('#infoModal h4').textContent = 'Comment lire l\'historique';
+  $('#infoBody').innerHTML = `
+    <div class="ib-sec"><h5>Couleur de chaque jour</h5>
+      <p class="ilg-in">Un jour est complet quand tu as : atteint ton objectif de pas, fait ta pesée, fait ta séance (si elle était prévue) et noté tes repas. Dépasser tes calories compte quand même.</p>
+      ${row(sw('rgba(48,232,128,.2)', '#34E27F'), 'Vert', 'Tout est fait. Le jour en cours passe au vert dès que c\'est complet.')}
+      ${row(sw('rgba(255,154,46,.2)', '#FF9A2E'), 'Orange', 'Il manque une chose.')}
+      ${row(sw('rgba(255,64,96,.2)', '#FF4060'), 'Rouge', 'Il manque deux choses ou plus.')}
+      ${row(sw('rgba(184,140,255,.16)', '#C8A6FF'), 'Violet', 'Jour off (malade, vacances, blessure…).')}</div>
+    <div class="ib-sec"><h5>La date</h5>
+      ${row(sw('#34E27F', '#34E27F', '<em style="color:#06210F">17</em>'), 'Verte', 'Séance faite.')}
+      ${row(sw('#FF4060', '#FF4060', '<em>17</em>'), 'Rouge', 'Séance prévue mais pas faite.')}
+      ${row(sw('rgba(255,255,255,.06)', 'transparent', '<em>17</em>'), 'Grise', 'Pas de séance prévue.')}</div>
+    <div class="ib-sec"><h5>Les chiffres</h5>
+      ${row('<em class="ilg-t" style="color:var(--acc)">9 000</em>', 'Pas', 'En couleur quand l\'objectif du jour est atteint. En dessous : l\'objectif de ce jour-là.')}
+      ${row('<em class="ilg-t" style="color:var(--bad)">2 600</em>', 'Kcal', 'En rouge si tu dépasses ton objectif de plus de 5 %.')}
+      ${row('<em class="ilg-t" style="color:var(--pro)">110 g</em>', 'Protéines', 'En couleur quand l\'objectif est atteint.')}
+      ${row('<em class="ilg-t"><span style="color:#4ADE80">−0,2</span> <span style="color:#FF6580">+0,3</span></em>', 'Poids', 'Écart avec la pesée d\'avant.')}</div>
+    <div class="ib-sec"><h5>En haut de la semaine</h5>
+      ${row('<span class="ilg-b"><i style="height:80%;background:#34E27F"></i><i style="height:45%;background:var(--acc)"></i><i style="height:60%;background:#C8A6FF"></i></span>', 'Barres', 'Tes pas jour par jour. Vert : objectif atteint. Violet : jour off. Le trait marque l\'objectif.')}
+      ${row('<span class="hx-pill" style="font-size:11px">2/3</span>', 'Séances', 'Séances faites sur séances prévues dans la semaine.')}</div>`;
+  openOv('infoModal'); sfx.tap(); buzz();
+};
 const renderHistory = () => {
   const T0 = today(), ks = Object.keys(S.days).filter(k=>{const d=S.days[k]; return d.weight||d.calories||d.steps||d.workout!=null||(d.off&&k<=T0);}).sort().reverse();
   const el = $('#histList');
@@ -4965,7 +5009,7 @@ const renderHistory = () => {
     const sv = Array.from({ length: 7 }, (_, i) => { const x = new Date(a); x.setDate(a.getDate() + i); const k = key(x); return k > T0 || !S.days[k] ? null : S.days[k].steps || 0; });
     const lbl = cur ? 'Cette semaine' : W.w === wkOf(addDays(curW, -1)) ? 'Semaine passée' : `${a.getDate()} ${a.toLocaleDateString('fr-BE', { month:'short' }).replace('.', '')} – ${b.getDate()} ${b.toLocaleDateString('fr-BE', { month:'short' }).replace('.', '')}`;
     const ok = plan && done >= plan;
-    return `<div class="hx-wk ${cur ? '' : 'past'}" style="animation-delay:${Math.min(wi, 4) * .06}s"><div class="hx-h"><b>${lbl}</b><span class="hx-pill ${ok ? 'g' : ''}">${plan ? `${done}/${plan} séance${plan > 1 ? 's' : ''}` : 'Repos'}</span></div>
+    return `<div class="hx-wk ${cur ? '' : 'past'}" style="animation-delay:${Math.min(wi, 4) * .06}s"><div class="hx-h"><b>${lbl}</b><span class="hx-hr"><span class="hx-pill ${ok ? 'g' : ''}">${plan ? `${done}/${plan} séance${plan > 1 ? 's' : ''}` : 'Repos'}</span><button class="hx-i press" data-hinfo aria-label="Légende">i</button></span></div>
       <div class="hx-hero"><div><b>${fmt(avg(stp))}</b><small>pas / jour</small></div>${hBars(days7, cur ? ACC1 : '#A99BFF')}</div>
       <div class="hx-mini"><span>Kcal / jour<b>${cal.length ? fmt(avg(cal)) : '—'}</b></span><span>Prot / jour<b>${pr.length ? Math.round(avg(pr)) + ' g' : '—'}</b></span>
         ${(() => { if (!wk.length) return `<span>Poids moy.<b>—</b></span>`; const av = wk.reduce((t, k) => t + S.days[k].weight, 0) / wk.length;
@@ -4979,6 +5023,7 @@ const renderHistory = () => {
     <div><b>${a0.getDate()} ${a0.toLocaleDateString('fr-BE', { month: 'short' }).replace('.', '')} – ${b0.getDate()} ${b0.toLocaleDateString('fr-BE', { month: 'short' }).replace('.', '')}</b><small>${histI ? `il y a ${histI} semaine${histI > 1 ? 's' : ''}` : 'semaine en cours'}</small></div>
     <button class="press" data-hn="-1" ${histI ? '' : 'disabled'} aria-label="Semaine suivante"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div>` + week(W0, 0).replace('class="hx-wk', `class="hx-one hxa-${histDir > 0 ? 'l' : histDir < 0 ? 'r' : 'n'} hx-wk`);
   histDir = 0; histFit(); requestAnimationFrame(histFit);
+  el.querySelectorAll('[data-hinfo]').forEach(b => b.onclick = e => { e.stopPropagation(); openHistInfo(); });
   el.querySelectorAll('[data-hn]').forEach(bt => bt.onclick = () => { histDir = +bt.dataset.hn; histI += histDir; renderHistory(); sfx.tap(); buzz(); });
 };
 let histI = 0, histDir = 0;
