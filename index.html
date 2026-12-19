@@ -2759,6 +2759,7 @@ body.oldcard #s-today .c-steps.card>h3 .pjf{width:16px;height:16px;color:var(--a
 .ilg-b{display:flex;align-items:flex-end;gap:5px;height:30px}.ilg-b i{width:9px;border-radius:99px}
 .ilg-in{margin-bottom:6px;font-size:13.5px!important}
 h3>i[style*="background"]{display:none!important}
+.hx-v.hp b,.hx-v.ov b{color:var(--txt,#fff)!important}
 </style>
 </head>
 <body>
@@ -4975,8 +4976,6 @@ const openHistInfo = () => {
       ${row(sw('rgba(255,255,255,.06)', 'transparent', '<em>17</em>'), 'Grise', 'Pas de séance prévue.')}</div>
     <div class="ib-sec"><h5>Les chiffres</h5>
       ${row('<em class="ilg-t" style="color:var(--acc)">9 000</em>', 'Pas', 'En couleur quand l\'objectif du jour est atteint. En dessous : l\'objectif de ce jour-là.')}
-      ${row('<em class="ilg-t" style="color:var(--bad)">2 600</em>', 'Kcal', 'En rouge si tu dépasses ton objectif de plus de 5 %.')}
-      ${row('<em class="ilg-t" style="color:var(--pro)">110 g</em>', 'Protéines', 'En couleur quand l\'objectif est atteint.')}
       ${row('<em class="ilg-t"><span style="color:#4ADE80">−0,2</span> <span style="color:#FF6580">+0,3</span></em>', 'Poids', 'Écart avec la pesée d\'avant.')}</div>
     <div class="ib-sec"><h5>En haut de la semaine</h5>
       ${row('<span class="ilg-b"><i style="height:80%;background:#34E27F"></i><i style="height:45%;background:var(--acc)"></i><i style="height:60%;background:#C8A6FF"></i></span>', 'Barres', 'Tes pas jour par jour. Vert : objectif atteint. Violet : jour off. Le trait marque l\'objectif.')}
