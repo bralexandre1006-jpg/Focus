@@ -2820,9 +2820,9 @@ img.rl{opacity:0;filter:blur(12px);transform:scale(1.04);transition:opacity .5s,
 @keyframes favLq{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}@keyframes favPop{50%{transform:scale(1.3)}}
 
 /* séance : mannequin + remplissage repos */
-.wmq{display:none}.wo-b.one .wex.sh .wex-h .wmq{display:block;position:absolute;right:16px;top:14px;width:40px;height:88px;pointer-events:none}
+.wmq{display:none}.wo-b.one .wex.sh .wex-h .wmq{display:block;position:absolute;right:16px;top:8px;width:46px;height:101px;pointer-events:none}
 .wmq svg{display:block;width:100%;height:auto}
-.wo-b.one .wex.sh::after{display:none!important}.wo-b.one .wex.sh .wex-h .wdone{margin-right:46px}.wo-b.one .wex.sh .wchips{padding-right:44px}
+.wo-b.one .wex.sh::after{display:none!important}.wo-b.one .wex.sh .wex-h .wdone{display:none!important}
 .wxs,.wxn{display:none}
 #wo.resting .wo-b.one .wex.sh .wxs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
 .wxs div{padding:9px 10px;border-radius:14px;background:rgba(255,255,255,.04);min-width:0}.wxs small{display:block;font-size:10px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}.wxs b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
@@ -6030,7 +6030,7 @@ const wNext = (w, ei) => { const n = w.ex[ei + 1]; if (!n) return `<div class="w
   const p = lastSetsFor(n.name, w.id), p0 = p && p[0];
   return `<div class="wxn-c"><i class="wmq sm" data-c="${esc(n.cat)}"></i><div><small>Ensuite</small><b>${esc(n.name)}</b><span>${n.target} série${n.target > 1 ? 's' : ''} · ${n.repMin && n.repMax && n.repMin !== n.repMax ? `${n.repMin}–${n.repMax}` : (n.repMax || n.repMin || '?')} rép.${p0 ? ` · dernière fois ${kgTxt(p0.kg)} kg` : ''}</span></div></div>`; };
 const wMq = () => { const go = () => document.querySelectorAll('#woBody .wmq').forEach(el => { if (el.firstChild) return; const c = el.dataset.c, keys = BODY_OF[c] || BODY_OF[REC_MERGE[c]] || [];
-    if (!keys.length) return; el.innerHTML = bodySvg(exSide({ pm: keys }), m => keys.includes(m) ? ACC1 : bodyBase(m), el.classList.contains('sm') ? 30 : 40); });
+    if (!keys.length) return; el.innerHTML = bodySvg(exSide({ pm: keys }), m => keys.includes(m) ? ACC1 : bodyBase(m), el.classList.contains('sm') ? 30 : 46); });
   if (EXL) go(); else exLoad().then(go).catch(() => {}); };
 const renderWo = () => {
   const w = woCur(); if (!w) return;
