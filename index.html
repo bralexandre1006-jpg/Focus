@@ -2872,15 +2872,18 @@ img.rl{opacity:0;filter:blur(12px);transform:scale(1.04);transition:opacity .5s,
 #splash.fly .sp-in{transform:none!important;opacity:1!important;filter:none!important}
 #splash.fly .sp-word{opacity:0;transition:opacity .25s}
 #splash.fly .sp-logo{animation:none}#splash.fly .sp-wave,#splash.fly .sp-p{display:none}
+.lgp{fill:url(#lgG);stroke:url(#lgG);stroke-width:30;stroke-linejoin:round}
+.sp-g{opacity:0;animation:spG .35s ease .9s forwards}@keyframes spG{to{opacity:1}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute">
   <defs>
     <symbol id="bcIco" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10.5 8v8M14 8v8M17 8v8"/></symbol>
-    <symbol id="logo" viewBox="255 155 535 670">
-      <path fill="currentColor" d="M305 427 L772 173 L772 290 C772 365 720 427 655 427 Z"/>
-      <path fill="currentColor" d="M272 495 L772 495 L692 578 C648 622 588 642 532 612 L532 808 C522 760 498 705 455 665 Z"/>
+    <linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--acc);stop-color:color-mix(in srgb,var(--acc) 50%,#fff)"/><stop offset="1" style="stop-color:var(--acc)"/></linearGradient>
+    <symbol id="logo" viewBox="240 140 565 700">
+      <path class="lgp" d="M305 427 L772 173 L772 290 C772 365 720 427 655 427 Z"/>
+      <path class="lgp" d="M272 495 L772 495 L692 578 C648 622 588 642 532 612 L532 808 C522 760 498 705 455 665 Z"/>
     </symbol>
   </defs>
 </svg>
@@ -2890,6 +2893,7 @@ img.rl{opacity:0;filter:blur(12px);transform:scale(1.04);transition:opacity .5s,
       <linearGradient id="spShG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
     <path class="sp-a" fill="currentColor" stroke="currentColor" pathLength="1" d="M305 427 L772 173 L772 290 C772 365 720 427 655 427 Z"/>
     <path class="sp-b" fill="currentColor" stroke="currentColor" pathLength="1" d="M272 495 L772 495 L692 578 C648 622 588 642 532 612 L532 808 C522 760 498 705 455 665 Z"/>
+    <g class="sp-g"><path class="lgp" d="M305 427 L772 173 L772 290 C772 365 720 427 655 427 Z"/><path class="lgp" d="M272 495 L772 495 L692 578 C648 622 588 642 532 612 L532 808 C522 760 498 705 455 665 Z"/></g>
     <g clip-path="url(#spClip)"><g transform="skewX(-18)"><rect class="sp-sh" x="200" y="80" width="170" height="800" fill="url(#spShG)"/></g></g>
   </svg></div><div class="sp-word"><i style="--i:0">F</i><i style="--i:1">O</i><i style="--i:2">C</i><i style="--i:3">U</i><i style="--i:4">S</i></div></div></div>
 <div id="thBg" aria-hidden="true"></div><div id="thFx"></div>
