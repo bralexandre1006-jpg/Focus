@@ -2832,6 +2832,11 @@ img.rl{opacity:0;filter:blur(12px);transform:scale(1.04);transition:opacity .5s,
 .wxn-c .wmq{display:block;width:30px;height:66px;flex-shrink:0}.wxn-c small{display:block;font-size:10.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
 .wxn-c b{display:block;font-size:15px}.wxn-c span{display:block;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wxn-c>div{min-width:0}
 @media (max-height:720px){#wo.resting .wo-b.one .wex.sh .wxn{display:none}}
+.wmq-ln{position:absolute;left:-30px;height:1.5px;background:color-mix(in srgb,var(--acc) 60%,transparent)}
+.wmq-ln::after{content:"";position:absolute;right:-3px;top:-2.25px;width:6px;height:6px;border-radius:50%;background:var(--acc)}
+.wmq-t{text-decoration:none;position:absolute;right:calc(100% + 34px);height:38px;padding:0 11px;border-radius:11px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:3px;font-size:12.5px;font-weight:800;white-space:nowrap;color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 35%,transparent)}
+.wex-h .wmq .wmq-t{font-size:12px!important;font-style:normal!important;letter-spacing:.02em!important;line-height:1!important;font-weight:800!important;margin:0!important}
+.wmq-t small{font-size:9px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;line-height:1}
 </style>
 </head>
 <body>
@@ -6030,7 +6035,9 @@ const wNext = (w, ei) => { const n = w.ex[ei + 1]; if (!n) return `<div class="w
   const p = lastSetsFor(n.name, w.id), p0 = p && p[0];
   return `<div class="wxn-c"><i class="wmq sm" data-c="${esc(n.cat)}"></i><div><small>Ensuite</small><b>${esc(n.name)}</b><span>${n.target} série${n.target > 1 ? 's' : ''} · ${n.repMin && n.repMax && n.repMin !== n.repMax ? `${n.repMin}–${n.repMax}` : (n.repMax || n.repMin || '?')} rép.${p0 ? ` · dernière fois ${kgTxt(p0.kg)} kg` : ''}</span></div></div>`; };
 const wMq = () => { const go = () => document.querySelectorAll('#woBody .wmq').forEach(el => { if (el.firstChild) return; const c = el.dataset.c, keys = BODY_OF[c] || BODY_OF[REC_MERGE[c]] || [];
-    if (!keys.length) return; el.innerHTML = bodySvg(exSide({ pm: keys }), m => keys.includes(m) ? ACC1 : bodyBase(m), el.classList.contains('sm') ? 30 : 46); });
+    if (!keys.length) return; const sd = exSide({ pm: keys }), big = !el.classList.contains('sm'); el.innerHTML = bodySvg(sd, m => keys.includes(m) ? ACC1 : bodyBase(m), big ? 46 : 30);
+    if (big && (el.dataset.n || '').length <= 10) { const an = bodyAnchor(sd, c, 'L'), x = an[0] * 46 / 100, y = an[1] * 101 / 220;
+      el.insertAdjacentHTML('beforeend', `<i class="wmq-ln" style="top:${y.toFixed(1)}px;width:${(30 + x).toFixed(1)}px"></i><u class="wmq-t" style="top:${(y - 19).toFixed(1)}px"><small>Muscle ciblé</small>${esc(c)}</u>`); } });
   if (EXL) go(); else exLoad().then(go).catch(() => {}); };
 const renderWo = () => {
   const w = woCur(); if (!w) return;
@@ -6041,7 +6048,7 @@ const renderWo = () => {
   $('#woBody').innerHTML = '<div class="wotop" id="woTop"></div>' + w.ex.map((e, ei) => { const prev = lastSetsFor(e.name, w.id);
     const cols = e.uni ? '<span>Kg</span><span>Gauche</span><span>Droite</span>' : '<span>Kg</span><span>Rép.</span>';
     return `<div class="wex" data-e="${ei}" data-n="${ei + 1}" style="--c:${catColor(e.cat)};animation-delay:${Math.min(ei * .05, .4)}s">
-      <div class="wex-h"><span class="wex-i">${ei + 1}</span><div><b>${esc(e.name)}</b><span class="wcat">${esc(e.cat)}</span><em class="wnow">En cours</em></div><span class="wdone">✓</span><i class="wmq" data-c="${esc(e.cat)}"></i></div>
+      <div class="wex-h"><span class="wex-i">${ei + 1}</span><div><b>${esc(e.name)}</b><span class="wcat">${esc(e.cat)}</span><em class="wnow">En cours</em></div><span class="wdone">✓</span><i class="wmq" data-c="${esc(e.cat)}" data-n="${esc(e.name)}"></i></div>
       <div class="wchips"><span>${e.target} série${e.target > 1 ? 's' : ''}</span><span>${e.repMin && e.repMax && e.repMin !== e.repMax ? `${e.repMin}–${e.repMax}` : (e.repMax || e.repMin || '?')} rép.${e.uni ? ' / côté' : ''}</span>${e.rest ? `<span>${ic('timer')} ${fmtRest(e.rest)}</span>` : ''}${e.cfg ? `<span class="wcfgc">${ic('gear')} ${esc(e.cfg)}</span>` : ''}</div>
       ${e.note ? `<div class="wtip">${esc(e.note)}</div>` : ''}
       <div class="wrow wlab ${e.uni ? 'uni' : ''}"><span></span>${cols}<span></span><span></span></div>
