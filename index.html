@@ -2811,6 +2811,10 @@ body.oldcard #s-today .c-steps.card{--rs:106px}body.oldcard #s-today .c-steps.ca
 .gx-nav button{flex:1 0 auto;height:40px;padding:0 9px;border:0;border-radius:20px;background:rgba(255,255,255,.06);color:var(--mut);font:inherit;font-size:13px;font-weight:800;transition:background .3s,color .3s}
 .gx-nav button.on{background:color-mix(in srgb,var(--c,#fff) 20%,transparent);color:var(--c,#fff)}
 .hx-t0{pointer-events:none}
+#sumAi{display:none!important}
+.npshot{width:100%;display:flex;align-items:center;gap:12px;padding:14px;margin:2px 0 12px;border:0;border-radius:18px;background:color-mix(in srgb,var(--acc) 14%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 35%,transparent);color:var(--txt);text-align:left;font:inherit}
+.npshot svg{width:30px;height:30px;flex-shrink:0;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linejoin:round}.npshot span{display:flex;flex-direction:column}.npshot b{font-size:15px}.npshot small{font-size:12px;color:var(--mut);margin-top:2px}
+.npshot.busy{opacity:.6;pointer-events:none}
 </style>
 </head>
 <body>
@@ -3286,7 +3290,8 @@ body.oldcard #s-today .c-steps.card{--rs:106px}body.oldcard #s-today .c-steps.ca
   <div class="mgrab"></div>
   <div class="mhead"><h4>Nouveau produit</h4><button class="x press" data-close>×</button></div>
   <div class="mbody">
-    <div class="hint" style="margin:0 0 6px">Ce produit n'est pas encore dans la base. Recopie les valeurs <b style="color:var(--txt)">pour 100 g</b> de l'emballage : Focus le reconnaîtra à chaque scan.</div>
+    <button class="npshot press" id="npShotBtn"><svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>Photographier le tableau nutritionnel</b><small>Les valeurs se remplissent toutes seules</small></span></button><input type="file" accept="image/*" capture="environment" id="npShot" hidden>
+    <div class="hint" style="margin:0 0 6px">Ce produit n'est pas encore dans la base. Prends le tableau en photo ou recopie les valeurs <b style="color:var(--txt)">pour 100 g</b> de l'emballage : Focus le reconnaîtra à chaque scan.</div>
     <div class="hint" style="margin:0 0 4px;font-size:12px">Code-barres <span id="npCode"></span></div>
     <div class="mini-lbl">Nom du produit</div>
     <label class="field"><input id="npName" placeholder="Ex : Skyr nature Milbona"></label>
@@ -4111,6 +4116,27 @@ const lookupProduct = async () => {
   S.foods[prod.name.toLowerCase()] = { name:prod.name, kcal:prod.kcal, p:prod.p, c:prod.c, f:prod.f };
   save(); sfx.ok(); buzz('success'); return prod;
 };
+const nutriParse = L => { const N = s => { const m = String(s).match(/(\d+(?:[.,]\d+)?)/); return m ? parseFloat(m[1].replace(',', '.')) : null; }, out = {};
+  L = L.map(l => ({ ...l, t: String(l.t || '').replace(/(\d)\s+([.,])\s*(\d)/g, '$1$2$3') }));
+  for (const l of L) { const m = l.t.match(/(\d+(?:[.,]\d+)?)\s*kcal/i); if (m) { out.kcal = Math.round(parseFloat(m[1].replace(',', '.'))); break; } }
+  const row = (re, no) => { const lb = L.find(l => re.test(l.t) && !(no && no.test(l.t))); if (!lb) return null;
+    const own = N(lb.t.slice(lb.t.search(re)).replace(re, '')); if (own != null) return own;
+    const h = (lb.b - lb.y) || 20, c = L.filter(o => o !== lb && o.x > lb.x + 4 && Math.min(lb.b, o.b) - Math.max(lb.y, o.y) > h * .35 && N(o.t) != null).sort((a, b) => a.x - b.x);
+    return c.length ? N(c[0].t) : null; };
+  if (out.kcal == null) { const v = row(/[ée]nergie|energy/i); if (v != null) out.kcal = Math.round(v > 900 ? v / 4.184 : v); }
+  out.p = row(/prot[eé]i|protein/i); out.c = row(/glucides|carbohydrate/i, /dont|sucres|sugars|of which/i); out.f = row(/mati[eè]res?\s*grasses|lipides|graisses|\bfat\b/i, /satur|dont|of which/i);
+  return out; };
+const npShoot = async file => { if (!file) return; const O = P.Ocr; if (!O) { toast('Photo dispo dans l\'app'); return; }
+  const b = $('#npShotBtn'); b.classList.add('busy'); toast('Lecture du tableau…');
+  try { const bm = await createImageBitmap(file), k = Math.min(1, 2000 / Math.max(bm.width, bm.height)), cv = document.createElement('canvas');
+    cv.width = Math.round(bm.width * k); cv.height = Math.round(bm.height * k); cv.getContext('2d').drawImage(bm, 0, 0, cv.width, cv.height);
+    const r = await O.recognize({ base64: cv.toDataURL('image/jpeg', .9) }), v = nutriParse(r.lines || []), f1 = x => String(x).replace('.', ',');
+    let n = 0; [['npKcal', v.kcal], ['npP', v.p], ['npC', v.c], ['npF', v.f]].forEach(([i, x]) => { if (x != null && isFinite(x)) { $('#' + i).value = f1(x); n++; } });
+    if (n) { sfx.ok(); buzz('success'); toast(n === 4 ? 'Valeurs remplies ✓ vérifie-les' : 'Une partie remplie, complète le reste'); } else { sfx.no(); buzz('medium'); toast('Tableau illisible, réessaie plus près'); }
+  } catch (e) { sfx.no(); toast('Lecture impossible'); }
+  b.classList.remove('busy'); $('#npShot').value = ''; };
+$('#npShotBtn').onclick = () => { $('#npShot').click(); sfx.tap(); buzz(); };
+$('#npShot').onchange = e => npShoot(e.target.files && e.target.files[0]);
 const askProduct = (code, partial) => new Promise(res => {
   prodRes = res;
   $('#npCode').textContent = code;
@@ -6331,7 +6357,7 @@ const showSummary = w => { sumWo = w;
   if (prs.length) setTimeout(() => { burst($('#sumPR'), ['#FFD54F','#FF9F43','#fff']); tone([784, 988, 1319], .1, 'triangle', .12); }, 1300);
 };
 $('#sumOk').onclick = () => { $('#woSum').classList.remove('on'); sfx.tap(); buzz(); };
-$('#sumAi').onclick = () => { const w = sumWo; $('#woSum').classList.remove('on'); coachDraw(); $('#coachMem').classList.add('hidden'); openOv('coachPage'); sfx.tap(); buzz(); if (w) setTimeout(() => coachAsk(`Analyse ma séance « ${w.name} »`, woDetail(w)), 350); };
+/* bouton coach retiré */ $('#sumAi').onclick = () => { const w = sumWo; $('#woSum').classList.remove('on'); coachDraw(); $('#coachMem').classList.add('hidden'); openOv('coachPage'); sfx.tap(); buzz(); if (w) setTimeout(() => coachAsk(`Analyse ma séance « ${w.name} »`, woDetail(w)), 350); };
 
 /* HISTORIQUE MUSCU : glisser à gauche pour modifier ou supprimer */
 let glPage = 0, glWin = 0;
