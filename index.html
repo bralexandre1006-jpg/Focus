@@ -2772,44 +2772,25 @@ h3>i[style*="background"]{display:none!important}
 #s-today.tight .wcoach{display:none}
 body.oldcard #s-today .c-steps.card{--rs:106px}body.oldcard #s-today .c-steps.card .ring{margin:-4px 0!important}body.oldcard #s-today .c-steps.card .ring .mid .pct.p3{font-size:17px!important}body.oldcard #s-today .c-steps.card .ring .mid .pct.p4{font-size:14px!important}
 
-/* galaxie badges */
-#badgeModal{top:0!important;border-radius:0!important;background:#06060A!important;overflow:hidden}
-#badgeModal .mhead{position:absolute;left:0;right:0;top:var(--st);z-index:6;pointer-events:none;padding:14px 16px}
-#badgeModal .mhead>*{pointer-events:auto}#badgeModal .mhead h4{font-size:24px;letter-spacing:-.02em}
-#badgeBody{position:relative;flex:1;padding:0!important;overflow:hidden!important}
+/* badges cercle */
 #bdDet{z-index:8}.bdet-glow{display:none!important}.bdet-im .gxs{position:relative;width:100%;height:100%;display:block;overflow:visible}
-.gx{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
-.gx-st{position:absolute;inset:-15%;opacity:.5;pointer-events:none;background:radial-gradient(1px 1px at 23px 41px,#fff,transparent 1.5px),radial-gradient(1px 1px at 141px 97px,#fff,transparent 1.5px),radial-gradient(1.5px 1.5px at 77px 163px,#fff,transparent 2px),radial-gradient(1px 1px at 181px 19px,#fffa,transparent 1.5px);background-size:200px 200px}
-.gx-st::after{content:"";position:absolute;inset:0;background:radial-gradient(1px 1px at 61px 11px,#fff8,transparent 1.5px),radial-gradient(1px 1px at 17px 127px,#fff8,transparent 1.5px),radial-gradient(1px 1px at 113px 71px,#fff6,transparent 1.5px);background-size:137px 137px}
-.gx-cam{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;will-change:transform}
-.gx-o{position:absolute;left:-480px;top:-480px;overflow:visible;pointer-events:none}
-.gx-o circle{fill:none;stroke:rgba(255,255,255,.09);stroke-width:1;vector-effect:non-scaling-stroke;transition:stroke .5s,opacity .5s}
-.gx-o circle.on{stroke:var(--c);stroke-opacity:.5;stroke-width:1.5}.gx.foc .gx-o circle:not(.on){opacity:.45}
-.gx-sun{position:absolute;left:-75px;top:-75px;width:150px;height:150px;transition:opacity .6s}
-.gx-sun svg{width:100%;height:100%;transform:rotate(-90deg)}
-.gx-sun .b{fill:#0E0E15;stroke:rgba(255,255,255,.07);stroke-width:8}
-.gx-sun .f{fill:none;stroke:#FFC44A;stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1) .5s}
-.gx-sun>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.gx-sun b{font-size:48px;font-weight:900;letter-spacing:-.04em;line-height:1}.gx-sun small{font-size:15px;color:var(--mut);font-weight:700}
-.gx.foc .gx-sun{opacity:.3}
-.gx-b{position:absolute;left:-36px;top:-36px;width:72px;height:72px;padding:0;border:0;background:none;will-change:transform;-webkit-tap-highlight-color:transparent}
-.gx-m{position:absolute;inset:0;display:block;transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .5s;animation:gxPop .7s cubic-bezier(.3,1.5,.5,1) var(--d) backwards}
-.gx-m svg{width:100%;height:100%;display:block;overflow:visible}
-.gx-m>b{position:absolute;right:-4px;top:-3px;min-width:22px;height:19px;padding:0 5px;border-radius:10px;background:#fff;color:#000;font-size:11px;font-weight:900;display:grid;place-items:center}
-.gx.foc .gx-b:not(.dim) .gx-m{transform:scale(var(--bz))}.gx.foc .gx-b.sel:not(.dim) .gx-m{transform:scale(calc(var(--bz) * 1.42))}.gx-b.dim .gx-m{opacity:.14;transform:scale(.8)}
-@keyframes gxPop{from{opacity:0;transform:scale(.2)}}
-.gx-card{position:absolute;left:16px;right:16px;bottom:calc(var(--sb) + 68px);z-index:5;height:118px;overflow:hidden;padding:14px 16px;border-radius:22px;background:#14141B;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 20px 50px rgba(0,0,0,.5)}
-.gx-card.in>*{animation:gxIn .35s var(--ease) both}
-@keyframes gxIn{from{opacity:0;transform:translateY(6px)}}
-.gx-card small{font-size:11px;font-weight:800;color:var(--c);text-transform:uppercase;letter-spacing:.08em}
-.gx-card>b{display:block;font-size:19px;letter-spacing:-.02em;margin:3px 0 4px}
-.gx-card p{font-size:13.5px;color:var(--mut)}.gx-card p b{color:var(--txt,#fff)}.gx-card p.ok{color:var(--ok);font-weight:800}
-.gx-card em{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0 2px}.gx-card em s{display:block;height:100%;border-radius:3px;background:var(--c)}
-.gx-h{display:block;font-style:normal;font-size:12px;color:var(--mut);margin-top:6px;opacity:.75}
-.gx-nav{position:absolute;left:0;right:0;bottom:calc(var(--sb) + 14px);z-index:5;display:flex;gap:5px;padding:0 16px;overflow-x:auto;scrollbar-width:none}
-.gx-nav::-webkit-scrollbar{display:none}
-.gx-nav button{flex:1 0 auto;height:40px;padding:0 9px;border:0;border-radius:20px;background:rgba(255,255,255,.06);color:var(--mut);font:inherit;font-size:13px;font-weight:800;transition:background .3s,color .3s}
-.gx-nav button.on{background:color-mix(in srgb,var(--c,#fff) 20%,transparent);color:var(--c,#fff)}
+#badgeBody{overflow:hidden}
+.bc-ch{display:flex;gap:6px;margin-top:4px}.bc-ch button{flex:1;height:40px;border:0;border-radius:13px;background:var(--card);color:var(--mut);font:inherit;font-size:13px;font-weight:800;transition:background .3s,color .3s}
+.bc-ch button.on{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+.bc-w{position:relative;width:100%;max-width:358px;aspect-ratio:1;margin:18px auto 0}
+.bc-t{position:absolute;inset:9.5%;border-radius:50%;border:1.5px solid rgba(255,255,255,.07)}
+.bc-p{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}.bc-p circle{fill:none;stroke:var(--c);stroke-opacity:.55;stroke-width:.9;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .9s var(--ease) .15s}
+.bc-b{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px;padding:0;border:0;background:none;transition:transform .7s var(--ease),opacity .4s}
+.bc-b svg{width:100%;height:100%;display:block;overflow:visible;transition:transform .35s var(--spring)}.bc-b.sel svg{transform:scale(1.16)}
+.bc-b.sel::after{content:"";position:absolute;inset:-12px;border-radius:50%;box-shadow:0 0 0 1.5px var(--c);pointer-events:none}
+.bc-b>b{position:absolute;right:-6px;top:-4px;min-width:22px;height:18px;padding:0 5px;border-radius:9px;background:#fff;color:#000;font-size:10.5px;font-weight:900;display:grid;place-items:center}
+.bc-c{position:absolute;left:50%;top:50%;width:200px;margin-left:-100px;transform:translateY(-50%);text-align:center}
+.bc-c.sw{animation:bcSw .45s var(--ease)}@keyframes bcSw{from{opacity:0;transform:translateY(-50%) scale(.85)}}
+.bc-m{width:104px;height:104px;margin:0 auto 6px}.bc-m svg{width:100%;height:100%;overflow:visible}
+.bc-c>b{display:block;font-size:18px;letter-spacing:-.02em}.bc-c small{display:block;font-size:12.5px;color:var(--mut);margin-top:-1px}
+.bc-c em{display:block;font-style:normal;font-size:12.5px;color:var(--mut);margin-top:3px}.bc-c em.ok{color:var(--ok)}
+.bc-s{margin-top:18px;padding:14px 16px;border-radius:20px;background:var(--card);display:flex;align-items:center;gap:12px}
+.bc-s b{font-size:20px}.bc-s small{color:var(--mut);font-size:12.5px}.bc-s em{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}.bc-s em s{display:block;height:100%;border-radius:4px;background:#FFC44A}
 .hx-t0{pointer-events:none}
 #sumAi{display:none!important}
 .npshot{width:100%;display:flex;align-items:center;gap:12px;padding:14px;margin:2px 0 12px;border:0;border-radius:18px;background:color-mix(in srgb,var(--acc) 14%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 35%,transparent);color:var(--txt);text-align:left;font:inherit}
@@ -5462,10 +5443,9 @@ const fillBadges = () => {
   let won = 0, all = 0, nextB = null;
   G.forEach(g => { g.bv = best(g.v); g.items = g.list.map(x => { const n = g.once ? (g.bv >= x ? 1 : 0) : cnt(g.v, x), pr = Math.min(1, (g.once ? g.bv : g.cv) / x); all++; if (n) won++;
       if (!n && (!nextB || pr > nextB.pr)) nextB = { g, x, pr }; return { x, n, pr }; }); g.w = g.items.filter(i => i.n).length; });
-  gxRender(G, won, all, nextB);
+  bcRender(G, won, all, nextB);
 };
 /* ===== Galaxie des badges ===== */
-const GXR = [130, 205, 280, 355, 430], GXA = [6, -4.4, 3.3, -2.5, 1.9];
 const shpD = cat => { const P = (n, r0, r1, rot) => { const N = n * (r1 ? 2 : 1); let d = ''; for (let i = 0; i < N; i++) { const a = rot + i * 2 * Math.PI / N, rr = r1 && i % 2 ? r1 : r0; d += (i ? 'L' : 'M') + (50 + rr * Math.cos(a)).toFixed(1) + ' ' + (50 + rr * Math.sin(a)).toFixed(1); } return d + 'Z'; };
   if (cat === 'jour') return 'M6 50a44 44 0 1 0 88 0a44 44 0 1 0-88 0Z';
   if (cat === 'mois') return 'M50 5L87 15.5C89 16 90 17.5 90 19.5V47C90 70 73 86 50 95C27 86 10 70 10 47V19.5C10 17.5 11 16 13 15.5Z';
@@ -5493,73 +5473,31 @@ const medal = (cat, x, i, n, done, pr = 0) => {
     <text x="50" y="59" text-anchor="middle" font-size="${lab.length > 3 ? 18 : 22}" font-weight="900" fill="#fff" letter-spacing="-.5">${lab}</text>
     <text x="50" y="71" text-anchor="middle" font-size="7.5" font-weight="800" fill="${m[0]}" letter-spacing="2">PAS</text>
     <path d="${d}" fill="url(#${id}c)" ${S2(.97)}/></svg>`; };
-const gxRender = (G, won, all, nextB) => {
-  const bd = $('#badgeBody'), C = 2 * Math.PI * 62;
-  let h = `<div class="gx" id="gx"><div class="gx-st"></div><div class="gx-cam"><svg class="gx-o" viewBox="-480 -480 960 960" width="960" height="960">${GXR.map((r, k) => `<circle r="${r}" style="--c:${G[k].c}" data-k="${k}"/>`).join('')}</svg>
-    <div class="gx-sun"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="62" class="b"/><circle cx="70" cy="70" r="62" class="f" style="stroke-dasharray:${C} ${C};stroke-dashoffset:${C}" data-off="${C * (1 - (all ? won / all : 0))}"/></svg><div><b>${won}</b><small>sur ${all}</small></div></div>`;
-  G.forEach((g, k) => g.items.forEach((it, j) => { h += `<button class="gx-b ${it.n ? 'on' : 'lock'}" data-k="${k}" data-j="${j}"><span class="gx-m" style="--d:${(.3 + k * .1 + j * .04).toFixed(2)}s">${medal(g.id, it.x, j, g.list.length, !!it.n, it.pr)}${it.n > 1 ? `<b>×${it.n}</b>` : ''}</span></button>`; }));
-  h += `</div><div class="gx-card" id="gxCard"></div><div class="gx-nav">${['Galaxie', 'Jour', 'Semaine', 'Mois', 'Année', 'Total'].map((l, i) => `<button data-f="${i - 1}"${i ? ` style="--c:${G[i - 1].c}"` : ''}>${l}</button>`).join('')}</div></div>`;
-  bd.innerHTML = h;
-  const el = $('#gx');
-  GX = { G, won, all, nextB, F: -1, sel: -1, want: null, v: 0, drag: false, rot: GXR.map(() => 0), t: 0, t0: performance.now(), s: 1, tx: 0, ty: 0,
-    els: G.map((g, k) => [...el.querySelectorAll(`.gx-b[data-k="${k}"]`)]) };
-  gxCam(false);
-  const cam = el.querySelector('.gx-cam'); cam.style.transform = `translate3d(${GX.tx}px,${GX.ty}px,0) scale(${GX.s * 2.6})`;
-  el.querySelectorAll('.gx-nav button').forEach(b => b.onclick = () => gxGo(+b.dataset.f));
-  $('#gxCard').onclick = () => { if (GX.F >= 0) gxDetail(GX.F, GX.sel); };
-  gxPtr(el);
-  requestAnimationFrame(() => requestAnimationFrame(() => { gxCam(true, 1.5); const f = el.querySelector('.gx-sun .f'); f.style.strokeDashoffset = f.dataset.off; }));
-  if (!gxRaf) gxRaf = requestAnimationFrame(gxTick);
-};
-const gxNear = k => { const n = GX.G[k].list.length, st = 360 / n; return ((Math.round((90 - k * 37 - GX.rot[k]) / st) % n) + n) % n; };
-const gxTgt = (k, j) => { const st = 360 / GX.G[k].list.length; let tg = 90 - k * 37 - j * st; tg += Math.round((GX.rot[k] - tg) / 360) * 360; return tg; };
-const gxTick = t => { const X = GX;
-  if (!X || !$('#gx') || (!$('#badgeModal').classList.contains('on') && t - X.t0 > 800)) { gxRaf = 0; return; }
-  const dt = Math.min(.05, X.t ? (t - X.t) / 1000 : 0); X.t = t;
-  X.G.forEach((g, k) => { const n = g.list.length, st = 360 / n;
-    if (k === X.F) { if (!X.drag) { if (Math.abs(X.v) > 12) { X.rot[k] += X.v * dt; X.v *= Math.pow(.05, dt); } else { X.v = 0; const tg = gxTgt(k, X.want != null ? X.want : gxNear(k)); X.rot[k] += (tg - X.rot[k]) * (1 - Math.pow(.0005, dt)); } } }
-    else X.rot[k] += GXA[k] * dt * (X.F < 0 ? 1 : .35);
-    const r = GXR[k], els = X.els[k];
-    for (let j = 0; j < n; j++) { const a = (k * 37 + j * st + X.rot[k]) * Math.PI / 180; els[j].style.transform = `translate3d(${(r * Math.cos(a)).toFixed(1)}px,${(r * Math.sin(a)).toFixed(1)}px,0)`; } });
-  if (X.F >= 0) { const s = gxNear(X.F); if (s !== X.sel) { gxSel(s); if (X.drag || Math.abs(X.v) > 12) buzz(); } }
-  gxRaf = requestAnimationFrame(gxTick); };
-const gxSel = j => { const X = GX; X.sel = j; X.els.forEach((a, k) => a.forEach((b, i) => b.classList.toggle('sel', k === X.F && i === j))); gxCard(); };
-const gxCard = () => { const X = GX, c = $('#gxCard'); if (!c) return;
-  if (X.F < 0) { const nb = X.nextB; c.style.setProperty('--c', nb ? nb.g.c : '#FFC44A');
-    c.innerHTML = `<small>Ta galaxie</small><b>${X.won} badge${X.won > 1 ? 's' : ''} sur ${X.all}</b>${nb ? `<p>Prochain : <b>${kTxt(nb.x)}</b> ${nb.g.u.replace('pas ', '')} · ${Math.round(nb.pr * 100)} %</p><em><s style="width:${Math.round(nb.pr * 100)}%"></s></em>` : '<p>Tous les badges sont débloqués 🏆</p>'}<i class="gx-h">Touche une orbite pour voyager</i>`; }
-  else { const g = X.G[X.F], it = g.items[X.sel], left = Math.max(0, it.x - (g.once ? g.bv : g.cv)); c.style.setProperty('--c', g.c);
-    c.innerHTML = `<small>${g.t} · ${g.w}/${g.list.length}</small><b>${fmt(it.x)} ${g.u}</b>${it.n ? `<p class="ok">Débloqué${it.n > 1 ? ` ${it.n} fois` : ''} ✓</p>` : `<p>Encore <b>${fmt(left)}</b> pas · ${Math.round(it.pr * 100)} %</p><em><s style="width:${Math.round(it.pr * 100)}%"></s></em>`}<i class="gx-h">Glisse pour tourner · ${g.lbl} ${fmt(g.bv)}</i>`; }
-  c.classList.remove('in'); void c.offsetWidth; c.classList.add('in'); };
-const gxCam = (an = true, dur = 1) => { const X = GX, el = $('#gx'), W = el.clientWidth, H = el.clientHeight; let s, ty;
-  if (X.F < 0) { s = Math.min(W - 16, H - 240) / (2 * GXR[4] + 80); ty = H * .45; } else { s = Math.max(.42, Math.min(1.05, 150 / (2 * Math.PI * GXR[X.F] / X.G[X.F].list.length))); ty = H * .43 - GXR[X.F] * s; }
-  el.style.setProperty('--bz', (X.F < 0 ? 1 : 1 / s).toFixed(3));
-  X.s = s; X.tx = W / 2; X.ty = ty;
-  const cam = el.querySelector('.gx-cam'), st = el.querySelector('.gx-st'), tr = an ? `transform ${dur}s cubic-bezier(.6,0,.2,1)` : 'none';
-  cam.style.transition = st.style.transition = tr; cam.style.transform = `translate3d(${W / 2}px,${ty}px,0) scale(${s})`;
-  st.style.transform = `translate3d(0,${((ty - H * .45) * .06).toFixed(1)}px,0) scale(${(1 + (s - .4) * .1).toFixed(3)})`;
-  el.classList.toggle('foc', X.F >= 0);
-  el.querySelectorAll('.gx-b').forEach(b => b.classList.toggle('dim', X.F >= 0 && +b.dataset.k !== X.F));
-  el.querySelectorAll('.gx-o circle').forEach(c => c.classList.toggle('on', +c.dataset.k === X.F));
-  el.querySelectorAll('.gx-nav button').forEach(b => b.classList.toggle('on', +b.dataset.f === X.F));
-  if (X.F < 0) { X.sel = -1; X.els.flat().forEach(b => b.classList.remove('sel')); gxCard(); } else gxSel(X.want != null ? X.want : gxNear(X.F)); };
-const gxGo = f => { const X = GX; if (f === X.F) return; X.F = f; X.want = null; X.v = 0; gxCam(); sfx.tap(); buzz(); };
-const gxTap = e => { const X = GX, el = $('#gx'), b = e.target.closest('.gx-b');
-  if (b) { const k = +b.dataset.k, j = +b.dataset.j;
-    if (k === X.F) { if (j === X.sel) gxDetail(k, j); else { X.want = j; X.v = 0; } buzz(); return; }
-    X.F = k; X.want = j; X.v = 0; gxCam(); sfx.tap(); buzz(); return; }
-  if (X.F < 0) { const r = el.getBoundingClientRect(), wx = (e.clientX - r.left - X.tx) / X.s, wy = (e.clientY - r.top - X.ty) / X.s, d = Math.hypot(wx, wy);
-    let bk = -1, bd = 1e9; GXR.forEach((R, k) => { if (Math.abs(R - d) < bd) { bd = Math.abs(R - d); bk = k; } }); if (d > 80 && bd < 45) gxGo(bk); } };
-const gxPtr = el => { let p = null;
-  el.addEventListener('pointerdown', e => { if (e.target.closest('.gx-nav,.gx-card')) return; p = { x: e.clientX, y: e.clientY, lx: e.clientX, lt: performance.now(), m: null, id: e.pointerId }; });
-  el.addEventListener('pointermove', e => { if (!p || e.pointerId !== p.id) return; const X = GX, dx = e.clientX - p.x, dy = e.clientY - p.y;
-    if (!p.m && Math.hypot(dx, dy) > 8) { p.m = X.F >= 0 && Math.abs(dx) > Math.abs(dy) ? 'spin' : 'sw'; if (p.m === 'spin') { X.drag = true; X.want = null; X.v = 0; } try { el.setPointerCapture(e.pointerId); } catch (_) {} }
-    if (p.m === 'spin') { const now = performance.now(), da = -(e.clientX - p.lx) / (GXR[X.F] * X.s) * 180 / Math.PI; X.rot[X.F] += da;
-      X.v = X.v * .4 + da / Math.max(8, now - p.lt) * 1000 * .6; p.lx = e.clientX; p.lt = now; } });
-  el.addEventListener('pointerup', e => { if (!p || e.pointerId !== p.id) return; const X = GX, dx = e.clientX - p.x, dy = e.clientY - p.y, m = p.m, lt = p.lt; p = null;
-    if (m === 'spin') { X.drag = false; if (performance.now() - lt > 90) X.v = 0; X.v = Math.max(-900, Math.min(900, X.v)); return; }
-    if (m === 'sw') { if (Math.abs(dy) > 40 && Math.abs(dy) > Math.abs(dx)) gxGo(dy < 0 ? Math.min(4, X.F + 1) : Math.max(-1, X.F - 1)); return; }
-    gxTap(e); });
-  el.addEventListener('pointercancel', () => { if (p && p.m === 'spin') GX.drag = false; p = null; }); };
+let bcK = null;
+const bcRender = (G, won, all, nextB) => {
+  GX = { G }; if (bcK == null) bcK = nextB ? G.indexOf(nextB.g) : 0;
+  const bd = $('#badgeBody');
+  bd.innerHTML = `<div class="bc-ch">${G.map((g, i) => `<button data-i="${i}" style="--c:${g.c}">${g.t.replace(/^(En une |En un |Au )/, '').replace(/^./, c => c.toUpperCase())}</button>`).join('')}</div>
+    <div class="bc-w" id="bcW"><i class="bc-t"></i><svg class="bc-p" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40.5" pathLength="100" id="bcP"/></svg><div class="bc-c" id="bcC"></div></div>
+    <div class="bc-s"><div><b>${won}</b><small> / ${all}</small></div><em><s style="width:${all ? Math.round(won / all * 100) : 0}%"></s></em><small>débloqués</small></div>`;
+  bd.querySelectorAll('.bc-ch button').forEach(b => b.onclick = () => { if (+b.dataset.i === bcK) return; bcShow(+b.dataset.i); sfx.tap(); buzz(); });
+  $('#bcC').onclick = () => { gxDetail(bcK, GX.sel); };
+  bcShow(bcK, true); };
+const bcShow = (k, first) => { const w = $('#bcW'), G = GX.G, g = G[k], n = g.list.length, Rp = w.clientWidth * .405;
+  w.querySelectorAll('.bc-b').forEach(b => { b.style.transitionDelay = '0s'; b.style.opacity = 0; b.style.transform += ' scale(.3)'; setTimeout(() => b.remove(), 420); });
+  bcK = k; w.style.setProperty('--c', g.c); $('#badgeBody').querySelectorAll('.bc-ch button').forEach((b, i) => b.classList.toggle('on', i === k));
+  let sel = g.items.findIndex(i => !i.n); if (sel < 0) sel = n - 1; GX.sel = sel;
+  g.items.forEach((it, j) => { const b = document.createElement('button'), a = -90 + j * 360 / n, a0 = a - 40;
+    b.className = 'bc-b'; b.dataset.j = j; b.innerHTML = medal(g.id, it.x, j, n, !!it.n, it.pr) + (it.n > 1 ? `<b>×${it.n}</b>` : '');
+    b.style.transform = `rotate(${a0}deg) translateX(${Rp * .55}px) rotate(${-a0}deg) scale(.4)`; b.style.opacity = 0; w.appendChild(b);
+    setTimeout(() => { b.style.transitionDelay = (j * .04) + 's'; b.style.opacity = 1; b.style.transform = `rotate(${a}deg) translateX(${Rp}px) rotate(${-a}deg)`; }, first ? 220 : 100);
+    b.onclick = () => { if (GX.sel === j) gxDetail(k, j); else { GX.sel = j; bcMark(); bcCtr(); } sfx.tap(); buzz(); }; });
+  const p = $('#bcP'); p.style.strokeDashoffset = 100; requestAnimationFrame(() => requestAnimationFrame(() => { p.style.strokeDashoffset = 100 - g.w / n * 100; }));
+  setTimeout(bcMark, first ? 260 : 140); bcCtr(); };
+const bcMark = () => $('#bcW').querySelectorAll('.bc-b').forEach(b => b.classList.toggle('sel', +b.dataset.j === GX.sel));
+const bcCtr = () => { const g = GX.G[bcK], j = GX.sel, it = g.items[j], c = $('#bcC'), left = Math.max(0, it.x - (g.once ? g.bv : g.cv));
+  c.innerHTML = `<div class="bc-m">${medal(g.id, it.x, j, g.list.length, !!it.n, it.pr)}</div><b>${fmt(it.x)} pas</b><small>${g.u.replace('pas ', '')}</small>${it.n ? `<em class="ok">Débloqué${it.n > 1 ? ' ×' + it.n : ''} ✓</em>` : `<em>${Math.round(it.pr * 100)} % · encore ${fmt(left)}</em>`}`;
+  c.classList.remove('sw'); void c.offsetWidth; c.classList.add('sw'); };
 const gxDetail = (k, j) => { const g = GX.G[k], it = g.items[j], gx = it.x, done = !!it.n;
   let dl = $('#bdDet'); if (!dl) { dl = document.createElement('div'); dl.id = 'bdDet'; $('#badgeModal').appendChild(dl); }
   dl.className = 'bdet ' + (done ? 'on-w' : 'on-l'); dl.style.setProperty('--bc', g.c);
