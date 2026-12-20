@@ -2860,6 +2860,18 @@ img.rl{opacity:0;filter:blur(12px);transform:scale(1.04);transition:opacity .5s,
 @keyframes curT{to{opacity:0;transform:scale(.9)}}
 @keyframes curOL{to{transform:translateX(-101%)}}@keyframes curOR{to{transform:translateX(101%)}}
 @keyframes curIn{from{transform:scale(.93)}}
+
+/* lancement app : logo dessiné puis posé dans l'en-tête */
+.sp-a,.sp-b{opacity:1!important;fill:transparent;stroke:currentColor;stroke-width:16;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transform:none!important;filter:none!important}
+.sp-a{animation:spDraw .65s cubic-bezier(.6,0,.2,1) .15s forwards,spFill .35s ease .9s forwards!important}
+.sp-b{animation:spDraw .65s cubic-bezier(.6,0,.2,1) .33s forwards,spFill .35s ease .95s forwards!important}
+@keyframes spDraw{to{stroke-dashoffset:0}}@keyframes spFill{to{fill:currentColor}}
+.sp-logo{animation:spPunch .45s cubic-bezier(.34,1.56,.64,1) 1s both}
+.sp-word i{animation-delay:calc(1.05s + var(--i) * .06s)!important}.sp-word{letter-spacing:.3em}.sp-bar{display:none}
+#splash.fly{opacity:1!important;background:transparent;transition:background .5s ease}
+#splash.fly .sp-in{transform:none!important;opacity:1!important;filter:none!important}
+#splash.fly .sp-word{opacity:0;transition:opacity .25s}
+#splash.fly .sp-logo{animation:none}#splash.fly .sp-wave,#splash.fly .sp-p{display:none}
 </style>
 </head>
 <body>
@@ -2879,7 +2891,7 @@ img.rl{opacity:0;filter:blur(12px);transform:scale(1.04);transition:opacity .5s,
     <path class="sp-a" fill="currentColor" stroke="currentColor" pathLength="1" d="M305 427 L772 173 L772 290 C772 365 720 427 655 427 Z"/>
     <path class="sp-b" fill="currentColor" stroke="currentColor" pathLength="1" d="M272 495 L772 495 L692 578 C648 622 588 642 532 612 L532 808 C522 760 498 705 455 665 Z"/>
     <g clip-path="url(#spClip)"><g transform="skewX(-18)"><rect class="sp-sh" x="200" y="80" width="170" height="800" fill="url(#spShG)"/></g></g>
-  </svg></div></div></div>
+  </svg></div><div class="sp-word"><i style="--i:0">F</i><i style="--i:1">O</i><i style="--i:2">C</i><i style="--i:3">U</i><i style="--i:4">S</i></div></div></div>
 <div id="thBg" aria-hidden="true"></div><div id="thFx"></div>
 <div class="app pre">
   <!-- JOUR -->
@@ -7253,8 +7265,15 @@ setTimeout(() => {
   if (!S.onboarded) { $('#ob').classList.remove('hidden'); daysPicker($('#oDays'), obTD); renderOb(); }
   else boot();
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    $('#splash').classList.add('out'); $('.app').classList.remove('pre'); buzz();
-    setTimeout(() => $('#splash').remove(), 550);
+    const sp = $('#splash'), lg = sp.querySelector('.sp-logo'), tl = document.querySelector('#s-today .toplogo');
+    const fly = !!(lg && tl && S.onboarded && tl.getBoundingClientRect().width);
+    sp.classList.add('out'); if (fly) sp.classList.add('fly'); $('.app').classList.remove('pre'); buzz();
+    if (!fly) { setTimeout(() => sp.remove(), 550); return; }
+    tl.style.opacity = 0; const a = lg.getBoundingClientRect(), t0 = performance.now(), D = 750, ez = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    const step = t => { const k = Math.min(1, (t - t0) / D), e = ez(k), b = tl.getBoundingClientRect(), sc = 1 + (b.height / a.height - 1) * e;
+      lg.style.transform = `translate(${((b.x + b.width / 2 - (a.x + a.width / 2)) * e).toFixed(1)}px,${((b.y + b.height / 2 - (a.y + a.height / 2)) * e).toFixed(1)}px) scale(${sc.toFixed(3)})`;
+      if (k < 1) requestAnimationFrame(step); else { tl.style.opacity = ''; sp.remove(); } };
+    requestAnimationFrame(step);
   }));
 }, 1800);
 })();
