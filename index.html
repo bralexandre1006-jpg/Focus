@@ -2796,6 +2796,28 @@ body.oldcard #s-today .c-steps.card{--rs:106px}body.oldcard #s-today .c-steps.ca
 .npshot{width:100%;display:flex;align-items:center;gap:12px;padding:14px;margin:2px 0 12px;border:0;border-radius:18px;background:color-mix(in srgb,var(--acc) 14%,var(--card));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 35%,transparent);color:var(--txt);text-align:left;font:inherit}
 .npshot svg{width:30px;height:30px;flex-shrink:0;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linejoin:round}.npshot span{display:flex;flex-direction:column}.npshot b{font-size:15px}.npshot small{font-size:12px;color:var(--mut);margin-top:2px}
 .npshot.busy{opacity:.6;pointer-events:none}
+
+/* micro-interactions */
+.tgl::after{transition:transform .4s var(--spring),width .2s var(--ease)}.tgl.sq::after{width:36px}.tgl.on.sq::after{transform:translateX(12px)}
+body.lite .tgl.sq::after{width:30px}
+#shYes.hold{position:relative;overflow:hidden;touch-action:none}#shYes.hold s{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,77,106,.4);pointer-events:none}#shYes span{position:relative;display:flex;flex-direction:column;align-items:center;line-height:1.1}#shYes small{font-size:10px;font-weight:700;opacity:.7;margin-top:2px}
+#shYes.hp{transform:scale(.97)}#shYes.hp s{width:100%;transition:width 1.1s linear}#shYes.hd s{width:100%}
+.seg .si.st{animation:siSt .45s var(--ease)}@keyframes siSt{40%{scale:1.18 .92}}
+.bc-ch{position:relative}.bc-ch button{position:relative;z-index:1;background:transparent!important}.bc-ch button.on{background:transparent!important}
+.bc-i{position:absolute;top:0;bottom:0;border-radius:13px;background:color-mix(in srgb,var(--c,#fff) 18%,var(--card));transition:left .4s var(--ease),width .4s var(--ease),background .3s}
+.bc-ch::before{content:"";position:absolute;inset:0;border-radius:13px;background:var(--card)}
+img.rl{opacity:0;filter:blur(12px);transform:scale(1.04);transition:opacity .5s,filter .6s,transform .6s var(--ease)}img.rl.in{opacity:1;filter:none;transform:none}
+#woEnd{transition:height .4s var(--ease),width .4s var(--ease),padding .4s,color .2s,background .3s;position:relative;overflow:hidden}
+#woEnd.tobar{height:8px;width:96px;padding:0;color:transparent;background:#2A2A34;pointer-events:none}#woEnd.tobar::after{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--acc);animation:woBar .6s var(--ease) .25s forwards}
+@keyframes woBar{to{width:100%}}
+#dayMenu{transition:transform .25s var(--ease),opacity .2s,visibility 0s .25s;transform:scale(.4);opacity:0}#dayMenu.on{transform:none;opacity:1;visibility:visible;transition:transform .5s var(--spring),opacity .2s,visibility 0s}
+.srx{transition:width .45s var(--ease);display:flex;align-items:center;gap:8px}.srx>svg{width:20px;height:20px;flex-shrink:0;fill:none;stroke:var(--mut);stroke-width:2.2;stroke-linecap:round}
+.srx.cl{width:52px;cursor:pointer}.srx.cl input{opacity:0;pointer-events:none}.srx input{transition:opacity .3s .15s}
+.rt-fav{position:relative;overflow:visible}.rt-fav .lq{position:absolute;left:50%;top:50%;width:17px;height:17px;margin:-8.5px;background:#FFC44A;clip-path:inset(100% 0 0 0);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z'/%3E%3C/svg%3E") center/contain no-repeat}
+.rt-fav.on .lq{clip-path:inset(0)}.rt-fav.on svg{fill:none!important}.rt-fav svg{position:relative}
+.rt-fav.anim .lq{animation:favLq .8s var(--ease) both}.rt-fav.anim{animation:favPop .5s var(--spring) .55s}
+@keyframes favLq{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}@keyframes favPop{50%{transform:scale(1.3)}}
 </style>
 </head>
 <body>
@@ -2922,7 +2944,7 @@ body.oldcard #s-today .c-steps.card{--rs:106px}body.oldcard #s-today .c-steps.ca
     <div class="card acc" id="accFoods">
       <button class="acc-h"><h3><i style="background:var(--cal)"></i>Mes aliments</h3><small id="accFoodsI"></small><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="acc-b"><div class="acc-i">
-        <label class="field hidden" id="foodSearchW" style="margin-bottom:6px"><input id="foodSearch" placeholder="Rechercher un aliment" autocomplete="off"></label>
+        <label class="field hidden srx cl" id="foodSearchW" style="margin-bottom:6px"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg><input id="foodSearch" placeholder="Rechercher un aliment" autocomplete="off"></label>
         <div id="foodList2"></div>
       </div></div>
     </div>
@@ -3665,18 +3687,25 @@ const burst = (el, colors=[ACC1,'#3DDC84','#5AB8FF','#FF6B4A','#B88CFF']) => {
 /* ---------- overlays (sheet + modals) ---------- */
 const stack = [];
 const syncDim = () => $('#dim').classList.toggle('on', stack.length > 0);
-const openOv = id => { const el = $('#'+id); el.classList.add('on'); if (!stack.includes(id)) stack.push(id); syncDim(); };
+document.addEventListener('load', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.classList.contains('rl')) t.classList.add('in'); }, true);
+let lastPt = null; document.addEventListener('pointerdown', e => { lastPt = [e.clientX, e.clientY]; }, true);
+const openOv = id => { if (id === 'dayMenu' && lastPt) { const el0 = $('#dayMenu'), rc = el0.getBoundingClientRect(); el0.style.transformOrigin = `${lastPt[0] - rc.left}px ${lastPt[1] - rc.top}px`; } const el = $('#'+id); el.classList.add('on'); if (!stack.includes(id)) stack.push(id); syncDim(); };
 const closeOv = id => { const el = $('#'+id); el.classList.remove('on'); const i = stack.indexOf(id); if (i>-1) stack.splice(i,1); syncDim(); document.activeElement && document.activeElement.blur();
   if (id === 'prodModal' && prodRes) { const r = prodRes; prodRes = null; r(null); } };
 let prodRes = null;
 let sheetRes = null;
+let favAnim = null;
+document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('.tgl'); if (!t) return; t.classList.add('sq'); setTimeout(() => t.classList.remove('sq'), 190); }, true);
 const confirmSheet = (t, p, o = {}) => new Promise(res => {
   $('#shT').textContent=t; $('#shP').textContent=p;
-  const y = $('#shYes'); y.textContent = o.yes || 'Confirmer'; y.classList.toggle('danger', o.danger !== false);
+  const y = $('#shYes'), dg = o.danger !== false; y.innerHTML = `<s></s><span>${o.yes || 'Confirmer'}${dg ? '<small>maintenir appuyé</small>' : ''}</span>`; y.classList.toggle('danger', dg); y.classList.toggle('hold', dg); y.classList.remove('hp', 'hd');
   sheetRes = res; $('#dim').style.zIndex = 155; openOv('sheet');
 });
 const endSheet = v => { closeOv('sheet'); $('#dim').style.zIndex = ''; if (sheetRes) { sheetRes(v); sheetRes = null; } };
-$('#shYes').onclick = () => endSheet(true);
+$('#shYes').onclick = () => { if (!$('#shYes').classList.contains('hold')) endSheet(true); };
+{ const y = $('#shYes'); let tm = 0; const stop = () => { clearTimeout(tm); y.classList.remove('hp'); };
+  y.addEventListener('pointerdown', () => { if (!y.classList.contains('hold')) return; y.classList.add('hp'); buzz(); tm = setTimeout(() => { y.classList.remove('hp'); y.classList.add('hd'); buzz('heavy'); setTimeout(() => endSheet(true), 220); }, 1100); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => y.addEventListener(t, stop)); }
 $('#shNo').onclick = () => endSheet(false);
 $('#dim').onclick = () => { if (Date.now() - woOpenedAt < 600) return; const top = stack.at(-1); if (top==='sheet') endSheet(false); else if (top) { closeOv(top); sfx.tap(); } };
 $$('[data-close]').forEach(b => b.onclick = () => { closeOv(b.closest('.modal').id); sfx.tap(); buzz(); });
@@ -4457,6 +4486,8 @@ const renderFoods = () => {
   });
 };
 $('#foodSearch').addEventListener('input', renderFoods);
+$('#foodSearchW').addEventListener('click', () => { const w = $('#foodSearchW'); if (w.classList.contains('cl')) { w.classList.remove('cl'); setTimeout(() => $('#foodSearch').focus(), 120); sfx.tap(); buzz(); } });
+$('#foodSearch').addEventListener('blur', () => { if (!$('#foodSearch').value.trim()) $('#foodSearchW').classList.add('cl'); });
 /* recettes : la page s'arrête pile au-dessus de la barre d'onglets */
 const fitRecNow = () => {
   const sc = $('#s-meals'), pg = $('#recList .rpage'), nav = $('nav') || $('.nav') || $('.tabbar'), ac = $('#accFoods'); if (!sc || !pg || !nav) return;
@@ -4489,7 +4520,7 @@ const renderMeals = () => {
     const lg = (lab, v, c) => `<span><i style="background:${c}"></i><b>${Math.round(v || 0)}</b>g ${lab}</span>`, hp = per.kcal > 0 && ep / per.kcal >= .3;
     const mx = Math.max(per.p || 0, per.c || 0, per.f || 0, 1), mb = (l, v, c) => `<div><span>${l}</span><i><u style="width:${Math.round((v || 0) / mx * 100)}%;background:${c}"></u></i><b>${Math.round(v || 0)}</b></div>`;
     return `<button class="rt rec" data-id="${r.id}" style="--rc:${col}">
-      <div class="rt-h"><div class="rt-ic">${icE(r.emoji)}</div><span class="rt-fav ${r.fav ? 'on' : ''}" data-fav="${r.id}" aria-label="Favori"><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span></div>
+      <div class="rt-h"><div class="rt-ic">${icE(r.emoji)}</div><span class="rt-fav ${r.fav ? 'on' : ''} ${favAnim === r.id ? 'anim' : ''}" data-fav="${r.id}" aria-label="Favori"><i class="lq"></i><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span></div>
       <b class="rt-n">${esc(r.name)}</b>
       <small class="rt-s">${hp ? '<em>Protéiné</em>' : ''}${u ? `${u}× · ` : ''}${last[r.id] ? ago(last[r.id]) : r.ingredients.length + ' ingr.'}</small>
       <div class="rt-m">${mb('P', per.p, 'var(--pro)')}${mb('G', per.c, 'var(--carb)')}${mb('L', per.f, 'var(--fat)')}</div>
@@ -4509,7 +4540,7 @@ const renderMeals = () => {
   fitRecNow();
   $('#recAdd').onclick = () => $('#newRec').click();
   $$('#recList .rec').forEach(b => b.onclick = e => { const f = e.target.closest('[data-fav]'), qa = e.target.closest('[data-qa]');
-    if (f) { const r = S.recipes.find(x => x.id === f.dataset.fav); r.fav = !r.fav; save(); renderMeals(); buzz(); sfx.tap(); return; }
+    if (f) { const r = S.recipes.find(x => x.id === f.dataset.fav); r.fav = !r.fav; favAnim = r.fav ? r.id : null; save(); renderMeals(); favAnim = null; buzz(); sfx.tap(); return; }
     if (qa) { recQuickAdd(qa.dataset.qa); return; }
     openRecipe(b.dataset.id); });
   const qi = $('#recQ'); if (qi) { if (recQF) { qi.focus(); qi.setSelectionRange(qi.value.length, qi.value.length); }
@@ -4725,7 +4756,7 @@ const startSteps = async () => { if (!(await startNativePedometer())) startMotio
 let period = 'week', pOff = 0;
 $$('#seg button').forEach((b,i)=>b.onclick=()=>{
   period = b.dataset.p; pOff = 0; $$('#seg button').forEach(x=>x.classList.toggle('on',x===b));
-  $('#seg .si').style.transform = `translateX(${i*100}%)`; sfx.tap(); buzz(); renderStats();
+  { const si = $('#seg .si'); si.style.transform = `translateX(${i*100}%)`; si.classList.remove('st'); void si.offsetWidth; si.classList.add('st'); } sfx.tap(); buzz(); renderStats();
 });
 const rangeFor = (p, offset=0) => {
   const n = new Date(); let a, b;
@@ -5477,7 +5508,7 @@ let bcK = null;
 const bcRender = (G, won, all, nextB) => {
   GX = { G }; if (bcK == null) bcK = nextB ? G.indexOf(nextB.g) : 0;
   const bd = $('#badgeBody');
-  bd.innerHTML = `<div class="bc-ch">${G.map((g, i) => `<button data-i="${i}" style="--c:${g.c}">${g.t.replace(/^(En une |En un |Au )/, '').replace(/^./, c => c.toUpperCase())}</button>`).join('')}</div>
+  bd.innerHTML = `<div class="bc-ch"><i class="bc-i"></i>${G.map((g, i) => `<button data-i="${i}" style="--c:${g.c}">${g.t.replace(/^(En une |En un |Au )/, '').replace(/^./, c => c.toUpperCase())}</button>`).join('')}</div>
     <div class="bc-w" id="bcW"><i class="bc-t"></i><svg class="bc-p" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40.5" pathLength="100" id="bcP"/></svg><div class="bc-c" id="bcC"></div></div>
     <div class="bc-s"><div><b>${won}</b><small> / ${all}</small></div><em><s style="width:${all ? Math.round(won / all * 100) : 0}%"></s></em><small>débloqués</small></div>`;
   bd.querySelectorAll('.bc-ch button').forEach(b => b.onclick = () => { if (+b.dataset.i === bcK) return; bcShow(+b.dataset.i); sfx.tap(); buzz(); });
@@ -5485,7 +5516,10 @@ const bcRender = (G, won, all, nextB) => {
   bcShow(bcK, true); };
 const bcShow = (k, first) => { const w = $('#bcW'), G = GX.G, g = G[k], n = g.list.length, Rp = w.clientWidth * .405;
   w.querySelectorAll('.bc-b').forEach(b => { b.style.transitionDelay = '0s'; b.style.opacity = 0; b.style.transform += ' scale(.3)'; setTimeout(() => b.remove(), 420); });
-  bcK = k; w.style.setProperty('--c', g.c); $('#badgeBody').querySelectorAll('.bc-ch button').forEach((b, i) => b.classList.toggle('on', i === k));
+  const prev = bcK; bcK = k; w.style.setProperty('--c', g.c); const bs = [...$('#badgeBody').querySelectorAll('.bc-ch button')]; bs.forEach((b, i) => b.classList.toggle('on', i === k));
+  { const ind = $('#badgeBody .bc-i'), A = bs[first ? k : prev] || bs[k], B = bs[k], L = Math.min(A.offsetLeft, B.offsetLeft), R2 = Math.max(A.offsetLeft + A.offsetWidth, B.offsetLeft + B.offsetWidth);
+    ind.style.setProperty('--c', g.c); if (first) { ind.style.transition = 'none'; ind.style.left = B.offsetLeft + 'px'; ind.style.width = B.offsetWidth + 'px'; requestAnimationFrame(() => ind.style.transition = ''); }
+    else { ind.style.left = L + 'px'; ind.style.width = (R2 - L) + 'px'; setTimeout(() => { ind.style.left = B.offsetLeft + 'px'; ind.style.width = B.offsetWidth + 'px'; }, 200); } }
   let sel = g.items.findIndex(i => !i.n); if (sel < 0) sel = n - 1; GX.sel = sel;
   g.items.forEach((it, j) => { const b = document.createElement('button'), a = -90 + j * 360 / n, a0 = a - 40;
     b.className = 'bc-b'; b.dataset.j = j; b.innerHTML = medal(g.id, it.x, j, n, !!it.n, it.pr) + (it.n > 1 ? `<b>×${it.n}</b>` : '');
@@ -6262,7 +6296,7 @@ $('#woPill').onclick = () => { if (pillDrag) return; if (pillDock) { setDock(fal
     if (!pillDock && dx > Math.min(110, W * .3)) { setDock(true); buzz(); sfx.tap(); } else if (pillDock && dx < -50) { setDock(false); buzz(); sfx.tap(); } else setDock(pillDock);
     setTimeout(() => pillDrag = false, 60); });
 })();
-$('#woEnd').onclick = async () => {
+const woEndRun = async () => {
   const w = woCur(); if (!w) return;
   const ex = w.ex.map(e => ({ name: e.name, cat: e.cat, uni: e.uni, lib: e.lib || undefined, cfg: (e.cfg || '').trim(), rest: e.rest, memo: (e.memo || '').trim() || undefined, sets: e.sets.filter(st => st.done || st.kg !== '' || st.reps !== '' || st.repsR !== '')
     .map(st => ({ kg: num(st.kg), reps: parseInt(st.reps) || 0, repsR: e.uni ? (parseInt(st.repsR) || 0) : undefined, note: (st.note || '').trim() })) })).filter(e => e.sets.length);
@@ -6281,6 +6315,7 @@ $('#woEnd').onclick = async () => {
   setGymOpen(true); rendered.glog = null; go('glog'); if (cur === 'glog') renderGlog(); renderSession();
 };
 
+$('#woEnd').onclick = async () => { const b = $('#woEnd'); if (b.classList.contains('tobar')) return; if (!woEdit) { b.classList.add('tobar'); buzz(); await new Promise(r => setTimeout(r, 850)); } try { await woEndRun(); } finally { setTimeout(() => b.classList.remove('tobar'), 400); } };
 let sumWo = null;
 const showSummary = w => { sumWo = w;
   const prev = [...S.workouts].reverse().find(x => x.id !== w.id && x.rid === w.rid && x.start < w.start), vol = woVol(w), pv = prev ? woVol(prev) : 0;
@@ -6337,7 +6372,7 @@ const bindSwipe = sw => {
     if (lock == null && (Math.abs(mx) > 7 || Math.abs(my) > 7)) { lock = Math.abs(mx) > Math.abs(my) * 1.1 ? 'x' : 'y'; clearTimeout(hold); card.classList.remove('pressing'); if (lock === 'x') { sw.classList.add('drag'); mv.style.transition = 'none'; } }
     if (lock !== 'x') return false;
     const base = sw.classList.contains('open') ? -SW_W : 0; let v = base + mx; if (v > 0) v = v * .25; if (v < -SW_W) v = -SW_W + (v + SW_W) * .3;
-    dx = v; mv.style.transform = `translate3d(${v}px,0,0)`; sw.style.setProperty('--sp', Math.min(1, -v / SW_W)); return true; };
+    const tl = Math.max(-2, Math.min(2, (v - (mv._pv ?? v)) * .12)); mv._pv = v; dx = v; mv.style.transform = `translate3d(${v}px,0,0) rotate(${tl.toFixed(2)}deg)`; sw.style.setProperty('--sp', Math.min(1, -v / SW_W)); return true; };
   const end = () => { if (!on) return; on = false; clearTimeout(hold); card.classList.remove('pressing'); sw.classList.remove('drag');
     if (held) return;
     if (lock === 'x') { const open = dx < -SW_W * .4; closeSwipes(sw); setSw(sw, open); if (open) buzz(); }
@@ -6383,7 +6418,7 @@ const openWoDetail = id => {
 /* STATS MUSCU */
 let gPeriod = 'week';
 $$('#gSeg button').forEach((b, i) => b.onclick = () => { gPeriod = b.dataset.p; $$('#gSeg button').forEach(x => x.classList.toggle('on', x === b));
-  $('#gSeg .si').style.transform = `translateX(${i * 100}%)`; sfx.tap(); buzz(); renderGstats(); });
+  { const si = $('#gSeg .si'); si.style.transform = `translateX(${i * 100}%)`; si.classList.remove('st'); void si.offsetWidth; si.classList.add('st'); } sfx.tap(); buzz(); renderGstats(); });
 const bestSet = sets => sets.reduce((m, st) => e1rm(st) > m.e ? { e: e1rm(st), kg: num(st.kg), reps: Math.max(st.reps || 0, st.repsR || 0) } : m, { e: -1, kg: 0, reps: 0 });
 let gsEx = null, gsM = 'kg', gsSel = null;
 const exHist = k => S.workouts.filter(w => w.ex.some(e => exKey(e.name) === k)).sort((a, b) => a.start - b.start).map(w => { const e = w.ex.find(z => exKey(z.name) === k), ok = e.sets.filter(st => num(st.reps) > 0);
@@ -6572,7 +6607,7 @@ const openEx = async (id, onPick) => { await exLoad(); const x = EXL.byId[id]; i
       r0.ex.push({ ...blankEx(x.cat), name: x.fr, lib: x.id }); save(); rendered.routines = null; toast(`Ajouté à « ${r0.name} » ✓`); buzz('success'); exImg(x.id, 0); exImg(x.id, 1); }); };
   openOv('exSheet'); sfx.tap(); buzz();
   Promise.all([exImg(x.id, 0), exImg(x.id, 1)]).then(([a, b]) => { const h = $('#xsHero'); if (!h || $('#xsT').textContent !== x.fr) return;
-    if (a) { h.classList.add('ph'); h.innerHTML = `<img src="${a}">${b ? `<img class="f2" src="${b}"><div class="xs-seg"><button class="on" data-fr="0">Départ</button><button data-fr="1">Arrivée</button></div>` : ''}`;
+    if (a) { h.classList.add('ph'); h.innerHTML = `<img class="rl" src="${a}">${b ? `<img class="f2 rl" src="${b}"><div class="xs-seg"><button class="on" data-fr="0">Départ</button><button data-fr="1">Arrivée</button></div>` : ''}`;
       const setF = e => { h.classList.toggle('end', e); h.querySelectorAll('[data-fr]').forEach(x => x.classList.toggle('on', +x.dataset.fr === +e)); buzz(); };
       h.onclick = ev => { const t = ev.target.closest('[data-fr]'); setF(t ? t.dataset.fr === '1' : !h.classList.contains('end')); }; }
     else { h.querySelector('.xs-pl').textContent = '📡 Photo disponible avec internet'; $('#xsB .xs-mini').classList.add('hidden'); } });
