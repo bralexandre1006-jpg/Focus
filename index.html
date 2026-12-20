@@ -2874,6 +2874,38 @@ img.rl{opacity:0;filter:blur(12px);transform:scale(1.04);transition:opacity .5s,
 #splash.fly .sp-logo{animation:none}#splash.fly .sp-wave,#splash.fly .sp-p{display:none}
 .lgp{fill:url(#lgG);stroke:url(#lgG);stroke-width:30;stroke-linejoin:round}
 .sp-g{opacity:0;animation:spG .35s ease .9s forwards}@keyframes spG{to{opacity:1}}
+
+.wsum{background:var(--bg,#0B0B0F)!important;align-items:stretch!important;overflow:hidden!important;padding:calc(var(--st) + 22px) 18px calc(var(--sb) + 18px)!important}
+.wsum-in{margin:0!important;display:flex;flex-direction:column;height:100%;max-width:420px;margin:0 auto!important}
+.wsum p{order:0;margin:0!important;font-size:13px!important;opacity:0}.wsum h2{font-size:30px!important;letter-spacing:-.035em;margin-top:2px;opacity:1!important;animation:none!important}
+.wsum.on p{animation:liteIn .5s .1s var(--spring) both}
+.wsum h2 span{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(10px)}
+.wsum.on h2 span{animation:wsL .6s var(--ease) both;animation-delay:calc(.12s + var(--i) * .035s)}
+@keyframes wsL{to{opacity:1;filter:none;transform:none}}
+.ws-hero{position:relative;flex:1;min-height:0;margin:6px 0 4px;display:flex;justify-content:center}
+.ws-b{position:relative;height:100%;aspect-ratio:100/220;max-width:70%;align-self:center}
+.ws-b svg{width:100%;height:100%;display:block;overflow:visible}.ws-b polygon{transition:fill .5s ease}
+.ws-t{position:absolute;display:flex;align-items:center;transform:translateY(-50%);opacity:0;pointer-events:none}
+.ws-t.l{flex-direction:row-reverse}
+.ws-t i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent);flex:none}
+.ws-t hr{border:0;height:1.5px;background:var(--acc);margin:0;width:0;flex:none}
+.ws-t span{padding:4px 9px;border-radius:20px;background:var(--acc);color:#111;font-size:11.5px;font-weight:800;white-space:nowrap;transform:scale(.4)}
+.wsum.on .ws-t{animation:wsF .3s both;animation-delay:var(--d)}.wsum.on .ws-t hr{animation:wsW .45s var(--ease) both;animation-delay:calc(var(--d) + .12s)}.wsum.on .ws-t span{animation:wsP .6s var(--spring) both;animation-delay:calc(var(--d) + .3s)}
+@keyframes wsF{to{opacity:1}}@keyframes wsW{to{width:var(--w)}}@keyframes wsP{to{transform:none}}
+.ws-sr{display:grid;grid-template-columns:repeat(3,1fr);margin:4px 0 14px}
+.ws-sr>div{text-align:center;opacity:0}.ws-sr>div+div{border-left:1px solid var(--line,#22222B)}
+.wsum.on .ws-sr>div{animation:liteIn .6s var(--spring) both}
+.ws-sr b{font-size:26px;letter-spacing:-.04em;display:flex;justify-content:center;align-items:baseline;height:32px;line-height:32px;overflow:hidden;font-variant-numeric:tabular-nums}
+.ws-sr b u{text-decoration:none;font-size:14px;color:var(--mut);margin-left:3px}
+.ws-od{display:inline-block;height:32px;overflow:hidden}.ws-od i{display:block;font-style:normal;transition:transform 1.1s var(--ease)}
+.ws-sr small{display:block;font-size:12px;color:var(--mut);margin-top:2px}.ws-sr em{font-style:normal;color:var(--ok)}.ws-sr em.dn{color:var(--bad)}
+.ws-hold{position:relative;flex:none;width:100%;height:58px;margin:0 auto;border:0;border-radius:29px;background:var(--card);color:var(--txt);font:inherit;font-size:16px;font-weight:800;overflow:hidden;display:grid;place-items:center;opacity:0;transition:width .55s var(--spring);-webkit-tap-highlight-color:transparent;touch-action:none}
+.wsum.on .ws-hold{animation:liteIn .6s 1.2s var(--spring) both}
+.ws-hold>i{position:absolute;inset:0;z-index:1;background:var(--acc);display:grid;place-items:center;clip-path:inset(0 100% 0 0);font-style:normal}.ws-hold>i span{color:#111}
+.ws-hold span{position:relative;transition:opacity .2s,color .3s}.ws-hold svg{position:absolute;width:28px;height:28px;fill:none;stroke:#000;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.3);transition:opacity .2s,transform .5s var(--spring)}
+.ws-hold.done{width:58px}.ws-hold.done span{opacity:0}.ws-hold.done svg{opacity:1;transform:none}.ws-hold.done>i{clip-path:none}.ws-hold svg{z-index:2}
+.ws-hold.sq{animation:wsSq .5s var(--spring)!important;opacity:1}@keyframes wsSq{30%{transform:scale(1.15,.85)}60%{transform:scale(.92,1.08)}}
+.ws-hold.nope{animation:wsNo .35s!important;opacity:1}@keyframes wsNo{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 </style>
 </head>
 <body>
@@ -3512,12 +3544,12 @@ img.rl{opacity:0;filter:blur(12px);transform:scale(1.04);transition:opacity .5s,
 </div>
 
 <div class="wsum" id="woSum"><div class="wsum-in">
-  <div class="wsum-ck"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="c1"/><path d="M38 62l15 15 30-32" class="c2"/></svg></div>
-  <h2>Séance terminée</h2><p id="sumName"></p>
-  <div class="wsum-k" id="sumK"></div>
-  <div id="sumPR"></div>
+  <p id="sumName"></p><h2 id="sumT"></h2>
+  <div class="ws-hero" id="sumHero"></div>
+  <div class="ws-sr" id="sumK"></div>
+  <div id="sumPR" hidden></div>
   <button class="btn full press sumai" id="sumAi">Faire analyser par le Coach</button>
-  <button class="btn ghost full press" id="sumOk">Continuer</button>
+  <button class="ws-hold" id="sumOk"><i><span>Maintenir pour terminer</span></i><span>Maintenir pour terminer</span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
 </div></div>
 
 <div class="modal" id="restModal">
@@ -6395,14 +6427,44 @@ const showSummary = w => { sumWo = w;
   const prs = w.ex.map(e => { const pb = bestEver(e.name, w.id), b = bestSet(e.sets); return pb && b.e > pb + .01 ? { n: e.name, b } : null; }).filter(Boolean);
   const dv = pv ? Math.round((vol - pv) / pv * 100) : null;
   $('#sumName').textContent = `${w.name} · ${new Date(w.start).toLocaleDateString('fr-BE', { weekday:'long', day:'numeric', month:'long' })}`;
-  $('#sumK').innerHTML = [[fmtDur(w.min), 'durée', ''], [fmtKg(vol), 'volume', dv == null ? '' : `${dv >= 0 ? '+' : ''}${dv} % vs dernière fois`], [woSets(w), 'séries', ''], [prs.length, 'PR', '']]
-    .map((k, i) => `<div style="animation-delay:${.55 + i * .08}s"><b>${k[0]}</b><small>${k[1]}</small>${k[2] ? `<br><em style="color:${dv < 0 ? 'var(--bad)' : 'var(--ok)'}">${k[2]}</em>` : ''}</div>`).join('');
-  $('#sumPR').innerHTML = prs.map((p, i) => `<div class="sprl" style="animation-delay:${.9 + i * .08}s">${ic('trophy')}<b>${esc(p.n)}</b><span>${kgTxt(p.b.kg)} kg × ${p.b.reps}</span></div>`).join('');
-  const el = $('#woSum'); el.classList.add('on');
-  setTimeout(() => { burst($('.wsum-ck'), ['#3DDC84',ACC1,'#ffffff','#5AB8FF','#FFD54F']); sfx.win(); buzz('success'); }, 800);
-  if (prs.length) setTimeout(() => { burst($('#sumPR'), ['#FFD54F','#FF9F43','#fff']); tone([784, 988, 1319], .1, 'triangle', .12); }, 1300);
+  const od = t => esc(String(t)).replace(/\d/g, d => `<span class="ws-od"><i data-d="${d}">${'0123456789'.split('').join('<br>')}</i></span>`);
+  const dur = fmtDur(w.min).split(' '), vo = fmtKg(vol).split(' '), u = x => x ? `<u>${x}</u>` : '';
+  $('#sumK').innerHTML = [[od(dur[0]) + u(dur.slice(1).join(' ')), 'durée'], [od(vo[0]) + u(vo[1]), 'volume' + (dv == null ? '' : ` <em class="${dv < 0 ? 'dn' : ''}">${dv >= 0 ? '+' : ''}${dv} %</em>`)], [od(woSets(w)), 'séries']]
+    .map((k, i) => `<div style="animation-delay:${1 + i * .1}s"><b>${k[0]}</b><small>${k[1]}</small></div>`).join('');
+  $('#sumT').innerHTML = [...'Séance terminée'].map((c, i) => `<span style="--i:${i}">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+  $('#sumPR').innerHTML = '';
+  const hb = $('#sumOk'); hb.classList.remove('done', 'sq', 'nope', 'hd'); hb.firstElementChild.getAnimations().forEach(a => a.cancel());
+  const el = $('#woSum'); el.classList.add('on'); sumBody(w);
+  setTimeout(() => { $$('#sumK .ws-od i').forEach(x => x.style.transform = `translateY(-${x.dataset.d * 32}px)`); }, 1050);
+  setTimeout(() => { sfx.win(); buzz('success'); }, 700);
 };
-$('#sumOk').onclick = () => { $('#woSum').classList.remove('on'); sfx.tap(); buzz(); };
+const sumBody = async w => { const H = $('#sumHero'); H.innerHTML = ''; await exLoad().catch(() => {}); if (!EXL || sumWo !== w) return;
+  const sets = {}, add = (c, n) => { c = REC_MERGE[c] || c; if (BODY_OF[c]) sets[c] = (sets[c] || 0) + n; };
+  w.ex.forEach(e => { const n = e.sets.length, lx = e.lib && EXL.byId[e.lib]; add(e.cat || '', n); ((lx && lx.sc) || []).filter(c => c !== e.cat).forEach(c => add(c, n * .5)); });
+  const sum = L => L.reduce((t, c) => t + (sets[c] || 0), 0), sd = sum(REC_BACK) > sum(REC_FRONT) ? 'p' : 'a', mx = Math.max(1, ...Object.values(sets));
+  const heat = {}; Object.entries(sets).forEach(([c, n]) => (BODY_OF[c] || []).forEach(m => { heat[m] = Math.max(heat[m] || 0, n / mx); }));
+  H.innerHTML = `<div class="ws-b">${bodySvg(sd, bodyBase, 100)}</div>`; const B = H.firstElementChild, svg = B.firstElementChild; svg.removeAttribute('width');
+  const pg = [...svg.querySelectorAll('polygon')], D = (sd === 'a' ? EXL.body.a : EXL.body.p).filter(([m]) => m !== 'LEFT_SOLEUS' && m !== 'RIGHT_SOLEUS'); let k = 0;
+  D.forEach(([m, ps]) => ps.forEach(() => { pg[k++].dataset.m = m; }));
+  const mix = (a, b, t) => { const h = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)), A = h(a), Bc = h(b); return '#' + A.map((v, i) => Math.round(Bc[i] + (v - Bc[i]) * t).toString(16).padStart(2, '0')).join(''); };
+  Object.keys(heat).forEach((m, i) => setTimeout(() => pg.filter(p => p.dataset.m === m).forEach(p => p.style.fill = mix(ACC1, '#2B2B35', .35 + .65 * heat[m])), 450 + i * 110));
+  const side = sd === 'a' ? REC_FRONT : REC_BACK, V = REC_VIEW[sd], top = Object.entries(sets).filter(([c]) => side.includes(c)).sort((a, b) => b[1] - a[1]).slice(0, 3);
+  await new Promise(r => requestAnimationFrame(r)); const bw = B.offsetWidth, bh = B.offsetHeight, used = [];
+  top.forEach(([c, n], i) => { const lr = V.L.includes(c) ? 'L' : 'R', cs = [];
+    D.forEach(([m, ps]) => { if (!(BODY_OF[c] || []).includes(m)) return; ps.forEach(pt => { const v = pt.trim().split(/\s+/).map(Number), P = []; for (let j = 0; j + 1 < v.length; j += 2) P.push([v[j], v[j + 1]]); const X = P.map(a => a[0]), Y = P.map(a => a[1]), q = [(Math.min(...X) + Math.max(...X)) / 2, (Math.min(...Y) + Math.max(...Y)) / 2]; if ((lr === 'L') === (q[0] < 50)) cs.push(q); }); });
+    if (!cs.length) return; const x = cs.reduce((t, q) => t + q[0], 0) / cs.length; let y = cs.reduce((t, q) => t + q[1], 0) / cs.length;
+    while (used.some(u => Math.abs(u - y) < 16)) y += 16; used.push(y);
+    const px = x / 100 * bw, len = Math.round(Math.max(18, (lr === 'L' ? px : bw - px) * .6)), t = document.createElement('div');
+    t.className = 'ws-t ' + (lr === 'L' ? 'l' : 'r'); t.style.cssText = `top:${(y / 220 * 100).toFixed(1)}%;${lr === 'L' ? 'right:' + (100 - x).toFixed(1) : 'left:' + x.toFixed(1)}%;margin-${lr === 'L' ? 'right' : 'left'}:-3.5px;--w:${len}px;--d:${(1 + i * .14).toFixed(2)}s`;
+    t.innerHTML = `<i></i><hr><span>${esc(c)} ${Math.round(n)}</span>`; B.appendChild(t); });
+};
+const sumClose = () => { $('#woSum').classList.remove('on'); sfx.tap(); buzz(); };
+{ const hb = $('#sumOk'), f = hb.firstElementChild; let an = null, t0 = 0;
+  const stop = () => { if (!an || hb.classList.contains('done')) return; if (performance.now() - t0 < 250) { hb.classList.remove('nope'); void hb.offsetWidth; hb.classList.add('nope'); } an.reverse(); an = null; };
+  hb.addEventListener('pointerdown', e => { if (hb.classList.contains('done')) return; e.preventDefault(); t0 = performance.now(); buzz();
+    an = f.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }], { duration: 1000, fill: 'forwards' });
+    an.onfinish = () => { if (!an || an.playbackRate < 0) return; an = null; hb.classList.add('done', 'sq'); buzz('success'); sfx.tap(); setTimeout(sumClose, 650); }; });
+  hb.addEventListener('pointerup', stop); hb.addEventListener('pointerleave', stop); hb.addEventListener('pointercancel', stop); }
 /* bouton coach retiré */ $('#sumAi').onclick = () => { const w = sumWo; $('#woSum').classList.remove('on'); coachDraw(); $('#coachMem').classList.add('hidden'); openOv('coachPage'); sfx.tap(); buzz(); if (w) setTimeout(() => coachAsk(`Analyse ma séance « ${w.name} »`, woDetail(w)), 350); };
 
 /* HISTORIQUE MUSCU : glisser à gauche pour modifier ou supprimer */
@@ -7258,7 +7320,7 @@ const boot = () => {
     const top = stack.at(-1);
     if ($('.wfs') && wChartClose) wChartClose();
     else if (SB) closeStory();
-    else if ($('#woSum').classList.contains('on')) $('#sumOk').click();
+    else if ($('#woSum').classList.contains('on')) sumClose();
     else if (top==='sheet') endSheet(false); else if (top) closeOv(top);
     else if (woOpen()) hideWo();
     else if (cur!=='today') go('today'); else P.App.minimizeApp && P.App.minimizeApp();
