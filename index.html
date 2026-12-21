@@ -2984,6 +2984,47 @@ body.lite.nograd:not([data-th=noel]):not([data-th=espace]) .card,body.lite.nogra
 .sa-in .sa-top,.sa-in .sa-wt{animation:saU .6s var(--ease) both}@keyframes saU{from{opacity:0;transform:translateY(12px)}}
 .sa-in .pw-ln{stroke-dasharray:1;animation:saL 1.4s var(--ease) both}@keyframes saL{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .sa-in .pw-ch path:not(.pw-ln),.sa-in .pw-d{animation:saF .8s .7s both}@keyframes saF{from{opacity:0}}
+
+.bl{position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;flex-direction:column;padding:calc(var(--st) + 14px) 20px calc(var(--sb) + 16px);opacity:0;pointer-events:none;transform:translateY(28px);transition:opacity .3s,transform .5s var(--ease)}
+.bl.on{opacity:1;pointer-events:auto;transform:none}
+.bl-hd{display:flex;justify-content:space-between;align-items:flex-start;flex:none}.bl-hd small{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.bl-hd h2{font-size:29px;font-weight:800;letter-spacing:-.04em;margin-top:3px;line-height:1.1}
+.bl-x{width:36px;height:36px;border-radius:12px;background:var(--card);display:grid;place-items:center;flex:none}.bl-x svg{width:16px;height:16px;fill:none;stroke:var(--txt);stroke-width:2.4;stroke-linecap:round}
+.bl-bar{display:flex;justify-content:space-between;align-items:center;margin-top:14px;flex:none}
+.bl-seg{position:relative;display:flex;background:var(--card);border-radius:13px;padding:3px}.bl-seg button{position:relative;z-index:1;width:84px;padding:8px 0;font-size:13px;font-weight:800;color:var(--mut);background:none;transition:color .25s}.bl-seg button.on{color:#000}
+.bl-seg>i{position:absolute;top:3px;bottom:3px;left:3px;width:84px;border-radius:10px;background:var(--acc);transition:transform .45s var(--spring)}.bl-seg.r>i{transform:translateX(84px)}
+.bl-nav{display:flex;gap:6px}.bl-nav button{width:36px;height:36px;border-radius:12px;background:var(--card);display:grid;place-items:center}.bl-nav button:disabled{opacity:.3}.bl-nav svg{width:16px;height:16px;fill:none;stroke:var(--txt);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.bl-c{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:6px}
+.bl-blk{border-top:1px solid rgba(255,255,255,.07);padding:15px 0;flex:none}.bl-blk:first-child{border-top:0}
+.bl-st{flex:1 1 0;min-height:150px;display:flex;flex-direction:column}
+.bl-row{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}.bl-r{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:5px}.bl-r small,.bl-g3 small,.bl-sub small{font-size:11.5px;font-weight:700;color:var(--mut)}
+.bl-k{display:block;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.bl-n{display:block;font-size:34px;font-weight:800;letter-spacing:-.05em;line-height:1.05;margin-top:3px;font-variant-numeric:tabular-nums}.bl-n u{text-decoration:none;font-size:14px;color:var(--mut);letter-spacing:0;margin-left:3px}.bl-n.s{font-size:22px}
+.bl-pl{display:inline-block;font-style:normal;padding:4px 8px;border-radius:9px;font-size:11.5px;font-weight:800;background:rgba(255,255,255,.07);color:var(--mut)}.bl-pl.up{background:rgba(61,220,132,.14);color:var(--ok)}.bl-pl.dn{background:rgba(255,77,106,.14);color:var(--bad)}
+.bl-plot{flex:1;min-height:60px;position:relative;display:flex;gap:6px;margin-top:22px}.bl-plot.m{gap:2px}
+.bl-b{flex:1;position:relative;min-width:0}.bl-b i{position:absolute;left:0;right:0;bottom:0;border-radius:8px;background:rgba(255,255,255,.09);transform-origin:bottom}.bl-plot.m .bl-b i{border-radius:3px}
+.bl-b.ok i{background:var(--acc)}.bl-b b{position:absolute;left:-4px;right:-4px;text-align:center;font-size:10px;font-weight:800;color:var(--mut);transform:translateY(-3px)}.bl-b.ok b{color:var(--acc)}
+.bl-gl{position:absolute;left:0;right:0;border-top:1.5px dashed rgba(255,255,255,.22);z-index:1;pointer-events:none}
+.bl-xl{display:flex;gap:6px;margin-top:7px}.bl-plot.m+.bl-xl{gap:2px}.bl-xl span{flex:1;min-width:0;text-align:center;font-size:10.5px;font-weight:800;color:var(--mut);white-space:nowrap}
+.bl-g2,.bl-g3{display:grid;grid-template-columns:1fr 1fr}.bl-g3{grid-template-columns:repeat(3,1fr)}.bl-g2>div+div,.bl-g3>div+div{border-left:1px solid rgba(255,255,255,.07);padding-left:14px}.bl-g2>div{position:relative;min-width:0;padding-right:8px}
+.bl-sub{margin-top:6px;min-height:22px;display:flex;align-items:center}
+.bl-sp{display:block;width:100%;height:28px;margin-top:8px;overflow:visible}.bl-sp path{fill:none;stroke:var(--grn);stroke-width:2.4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.bl-pb{height:6px;border-radius:4px;background:rgba(255,255,255,.08);margin-top:19px;overflow:hidden}.bl-pb i{display:block;height:100%;border-radius:inherit;background:var(--cal,#FF6B4A);transform-origin:left}
+.bl-dots{display:flex;gap:6px;margin-top:12px}.bl-dots i{flex:1;min-width:0;height:40px;border-radius:11px;background:rgba(255,255,255,.05);display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;color:var(--mut)}
+.bl-dots i.d-ok{background:var(--spt);color:#000}.bl-dots i.d-ok svg{width:16px;height:16px;fill:none;stroke:#000;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.bl-dots i.d-miss{background:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.14)}.bl-dots i.d-fut{opacity:.35}
+.bl-dots.m{gap:2px}.bl-dots.m i{height:26px;border-radius:4px}
+.bl-g3 b+small{display:block;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bl-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--mut);text-align:center}.bl-empty svg{width:34px;height:34px;opacity:.5}.bl-empty b{color:var(--txt);font-size:17px}
+.bl-btns{display:flex;gap:8px;flex:none;margin-top:6px}.bl-btns .btn{flex:1}.bl-btns .btn:disabled{opacity:.4}
+.bl-c.in .bl-blk{animation:blU .6s var(--ease) both;animation-delay:calc(var(--d) * 80ms)}@keyframes blU{from{opacity:0;transform:translateY(14px)}}
+.bl-c.in .bl-b i{animation:blB .9s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i) * 40ms + 200ms)}.bl-c.in .bl-plot.m .bl-b i{animation-delay:calc(var(--i) * 14ms + 200ms)}@keyframes blB{from{transform:scaleY(0)}}
+.bl-c.in .bl-b b{animation:blF .4s both;animation-delay:calc(var(--i) * 40ms + 650ms)}@keyframes blF{from{opacity:0}}
+.bl-c.in .bl-sp path{stroke-dasharray:1;animation:blL 1.3s .35s var(--ease) both}@keyframes blL{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.bl-c.in .bl-pb i{animation:blW 1s .4s var(--ease) both}@keyframes blW{from{transform:scaleX(0)}}
+.bl-c.in .bl-dots i{animation:blP .5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i) * 30ms + 350ms)}.bl-c.in .bl-dots.m i{animation-delay:calc(var(--i) * 12ms + 350ms)}@keyframes blP{from{opacity:0;transform:scale(.5)}}
+.bl-seg.st>i{animation:blS .45s var(--ease)}@keyframes blS{40%{width:110px}}
+.bl:not(.on) *{animation:none!important}
 </style>
 </head>
 <body>
@@ -3499,6 +3540,13 @@ body.lite.nograd:not([data-th=noel]):not([data-th=espace]) .card,body.lite.nogra
     <button class="press rest-x" id="restX" aria-label="Passer">×</button></div>
 </div>
 
+<div class="bl" id="bilan">
+  <div class="bl-hd"><div><small id="blK">Bilan de la semaine</small><h2 id="blT"></h2></div><button class="bl-x press" id="blX" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="bl-bar"><div class="bl-seg"><i></i><button data-m="week" class="on">Semaine</button><button data-m="month">Mois</button></div>
+    <div class="bl-nav"><button class="press" id="blP" aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="press" id="blN" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+  <div class="bl-c" id="blC"></div>
+  <div class="bl-btns"><button class="btn press" id="blS">Partager</button><button class="btn ghost press" id="blD">Fermer</button></div>
+</div>
 <div class="story" id="story">
   <div class="sb-bg"><i></i></div>
   <div class="sb-top"><div class="sb-bars" id="sbBars"></div><button class="sb-close press" id="sbClose" aria-label="Fermer"></button></div>
@@ -7291,7 +7339,7 @@ const shareCard = async o => {
   } catch(e) {}
 };
 const nm = () => (S.profile.name || '').trim() || 'champion';
-const weekStory = () => {
+const weekStoryV1 = () => {
   const [a, b] = recapRange(), now = new Date(), D = k => S.days[k] || {};
   const ks = eachDay(a, b).filter(k => parseKey(k) <= now && S.days[k]), pa = new Date(a); pa.setDate(a.getDate() - 7); const pb = new Date(a); pb.setDate(a.getDate() - 1);
   const pks = eachDay(pa, pb).filter(k => S.days[k]);
@@ -7323,7 +7371,7 @@ const weekStory = () => {
   S.settings.recapSeen = key(a); save();
   story(slides, { share: { kicker:'Bilan de la semaine', title, tiles, file:'semaine-' + key(a) } });
 };
-const monthStory = off => {
+const monthStoryV1 = off => {
   const m = monthData(off), pm = monthData(off + 1), lbl = moLbl(m.a), mn = m.a.toLocaleDateString('fr-BE', { month:'long' });
   if (!m.ks.length) { toast('Aucune donnée ce mois-là'); return; }
   const pavg = pm.ks.length ? pm.avg : null, dw = m.w0 != null ? Math.round((m.w1 - m.w0) * 10) / 10 : null, calAvg = m.cal.length ? m.cal.reduce((x, y) => x + y, 0) / m.cal.length : null;
@@ -7339,6 +7387,84 @@ const monthStory = off => {
   slides.push({ c:'sum', sum: sumPage('Ton mois en un coup d\'œil', lbl, tiles) });
   story(slides, { share: { kicker:'Bilan du mois', title: lbl, tiles, file:'mois-' + m.a.getFullYear() + '-' + (m.a.getMonth() + 1) } });
 };
+
+/* ---------- bilan semaine / mois (page unique) ---------- */
+let BL = null;
+const blRange = (m, off) => { let a, b, pa;
+  if (m === 'week') { a = new Date(recapRange()[0]); a.setDate(a.getDate() - 7 * off); b = new Date(a); b.setDate(a.getDate() + 6); pa = new Date(a); pa.setDate(a.getDate() - 7); }
+  else { const n = new Date(); a = new Date(n.getFullYear(), n.getMonth() - off, 1); b = new Date(a.getFullYear(), a.getMonth() + 1, 0); pa = new Date(a.getFullYear(), a.getMonth() - 1, 1); }
+  const pb = new Date(a); pb.setDate(a.getDate() - 1); return [a, b, pa, pb]; };
+const blData = (m, off) => {
+  const [a, b, pa, pb] = blRange(m, off), now = new Date(), T = today(), D = k => S.days[k] || {}, all = eachDay(a, b);
+  const ks = all.filter(k => parseKey(k) <= now && S.days[k]), pks = eachDay(pa, pb).filter(k => S.days[k]);
+  const st = ks.map(k => D(k).steps || 0), tot = st.reduce((x, y) => x + y, 0), avgS = avgOf(st) || 0, pavgS = avgOf(pks.map(k => D(k).steps || 0));
+  const hit = ks.filter(k => (D(k).steps || 0) >= goalsOn(k).steps).length, best = ks.reduce((q, k) => (D(k).steps || 0) > (q ? D(q).steps : 0) ? k : q, null);
+  const wk = ks.filter(k => D(k).weight), wv = wk.map(k => +D(k).weight), wAvg = avgOf(wv), pwAvg = avgOf(pks.map(k => D(k).weight).filter(Boolean).map(Number));
+  const calK = ks.filter(k => !D(k).off && D(k).calories > 0), calAvg = avgOf(calK.map(k => D(k).calories)), calHit = calK.filter(k => D(k).calories <= (goalsOn(k).kcal + stepBonus(k)) * 1.05).length;
+  const protAvg = avgOf(calK.map(k => sumMeals(D(k).meals || []).p).filter(Boolean)), gw = gymWeek(a, b);
+  const planned = all.filter(k => isTDay(k)).length, done = ks.filter(k => D(k).workout === true).length;
+  const days = all.map(k => ({ k, v: D(k).steps || 0, fut: k > T, w: 'd-' + (D(k).workout === true ? 'ok' : k > T ? 'fut' : isTDay(k) && k < T ? 'miss' : 'rest') }));
+  const mo = d => d.toLocaleDateString('fr-BE', { month: 'long' }), sm = a.getMonth() === b.getMonth();
+  const title = m === 'week' ? (sm ? `${a.getDate()} – ${b.getDate()} ${mo(b)}` : `${a.getDate()} ${mo(a).slice(0, 4)}. – ${b.getDate()} ${mo(b).slice(0, 4)}.`) : moLbl(a);
+  return { m, a, b, ks, tot, avgS, pavgS, hit, best, wv, wAvg, pwAvg, calK, calAvg, calHit, protAvg, gw, planned, done, days, title, G: goals().steps };
+};
+const blPill = (v, pv, inv, u = '%') => { if (!pv || v == null) return ''; const d = u === '%' ? Math.round((v - pv) / pv * 100) : Math.round((v - pv) * 10) / 10, good = inv ? d < 0 : d > 0;
+  return `<em class="bl-pl ${d === 0 ? '' : good ? 'up' : 'dn'}">${d > 0 ? '▲' : d < 0 ? '▼' : '='} ${u === '%' ? Math.abs(d) + ' %' : f1(Math.abs(d)) + ' kg'}</em>`; };
+const blHTML = d => {
+  if (!d.ks.length) return `<div class="bl-empty">${ic('chart')}<b>Aucune donnée</b><small>Rien d'enregistré sur cette période.</small></div>`;
+  const wk = d.m === 'week', mx = Math.max(d.G * 1.12, ...d.days.map(x => x.v), 1), H = v => (v / mx * 100).toFixed(1), kk = v => v >= 1000 ? (Math.round(v / 100) / 10).toString().replace('.', ',') + 'k' : String(v);
+  const wantDown = (goals().target || 0) < (goals().start || d.wAvg || 0);
+  const wPts = d.wv.length > 1 ? (() => { const lo = Math.min(...d.wv), hi = Math.max(...d.wv), sp = Math.max(.4, hi - lo), n = d.wv.length;
+    return d.wv.map((v, i) => [(i / (n - 1) * 100).toFixed(1), (4 + (1 - (v - lo) / sp) * 32).toFixed(1)]); })() : null;
+  const wPath = wPts ? wPts.map(([x, y], i) => { if (!i) return `M${x},${y}`; const [x0, y0] = wPts[i - 1], cx = ((+x0 + +x) / 2).toFixed(1); return ` C${cx},${y0} ${cx},${y} ${x},${y}`; }).join('') : '';
+  const pg = goals().protein, km = stepKm(d.tot);
+  return `
+  <div class="bl-blk bl-st" style="--d:0"><div class="bl-row"><div><small class="bl-k">Pas / jour</small><b class="bl-n" data-c="${Math.round(d.avgS)}">0</b></div>
+      <div class="bl-r">${blPill(d.avgS, d.pavgS)}<small>objectif ${d.hit}/${d.ks.length} j</small></div></div>
+    <div class="bl-plot ${wk ? 'w' : 'm'}"><i class="bl-gl" style="bottom:${H(d.G)}%"></i>
+      ${d.days.map((x, i) => `<div class="bl-b ${x.v >= goalsOn(x.k).steps ? 'ok' : ''} ${x.fut ? 'fut' : ''}" style="--i:${i}"><i style="height:${x.fut ? 0 : Math.max(2, H(x.v))}%"></i>${wk && x.v ? `<b style="bottom:${H(x.v)}%">${kk(x.v)}</b>` : ''}</div>`).join('')}</div>
+    <div class="bl-xl">${d.days.map((x, i) => `<span>${wk ? DAYS[i] : (i === 0 || (i + 1) % 5 === 0 ? i + 1 : '')}</span>`).join('')}</div></div>
+  <div class="bl-blk bl-g2" style="--d:1"><div><small class="bl-k">Poids moyen</small><b class="bl-n">${d.wAvg ? f1(d.wAvg) + '<u>kg</u>' : '—'}</b>
+      <div class="bl-sub">${d.wAvg && d.pwAvg ? blPill(d.wAvg, d.pwAvg, wantDown, 'kg') : `<small>${d.wv.length} pesée${d.wv.length > 1 ? 's' : ''}</small>`}</div>
+      ${wPath ? `<svg class="bl-sp" viewBox="0 0 100 40" preserveAspectRatio="none"><path pathLength="1" d="${wPath}"/></svg>` : ''}</div>
+    <div><small class="bl-k">Kcal / jour</small><b class="bl-n">${d.calAvg ? fmt(Math.round(d.calAvg)) : '—'}</b>
+      <div class="bl-sub"><small>${d.calK.length ? `objectif ${d.calHit}/${d.calK.length} j` : 'aucun repas noté'}</small></div>
+      ${d.calK.length ? `<div class="bl-pb"><i style="width:${Math.round(d.calHit / d.calK.length * 100)}%"></i></div>` : ''}</div></div>
+  <div class="bl-blk" style="--d:2"><div class="bl-row"><div><small class="bl-k">Séances</small><b class="bl-n">${d.done}<u>/ ${Math.max(d.planned, d.done)}</u></b></div>
+      <div class="bl-r"><small>${d.gw.n ? `${fmtDur(d.gw.min)} · ${fmtKg(d.gw.vol)}` : 'aucune séance muscu'}</small></div></div>
+    <div class="bl-dots ${wk ? 'w' : 'm'}">${d.days.map((x, i) => `<i class="${x.w}" style="--i:${i}">${wk ? (x.w === 'd-ok' ? '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : DAYS[i]) : ''}</i>`).join('')}</div></div>
+  <div class="bl-blk bl-g3" style="--d:3"><div><small class="bl-k">Meilleur jour</small><b class="bl-n s">${d.best ? fmt(S.days[d.best].steps) : '—'}</b><small>${d.best ? parseKey(d.best).toLocaleDateString('fr-BE', wk ? { weekday: 'long' } : { day: 'numeric', month: 'short' }).replace('.', '') : ''}</small></div>
+    <div><small class="bl-k">Distance</small><b class="bl-n s">${km >= 100 ? fmt(km) : f1(km)}<u>km</u></b><small>${fmt(Math.round(stepKcal(d.tot)))} kcal</small></div>
+    <div><small class="bl-k">Protéines</small><b class="bl-n s">${d.protAvg ? Math.round(d.protAvg) + '<u>g</u>' : '—'}</b><small>${pg ? 'visé ' + pg + ' g' : 'par jour'}</small></div></div>`; };
+const blShare = d => ({ kicker: d.m === 'week' ? 'Bilan de la semaine' : 'Bilan du mois', title: d.title, file: (d.m === 'week' ? 'semaine-' : 'mois-') + key(d.a),
+  tiles: [['Pas / jour', fmt(Math.round(d.avgS)), d.pavgS ? `${d.avgS >= d.pavgS ? '+' : '−'}${Math.abs(Math.round((d.avgS - d.pavgS) / d.pavgS * 100))} % vs période passée` : '', ACC1],
+    ['Poids moyen', d.wAvg ? f1(d.wAvg) + ' kg' : '—', d.pwAvg && d.wAvg ? `${d.wAvg <= d.pwAvg ? '−' : '+'}${f1(Math.abs(d.wAvg - d.pwAvg))} kg` : '', '#6BD36E'],
+    ['Kcal / jour', d.calAvg ? fmt(Math.round(d.calAvg)) : '—', d.calK.length ? `objectif ${d.calHit}/${d.calK.length} j` : '', '#FF6B4A'],
+    ['Protéines', d.protAvg ? Math.round(d.protAvg) + ' g' : '—', '', '#FF5C8A'],
+    ['Séances', `${d.done}/${Math.max(d.planned, d.done)}`, d.gw.n ? `${fmtDur(d.gw.min)} · ${fmtKg(d.gw.vol)}` : '', '#B88CFF'],
+    ['Meilleur jour', d.best ? fmt(S.days[d.best].steps) : '—', d.best ? parseKey(d.best).toLocaleDateString('fr-BE', { weekday: 'long', day: 'numeric' }) : '', '#5AB8FF']] });
+const blRender = dir => { const d = blData(BL.m, BL.off), c = $('#blC'); BL.d = d;
+  $('#blK').textContent = d.m === 'week' ? 'Bilan de la semaine' : 'Bilan du mois'; $('#blT').textContent = d.title;
+  $$('#bilan .bl-seg button').forEach(b => b.classList.toggle('on', b.dataset.m === d.m)); $('#bilan .bl-seg').classList.toggle('r', d.m === 'month');
+  $('#blN').disabled = !BL.off; $('#blP').disabled = key(d.a) <= firstDay(); $('#blS').disabled = !d.ks.length;
+  const go = () => { if (BL.ao) { BL.ao.cancel(); BL.ao = null; } c.classList.remove('in'); c.innerHTML = blHTML(d); void c.offsetWidth; c.classList.add('in');
+    $$('#blC [data-c]').forEach(el => countTo(el, +el.dataset.c));
+    if (dir) c.animate([{ opacity: 0, transform: `translateX(${dir * 26}px)` }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' }); };
+  if (dir && c.children.length) (BL.ao = c.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-dir * 26}px)` }], { duration: 140, fill: 'forwards' })).onfinish = go; else go(); };
+const bilanOpen = (m, off = 0) => { if (m === 'month' && !blData('month', off).ks.length) { toast('Aucune donnée ce mois-là'); return; }
+  BL = { m, off }; if (m === 'week') { S.settings.recapSeen = key(blRange('week', 0)[0]); save(); }
+  $('#bilan').classList.add('on'); blRender(0); sfx.tap(); buzz(); };
+const bilanClose = () => { $('#bilan').classList.remove('on'); BL = null; sfx.tap(); buzz(); };
+const weekStory = () => bilanOpen('week', 0), monthStory = off => bilanOpen('month', off || 0);
+$('#blX').onclick = $('#blD').onclick = bilanClose;
+$('#blS').onclick = () => BL && BL.d && shareCard(blShare(BL.d));
+$$('#bilan .bl-seg button').forEach(b => b.onclick = () => { if (!BL || BL.m === b.dataset.m) return; const sg = $('#bilan .bl-seg'); sg.classList.remove('st'); void sg.offsetWidth; sg.classList.add('st');
+  BL.m = b.dataset.m; BL.off = 0; blRender(BL.m === 'month' ? 1 : -1); sfx.tap(); buzz(); });
+$('#blP').onclick = () => { if (!BL) return; BL.off++; blRender(-1); sfx.tap(); buzz(); };
+$('#blN').onclick = () => { if (!BL || !BL.off) return; BL.off--; blRender(1); sfx.tap(); buzz(); };
+{ let x0 = null, y0 = 0; const c = $('#blC'); c.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  c.addEventListener('touchend', e => { if (x0 == null || !BL) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) { if (dx > 0) $('#blP').click(); else if (BL.off) $('#blN').click(); } }, { passive: true }); }
 $('#openRecap').onclick = weekStory;
 $('#openMonth').onclick = () => monthStory(period === 'month' ? pOff : 0);
 
@@ -7433,6 +7559,7 @@ const boot = () => {
   if (P.App) P.App.addListener('backButton', () => {
     const top = stack.at(-1);
     if ($('.wfs') && wChartClose) wChartClose();
+    else if (BL) bilanClose();
     else if (SB) closeStory();
     else if ($('#gpxF') && $('#gpxF').classList.contains('on')) gpxClose();
     else if ($('#woSum').classList.contains('on')) sumClose();
