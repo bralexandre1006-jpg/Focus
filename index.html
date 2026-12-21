@@ -6629,9 +6629,9 @@ const gpxDraw = () => { const el = $('#gpxF'); if (!el || !gpxK) return; const a
   C.innerHTML = `<svg width="${W}" height="${Hh}"><defs><linearGradient id="gpxfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${ACC1}" stop-opacity=".28"/><stop offset="1" stop-color="${ACC1}" stop-opacity="0"/></linearGradient></defs>${grid}
     ${H.length > 1 ? `<path d="${d} L${X(H.length - 1)} ${B} L${X(0)} ${B} Z" fill="url(#gpxfg)"/><path d="${d}" class="ln"/>` : ''}
     <line x1="${sx}" x2="${sx}" y1="${T - 8}" y2="${B}" class="sl"/>${H.map((_, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(V[i]).toFixed(1)}" r="${i === sel ? 7 : 3}" class="${i === sel ? 'on' : ''}"/>`).join('')}${xl}</svg>`;
-  const pick = e => { const r = C.getBoundingClientRect(), x = e.clientX - r.left; let bi = 0, bd = 1e9; H.forEach((_, i) => { const dd = Math.abs(X(i) - x); if (dd < bd) { bd = dd; bi = i; } }); if (bi !== gpxSel) { gpxSel = bi; buzz(); gpxDraw(); } };
-  C.onpointerdown = e => { C.setPointerCapture && C.setPointerCapture(e.pointerId); pick(e); C.onpointermove = pick; };
-  C.onpointerup = C.onpointercancel = () => { C.onpointermove = null; }; };
+  const pick = e => { const C2 = $('#gpxC'); if (!C2) return; const r = C2.getBoundingClientRect(), x = e.clientX - r.left; let bi = 0, bd = 1e9; H.forEach((_, i) => { const dd = Math.abs(X(i) - x); if (dd < bd) { bd = dd; bi = i; } }); if (bi !== sel) { gpxSel = bi; buzz(); gpxDraw(); } };
+  C.onpointerdown = e => { el._drag = true; pick(e); };
+  el.onpointermove = e => { if (el._drag) pick(e); }; el.onpointerup = el.onpointercancel = () => { el._drag = false; }; };
 const renderGstats = () => {
   const [a, b] = rangeFor(gPeriod), [pa] = rangeFor(gPeriod, 1), aT = a.getTime(), bT = b.getTime() + 864e5, paT = pa.getTime();
   const ws = S.workouts.filter(w => w.start >= aT && w.start < bT), prev = S.workouts.filter(w => w.start >= paT && w.start < aT);
