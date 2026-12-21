@@ -2938,6 +2938,17 @@ img.rl{opacity:0;filter:blur(12px);transform:scale(1.04);transition:opacity .5s,
 .gpxf-ch .ln{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round}.gpxf-ch .sl{stroke:rgba(255,255,255,.22);stroke-dasharray:3 4}
 .gpxf-ch circle{fill:var(--acc);stroke:none}.gpxf-ch circle.on{fill:var(--bg,#0B0B0F);stroke:#fff;stroke-width:2.5}
 .gpxf-s{display:flex;background:var(--card);border-radius:14px;padding:3px;margin-top:8px}.gpxf-s button{flex:1;height:36px;border-radius:11px;font-size:13px;font-weight:800;color:var(--mut)}.gpxf-s button.on{background:var(--card2);color:var(--txt)}
+
+.gm2{display:flex;gap:10px;height:140px;align-items:stretch}
+.gm2-b{flex:none;display:flex;gap:4px;height:100%}
+.gm2-b>div{position:relative;height:100%;aspect-ratio:100/232;display:flex;flex-direction:column;align-items:center}
+.gm2-b svg{width:100%;height:auto;flex:1;min-height:0;display:block}.gm2-b polygon{transition:fill .5s}
+.gm2-b small{font-size:9px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+.gm2-i{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px}
+.gm2-r{padding:8px 10px;border-radius:13px;background:rgba(255,255,255,.035);min-width:0;display:flex;flex-direction:column;justify-content:center}
+.gm2-r small{font-size:9.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm2-r b{font-size:17px;letter-spacing:-.03em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gm2-r b i{font-style:normal;font-size:12px;color:var(--mut)}.gm2-r b.lo{color:#FFB347}
+.gm2-r span{font-size:10.5px;color:var(--mut);white-space:nowrap}.gm2-r em{font-style:normal;font-weight:800}.gm2-r em.up{color:var(--ok)}.gm2-r em.dn{color:var(--bad)}
 </style>
 </head>
 <body>
@@ -6675,9 +6686,13 @@ const gsMoreDraw = () => { const el = $('#gsMore'); if (!el) return; const now =
   const dur = w30.length ? Math.round(w30.reduce((t, w) => t + (w.min || 0), 0) / w30.length) : 0;
   const T = (l, v, sub, c) => `<div style="--c:${c}"><small>${l}</small><b>${v}</b><span>${sub}</span></div>`;
   const mc = {}; w30.forEach(w => w.ex.forEach(e => { const c = REC_MERGE[e.cat] || e.cat; mc[c] = (mc[c] || 0) + e.sets.length; })); const tm = Object.entries(mc).sort((a, b) => b[1] - a[1])[0];
-  const fq = w30.length / (30 / 7), A = 'var(--acc)';
-  el.innerHTML = T('Séances', w7.length, `7 j · ${w30.length} / 30 j`, A) + T('Volume 30 j', fmtKg(v30), dv == null ? '—' : `${dv >= 0 ? '+' : ''}${dv} % vs avant`, A) + T('PR', prs, 'sur 30 j', A)
-    + T('Fréquence', w30.length ? f1(fq) + '×' : '—', 'par semaine', A) + T('Durée moy.', dur ? dur + ' min' : '—', 'par séance', A) + T('Muscle n°1', tm ? esc(tm[0]) : '—', tm ? `${tm[1]} séries / 30 j` : '', A); };
+  const ALL = [...new Set([...REC_FRONT, ...REC_BACK])], done = ALL.filter(c => mc[c]), low = ['Pecs', 'Dos', 'Épaules', 'Quadriceps', 'Ischios', 'Fessiers', 'Biceps', 'Triceps', 'Mollets', 'Abdos'].filter(c => !mc[c] || mc[c] < 4).sort((x, y) => (mc[x] || 0) - (mc[y] || 0)), mx = Math.max(1, ...Object.values(mc));
+  const R = (l, v, sub, cl = '') => `<div class="gm2-r"><small>${l}</small><b class="${cl}">${v}</b>${sub ? `<span>${sub}</span>` : ''}</div>`;
+  el.className = 'gm2'; el.innerHTML = `<div class="gm2-b" id="gmB"></div><div class="gm2-i">${R('Volume 30 j', fmtKg(v30), dv == null ? '' : `<em class="${dv >= 0 ? 'up' : 'dn'}">${dv >= 0 ? '+' : ''}${dv} %</em>`)}${R('Séries 30 j', sets(w30), `${w30.length} séance${w30.length > 1 ? 's' : ''}`)}${R('Muscles', `${done.length}<i>/${ALL.length}</i>`, 'travaillés')}${R('À relancer', low.length ? esc(low[0]) : 'Rien', low.length ? `${mc[low[0]] || 0} sér.` : '', low.length ? 'lo' : 'ok')}</div>`;
+  exLoad().then(() => { const B = $('#gmB'); if (!B || !EXL) return; const heat = {}; Object.entries(mc).forEach(([c, n]) => (BODY_OF[c] || []).forEach(m => { heat[m] = Math.max(heat[m] || 0, n / mx); }));
+    const mix = (a, b2, t) => { const h = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)), A1 = h(a), B1 = h(b2); return '#' + A1.map((v, i) => Math.round(B1[i] + (v - B1[i]) * t).toString(16).padStart(2, '0')).join(''); };
+    const col = m => heat[m] ? mix(ACC1, '#2B2B35', .3 + .7 * heat[m]) : bodyBase(m);
+    B.innerHTML = `<div>${bodySvg('a', col, 100)}<small>Face</small></div><div>${bodySvg('p', col, 100)}<small>Dos</small></div>`; B.querySelectorAll('svg').forEach(v => v.removeAttribute('width')); }).catch(() => {}); };
 const gsFit = () => { const sc = $('#s-gstats'); if (!sc) return; let top = innerHeight; ['.gymbar', '.tabbar'].forEach(q => { const e = $(q); if (!e) return; const r = e.getBoundingClientRect(); if (r.height && r.top < innerHeight && getComputedStyle(e).opacity !== '0') top = Math.min(top, r.top); });
   sc.style.setProperty('padding-bottom', Math.max(16, innerHeight - top + 10) + 'px', 'important'); recLayout(); };
 addEventListener('resize', () => setTimeout(gsFit, 50));
