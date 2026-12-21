@@ -3025,6 +3025,20 @@ body.lite.nograd:not([data-th=noel]):not([data-th=espace]) .card,body.lite.nogra
 .bl-c.in .bl-dots i{animation:blP .5s cubic-bezier(.34,1.56,.64,1) both;animation-delay:calc(var(--i) * 30ms + 350ms)}.bl-c.in .bl-dots.m i{animation-delay:calc(var(--i) * 12ms + 350ms)}@keyframes blP{from{opacity:0;transform:scale(.5)}}
 .bl-seg.st>i{animation:blS .45s var(--ease)}@keyframes blS{40%{width:110px}}
 .bl:not(.on) *{animation:none!important}
+
+.wcard .inrow{gap:8px}
+.wcard .wfld{position:relative;padding:0 8px 0 16px!important;cursor:text}
+.wcard .wfld input{flex:1 1 auto}.wcard .wfld.has input{flex:none;max-width:calc(100% - 70px)}
+.wcard .wfld .wu{display:none;margin-left:5px;font-size:14px;font-weight:700;color:var(--mut)}.wcard .wfld.has .wu{display:inline}
+.wcard .wclr{margin-left:auto;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.08);color:var(--mut);display:grid;place-items:center;flex:none;opacity:0;transform:scale(.6);pointer-events:none;transition:opacity .2s,transform .3s var(--spring)}
+.wcard .wfld.has .wclr{opacity:1;transform:none;pointer-events:auto}.wcard .wclr svg{width:13px;height:13px}
+.wcard .wsv{height:var(--wh,46px);min-width:124px;padding:0 16px;border-radius:15px;background:var(--acc);color:#000;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:800;flex:none;transition:background .3s,color .3s,transform .15s}
+.wcard .wsv .ck{width:17px;height:17px;flex:none;transition:transform .35s var(--spring),width .3s}.wcard .wsv.off{background:rgba(255,255,255,.06);color:#5E5E6E;pointer-events:none}.wcard .wsv.off .ck{width:0;transform:scale(0)}
+.wcard .wsv.done{background:rgba(61,220,132,.14);color:var(--ok)}
+.wcard .wsv.pop{animation:wPop .5s var(--spring)}@keyframes wPop{30%{transform:scale(.92)}}
+.wcard .wsv.pop .ck{animation:wCk .5s var(--spring)}@keyframes wCk{from{transform:scale(0) rotate(-30deg)}}
+body.lite .wcard .field{height:46px}
+.wcard .wfld input,.wcard .wfld input::placeholder{font-size:17px!important;font-weight:800}
 </style>
 </head>
 <body>
@@ -3101,9 +3115,8 @@ body.lite.nograd:not([data-th=noel]):not([data-th=espace]) .card,body.lite.nogra
       <div class="wbar"><i id="wBar"></i></div>
       <div class="wfoot"><span id="wDiff" class="m"></span><span id="wLeft" class="m"></span></div>
       <div class="inrow">
-        <label class="field"><input id="wIn" type="text" inputmode="decimal" placeholder="Poids du jour"></label>
-        <button class="btn wbtn press" id="wSave" aria-label="Enregistrer le poids"><svg class="ck" viewBox="0 0 24 24"><path d="M5.5 12.8l4.2 4.2L18.5 7.6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lt">Enregistrer</span></button>
-        <button class="xbtn press" id="wDel" aria-label="Effacer le poids du jour"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+        <div class="field wfld"><input id="wIn" type="text" inputmode="decimal" placeholder="Poids du jour"><span class="wu">kg</span><button type="button" class="wclr press" id="wDel" aria-label="Effacer le poids"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></button></div>
+        <button class="wsv press" id="wSave" aria-label="Enregistrer le poids"><svg class="ck" viewBox="0 0 24 24"><path d="M5.5 12.8l4.2 4.2L18.5 7.6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lt">Enregistrer</span></button>
       </div>
     </div>
 
@@ -4173,7 +4186,7 @@ const renderWeight = () => {
   const G = goals(), w = lastWeight(), start = G.start || w, tgt = G.target;
   $('#wNow').textContent = w ? f1(w) : '—';
   $('#wIn').value = day().weight ? f1(day().weight) : '';
-  $('#wIn').placeholder = day().weight ? '' : 'Poids du jour';
+  $('#wIn').placeholder = 'Poids du jour'; wUi();
   const diff = $('#wDiff'), left = $('#wLeft');
   if (!tgt || !w || !start) {
     $('.c-wgt').classList.add('nog'); $('#wPct').innerHTML = wDelta30(); $('#wBar').style.width = '0%';
@@ -4195,17 +4208,25 @@ const renderWeight = () => {
   left.className = 'm';
   left.textContent = (total > 0 ? w <= tgt : w >= tgt) ? 'Objectif atteint' : f1(rem) + ' kg restants';
 };
+let wCv = null;
+const wUi = () => { const i = $('#wIn'), f = i.closest('.wfld'), v = i.value.trim(), n = num(v), sv = day().weight, ok = n && n >= 20 && n <= 400, same = ok && sv && Math.abs(n - sv) < .05, bt = $('#wSave');
+  f.classList.toggle('has', !!v);
+  if (v) { const cs = getComputedStyle(i), cx = (wCv ||= document.createElement('canvas').getContext('2d')); cx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; i.style.width = Math.ceil(cx.measureText(v).width + 3) + 'px'; } else i.style.width = '';
+  bt.classList.toggle('off', !ok); bt.classList.toggle('done', !!same); bt.querySelector('.lt').textContent = same ? 'Noté' : 'Enregistrer'; };
+$('#wIn').addEventListener('input', wUi);
+$('#wIn').closest('.wfld').addEventListener('click', e => { if (!e.target.closest('button')) $('#wIn').focus(); });
 $('#wSave').onclick = e => {
-  const v = num($('#wIn').value);
+  const v = num($('#wIn').value); if (e.currentTarget.classList.contains('done')) { sfx.tap(); return; }
   if (!v || v<20 || v>400) { sfx.no(); buzz('medium'); toast('Poids invalide'); return; }
   const before = day().weight;
   day().weight = +v.toFixed(1); day().wsrc = 'man'; save(); $('#wIn').blur();
   renderWeight(); sfx.ok(); buzz('success'); toast(before ? 'Poids modifié ✓' : 'Poids enregistré ✓');
+  { const bt = $('#wSave'); bt.classList.remove('pop'); void bt.offsetWidth; bt.classList.add('pop'); }
   const G = goals(); if (G.target && G.start && (G.start > G.target ? v <= G.target : v >= G.target)) burst(e.currentTarget, ['#6BD36E','#D7FF3A','#ffffff']);
 };
 $('#wIn').addEventListener('keydown', e=>{ if(e.key==='Enter') $('#wSave').click(); });
-$('#wDel').onclick = () => {
-  if (!day().weight) { sfx.no(); toast('Aucun poids aujourd\'hui'); return; }
+$('#wDel').onclick = () => { const i = $('#wIn'), n = num(i.value), sv = day().weight;
+  if (!sv || !n || Math.abs(n - sv) >= .05) { i.value = ''; wUi(); i.focus(); sfx.tap(); buzz(); return; }
   { const d = day(); if (d.wsrc === 'hc') d.hcSkip = d.hct || Date.now(); d.weight = null; delete d.wsrc; } save(); renderWeight(); sfx.no(); buzz('medium'); toast('Poids du jour effacé');
 };
 
