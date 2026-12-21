@@ -2911,6 +2911,12 @@ img.rl{opacity:0;filter:blur(12px);transform:scale(1.04);transition:opacity .5s,
 #tabbar .tab-ind,body.lite #tabbar .tab-ind{transition:transform .2s cubic-bezier(.3,.7,.2,1),width .2s cubic-bezier(.3,.7,.2,1)!important}
 #tabbar .tab.tpop svg{animation:tPop .45s cubic-bezier(.34,1.56,.64,1)}@keyframes tPop{0%{transform:scale(.8,1.15)}55%{transform:scale(1.15,.9)}100%{transform:translateY(-1px) scale(1.08)}}
 .rt .rt-fav{position:absolute!important;top:8px;right:8px;margin:0!important;z-index:2}
+.bx-t{position:relative}.bx-t button{position:relative;z-index:1;width:64px;padding:0!important;background:none!important;transition:color .25s}
+.bx-t button:active{transform:scale(.92)}
+.bx-i{position:absolute;top:3px;bottom:3px;left:3px;width:64px;border-radius:9px;background:var(--acc);transition:transform .42s cubic-bezier(.3,1.15,.4,1)}
+.bx-i.r{transform:translateX(66px)}
+.bx-i.st{animation:bxSt .42s cubic-bezier(.3,.7,.2,1)}@keyframes bxSt{40%{width:96px;scale:1 .82}100%{width:64px}}
+.bx-i.r.st{animation-name:bxStR}@keyframes bxStR{40%{width:96px;margin-left:-32px;scale:1 .82}100%{width:64px;margin-left:0}}
 </style>
 </head>
 <body>
@@ -6824,10 +6830,10 @@ const recDraw = async () => { const el = $('#gsRec'); if (!el) return; try { awa
   const tot = Object.values(ser).reduce((x, y) => x + y, 0), per = 'sur 7 jours';
   const tag = (c, lr) => { const v = R[c], n = ser[c] || 0, col = v ? colOf(v.rdy) : '#4A4A56', on = v || n;
     return `<div class="bx-tag ${lr} ${on ? '' : 'off'}" data-c="${esc(c)}" data-lr="${lr}" style="--c:${col}"><b>${esc(c)}</b><small><em>${v ? tl(v) : '—'}</em><span>${n} sér.</span></small></div>`; };
-  el.innerHTML = `<div class="bx"><div class="bx-t"><button data-rs="a" class="${recSide === 'a' ? 'on' : ''}">Face</button><button data-rs="p" class="${recSide === 'p' ? 'on' : ''}">Dos</button></div>
+  el.innerHTML = `<div class="bx"><div class="bx-t"><i class="bx-i ${recSide === 'p' ? 'r' : ''}"></i><button data-rs="a" class="${recSide === 'a' ? 'on' : ''}">Face</button><button data-rs="p" class="${recSide === 'p' ? 'on' : ''}">Dos</button></div>
     <div class="bx-v" id="bxV">${['a', 'p'].map(sd => `<div class="bx-l ${sd === recSide ? 'on' : ''}" data-sd="${sd}"><div class="bx-glow"></div><div class="bx-b">${bodySvg(sd, cf, 100)}</div><svg class="bx-ln"></svg>${[...REC_VIEW[sd].L.map(c => tag(c, 'L')), ...REC_VIEW[sd].R.map(c => tag(c, 'R'))].join('')}</div>`).join('')}</div>
     <div class="bx-f"><b>${tot}</b> séries ${per}</div></div>`;
-  const setSide = sd => { recSide = sd; $$('#bxV .bx-l').forEach(l => l.classList.toggle('on', l.dataset.sd === sd)); $$('#gsRec [data-rs]').forEach(x => x.classList.toggle('on', x.dataset.rs === sd)); buzz(); };
+  const setSide = sd => { recSide = sd; $$('#bxV .bx-l').forEach(l => l.classList.toggle('on', l.dataset.sd === sd)); $$('#gsRec [data-rs]').forEach(x => x.classList.toggle('on', x.dataset.rs === sd)); const pi = $('#gsRec .bx-i'); if (pi && pi.classList.contains('r') !== (sd === 'p')) { pi.classList.toggle('r', sd === 'p'); pi.classList.remove('st'); void pi.offsetWidth; pi.classList.add('st'); } buzz(); };
   $$('#gsRec [data-rs]').forEach(b => b.onclick = () => setSide(b.dataset.rs)); $$('#bxV .bx-b').forEach(b => b.onclick = () => setSide(recSide === 'a' ? 'p' : 'a'));
   requestAnimationFrame(recLayout);
   $('#recHowI').onclick = recInfo; };
