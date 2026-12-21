@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="ld">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
@@ -2956,8 +2956,7 @@ img.rl{opacity:0;filter:blur(12px);transform:scale(1.04);transition:opacity .5s,
 .gm2-r:last-child{border:0;padding:0!important}
 .gm2-r span{font-size:13px!important;color:var(--mut);font-weight:700}
 .gm2-r b{font-size:16.5px!important;margin:0!important}.gm2-r b em{font-size:11.5px;margin-right:4px}
-.gm2-r span:has(small){min-width:0;line-height:1.15}.gm2-r span small{display:block;font-size:11px;text-transform:none;letter-spacing:0;font-weight:600}.gm2-r:has(span small){align-items:center}.gm2-r:has(span small) b{flex:none}
-.gm2-r b.up,.gm2-r b.tp u{color:var(--ok)}.gm2-r b.dn{color:var(--bad)}.gm2-r b.tp{display:flex;align-items:baseline;gap:6px;min-width:0}.gm2-r b.tp u{text-decoration:none;flex:none}.gm2-r b.tp small{font-size:12px;font-weight:700;text-transform:none;letter-spacing:0;min-width:0}
+.gm2-r b.up{color:var(--ok)}.gm2-r b.dn{color:var(--bad)}
 body.lite.nograd .card{border:1px solid rgba(255,255,255,.06)!important;box-shadow:0 8px 22px rgba(0,0,0,.28)!important}
 body.lite.nograd .card::before{display:none!important}
 body.lite.nograd:not([data-th=noel]):not([data-th=espace]) .card,body.lite.nograd .card:not(:is(#s-today,#s-stats)>.card){background-image:none!important}
@@ -3078,6 +3077,10 @@ body.lite .wcard .field{height:46px}
 .wsh-r{display:block;width:calc(100% + 40px);height:88px;margin:18px -20px 0;touch-action:none;outline:none;cursor:grab}
 .wsh .btn{width:100%;height:54px!important;margin-top:18px;border-radius:17px;font-size:17px}
 #wSheet{z-index:160}body:has(#wSheet.on) #dim{z-index:155}.wcard .wfld,.wcard .wfld input{cursor:pointer!important}.wcard .wfld input{pointer-events:none}
+html.ld body>:not(#splash){display:none!important}
+#splash:not(.go) *{animation-play-state:paused!important}
+#splash,#splash.fly{background:none}#splash::before{content:'';position:absolute;inset:0;background:var(--bg);transition:opacity .5s ease;will-change:opacity}#splash.fly::before{opacity:0}
+.sp-logo{will-change:transform}#splash.fly{pointer-events:none}
 </style>
 </head>
 <body>
@@ -3791,6 +3794,7 @@ body.lite .wcard .field{height:46px}
 <div class="sheet" id="sheet"><h4 id="shT"></h4><p id="shP"></p><div class="row"><button class="btn ghost press" id="shNo">Annuler</button><button class="btn danger press" id="shYes">Confirmer</button></div></div>
 
 <script>
+document.documentElement.classList.remove('ld');
 (() => {
 /* ---------- utils ---------- */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -3991,7 +3995,9 @@ $('#dim').onclick = () => { if (Date.now() - woOpenedAt < 600) return; const top
 $$('[data-close]').forEach(b => b.onclick = () => { closeOv(b.closest('.modal').id); sfx.tap(); buzz(); });
 
 /* ---------- count-up ---------- */
+let preB = null;
 const countTo = (el, to, dec=0) => {
+  if (preB) { preB.push(() => countTo(el, to, dec)); return; }
   const from = parseFloat(el.dataset.v || 0); el.dataset.v = to;
   const t0 = performance.now(), D = 900;
   const step = t => { const k = Math.min(1,(t-t0)/D), e = 1-Math.pow(1-k,4), v = from + (to-from)*e;
@@ -4188,12 +4194,12 @@ const renderSteps = () => {
   $('#stepGoalTxt').textContent = fmt(g);
   $('#stepsOf').textContent = `Objectif ${fmt(g)}`;
   const pc = Math.round(s / g * 100), pe = $('#stepsPct');
-  pe.innerHTML = pc + '<small>%</small>'; { const rg = document.querySelector('.c-steps .ring'); if (rg) rg.style.setProperty('--sa', Math.min(1, s / g)); } pe.classList.toggle('p3', pc >= 100 && pc < 1000); pe.classList.toggle('p4', pc >= 1000);
+  pe.innerHTML = pc + '<small>%</small>'; { const rg = document.querySelector('.c-steps .ring'); if (rg) { const f = () => rg.style.setProperty('--sa', Math.min(1, s / g)); preB ? preB.push(f) : f(); } } pe.classList.toggle('p3', pc >= 100 && pc < 1000); pe.classList.toggle('p4', pc >= 1000);
   $('#stepsBig').classList.toggle('done', s >= g);
   countTo($('#burnK'), Math.round(stepKcal(s)));
   $('#burnD').textContent = f1(stepKm(s)) + ' km';
   { const sb = $('#stepsBar'); if (sb) sb.style.width = Math.min(100, s / g * 100) + '%'; const sl = $('#stepsLeft'); if (sl) { sl.textContent = s >= g ? '✓' : fmt(g - s); $('#stepsLeftU').textContent = s >= g ? 'atteint' : 'reste'; } }
-  const off = 326.7 * (1 - Math.min(1, s/g)); $('#ringFg').style.strokeDashoffset = off; $('#ringGl').style.strokeDashoffset = off;
+  const off = 326.7 * (1 - Math.min(1, s/g)); { const f = () => { $('#ringFg').style.strokeDashoffset = off; $('#ringGl').style.strokeDashoffset = off; }; preB ? preB.push(f) : f(); }
 };
 
 /* poids */
@@ -6065,7 +6071,7 @@ const finishOb = () => {
   S.onboarded = true; save(); scheduleAll();
   sfx.win(); buzz('success'); burst($('#obNext'));
   $('#ob').classList.add('gone'); setTimeout(()=>$('#ob').classList.add('hidden'),650);
-  boot();
+  boot(); landed();
 };
 
 /* ---------- MUSCULATION ---------- */
@@ -6884,12 +6890,11 @@ const gsMoreDraw = () => { const el = $('#gsMore'); if (!el) return; const now =
   const dur = w30.length ? Math.round(w30.reduce((t, w) => t + (w.min || 0), 0) / w30.length) : 0;
   const T = (l, v, sub, c) => `<div style="--c:${c}"><small>${l}</small><b>${v}</b><span>${sub}</span></div>`;
   const mc = {}; w30.forEach(w => w.ex.forEach(e => { const c = REC_MERGE[e.cat] || e.cat; mc[c] = (mc[c] || 0) + e.sets.length; })); const tm = Object.entries(mc).sort((a, b) => b[1] - a[1])[0];
-  const bst = l => { const o = {}; l.forEach(w => w.ex.forEach(e => { const b = bestSet(e.sets); if (!(b.e > 0)) return; const q = o[exKey(e.name)] ||= { n: e.name, e: 0, kg: 0 }; q.e = Math.max(q.e, b.e); q.kg = Math.max(q.kg, ...e.sets.map(x => +x.kg || 0)); })); return o; };
-  const bN = bst(w30), bP = bst(p30), cm = Object.keys(bN).filter(k => bP[k]), fo = cm.length ? Math.round(cm.reduce((t, k) => t + bN[k].e / bP[k].e - 1, 0) / cm.length * 100) : null;
-  const tp = cm.map(k => ({ n: bN[k].n, d: Math.round((bN[k].kg - bP[k].kg) * 10) / 10 })).filter(x => x.d > 0).sort((x, y) => y.d - x.d)[0];
+  const bst = l => { const o = {}; l.forEach(w => w.ex.forEach(e => { const b = bestSet(e.sets); if (!(b.e > 0)) return; const k = exKey(e.name); o[k] = Math.max(o[k] || 0, b.e); })); return o; };
+  const bN = bst(w30), bP = bst(p30), cm = Object.keys(bN).filter(k => bP[k]), fo = cm.length ? Math.round(cm.reduce((t, k) => t + bN[k] / bP[k] - 1, 0) / cm.length * 100) : null;
   const mx = Math.max(1, ...Object.values(mc));
   const R = (l, v, sub, cl = '') => `<div class="gm2-r"><span>${l}</span><b class="${cl}">${sub ? `${sub} ` : ''}${v}</b></div>`;
-  el.className = 'gm2'; el.innerHTML = `<div class="gm2-b" id="gmB"></div><div class="gm2-i">${R('Volume 30 j', fmtKg(v30), dv == null ? '' : `<em class="${dv >= 0 ? 'up' : 'dn'}">${dv >= 0 ? '+' : ''}${dv} %</em>`)}${R('Séries', sets(w30), '')}${R('Force', fo == null ? '—' : `${fo > 0 ? '+' : fo < 0 ? '−' : ''}${Math.abs(fo)} %`, '', fo > 0 ? 'up' : fo < 0 ? 'dn' : '')}${R(tp && tp.n.length > 9 ? `Top progrès<small>${esc(tp.n)}</small>` : 'Top progrès', tp ? `${tp.n.length > 9 ? '' : `<small>${esc(tp.n)}</small>`}<u>+${kgTxt(tp.d)} kg</u>` : '—', '', 'tp')}</div>`;
+  el.className = 'gm2'; el.innerHTML = `<div class="gm2-b" id="gmB"></div><div class="gm2-i">${R('Volume 30 j', fmtKg(v30), dv == null ? '' : `<em class="${dv >= 0 ? 'up' : 'dn'}">${dv >= 0 ? '+' : ''}${dv} %</em>`)}${R('Séries', sets(w30), '')}${R('Force', fo == null ? '—' : `${fo > 0 ? '+' : fo < 0 ? '−' : ''}${Math.abs(fo)} %`, '', fo > 0 ? 'up' : fo < 0 ? 'dn' : '')}${R('Meilleure séance', w30.length ? fmtKg(Math.max(...w30.map(woVol))) : '—', '')}</div>`;
   exLoad().then(() => { const B = $('#gmB'); if (!B || !EXL) return; const heat = {}; Object.entries(mc).forEach(([c, n]) => (BODY_OF[c] || []).forEach(m => { heat[m] = Math.max(heat[m] || 0, n / mx); }));
     const mix = (a, b2, t) => { const h = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)), A1 = h(a), B1 = h(b2); return '#' + A1.map((v, i) => Math.round(B1[i] + (v - B1[i]) * t).toString(16).padStart(2, '0')).join(''); };
     const col = m => heat[m] ? mix(ACC1, '#2B2B35', .3 + .7 * heat[m]) : bodyBase(m);
@@ -7679,18 +7684,24 @@ document.addEventListener('visibilitychange', ()=>{
   if (f && f.isConnected && f.offsetParent !== null) setTimeout(() => { f.focus({ preventScroll: true }); try { const n = f.value.length; f.setSelectionRange(n, n); } catch (e) {} }, 250);
 });
 setInterval(() => { if (!document.hidden) syncRecording(); }, 120000);
-let booted = false;
-const boot = () => {
-  if (booted) return; booted = true;
-  $('#tabbar').classList.remove('hide');
-  setTimeout(moveInd, 60); renderToday(); syncPill(); placeBridge();
+let booted = false, isLanded = false; const landQ = [];
+const whenLanded = f => isLanded ? f() : landQ.push(f);
+/* tout ce qui est lourd attend que le logo soit posé, sinon l'animation saccade */
+const landed = () => {
+  if (isLanded) return; isLanded = true;
+  $('#tabbar').classList.remove('hide'); setTimeout(moveInd, 60); setTimeout(placeBridge, 700);
   const later = (f, ms) => setTimeout(() => (window.requestIdleCallback || (g => g()))(f, { timeout: 1500 }), ms);
-  later(startSteps, 700); later(scheduleAll, 1300); later(launchExtras, 1600); later(() => offerFreeze(), 3000); later(() => syncHC(), 2200);
-  if (LN) LN.addListener('localNotificationActionPerformed', e => { if (e && e.notification && e.notification.id === 9000) setTimeout(weekStory, 400); });
+  later(startSteps, 150); later(scheduleAll, 900); later(launchExtras, 1300); later(() => syncHC(), 1900); later(() => offerFreeze(), 2600);
+  landQ.splice(0).forEach(f => f());
   // Ouvre le bilan une fois, le dimanche soir ou le lundi
   const n = new Date(), [ra, rb] = recapRange();
   if (S.settings.recap !== false && ((wd(n) === 6 && n.getHours() >= 19) || wd(n) === 0) && S.settings.recapSeen !== key(ra)
-      && Object.keys(S.days).some(k => { const t = parseKey(k); return t >= ra && t <= rb; })) setTimeout(weekStory, 900);
+      && Object.keys(S.days).some(k => { const t = parseKey(k); return t >= ra && t <= rb; })) setTimeout(weekStory, 450);
+};
+const boot = () => {
+  if (booted) return; booted = true;
+  renderToday(); syncPill();
+  if (LN) LN.addListener('localNotificationActionPerformed', e => { if (e && e.notification && e.notification.id === 9000) whenLanded(() => setTimeout(weekStory, 400)); });
   if (P.App) P.App.addListener('backButton', () => {
     const top = stack.at(-1);
     if ($('.wfs') && wChartClose) wChartClose();
@@ -7704,22 +7715,23 @@ const boot = () => {
     else if (cur!=='today') go('today'); else P.App.minimizeApp && P.App.minimizeApp();
   });
 };
-/* animation d'ouverture, puis lancement */
-setTimeout(() => {
-  if (!S.onboarded) { $('#ob').classList.remove('hidden'); daysPicker($('#oDays'), obTD); renderOb(); }
-  else boot();
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    const sp = $('#splash'), lg = sp.querySelector('.sp-logo'), tl = document.querySelector('#s-today .toplogo');
-    const fly = !!(lg && tl && S.onboarded && tl.getBoundingClientRect().width);
-    sp.classList.add('out'); if (fly) sp.classList.add('fly'); $('.app').classList.remove('pre'); buzz();
-    if (!fly) { setTimeout(() => sp.remove(), 550); return; }
-    tl.style.opacity = 0; const a = lg.getBoundingClientRect(), t0 = performance.now(), D = 1050, ez = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-    const step = t => { const k = Math.min(1, (t - t0) / D), e = ez(k), b = tl.getBoundingClientRect(), sc = 1 + (b.height / a.height - 1) * e;
-      lg.style.transform = `translate(${((b.x + b.width / 2 - (a.x + a.width / 2)) * e).toFixed(1)}px,${((b.y + b.height / 2 - (a.y + a.height / 2)) * e).toFixed(1)}px) scale(${sc.toFixed(3)})`;
-      if (k < 1) requestAnimationFrame(step); else { tl.style.opacity = ''; sp.remove(); } };
-    requestAnimationFrame(step);
-  }));
-}, 1800);
+/* animation d'ouverture : l'accueil est préparé d'abord, le logo se dessine ensuite, le thread libre */
+{ const sp = $('#splash'), ob = !S.onboarded, raf2 = f => requestAnimationFrame(() => requestAnimationFrame(f));
+  if (ob) { $('#ob').classList.remove('hidden'); daysPicker($('#oDays'), obTD); renderOb(); }
+  else { preB = []; try { boot(); } finally { landQ.push(...preB); preB = null; } }
+  const reveal = () => {
+    const lg = sp.querySelector('.sp-logo'), tl = $('#s-today .toplogo'), app = $('.app'), sc = $('#s-today'), D = 1050;
+    sc.style.transition = 'none'; app.classList.remove('pre'); const b = tl && tl.getBoundingClientRect(), fly = !!(lg && lg.animate && !ob && b && b.width);
+    if (fly) { app.classList.add('pre'); void sc.offsetWidth; } sc.style.transition = '';
+    raf2(() => {
+      app.classList.remove('pre'); sp.classList.add('out'); if (fly) sp.classList.add('fly'); buzz();
+      if (!fly) { setTimeout(() => sp.remove(), 550); if (!ob) landed(); return; }
+      const a = lg.getBoundingClientRect(); tl.style.opacity = 0; $('#tabbar').classList.remove('hide');
+      const an = lg.animate([{ transform: 'none' }, { transform: `translate(${b.x + b.width / 2 - a.x - a.width / 2}px,${b.y + b.height / 2 - a.y - a.height / 2}px) scale(${b.height / a.height})` }], { duration: D, easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' });
+      let ok = false; const fin = () => { if (ok) return; ok = true; tl.style.opacity = ''; sp.remove(); landed(); }; an.onfinish = fin; setTimeout(fin, D + 500);
+    }); };
+  raf2(() => { sp.classList.add('go'); setTimeout(reveal, 1750); });
+}
 })();
 </script>
 </body>
