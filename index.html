@@ -3048,7 +3048,11 @@ body.lite .wcard .field{height:46px}
 #s-today .c-wgt,#wkCard{position:relative;overflow:hidden!important;isolation:isolate}
 .cdeco{position:absolute!important;inset:0;width:100%!important;height:100%!important;z-index:-1!important;pointer-events:none;margin:0!important}
 #wkCard .drs,#wkCard.isrest .dgo,#wkCard.hasex .dgo{display:none}#wkCard.isrest .drs{display:block}
-#wkCard .wb,#wkCard .wgym,#wkCard .wcta.live{background-color:#18181F!important}
+#wkCard .wgym{background-color:#18181F!important}
+#wkCard .wcta,#wkCard .wcta.live{background:rgba(14,15,12,.38)!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px var(--acc)!important}
+#wkCard .wcta .ct b{text-shadow:0 1px 3px rgba(0,0,0,.75)}#wkCard .wcta .ct small{opacity:1;color:var(--acc);text-shadow:0 1px 3px rgba(0,0,0,.75)}
+#wkCard .wcta .ci{background:var(--acc)!important}#wkCard .wcta .ci svg{stroke:#0B0B0F!important}#wkCard .wcta .ca{background:var(--acc)!important;color:#0B0B0F!important}
+#wkCard .wcta[data-cta=done]:not(.live) .ca{background:none!important;color:var(--acc)!important;box-shadow:inset 0 0 0 1.5px var(--acc)}
 #wkCard #restV .i-rest{display:none}#wkCard #restV{min-height:64px}
 #s-today .wcard .wfld{background:#26262F}#s-today .wcard .wsv.off{background:#26262F;color:#777786}#s-today .wcard .wsv.done{background:#1F3B2C}
 #s-today .c-wgt .wbar{background:#35353F}
