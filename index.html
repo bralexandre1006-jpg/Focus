@@ -2917,6 +2917,27 @@ img.rl{opacity:0;filter:blur(12px);transform:scale(1.04);transition:opacity .5s,
 .bx-i.r{transform:translateX(66px)}
 .bx-i.st{animation:bxSt .42s cubic-bezier(.3,.7,.2,1)}@keyframes bxSt{40%{width:96px;scale:1 .82}100%{width:64px}}
 .bx-i.r.st{animation-name:bxStR}@keyframes bxStR{40%{width:96px;margin-left:-32px;scale:1 .82}100%{width:64px;margin-left:0}}
+
+#s-gstats .gs-prog #gsProg{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}#s-gstats .gs-prog #gsProg::-webkit-scrollbar{display:none}
+.gpl{display:flex;flex-direction:column;gap:7px}
+.gpl-r{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:16px;background:var(--card2);text-align:left;color:var(--txt);font:inherit}
+.gpl-n{flex:1;min-width:0}.gpl-n b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gpl-n small{font-size:12px;color:var(--mut);font-weight:700}
+.gpl-r>svg:not(.gpl-c){width:70px;height:28px;flex:none;overflow:visible}.gpl-r polyline{fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.gpl-r>span{width:70px;flex:none}
+.gpl-r em{flex:none;min-width:62px;text-align:center;font-style:normal;font-size:12px;font-weight:800;padding:4px 7px;border-radius:9px;background:rgba(255,255,255,.06);color:var(--mut)}.gpl-r em.up{background:rgba(61,220,132,.14);color:var(--ok)}.gpl-r em.dn{background:rgba(255,77,106,.14);color:var(--bad)}
+.gpl-c{width:15px;height:15px;flex:none;fill:none;stroke:var(--mut);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.gpxf{position:fixed;inset:0;z-index:180;background:var(--bg,#0B0B0F);opacity:0;visibility:hidden;transform:scale(.94);transition:opacity .28s,transform .45s cubic-bezier(.22,1,.36,1),visibility 0s .45s}
+.gpxf.on{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .45s cubic-bezier(.22,1,.36,1)}
+.gpxf-in{height:100%;display:flex;flex-direction:column;padding:calc(var(--st) + 16px) 18px calc(var(--sb) + 18px)}
+.gpxf-t{display:flex;align-items:center;gap:12px}.gpxf-t b{display:block;font-size:20px;letter-spacing:-.02em}.gpxf-t small{font-size:12.5px;color:var(--mut);font-weight:700}
+.gpxf-b{width:42px;height:42px;flex:none;border-radius:14px;background:var(--card);display:grid;place-items:center}.gpxf-b svg{width:20px;height:20px;fill:none;stroke:var(--txt);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.gpxf-h{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:22px}
+.gpxf-h small{font-size:13px;color:var(--mut);font-weight:700}.gpxf-h b{display:block;font-size:48px;letter-spacing:-.05em;line-height:1.05;font-variant-numeric:tabular-nums}.gpxf-h b u{text-decoration:none;font-size:19px;color:var(--mut);margin-left:4px}.gpxf-h span{font-size:13px;color:var(--mut);font-weight:700}
+.gpxf-h em{font-style:normal;font-size:12.5px;font-weight:800;padding:5px 9px;border-radius:10px;background:rgba(255,255,255,.06);color:var(--mut);text-align:right;margin-bottom:6px}.gpxf-h em.up{background:rgba(61,220,132,.14);color:var(--ok)}.gpxf-h em.dn{background:rgba(255,77,106,.14);color:var(--bad)}
+.gpxf-ch{flex:1;min-height:0;margin:14px 0 10px;touch-action:none}.gpxf-ch svg{display:block;overflow:visible}
+.gpxf-ch .gl{stroke:rgba(255,255,255,.06);stroke-width:1}.gpxf-ch text{fill:#5A5A6E;font-size:11px;font-weight:700}
+.gpxf-ch .ln{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round}.gpxf-ch .sl{stroke:rgba(255,255,255,.22);stroke-dasharray:3 4}
+.gpxf-ch circle{fill:var(--acc);stroke:none}.gpxf-ch circle.on{fill:var(--bg,#0B0B0F);stroke:#fff;stroke-width:2.5}
+.gpxf-s{display:flex;background:var(--card);border-radius:14px;padding:3px;margin-top:8px}.gpxf-s button{flex:1;height:36px;border-radius:11px;font-size:13px;font-weight:800;color:var(--mut)}.gpxf-s button.on{background:var(--card2);color:var(--txt)}
 </style>
 </head>
 <body>
@@ -6577,6 +6598,40 @@ let gsEx = null, gsM = 'kg', gsSel = null;
 const exHist = k => S.workouts.filter(w => w.ex.some(e => exKey(e.name) === k)).sort((a, b) => a.start - b.start).map(w => { const e = w.ex.find(z => exKey(z.name) === k), ok = e.sets.filter(st => num(st.reps) > 0);
   if (!ok.length) return null; const b = ok.reduce((m, st) => num(st.kg) > num(m.kg) || (num(st.kg) === num(m.kg) && +st.reps > +m.reps) ? st : m, ok[0]);
   return { t: w.start, name: e.name, cat: e.cat, kg: num(b.kg), r: +b.reps, e1: Math.max(...ok.map(e1rm)), vol: ok.reduce((t, st) => t + setVol(st, e.uni), 0), n: ok.length, mr: Math.max(...ok.map(st => +st.reps)) }; }).filter(Boolean);
+
+let gpxK = null, gpxP = 'all', gpxSel = null;
+const gpxOpen = (k, from) => { gpxK = k; gpxSel = null; gpxM = 'kg'; gpxP = 'all'; let el = $('#gpxF');
+  if (!el) { el = document.createElement('div'); el.id = 'gpxF'; el.className = 'gpxf'; document.body.appendChild(el); }
+  if (from) { const r = from.getBoundingClientRect(); el.style.transformOrigin = `50% ${Math.round(r.top + r.height / 2)}px`; }
+  gpxDraw(); requestAnimationFrame(() => el.classList.add('on')); sfx.tap(); buzz(); };
+let gpxM = 'kg';
+const gpxClose = () => { const el = $('#gpxF'); if (el) el.classList.remove('on'); sfx.tap(); buzz(); };
+const gpxDraw = () => { const el = $('#gpxF'); if (!el || !gpxK) return; const all = exHist(gpxK); if (!all.length) return;
+  const PD = { m1: 31, m3: 92, m6: 183 }, H0 = gpxP === 'all' ? all : all.filter(h => h.t >= Date.now() - PD[gpxP] * 864e5), H = H0.length ? H0 : all.slice(-1);
+  const M = { kg: ['Charge', x => x.kg, ' kg', 'Charge max'], e1: ['1RM', x => x.e1, ' kg', '1RM estimé'], vol: ['Volume', x => x.vol, ' kg', 'Volume'], r: ['Reps', x => x.mr, '', 'Répétitions max'] }, mf = M[gpxM][1], u = M[gpxM][2];
+  const fx = v => gpxM === 'r' ? Math.round(v) : kgTxt(Math.round(v * 10) / 10), sel = gpxSel != null && gpxSel < H.length ? gpxSel : H.length - 1, s0 = H[sel], V = H.map(mf);
+  const d0 = V.length > 1 ? V.at(-1) - V[0] : 0, cat = all.at(-1).cat || '';
+  el.innerHTML = `<div class="gpxf-in"><div class="gpxf-t"><button class="gpxf-b press" id="gpxX"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div><b>${esc(all.at(-1).name)}</b><small>${all.length} séance${all.length > 1 ? 's' : ''}${cat ? ' · ' + esc(cat) : ''}</small></div></div>
+    <div class="gpxf-h"><div><small>${M[gpxM][3]} · ${new Date(s0.t).toLocaleDateString('fr-BE', { day: 'numeric', month: 'short' })}</small><b>${fx(mf(s0))}<u>${u || ' rép.'}</u></b><span>${kgTxt(s0.kg)} kg × ${s0.r}</span></div>${V.length > 1 ? `<em class="${d0 > 0 ? 'up' : d0 < 0 ? 'dn' : ''}">${d0 > 0 ? '+' : d0 < 0 ? '−' : '±'}${fx(Math.abs(d0))}${u} sur la période</em>` : ''}</div>
+    <div class="gpxf-ch" id="gpxC"></div>
+    <div class="gpxf-s" data-k="p">${[['m1', '1 mois'], ['m3', '3 mois'], ['m6', '6 mois'], ['all', 'Tout']].map(([k, l]) => `<button data-v="${k}" class="${k === gpxP ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <div class="gpxf-s" data-k="m">${Object.entries(M).map(([k, v]) => `<button data-v="${k}" class="${k === gpxM ? 'on' : ''}">${v[0]}</button>`).join('')}</div></div>`;
+  $('#gpxX').onclick = gpxClose;
+  $$('#gpxF .gpxf-s button').forEach(bt => bt.onclick = () => { if (bt.parentNode.dataset.k === 'p') gpxP = bt.dataset.v; else gpxM = bt.dataset.v; gpxSel = null; gpxDraw(); sfx.tap(); buzz(); });
+  const C = $('#gpxC'), W = C.clientWidth, Hh = C.clientHeight; if (!W || !Hh) return;
+  const lo0 = Math.min(...V), hi0 = Math.max(...V), pad = (hi0 - lo0) * .15 || Math.max(1, hi0 * .05), lo = lo0 - pad, hi = hi0 + pad, T = 18, B = Hh - 26;
+  const X = i => H.length > 1 ? 8 + i / (H.length - 1) * (W - 16) : W / 2, Y = v => B - (v - lo) / (hi - lo) * (B - T);
+  let d = ''; V.forEach((v, i) => { const x = X(i), y = Y(v); if (!i) d = `M${x.toFixed(1)} ${y.toFixed(1)}`; else { const px = X(i - 1), py = Y(V[i - 1]), cx = ((px + x) / 2).toFixed(1); d += ` C${cx} ${py.toFixed(1)} ${cx} ${y.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`; } });
+  const grid = [0, 1, 2, 3].map(j => { const v = hi - j * (hi - lo) / 3, y = Y(v); return `<line x1="0" x2="${W}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" class="gl"/><text x="${W}" y="${(y - 6).toFixed(1)}" text-anchor="end">${hi - lo > 4 ? Math.round(v) : fx(v)}</text>`; }).join('');
+  const fd = t => new Date(t).toLocaleDateString('fr-BE', { day: 'numeric', month: 'short' }), xs = H.length > 2 ? [0, Math.floor((H.length - 1) / 2), H.length - 1] : H.map((_, i) => i);
+  const xl = xs.map((i, j) => `<text x="${X(i).toFixed(1)}" y="${Hh - 4}" text-anchor="${j === 0 ? 'start' : j === xs.length - 1 ? 'end' : 'middle'}">${fd(H[i].t)}</text>`).join('');
+  const sx = X(sel), sy = Y(V[sel]);
+  C.innerHTML = `<svg width="${W}" height="${Hh}"><defs><linearGradient id="gpxfg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${ACC1}" stop-opacity=".28"/><stop offset="1" stop-color="${ACC1}" stop-opacity="0"/></linearGradient></defs>${grid}
+    ${H.length > 1 ? `<path d="${d} L${X(H.length - 1)} ${B} L${X(0)} ${B} Z" fill="url(#gpxfg)"/><path d="${d}" class="ln"/>` : ''}
+    <line x1="${sx}" x2="${sx}" y1="${T - 8}" y2="${B}" class="sl"/>${H.map((_, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(V[i]).toFixed(1)}" r="${i === sel ? 7 : 3}" class="${i === sel ? 'on' : ''}"/>`).join('')}${xl}</svg>`;
+  const pick = e => { const r = C.getBoundingClientRect(), x = e.clientX - r.left; let bi = 0, bd = 1e9; H.forEach((_, i) => { const dd = Math.abs(X(i) - x); if (dd < bd) { bd = dd; bi = i; } }); if (bi !== gpxSel) { gpxSel = bi; buzz(); gpxDraw(); } };
+  C.onpointerdown = e => { C.setPointerCapture && C.setPointerCapture(e.pointerId); pick(e); C.onpointermove = pick; };
+  C.onpointerup = C.onpointercancel = () => { C.onpointermove = null; }; };
 const renderGstats = () => {
   const [a, b] = rangeFor(gPeriod), [pa] = rangeFor(gPeriod, 1), aT = a.getTime(), bT = b.getTime() + 864e5, paT = pa.getTime();
   const ws = S.workouts.filter(w => w.start >= aT && w.start < bT), prev = S.workouts.filter(w => w.start >= paT && w.start < aT);
@@ -6588,27 +6643,13 @@ const renderGstats = () => {
   // progression par exercice
   const freq = {}; S.workouts.filter(w => w.start >= Date.now() - 90 * 864e5).forEach(w => w.ex.forEach(e => { const k = exKey(e.name); (freq[k] ||= { n: 0, name: e.name, cat: e.cat }).n++; }));
   const exs = Object.entries(freq).sort((x, y) => y[1].n - x[1].n); if (!gsEx || !freq[gsEx]) gsEx = exs.length ? exs[0][0] : null;
-  $('#gsExL').innerHTML = exs.length ? `<label class="gpx-pick" style="--c:${catColor(freq[gsEx].cat)}"><i></i><select id="gsExS">${exs.map(([k, x]) => `<option value="${esc(k)}" ${k === gsEx ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></label>` : '';
-  if ($('#gsExS')) $('#gsExS').onchange = e => { gsEx = e.target.value; gsSel = null; renderGstats(); sfx.tap(); buzz(); };
+  $('#gsExL').innerHTML = '';
   const pg = $('#gsProg');
-  if (!gsEx) { pg.innerHTML = '<div class="empty" style="padding:12px 0">Lance une séance pour suivre ta progression</div>'; }
-  else { const H = exHist(gsEx).slice(-20), col = catColor(freq[gsEx].cat), M = { kg: ['Charge + reps', x => x.kg, ' kg'], e1: ['1RM', x => x.e1, ' kg'], vol: ['Volume', x => x.vol, ' kg'], r: ['Reps', x => x.mr, ''] }, mf = M[gsM][1];
-    const sel = gsSel != null && gsSel < H.length ? gsSel : H.length - 1, pr = H.reduce((m, x) => x.e1 > m.e1 ? x : m, H[0]), f4 = H.filter(x => x.t >= Date.now() - 28 * 864e5), tr = f4.length > 1 ? mf(f4.at(-1)) - mf(f4[0]) : null;
-    const V = H.map(mf), lo = Math.min(...V), hi = Math.max(...V), rg = hi - lo || 1, W = 320, Hh = 150, X = i => H.length > 1 ? 10 + i / (H.length - 1) * (W - 20) : W / 2, Y = v => Hh - 16 - (v - lo) / rg * (Hh - 36);
-    const d = H.map((x, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(V[i]).toFixed(1)).join(' '), s0 = H[sel], s1 = H[sel - 1];
-    const RV = H.map(x => x.r), rlo = Math.min(...RV), rhi = Math.max(...RV), YR = v => rhi === rlo ? Hh * .55 : Hh - 22 - (v - rlo) / (rhi - rlo) * (Hh - 48), RP = gsM === 'kg' && H.length > 1 ? H.map((x, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + YR(x.r).toFixed(1)).join(' ') : '';
-    const fx = v => gsM === 'r' ? Math.round(v) : kgTxt(Math.round(v * 10) / 10), dv = s1 ? mf(s0) - mf(s1) : null, drp = s1 ? s0.r - s1.r : null;
-    pg.innerHTML = `<div class="seg2 gpx-m">${Object.entries(M).map(([k, v]) => `<button data-gm="${k}" class="${k === gsM ? 'on' : ''}">${v[0]}</button>`).join('')}</div>
-      <div class="gpx-sel" style="--c:${col}"><div><small>${new Date(s0.t).toLocaleDateString('fr-BE', { weekday: 'short', day: 'numeric', month: 'short' })}</small><b>${fx(mf(s0))}<i>${M[gsM][2]}</i></b></div>
-        <div class="gpx-d"><span>${kgTxt(s0.kg)} kg × ${s0.r}</span>${s1 ? `<em class="${dv > 0 ? 'up' : dv < 0 ? 'dn' : ''}">${dv > 0 ? '+' : dv < 0 ? '−' : '±'}${fx(Math.abs(dv))}${M[gsM][2]}</em>${gsM === 'kg' && drp ? `<em class="${drp > 0 ? 'up' : 'dn'}">${drp > 0 ? '+' : '−'}${Math.abs(drp)} rép.</em>` : ''}` : '<em>1re séance</em>'}</div></div>
-      ${H.length > 1 ? `<div class="gpx-ch" style="--c:${col}"><svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none"><defs><linearGradient id="gpxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".3"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
-        <path d="${d} L${X(H.length - 1)} ${Hh} L${X(0)} ${Hh} Z" fill="url(#gpxg)"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><line x1="${X(sel)}" x2="${X(sel)}" y1="0" y2="${Hh}" stroke="rgba(255,255,255,.15)" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>${RP ? `<path d="${RP}" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>` : ''}</svg>
-        ${RP ? H.map((x, i) => `<u class="${i === sel ? 'on' : ''}" style="left:${X(i) / W * 100}%;top:${YR(x.r) / Hh * 100}%"><s>${x.r}</s></u>`).join('') : ''}
-        ${H.map((x, i) => `<i data-gp="${i}" class="${i === sel ? 'on' : ''}" style="left:${X(i) / W * 100}%;top:${Y(V[i]) / Hh * 100}%"></i>`).join('')}</div>
-        ${RP ? `<div class="gpx-lg" style="--c:${col}"><span><i></i>Charge (kg)</span><span><i class="r"></i>Répétitions</span></div>` : ''}` : '<div class="empty" style="padding:10px 0">Encore une séance pour voir la courbe</div>'}
-      <div class="gpx-k"><div><small>PR</small><b>${kgTxt(pr.kg)} × ${pr.r}</b><span>1RM ${kgTxt(Math.round(pr.e1))} kg</span></div><div><small>Depuis le début</small><b>${H.length > 1 ? `${mf(H.at(-1)) - mf(H[0]) >= 0 ? '+' : '−'}${fx(Math.abs(mf(H.at(-1)) - mf(H[0])))}${M[gsM][2]}` : '—'}</b><span>${H.length} séances</span></div><div><small>4 semaines</small><b class="${tr > 0 ? 'up' : tr < 0 ? 'dn' : ''}">${tr != null ? `${tr >= 0 ? '+' : '−'}${fx(Math.abs(tr))}${M[gsM][2]}` : '—'}</b><span>tendance</span></div></div>`;
-    $$('#gsProg [data-gm]').forEach(bt => bt.onclick = () => { gsM = bt.dataset.gm; renderGstats(); sfx.tap(); buzz(); });
-    $$('#gsProg [data-gp]').forEach(bt => bt.onclick = () => { gsSel = +bt.dataset.gp; renderGstats(); buzz(); }); }
+  if (!exs.length) pg.innerHTML = '<div class="empty" style="padding:12px 0">Lance une séance pour suivre ta progression</div>';
+  else { pg.innerHTML = `<div class="gpl">${exs.map(([k, x]) => { const H = exHist(k).slice(-12); if (!H.length) return ''; const L = H.at(-1), V = H.map(h => h.kg), lo = Math.min(...V), hi = Math.max(...V), dv = V.at(-1) - V[0];
+      const pts = V.map((v, i) => `${(V.length > 1 ? i / (V.length - 1) * 70 : 35).toFixed(1)},${(24 - (v - lo) / ((hi - lo) || 1) * 20).toFixed(1)}`).join(' ');
+      return `<button class="gpl-r press" data-gx="${esc(k)}"><div class="gpl-n"><b>${esc(x.name)}</b><small>${kgTxt(L.kg)} kg × ${L.r}</small></div>${V.length > 1 ? `<svg viewBox="-2 0 74 28"><polyline points="${pts}"/></svg>` : '<span></span>'}<em class="${dv > 0 ? 'up' : dv < 0 ? 'dn' : ''}">${V.length > 1 ? `${dv > 0 ? '+' : dv < 0 ? '−' : '±'}${kgTxt(Math.abs(dv))} kg` : 'nouveau'}</em><svg class="gpl-c" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`; }).join('')}</div>`;
+    $$('#gsProg [data-gx]').forEach(bt => bt.onclick = () => gpxOpen(bt.dataset.gx, bt)); }
   // séries par muscle
   const byCat = {}, pCat = {}; ws.forEach(w => w.ex.forEach(e => byCat[e.cat] = (byCat[e.cat] || 0) + e.sets.length)); prev.forEach(w => w.ex.forEach(e => pCat[e.cat] = (pCat[e.cat] || 0) + e.sets.length));
   const cats = Object.entries(byCat).sort((x, y) => y[1] - x[1]), cm = Math.max(1, ...cats.map(c => c[1])), nW = Math.max(1, Math.round((bT - aT) / (7 * 864e5)));
@@ -7338,6 +7379,7 @@ const boot = () => {
     const top = stack.at(-1);
     if ($('.wfs') && wChartClose) wChartClose();
     else if (SB) closeStory();
+    else if ($('#gpxF') && $('#gpxF').classList.contains('on')) gpxClose();
     else if ($('#woSum').classList.contains('on')) sumClose();
     else if (top==='sheet') endSheet(false); else if (top) closeOv(top);
     else if (woOpen()) hideWo();
