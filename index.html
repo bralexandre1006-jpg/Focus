@@ -2956,6 +2956,9 @@ img.rl{opacity:0;filter:blur(12px);transform:scale(1.04);transition:opacity .5s,
 .gm2-r:last-child{border:0;padding:0!important}
 .gm2-r span{font-size:13px!important;color:var(--mut);font-weight:700}
 .gm2-r b{font-size:16.5px!important;margin:0!important}.gm2-r b em{font-size:11.5px;margin-right:4px}
+body.lite.nograd .card{border:1px solid rgba(255,255,255,.06)!important;box-shadow:0 8px 22px rgba(0,0,0,.28)!important}
+body.lite.nograd .card::before{display:none!important}
+body.lite.nograd:not([data-th=noel]):not([data-th=espace]) .card,body.lite.nograd .card:not(:is(#s-today,#s-stats)>.card){background-image:none!important}
 </style>
 </head>
 <body>
@@ -5696,7 +5699,7 @@ const warmBadges = () => { ['jour', 'semaine', 'mois', 'annee', 'total'].forEach
 
 const applyLite = () => {
   document.body.classList.toggle('lite', !!S.settings.lite);
-  document.body.classList.toggle('nograd', S.settings.grad === false);
+  document.body.classList.toggle('nograd', S.settings.grad !== true);
   document.body.classList.toggle('perf', !!S.settings.perf);
   $('#gradRow').classList.toggle('hidden', !S.settings.lite);
   setTimeout(moveInd, 30);
@@ -5709,7 +5712,7 @@ $('#tWoSets').onclick = () => { S.settings.woSets = !S.settings.woSets; save(); 
 $$('#tRestIn button').forEach(b => b.onclick = () => { S.settings.restIn = b.dataset.v; save(); $$('#tRestIn button').forEach(x => x.classList.toggle('on', x === b)); if (woCur()) woNav(); sfx.tap(); buzz(); });
 $('#tWoOne').onclick = () => { S.settings.woOne = S.settings.woOne === false; save(); $('#tWoOne').classList.toggle('on', S.settings.woOne); woAll = false; if (woCur()) woNav(); sfx.tap(); buzz(); };
 $('#tGrad').onclick = () => {
-  S.settings.grad = S.settings.grad === false; save(); $('#tGrad').classList.toggle('on', S.settings.grad);
+  S.settings.grad = S.settings.grad !== true; save(); $('#tGrad').classList.toggle('on', S.settings.grad);
   applyLite(); sfx.tap(); buzz();
 };
 const setAcc = (id, open) => { const c = $('#' + id); c.classList.toggle('open', open); c.querySelector('.acc-h').setAttribute('aria-expanded', open); };
@@ -5803,7 +5806,7 @@ const renderSettings = () => {
   $('#tSound').classList.toggle('on',S.settings.sound); $('#tHaptic').classList.toggle('on',S.settings.haptic);
   $('#tRecap').classList.toggle('on', S.settings.recap !== false);
   $$('#pSex button').forEach(b => b.classList.toggle('on', b.dataset.x === (S.profile.sex || 'm')));
-  $('#tGrad').classList.toggle('on', S.settings.grad !== false); $('#tWoOne').classList.toggle('on', S.settings.woOne !== false); $('#tWoSets').classList.toggle('on', !!S.settings.woSets); $$('#tRestIn button').forEach(x => x.classList.toggle('on', x.dataset.v === (S.settings.restIn || 'band'))); $('#tPerf').classList.toggle('on', !!S.settings.perf); $('#gradRow').classList.toggle('hidden', !S.settings.lite);
+  $('#tGrad').classList.toggle('on', S.settings.grad === true); $('#tWoOne').classList.toggle('on', S.settings.woOne !== false); $('#tWoSets').classList.toggle('on', !!S.settings.woSets); $$('#tRestIn button').forEach(x => x.classList.toggle('on', x.dataset.v === (S.settings.restIn || 'band'))); $('#tPerf').classList.toggle('on', !!S.settings.perf); $('#gradRow').classList.toggle('hidden', !S.settings.lite);
   accInfo();
   renderRems(); renderProgSettings(); renderPedo();
 };
