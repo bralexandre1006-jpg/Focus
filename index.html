@@ -4073,7 +4073,7 @@ const renderSession = () => {
   const sess = $('#sess'); sess.innerHTML = html; sess.style.marginBottom = html ? '14px' : '0';
   $$('#sess [data-ex]').forEach(b => b.onclick = () => toggleExo(+b.dataset.ex, b));
   const rest = !isTD && d.workout !== true;
-  $('#wkBtns').classList.toggle('hidden', rest || (S.routines || []).length > 0);
+  $('#wkBtns').classList.add('hidden');
   $('#restV').classList.toggle('hidden', !rest); $('#wkCard').classList.toggle('isrest', rest); $('#wkCard').classList.toggle('hasex', !!html);
   $('#wkBadge').classList.toggle('hidden', !isTD);
   $('#restTxt').textContent = d.off ? `${offCat(d)[0].charAt(0) + offCat(d)[0].slice(1).toLowerCase()} : jour off, on reprend après.` : lg ? `Séance décalée à ${parseKey(lg.to).toLocaleDateString('fr-BE', { weekday:'long', day:'numeric' })}.` : dp && dp.walk ? 'Pas de salle aujourd\'hui. Fais ta marche, puis récupère.' : 'Ton corps récupère et progresse aujourd\'hui.';
@@ -6025,7 +6025,11 @@ const renderWkGym = (isTD, d) => {
   gw.forEach((w, i) => h += `<button class="wgym" data-gw="${w.id}" style="animation-delay:${i * .06}s"><span class="gi">${DBI}</span><span class="gt"><b>${esc(w.name)}</b><small>${fmtDur(w.min)} · ${woSets(w)} séries</small></span></button>`);
   const nr = nextRoutine();
   if (!S.activeWo && !gw.length && nr && isTD && !d.off) h += `<button class="wcta" data-cta="start"><span class="ci">${DBI}</span><span class="ct"><b>Lancer ma séance</b></span><span class="ca">${ARR}</span></button>`;
+  /* sans routine : un seul bouton pour valider, un second tap annule */
+  const CK = '<svg viewBox="0 0 24 24"><path d="M5.5 12.8l4.2 4.2L18.5 7.6"/></svg>', dn = d.workout === true, sk = dn ? streak() : 0;
+  if (!S.activeWo && !gw.length && !(S.routines || []).length && !d.off && (isTD || dn)) h += `<button class="wcta ${dn ? 'live' : ''}" data-cta="done"><span class="ci">${DBI}</span><span class="ct"><b>${dn ? 'Séance validée' : 'J\'ai fait ma séance'}</b>${dn ? `<small>${sk > 1 ? sk + ' jours d\'affilée' : 'Bien joué'}</small>` : ''}</span><span class="ca">${CK}</span></button>`;
   el.innerHTML = h;
+  { const dc = $('#wkGym [data-cta=done]'); if (dc) dc.onclick = () => setWorkout(true); }
   $$('#wkGym [data-gw]').forEach(b => b.onclick = () => openWoDetail(b.dataset.gw));
   const r = $('#wkGym [data-cta=resume]'); if (r) r.onclick = () => { woEdit = null; renderWo(); showWo(); sfx.tap(); buzz(); };
   const st = $('#wkGym [data-cta=start]'); if (st) st.onclick = () => { if (S.routines.length === 1) startWorkout(S.routines[0].id); else openRtPick(); };
