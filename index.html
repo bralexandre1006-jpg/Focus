@@ -2949,6 +2949,13 @@ img.rl{opacity:0;filter:blur(12px);transform:scale(1.04);transition:opacity .5s,
 .gm2-r small{font-size:9.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gm2-r b{font-size:17px;letter-spacing:-.03em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gm2-r b i{font-style:normal;font-size:12px;color:var(--mut)}.gm2-r b.lo{color:#FFB347}
 .gm2-r span{font-size:10.5px;color:var(--mut);white-space:nowrap}.gm2-r em{font-style:normal;font-weight:800}.gm2-r em.up{color:var(--ok)}.gm2-r em.dn{color:var(--bad)}
+
+.gm2{gap:14px!important;padding:2px 4px}
+.gm2-i{display:flex!important;flex-direction:column;justify-content:space-between;padding:2px 0}
+.gm2-r{flex-direction:row!important;justify-content:space-between!important;align-items:baseline;gap:8px;padding:0 0 8px!important;border-radius:0!important;background:none!important;border-bottom:1px solid rgba(255,255,255,.06)}
+.gm2-r:last-child{border:0;padding:0!important}
+.gm2-r span{font-size:13px!important;color:var(--mut);font-weight:700}
+.gm2-r b{font-size:16.5px!important;margin:0!important}.gm2-r b em{font-size:11.5px;margin-right:4px}
 </style>
 </head>
 <body>
@@ -6687,8 +6694,8 @@ const gsMoreDraw = () => { const el = $('#gsMore'); if (!el) return; const now =
   const T = (l, v, sub, c) => `<div style="--c:${c}"><small>${l}</small><b>${v}</b><span>${sub}</span></div>`;
   const mc = {}; w30.forEach(w => w.ex.forEach(e => { const c = REC_MERGE[e.cat] || e.cat; mc[c] = (mc[c] || 0) + e.sets.length; })); const tm = Object.entries(mc).sort((a, b) => b[1] - a[1])[0];
   const ALL = [...new Set([...REC_FRONT, ...REC_BACK])], done = ALL.filter(c => mc[c]), low = ['Pecs', 'Dos', 'Épaules', 'Quadriceps', 'Ischios', 'Fessiers', 'Biceps', 'Triceps', 'Mollets', 'Abdos'].filter(c => !mc[c] || mc[c] < 4).sort((x, y) => (mc[x] || 0) - (mc[y] || 0)), mx = Math.max(1, ...Object.values(mc));
-  const R = (l, v, sub, cl = '') => `<div class="gm2-r"><small>${l}</small><b class="${cl}">${v}</b>${sub ? `<span>${sub}</span>` : ''}</div>`;
-  el.className = 'gm2'; el.innerHTML = `<div class="gm2-b" id="gmB"></div><div class="gm2-i">${R('Volume 30 j', fmtKg(v30), dv == null ? '' : `<em class="${dv >= 0 ? 'up' : 'dn'}">${dv >= 0 ? '+' : ''}${dv} %</em>`)}${R('Séries 30 j', sets(w30), `${w30.length} séance${w30.length > 1 ? 's' : ''}`)}${R('Muscles', `${done.length}<i>/${ALL.length}</i>`, 'travaillés')}${R('À relancer', low.length ? esc(low[0]) : 'Rien', low.length ? `${mc[low[0]] || 0} sér.` : '', low.length ? 'lo' : 'ok')}</div>`;
+  const R = (l, v, sub, cl = '') => `<div class="gm2-r"><span>${l}</span><b class="${cl}">${sub ? `${sub} ` : ''}${v}</b></div>`;
+  el.className = 'gm2'; el.innerHTML = `<div class="gm2-b" id="gmB"></div><div class="gm2-i">${R('Volume 30 j', fmtKg(v30), dv == null ? '' : `<em class="${dv >= 0 ? 'up' : 'dn'}">${dv >= 0 ? '+' : ''}${dv} %</em>`)}${R('Séries', sets(w30), '')}${R('Muscles', `${done.length}<i>/${ALL.length}</i>`, '')}${R('À relancer', low.length ? esc(low[0]) : 'Rien', '', low.length ? 'lo' : 'ok')}</div>`;
   exLoad().then(() => { const B = $('#gmB'); if (!B || !EXL) return; const heat = {}; Object.entries(mc).forEach(([c, n]) => (BODY_OF[c] || []).forEach(m => { heat[m] = Math.max(heat[m] || 0, n / mx); }));
     const mix = (a, b2, t) => { const h = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)), A1 = h(a), B1 = h(b2); return '#' + A1.map((v, i) => Math.round(B1[i] + (v - B1[i]) * t).toString(16).padStart(2, '0')).join(''); };
     const col = m => heat[m] ? mix(ACC1, '#2B2B35', .3 + .7 * heat[m]) : bodyBase(m);
