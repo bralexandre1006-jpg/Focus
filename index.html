@@ -2907,6 +2907,9 @@ img.rl{opacity:0;filter:blur(12px);transform:scale(1.04);transition:opacity .5s,
 .ws-hold.sq{animation:wsSq .5s var(--spring)!important;opacity:1}@keyframes wsSq{30%{transform:scale(1.15,.85)}60%{transform:scale(.92,1.08)}}
 .ws-hold.nope{animation:wsNo .35s!important;opacity:1}@keyframes wsNo{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .wex-h .wmq{display:none!important}
+#tabbar .tab-ind.notr,body.lite #tabbar .tab-ind.notr{transition:none!important}
+#tabbar .tab-ind,body.lite #tabbar .tab-ind{transition:transform .2s cubic-bezier(.3,.7,.2,1),width .2s cubic-bezier(.3,.7,.2,1)!important}
+#tabbar .tab.tpop svg{animation:tPop .45s cubic-bezier(.34,1.56,.64,1)}@keyframes tPop{0%{transform:scale(.8,1.15)}55%{transform:scale(1.15,.9)}100%{transform:translateY(-1px) scale(1.08)}}
 </style>
 </head>
 <body>
@@ -3819,7 +3822,13 @@ let lastMain = 'today';
 const RENDER = {};
 const moveInd = () => { const t = tabs.find(x=>x.dataset.go===cur) || (GYM.includes(cur) ? $('#gymBtn') : null), ind=$('#tabInd');
   ind.style.opacity = t ? 1 : 0; if (!t) return;
-  ind.style.width = t.offsetWidth+'px'; ind.style.transform = `translateX(${t.offsetLeft-6}px)`; };
+  const L = t.offsetLeft - 6, W = t.offsetWidth, p = ind._p; ind._p = [L, W]; clearTimeout(ind._t);
+  if (p && p[0] !== L && ind.offsetParent) { const a = Math.min(p[0], L), b = Math.max(p[0] + p[1], L + W);
+    ind._a && ind._a.cancel(); ind.classList.add('notr'); ind.style.width = W + 'px'; ind.style.transform = `translateX(${L}px)`;
+    ind._a = ind.animate([{ transform: `translateX(${p[0]}px)`, width: p[1] + 'px' }, { offset: .45, transform: `translateX(${a}px) scaleY(.86)`, width: (b - a) + 'px' }, { transform: `translateX(${L}px)`, width: W + 'px' }], { duration: 420, easing: 'cubic-bezier(.4,0,.2,1)' });
+    ind._a.onfinish = ind._a.oncancel = () => ind.classList.remove('notr');
+    t.classList.remove('tpop'); void t.offsetWidth; t.classList.add('tpop'); return; }
+  ind.style.width = W + 'px'; ind.style.transform = `translateX(${L}px)`; };
 const rendered = {};
 const go = id => {
   if (id===cur) return; cur=id; buzz(); sfx.tab(); window.__navUpd && window.__navUpd();
