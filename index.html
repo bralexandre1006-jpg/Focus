@@ -2800,7 +2800,7 @@ body.oldcard #s-today .c-steps.card{--rs:106px}body.oldcard #s-today .c-steps.ca
 /* micro-interactions */
 .tgl::after{transition:transform .4s var(--spring),width .2s var(--ease)}.tgl.sq::after{width:36px}.tgl.on.sq::after{transform:translateX(12px)}
 body.lite .tgl.sq::after{width:30px}
-#shYes.hold{position:relative;overflow:hidden;touch-action:none}#shYes.hold s{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,77,106,.4);pointer-events:none}#shYes span{position:relative;display:flex;flex-direction:column;align-items:center;line-height:1.1}#shYes small{font-size:10px;font-weight:700;opacity:.7;margin-top:2px}
+#shYes.hold{position:relative;overflow:hidden;touch-action:none;height:auto!important;box-shadow:none!important}#shYes.hold s{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,77,106,.4);pointer-events:none}#shYes span{position:relative;display:flex;flex-direction:column;align-items:center;line-height:1.1}#shYes small{font-size:10px;font-weight:700;opacity:.7;margin-top:2px}
 #shYes.hp{transform:scale(.97)}#shYes.hp s{width:100%;transition:width 1.1s linear}#shYes.hd s{width:100%}
 .seg .si.st{animation:siSt .45s var(--ease)}@keyframes siSt{40%{scale:1.18 .92}}
 .bc-ch{position:relative}.bc-ch button{position:relative;z-index:1;background:transparent!important}.bc-ch button.on{background:transparent!important}
@@ -2956,7 +2956,7 @@ img.rl{opacity:0;filter:blur(12px);transform:scale(1.04);transition:opacity .5s,
 .gm2-r:last-child{border:0;padding:0!important}
 .gm2-r span{font-size:13px!important;color:var(--mut);font-weight:700}
 .gm2-r b{font-size:16.5px!important;margin:0!important}.gm2-r b em{font-size:11.5px;margin-right:4px}
-.gm2-r span:has(small){min-width:0;line-height:1.15}.gm2-r span small{display:block;font-size:11px;text-transform:none;letter-spacing:0;font-weight:600}.gm2-r:has(span small){align-items:center}
+.gm2-r span:has(small){min-width:0;line-height:1.15}.gm2-r span small{display:block;font-size:11px;text-transform:none;letter-spacing:0;font-weight:600}.gm2-r:has(span small){align-items:center}.gm2-r:has(span small) b{flex:none}
 .gm2-r b.up,.gm2-r b.tp u{color:var(--ok)}.gm2-r b.dn{color:var(--bad)}.gm2-r b.tp{display:flex;align-items:baseline;gap:6px;min-width:0}.gm2-r b.tp u{text-decoration:none;flex:none}.gm2-r b.tp small{font-size:12px;font-weight:700;text-transform:none;letter-spacing:0;min-width:0}
 body.lite.nograd .card{border:1px solid rgba(255,255,255,.06)!important;box-shadow:0 8px 22px rgba(0,0,0,.28)!important}
 body.lite.nograd .card::before{display:none!important}
@@ -3970,7 +3970,7 @@ let favAnim = null;
 document.addEventListener('click', e => { const t = e.target.closest && e.target.closest('.tgl'); if (!t) return; t.classList.add('sq'); setTimeout(() => t.classList.remove('sq'), 190); }, true);
 const confirmSheet = (t, p, o = {}) => new Promise(res => {
   $('#shT').textContent=t; $('#shP').textContent=p;
-  const y = $('#shYes'), dg = o.danger !== false; y.innerHTML = `<s></s><span>${o.yes || 'Confirmer'}${dg ? '<small>maintenir appuyé</small>' : ''}</span>`; y.classList.toggle('danger', dg); y.classList.toggle('hold', dg); y.classList.remove('hp', 'hd');
+  const y = $('#shYes'), dg = o.danger !== false; y.innerHTML = `<s></s><span>${o.yes || 'Confirmer'}</span>`; y.classList.toggle('danger', dg); y.classList.toggle('hold', dg); y.classList.remove('hp', 'hd');
   sheetRes = res; $('#dim').style.zIndex = 155; openOv('sheet');
 });
 const endSheet = v => { closeOv('sheet'); $('#dim').style.zIndex = ''; if (sheetRes) { sheetRes(v); sheetRes = null; } };
