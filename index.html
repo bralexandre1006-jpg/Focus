@@ -3057,6 +3057,18 @@ body.lite .wcard .field{height:46px}
 #s-today .wcard .wfld{background:#26262F}#s-today .wcard .wsv.off{background:#26262F;color:#777786}#s-today .wcard .wsv.done{background:#1F3B2C}
 #s-today .c-wgt .wbar{background:#35353F}
 .flg{transform-origin:193px 16px;animation:flg 2.6s ease-in-out infinite}@keyframes flg{50%{transform:scaleX(.8) skewY(5deg)}}body.perf .flg{animation:none}
+.yr{position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;flex-direction:column;padding:calc(var(--st) + 16px) 20px calc(var(--sb) + 18px);visibility:hidden;pointer-events:none;clip-path:circle(0 at var(--ox,120px) var(--oy,40px));transition:clip-path .4s var(--ease),visibility 0s .4s}
+.yr.on{visibility:visible;pointer-events:auto;clip-path:circle(150% at var(--ox,120px) var(--oy,40px));transition:clip-path .65s cubic-bezier(.4,0,.2,1)}
+.yr-hd{display:flex;justify-content:space-between;align-items:flex-start;flex:none}.yr-hd h2{font-size:32px;font-weight:800;letter-spacing:-.04em;line-height:1.1}.yr-hd small{display:block;font-size:13px;font-weight:700;color:var(--mut);margin-top:3px}
+.yr-y{display:flex;align-items:center;gap:8px}.yr-y button{width:34px;height:34px;border-radius:11px;background:var(--card);display:grid;place-items:center}.yr-y button.hidden{display:none}.yr-y svg{width:15px;height:15px;fill:none;stroke:var(--txt);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.yr-g{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr);gap:12px 18px;margin:20px 0 12px}
+.yr-m{min-height:0;display:flex;flex-direction:column}.yr-m b{font-size:14px;font-weight:800;text-transform:capitalize;margin-bottom:7px;flex:none}.yr-m.now b{color:var(--acc)}
+.yr-m svg{flex:1;min-height:0;width:100%;max-height:92px;display:block}
+.yr-m .b circle{fill:#2B2B35}.yr-m .b .o{fill:#17171D}.yr-m .c circle{fill:var(--acc)}.yr-m .c .n{fill:color-mix(in srgb,var(--acc) 38%,#17171D)}.yr-m .c .t{fill:none;stroke:#fff;stroke-width:1.2}
+.yr-l{display:flex;gap:18px;font-size:12px;font-weight:700;color:var(--mut);flex:none;margin-bottom:14px}.yr-l i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--acc);margin-right:6px;vertical-align:-1px}.yr-l i.n{background:color-mix(in srgb,var(--acc) 38%,#17171D)}
+.yr-st{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.09);padding-top:15px;flex:none}.yr-st div+div{border-left:1px solid rgba(255,255,255,.09);padding-left:14px}.yr-st b{display:block;font-size:24px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.yr-st small{font-size:12px;font-weight:700;color:var(--mut)}
+.yr.on .yr-m{animation:yrU .5s calc(var(--i)*35ms + 120ms) var(--ease) both}@keyframes yrU{from{opacity:0;transform:translateY(12px)}}
+.yr.on .yr-m .c{animation:yrC .6s calc(var(--i)*70ms + 300ms) cubic-bezier(.4,0,.2,1) both}@keyframes yrC{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(-5% -5% -5% -5%)}}
 </style>
 </head>
 <body>
@@ -3084,7 +3096,7 @@ body.lite .wcard .field{height:46px}
   <!-- JOUR -->
   <section class="screen on" id="s-today">
     <div class="head">
-      <div class="topl"><svg class="toplogo"><use href="#logo"/></svg><span class="stk hidden" id="streak"></span></div>
+      <div class="topl"><svg class="toplogo"><use href="#logo"/></svg><span class="stk press hidden" id="streak" role="button" tabindex="0"></span></div>
       <button class="logo-btn press coachb hidden" id="coachBtn" aria-label="Coach"><svg viewBox="0 0 360 320" class="cbot"><g fill="#DE7A58"><rect x="38" y="20" width="284" height="205"/><rect x="5" y="88" width="34" height="70"/><rect x="321" y="88" width="34" height="70"/><rect x="68" y="224" width="25" height="72"/><rect x="100" y="224" width="25" height="72"/><rect x="236" y="224" width="25" height="72"/><rect x="268" y="224" width="25" height="72"/></g><path d="M68 92l42 22-42 22" fill="none" stroke="#0B0B0F" stroke-width="13"/><path d="M292 92l-42 22 42 22" fill="none" stroke="#0B0B0F" stroke-width="13"/></svg></button>
       <div class="hwk" id="hWeek" aria-hidden="true"></div>
       <button class="logo-btn gear press" data-go="settings" aria-label="Réglages"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
@@ -3574,6 +3586,13 @@ body.lite .wcard .field{height:46px}
     <button class="press rest-x" id="restX" aria-label="Passer">×</button></div>
 </div>
 
+<div class="yr" id="yrCal">
+  <div class="yr-hd"><div><div class="yr-y"><button class="press hidden" id="yrP" aria-label="Année précédente"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><h2 id="yrT"></h2><button class="press hidden" id="yrN" aria-label="Année suivante"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div><small id="yrS"></small></div>
+    <button class="bl-x press" id="yrX" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="yr-g" id="yrG"></div>
+  <div class="yr-l"><span><i></i>Objectif de pas atteint</span><span><i class="n"></i>Jour noté</span></div>
+  <div class="yr-st" id="yrK"></div>
+</div>
 <div class="bl" id="bilan">
   <div class="bl-hd"><div><small id="blK">Bilan de la semaine</small><h2 id="blT"></h2></div><button class="bl-x press" id="blX" aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="bl-bar"><div class="bl-seg"><i></i><button data-m="week" class="on">Semaine</button><button data-m="month">Mois</button></div>
@@ -7446,6 +7465,28 @@ const monthStoryV1 = off => {
   story(slides, { share: { kicker:'Bilan du mois', title: lbl, tiles, file:'mois-' + m.a.getFullYear() + '-' + (m.a.getMonth() + 1) } });
 };
 
+/* ---------- calendrier de l'année (ouvert depuis la série de jours) ---------- */
+let YR = null;
+const yrBest = () => { let k = firstDay(), n = 0, b = 0; const T = today(); while (k <= T) { if (noted(k)) { n++; if (n > b) b = n; } else if (k !== T) n = 0; k = addDays(k, 1); } return b; };
+const yrHit = k => { const v = S.days[k] && S.days[k].steps || 0; return v > 0 && v >= goalsOn(k).steps; };
+const yrRender = () => { const T = today(), f0 = firstDay(), y = YR, cy = +T.slice(0, 4), cm = +T.slice(5, 7) - 1; let tot = 0;
+  $('#yrG').innerHTML = Array.from({ length: 12 }, (_, m) => { const a = new Date(y, m, 1), n = new Date(y, m + 1, 0).getDate(), o = wd(a); let base = '', col = '';
+    for (let d = 1; d <= n; d++) { const k = key(new Date(y, m, d)), c = o + d - 1, p = `cx="${c % 7 * 10 + 5}" cy="${Math.floor(c / 7) * 10 + 5}"`, out = k > T || k < f0;
+      base += `<circle ${p} r="4.1" class="${out ? 'o' : ''}"/>`;
+      if (!out) { const h = yrHit(k); if (h) tot++; if (h || noted(k)) col += `<circle ${p} r="4.1" class="${h ? '' : 'n'}"/>`; }
+      if (k === T) col += `<circle ${p} r="4.5" class="t"/>`; }
+    return `<div class="yr-m ${y === cy && m === cm ? 'now' : ''}" style="--i:${m}"><b>${a.toLocaleDateString('fr-BE', { month: 'short' }).replace('.', '')}</b><svg viewBox="0 0 70 60" preserveAspectRatio="xMinYMin"><g class="b">${base}</g><g class="c">${col}</g></svg></div>`; }).join('');
+  $('#yrT').textContent = y; $('#yrS').textContent = tot ? `Objectif de pas atteint ${tot} jour${tot > 1 ? 's' : ''}` : 'Aucun objectif de pas atteint cette année';
+  $('#yrP').classList.toggle('hidden', y <= +f0.slice(0, 4)); $('#yrN').classList.toggle('hidden', y >= cy);
+  const mh = Object.keys(S.days).filter(k => k.startsWith(T.slice(0, 7)) && k <= T && yrHit(k)).length;
+  $('#yrK').innerHTML = `<div><b data-c="${notedRun()}">0</b><small>série en cours</small></div><div><b data-c="${yrBest()}">0</b><small>record</small></div><div><b>${mh}/${+T.slice(8)}</b><small>ce mois-ci</small></div>`;
+  $$('#yrK [data-c]').forEach(e => countTo(e, +e.dataset.c)); };
+const yrOpen = () => { YR = +today().slice(0, 4); const r = $('#streak').getBoundingClientRect(), el = $('#yrCal'); el.style.setProperty('--ox', (r.left + r.width / 2) + 'px'); el.style.setProperty('--oy', (r.top + r.height / 2) + 'px');
+  yrRender(); el.classList.add('on'); sfx.tap(); buzz(); };
+const yrClose = () => { $('#yrCal').classList.remove('on'); YR = null; sfx.tap(); buzz(); };
+$('#streak').onclick = yrOpen; $('#yrX').onclick = yrClose;
+$('#yrP').onclick = () => { YR--; yrRender(); sfx.tap(); buzz(); }; $('#yrN').onclick = () => { YR++; yrRender(); sfx.tap(); buzz(); };
+
 /* ---------- bilan semaine / mois (page unique) ---------- */
 let BL = null;
 const blRange = (m, off) => { let a, b, pa;
@@ -7617,6 +7658,7 @@ const boot = () => {
   if (P.App) P.App.addListener('backButton', () => {
     const top = stack.at(-1);
     if ($('.wfs') && wChartClose) wChartClose();
+    else if (YR) yrClose();
     else if (BL) bilanClose();
     else if (SB) closeStory();
     else if ($('#gpxF') && $('#gpxF').classList.contains('on')) gpxClose();
