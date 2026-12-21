@@ -3844,12 +3844,13 @@ window.addEventListener('resize', moveInd);
 /* fait tenir l'accueil sur un écran quand les repas sont repliés */
 const fitHome = () => requestAnimationFrame(() => {
   const sc = $('#s-today'), nav = $('nav') || $('.nav') || $('.tabbar'); if (!sc || !nav || !sc.classList.contains('on')) return;
-  sc.style.zoom = '';
   if (mealsOpen) return;
+  sc.style.zoom = ''; sc.scrollTop = 0;
   const bot = $('#nutCard').getBoundingClientRect().bottom + sc.scrollTop, lim = nav.getBoundingClientRect().top - 10;
   if (bot > lim) sc.style.zoom = Math.max(.8, lim / bot).toFixed(3);
 });
 addEventListener('resize', fitHome);
+if (window.ResizeObserver) { let rq = 0; const ro = new ResizeObserver(() => { if (mealsOpen) return; cancelAnimationFrame(rq); rq = requestAnimationFrame(fitHome); }); requestAnimationFrame(() => $$('#s-today > *').forEach(e => ro.observe(e))); }
 const renderToday = () => {
   fitHome();
   const p = S.profile, now = new Date(), d = day();
