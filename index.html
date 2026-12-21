@@ -6420,7 +6420,7 @@ const woEndRun = async () => {
   setGymOpen(true); rendered.glog = null; go('glog'); if (cur === 'glog') renderGlog(); renderSession();
 };
 
-$('#woEnd').onclick = async () => { const b = $('#woEnd'); if (b.classList.contains('tobar')) return; if (!woEdit) { b.classList.add('tobar'); buzz(); await new Promise(r => setTimeout(r, 850)); } try { await woEndRun(); } finally { setTimeout(() => b.classList.remove('tobar'), 400); } };
+$('#woEnd').onclick = () => woEndRun();
 let sumWo = null;
 const showSummary = w => { sumWo = w;
   const prev = [...S.workouts].reverse().find(x => x.id !== w.id && x.rid === w.rid && x.start < w.start), vol = woVol(w), pv = prev ? woVol(prev) : 0;
