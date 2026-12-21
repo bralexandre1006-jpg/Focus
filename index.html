@@ -7337,7 +7337,7 @@ setTimeout(() => {
     const fly = !!(lg && tl && S.onboarded && tl.getBoundingClientRect().width);
     sp.classList.add('out'); if (fly) sp.classList.add('fly'); $('.app').classList.remove('pre'); buzz();
     if (!fly) { setTimeout(() => sp.remove(), 550); return; }
-    tl.style.opacity = 0; const a = lg.getBoundingClientRect(), t0 = performance.now(), D = 750, ez = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    tl.style.opacity = 0; const a = lg.getBoundingClientRect(), t0 = performance.now(), D = 1050, ez = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
     const step = t => { const k = Math.min(1, (t - t0) / D), e = ez(k), b = tl.getBoundingClientRect(), sc = 1 + (b.height / a.height - 1) * e;
       lg.style.transform = `translate(${((b.x + b.width / 2 - (a.x + a.width / 2)) * e).toFixed(1)}px,${((b.y + b.height / 2 - (a.y + a.height / 2)) * e).toFixed(1)}px) scale(${sc.toFixed(3)})`;
       if (k < 1) requestAnimationFrame(step); else { tl.style.opacity = ''; sp.remove(); } };
