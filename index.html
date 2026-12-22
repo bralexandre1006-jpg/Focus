@@ -3092,10 +3092,18 @@ html.ld body>:not(#splash){display:none!important}
 .wo-b.one.ovf .wex.sh{overflow-y:auto!important}
 body.kb .wo-st{display:none}body.kb .wo-b.one{padding-bottom:8px!important}
 .wo-b.one .wex.in-r,.wo-b.one .wex.in-l{animation:none!important;transform:none!important}.wo-b.one .wex.sh:is(.in-r,.in-l)>:not(.wnav){animation:wexF .22s ease both}@keyframes wexF{from{opacity:0}}
-.wrx{display:none}.wo-b.one.evo .wex.sh>.wrx{display:flex;flex:1 1 0!important;min-height:0;padding-top:8px}.wo-b.one.evo .wrx .wf-evo{flex:1;min-height:0!important;min-width:0}
-.wo-b.one.evo .wex.sh>.wfill{flex:0 0 auto!important;margin-top:0!important;order:0}.wo-b.one.evos .wrx .wf-evo{padding:8px 12px!important}.wo-b.one.evos .wrx .wf-evo svg{margin-top:4px}.wo-b.one.evos .wrx :is(.wf-ef,.wf-dots){display:none}.wo-b.one.evos .wrx .wf-e0 span{font-size:12.5px;margin-top:2px}
-#wo.resting:not(.rv-bar) .wo-b.one.grow .wex.sh>.wrest{flex:1 0 auto!important;display:flex!important;flex-direction:column}#wo.resting.rv-band .wo-b.one.grow .wr-band{flex:1;display:flex!important;flex-direction:column;justify-content:center}.wo-b.one.grow .wr-band i{width:100%}
-.wo-b.one .wfill .wf-row{flex:1}
+.wrx{display:none}.wo-b.one .wex.sh>.wrx{display:flex;position:relative;flex:1 0 auto!important;padding-top:8px}.wo-b.one .wex.sh>.wfill{flex:0 0 auto!important;margin-top:0!important;padding-top:8px!important}
+.wo-b.one .wex.sh>.wxs{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.wo-b.one .wrx .wf-evo{flex:1;min-width:0;min-height:170px!important;padding:8px 12px 10px!important;justify-content:flex-start}.wrx .wf-eh{height:34px;flex:none;justify-content:flex-start!important;gap:8px}.wrx .wf-eh small s{text-decoration:none}.wrx .wf-evo svg{margin-top:12px}.wrx .wf-dots{top:54px;bottom:35px;left:12px;right:12px}
+.wrx .wf-e0>small{line-height:34px}.wrx .wf-e0 span{margin-top:12px}
+.wrt{position:absolute;top:8px;left:0;right:0;pointer-events:none}.wrt:empty{display:none}.wrt>div{position:absolute;right:8px;top:8px;display:flex;align-items:center;gap:5px;pointer-events:auto}
+.wrt button{position:relative;height:34px;min-width:36px;padding:0 6px;border-radius:11px;background:rgba(255,255,255,.08);font-size:12.5px;font-weight:800;color:var(--txt);display:grid;place-items:center}.wrt button::after{content:"";position:absolute;inset:-6px -2px}.wrt [data-wr="x"]{background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c)}.wrt button svg{width:17px;height:17px;fill:currentColor;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.wrt b{min-width:54px;text-align:center;font-size:23px;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--c)}.wrt>i{position:absolute;left:12px;right:12px;top:47px;height:3px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden}.wrt>i s{display:block;height:100%;background:var(--c);transform-origin:0 50%;transition:transform .3s linear}
+#wo.resting .wrx .wf-eh small s{display:none}#wo.resting.rv-band .wo-b.one .wex.sh .wrest{display:none!important}#wo:not(.rv-band) .wrt{display:none}
+.wo-b.one.evos .wrx .wf-evo{min-height:134px!important;padding-bottom:8px!important}.wo-b.one.evos .wrx .wf-dots{bottom:33px}.wo-b.one.c5 .wrx .wf-ef{display:none}.wo-b.one.c5 .wrx .wf-dots{bottom:8px}
+.wo-b.one.c3 .wex.sh>.wxs{display:none!important}.wo-b.one.c3 .wrx .wf-evo{display:flex!important}
+.wo-b.one.c4 .wex.sh>.wfill{display:none!important}.wo-b.one.c5 .wrx .wf-evo{min-height:92px!important}.wo-b.one.c5 .wi{height:40px!important}.wo-b.one.c5 .wn{width:38px!important;height:38px!important}
+.wo-b.one.c6 .wrx .wf-evo{min-height:52px!important}.wo-b.one.c6 .wrx .wf-evo svg{flex:1 1 0!important;min-height:0!important;height:0;margin-top:8px}.wo-b.one.c6 .wrx .wf-dots{top:50px}body.kb .wo-b.one.c6 .wrx :is(.wf-evo svg,.wf-dots,.wf-e0 span){display:none!important}
 .wo-b.one .wdots{flex-wrap:nowrap!important}.wo-b.one .wnc{min-width:0}
 </style>
 </head>
@@ -6404,7 +6412,7 @@ const renderWo = () => {
           <button class="wnb ${st.note ? 'has' : ''}" aria-label="Note">${NOTE_IC}</button>
           <span class="wdc">${deltaOf(st, p, e.uni)}</span></div>
           <div class="wnt">${st.note ? `<span class="me">${esc(st.note)}</span>` : p && p.note ? `<span class="pv">Dernière fois : ${esc(p.note)}</span>` : ''}</div></div>`; }).join('')}
-      <div class="wfill">${wFill(e, prev)}</div><div class="wxs">${wStats(e, prev)}</div><div class="wrx">${wEvo(e)}</div><div class="wrest"></div><div class="wxn">${wNext(w, ei)}</div>
+      <div class="wxs">${wStats(e, prev)}</div><div class="wrx">${wEvo(e)}<div class="wrt"></div></div><div class="wfill">${wFill(e, prev)}</div><div class="wrest"></div><div class="wxn">${wNext(w, ei)}</div>
       <div class="wex-f"><button data-add="1">+ Série</button>${e.sets.length > 1 ? '<button data-del="1">Retirer la dernière</button>' : ''}</div>
     </div>`; }).join('') + `<div class="wnav" id="woNav"></div><button class="wo-quit ${woEdit ? '' : 'hidden'}" id="woQuit">${woEdit ? 'Annuler les modifications' : 'Abandonner la séance'}</button>`;
   wMq();
@@ -6447,7 +6455,7 @@ const wEvo = e => { const k = exKey(e.name), cur = (woCur() || {}).id;
   const W = 300, H = 100, lo = Math.min(...pts.map(p => p.kg)), hi = Math.max(...pts.map(p => p.kg)), rg = hi - lo || 1;
   const xy = pts.map((p, i) => [8 + i / (pts.length - 1) * (W - 16), H - 14 - (p.kg - lo) / rg * (H - 32)]), d = xy.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' ');
   const f = pts[0], l = pts.at(-1), dk = l.kg - f.kg, id = 'ev' + Math.random().toString(36).slice(2, 7);
-  return `<div class="wf-evo" data-pts="${esc(JSON.stringify(pts))}"><div class="wf-eh"><small>Évolution · ${pts.length} séances</small><em class="${dk > 0 ? 'up' : dk < 0 ? 'dn' : ''}">${dk ? (dk > 0 ? '+' : '−') + kgTxt(Math.abs(dk)) + ' kg' : 'stable'}</em></div>
+  return `<div class="wf-evo" data-pts="${esc(JSON.stringify(pts))}"><div class="wf-eh"><small>Évolution<s> · ${pts.length} séances</s></small><em class="${dk > 0 ? 'up' : dk < 0 ? 'dn' : ''}">${dk ? (dk > 0 ? '+' : '−') + kgTxt(Math.abs(dk)) + ' kg' : 'stable'}</em></div>
     <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--c)" stop-opacity=".35"/><stop offset="1" stop-color="var(--c)" stop-opacity="0"/></linearGradient></defs>
     <path d="${d} L${xy.at(-1)[0]} ${H} L${xy[0][0]} ${H} Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="var(--c)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
     <div class="wf-dots">${xy.map((q, i) => `<i data-pi="${i}" style="left:${q[0] / W * 100}%;top:${q[1] / H * 100}%" class="${i === xy.length - 1 ? 'l' : ''}"></i>`).join('')}</div>
@@ -6456,23 +6464,18 @@ const evoInfo = (pts, i) => { const x = pts[i], y = pts[i - 1], dk = y ? Math.ro
   return `<span>${i === pts.length - 1 ? 'Dernière' : new Date(x.t).toLocaleDateString('fr-BE', { day: 'numeric', month: 'short' })} · <b>${kgTxt(x.kg)} kg × ${x.r}</b></span><span class="wf-dd">${y ? `${dk ? `<em class="${dk > 0 ? 'up' : 'dn'}">${dk > 0 ? '+' : '−'}${kgTxt(Math.abs(dk))} kg</em>` : ''}${dr ? `<em class="${dr > 0 ? 'up' : 'dn'}">${dr > 0 ? '+' : '−'}${Math.abs(dr)} rép.</em>` : ''}${!dk && !dr ? '<em>= identique</em>' : ''}` : '<em>1re séance</em>'}</span>`; };
 document.addEventListener('click', ev => { const d = ev.target.closest('.wf-dots i[data-pi]'); if (!d) return; const box = d.closest('.wf-evo'); let pts; try { pts = JSON.parse(box.dataset.pts); } catch (e) { return; }
   box.querySelectorAll('.wf-dots i').forEach(x => x.classList.toggle('l', x === d)); box.querySelector('.wf-ef').innerHTML = evoInfo(pts, +d.dataset.pi); buzz(); });
-const wFill = (e, prev) => (e.sets.length <= 1 ? wEvo(e) : '') + `<div class="wf-row"><button class="wf-c wf-n" data-memo="1"><small>Notes</small>${e.memo ? `<span>${esc(e.memo)}</span>` : '<span class="ph">Touche pour ajouter une note</span>'}</button></div>`;
+const wFill = (e, prev) => `<div class="wf-row"><button class="wf-c wf-n" data-memo="1"><small>Notes</small>${e.memo ? `<span>${esc(e.memo)}</span>` : '<span class="ph">Touche pour ajouter une note</span>'}</button></div>`;
 /* un exercice = un écran : on resserre par paliers jusqu'à ce que la carte tienne sans défiler */
-const woFit = () => { const b = $('#woBody'), c = b && b.querySelector('.wex.sh'); if (!c) return; const L = ['c1', 'c2', 'c3', 'c4']; b.classList.remove(...L, 'ovf', 'evo', 'evos', 'grow'); c.style.zoom = '';
+const woFit = () => { const b = $('#woBody'), c = b && b.querySelector('.wex.sh'); if (!c) return; const L = ['c1', 'evos', 'c2', 'c3', 'c4', 'c5', 'c6']; b.classList.remove(...L, 'ovf'); c.style.zoom = '';
   if (!b.classList.contains('one') || !b.clientHeight) return; const over = () => c.scrollHeight - c.clientHeight > 1;
-  /* place restante : la courbe si elle tient, sinon les blocs s'agrandissent */
-  const fill = () => { const n = $('#woNav'), kb = document.body.classList.contains('kb'); if (!n || n.parentNode !== c || kb) return; const ev = c.querySelector('.wfill .wf-evo');
-    if (ev && ev.offsetHeight) return; const f = c.querySelector('.wfill'); if (f) f.style.cssText = 'flex:0 0 auto!important;margin-top:0!important'; n.style.setProperty('margin-top', '0', 'important');
-    const room = () => { const last = Math.max(...[...c.children].filter(x => x !== n && x.offsetHeight).map(x => x.offsetTop + x.offsetHeight)), cs = getComputedStyle(c), free = c.clientHeight - parseFloat(cs.paddingBottom) - n.offsetHeight - last; return free; };
-    let free = room(); if (free > 24 && free < 150 && !b.classList.contains('c1')) { b.classList.add('c1'); if ((free = room()) < 72) { b.classList.remove('c1'); } }
-    n.style.removeProperty('margin-top'); if (f) f.style.cssText = ''; b.classList.add(free >= 72 ? 'evo' : 'grow'); if (free >= 72 && free < 150) b.classList.add('evos'); };
-  for (const l of L) { if (!over()) { fill(); return; } b.classList.add(l); }
-  if (!over()) { fill(); return; }
+  for (const l of L) { if (!over()) return; b.classList.add(l); }
   for (let z = .95; over() && z >= .75; z -= .05) c.style.zoom = z.toFixed(2);
   if (over()) { c.style.zoom = ''; b.classList.add('ovf'); } };
 addEventListener('resize', () => requestAnimationFrame(woFit));
-const wRestDraw = () => { const on = !!rest, chg = $('#wo').classList.contains('resting') !== on; $('#wo').classList.toggle('resting', on); if (chg) requestAnimationFrame(woFit); const els = $$('#woBody .wrest'); if (!on) { els.forEach(x => x.innerHTML = ''); return; }
+const wRestDraw = () => { const on = !!rest, chg = $('#wo').classList.contains('resting') !== on; $('#wo').classList.toggle('resting', on); if (chg) requestAnimationFrame(woFit); const els = $$('#woBody .wrest'), mini = $$('#woBody .wrt'); if (!on) { [...els, ...mini].forEach(x => x.innerHTML = ''); return; }
   const left = Math.max(0, rest.end - Date.now()), pr = Math.max(0, left / rest.dur), C = 2 * Math.PI * 70;
+  mini.forEach(x => { if (!x.firstChild) x.innerHTML = `<div><button data-wr="-15" aria-label="Moins 15 secondes">−15</button><b></b><button data-wr="15" aria-label="Plus 15 secondes">+15</button><button data-wr="x" aria-label="Passer le repos"><svg viewBox="0 0 24 24"><path d="M6 6l8 6-8 6zM18 6v12"/></svg></button></div><i><s></s></i>`;
+    x.querySelector('b').textContent = fmtClock(left); x.querySelector('s').style.transform = `scaleX(${pr})`; });
   els.forEach(x => { if (!x.firstChild) x.innerHTML = `<div class="wr-ring"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="70" class="b"/><circle cx="80" cy="80" r="70" class="f" stroke-dasharray="${C}"/></svg><div><small>Repos</small><b>0:00</b><em></em></div></div>
       <div class="wr-band"><div><small>Repos</small><b>0:00</b><em></em></div><i><s></s></i></div>
       <div class="wr-btn"><button data-wr="-15">−15 s</button><button data-wr="15">+15 s</button><button data-wr="x">Passer</button></div>`;
