@@ -3107,6 +3107,8 @@ body.kb .wo-st{display:none}body.kb .wo-b.one{padding-bottom:8px!important}
 .wo-b.one .wdots{flex-wrap:nowrap!important}.wo-b.one .wnc{min-width:0}
 .wo-b.one .wex.sh>.wxs{gap:0;background:rgba(255,255,255,.06);border-radius:16px}.wo-b.one .wex.sh>.wxs>div{position:relative;padding-left:6px;padding-right:6px;background:none;border-radius:0;text-align:center}
 .wxs>div+div::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:1px;background:rgba(255,255,255,.13)}.wxs>div:nth-child(2) b{color:#FFC94D}
+.hdr{display:flex;align-items:center;gap:8px;flex:none}.hdr img{height:38px;width:auto;display:block}.hdr button{height:38px;min-width:38px;padding:0 13px;border-radius:12px;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc);font-size:13.5px;font-weight:800}.hdr [data-hd="del"]{padding:0;background:rgba(255,255,255,.07);color:var(--mut);font-size:18px}
+.hde{position:fixed;inset:0;z-index:400;background:#0B0B0F;opacity:0;transition:opacity .22s;display:flex;flex-direction:column;align-items:center;padding:calc(var(--st, 0px) + 34px) 18px calc(var(--sb, 0px) + 22px);color:#fff;text-align:center}.hde.on{opacity:1}.hde canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}.hde>b,.hde>small{position:relative;pointer-events:none}.hde>b{font-size:24px;letter-spacing:-.03em}.hde>small{font-size:13.5px;color:#B4B4BF;margin-top:4px}.hde>div{position:relative;margin-top:auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}.hde>div .btn{margin:0}
 </style>
 </head>
 <body>
@@ -3333,6 +3335,8 @@ body.kb .wo-st{display:none}body.kb .wo-b.one{padding-bottom:8px!important}
       <div class="acc-b"><div class="acc-i">
       <div class="srow"><div class="l">Prénom</div><input class="sin" id="pName" style="width:150px"></div>
       <div class="srow"><div class="l">Genre</div><div class="seg2 sexseg" id="pSex" style="width:170px;margin:0"><button data-x="m">Homme</button><button data-x="f">Femme</button></div></div>
+      <div class="srow"><div class="l">Tête du mannequin<small style="display:block;color:var(--mut);font-size:12px;font-weight:700;margin-top:2px">Avec ta photo</small></div><div class="hdr" id="hdRow"></div></div>
+      <input type="file" id="hdFile" accept="image/*" hidden>
       <div class="srow"><div class="l">Taille (cm)</div><input class="sin" id="pHeight" type="number" inputmode="numeric" style="width:100px"></div>
       <div class="srow"><div class="l">Poids de départ</div><input class="sin" id="pStart" type="text" inputmode="decimal" style="width:100px"></div>
       <div class="srow"><div class="l">Objectif poids</div><input class="sin" id="pTarget" type="text" inputmode="decimal" style="width:100px"></div>
@@ -6059,7 +6063,7 @@ $('#impFile').onchange = async e => {
 };
 $('#wipe').onclick = async () => {
   if (!(await confirmSheet('Tout effacer ?', 'Ton profil, ton historique, tes recettes et tes rappels disparaîtront. Exporte avant si tu veux les garder.'))) return;
-  localStorage.removeItem(SK); S = load(null); save(); if (LN) scheduleAll(); sfx.no(); buzz('heavy'); location.reload();
+  localStorage.removeItem(SK); try { localStorage.removeItem(HD_K); } catch (e) {} S = load(null); save(); if (LN) scheduleAll(); sfx.no(); buzz('heavy'); location.reload();
 };
 
 /* ---------- ONBOARDING ---------- */
@@ -6735,7 +6739,7 @@ const sumBody = async w => { const H = $('#sumHero'); H.innerHTML = ''; await ex
   w.ex.forEach(e => { const n = e.sets.length, lx = e.lib && EXL.byId[e.lib]; add(e.cat || '', n); ((lx && lx.sc) || []).filter(c => c !== e.cat).forEach(c => add(c, n * .5)); });
   const sum = L => L.reduce((t, c) => t + (sets[c] || 0), 0), sd = sum(REC_BACK) > sum(REC_FRONT) ? 'p' : 'a', mx = Math.max(1, ...Object.values(sets));
   const heat = {}; Object.entries(sets).forEach(([c, n]) => (BODY_OF[c] || []).forEach(m => { heat[m] = Math.max(heat[m] || 0, n / mx); }));
-  H.innerHTML = `<div class="ws-b">${bodySvg(sd, bodyBase, 100)}</div>`; const B = H.firstElementChild, svg = B.firstElementChild; svg.removeAttribute('width');
+  H.innerHTML = `<div class="ws-b">${bodyMe(sd, bodyBase, 100)}</div>`; const B = H.firstElementChild, svg = B.firstElementChild; svg.removeAttribute('width');
   const view = sd === 'a' ? EXL.body.a : EXL.body.p, seen = c => view.some(([m]) => BODY_OF[c].includes(m) && !m.endsWith('_SOLEUS')), all = Object.entries(own).sort((a, b) => b[1] - a[1]);
   { const h = Math.min(H.clientHeight, H.clientWidth * .7 * 2.2); B.style.cssText = `height:${h}px;width:${h / 2.2}px`; }
   const pg = [...svg.querySelectorAll('polygon')], D = (sd === 'a' ? EXL.body.a : EXL.body.p).filter(([m]) => m !== 'LEFT_SOLEUS' && m !== 'RIGHT_SOLEUS'); let k = 0;
@@ -6938,7 +6942,7 @@ const gsMoreDraw = () => { const el = $('#gsMore'); if (!el) return; const now =
   exLoad().then(() => { const B = $('#gmB'); if (!B || !EXL) return; const heat = {}; Object.entries(mc).forEach(([c, n]) => (BODY_OF[c] || []).forEach(m => { heat[m] = Math.max(heat[m] || 0, n / mx); }));
     const mix = (a, b2, t) => { const h = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)), A1 = h(a), B1 = h(b2); return '#' + A1.map((v, i) => Math.round(B1[i] + (v - B1[i]) * t).toString(16).padStart(2, '0')).join(''); };
     const col = m => heat[m] ? mix(ACC1, '#2B2B35', .3 + .7 * heat[m]) : bodyBase(m);
-    B.innerHTML = `<div>${bodySvg('a', col, 100)}<small>Face</small></div><div>${bodySvg('p', col, 100)}<small>Dos</small></div>`; B.querySelectorAll('svg').forEach(v => v.removeAttribute('width')); }).catch(() => {}); };
+    B.innerHTML = `<div>${bodyMe('a', col, 100)}<small>Face</small></div><div>${bodySvg('p', col, 100)}<small>Dos</small></div>`; B.querySelectorAll('svg').forEach(v => v.removeAttribute('width')); }).catch(() => {}); };
 const gsFit = () => { const sc = $('#s-gstats'); if (!sc) return; let top = innerHeight; ['.gymbar', '.tabbar'].forEach(q => { const e = $(q); if (!e) return; const r = e.getBoundingClientRect(); if (r.height && r.top < innerHeight && getComputedStyle(e).opacity !== '0') top = Math.min(top, r.top); });
   sc.style.setProperty('padding-bottom', Math.max(16, innerHeight - top + 10) + 'px', 'important'); recLayout(); };
 addEventListener('resize', () => setTimeout(gsFit, 50));
@@ -6958,6 +6962,34 @@ const BODY_OF = { Pecs: ['CHEST'], Dos: ['UPPER_BACK'], 'Trapèzes': ['TRAPEZIUS
 const bodySvg = (side, col, w, cls = '') => { if (!EXL) return ''; const D = side === 'a' ? EXL.body.a : EXL.body.p;
   return `<svg class="xbody ${cls}" width="${w}" viewBox="0 0 100 220">${D.filter(([m]) => m !== 'LEFT_SOLEUS' && m !== 'RIGHT_SOLEUS').map(([m, ps]) => ps.map(pt => `<polygon points="${pt}" fill="${col(m)}"/>`).join('')).join('')}</svg>`; };
 const bodyBase = m => m === 'HEAD' || m === 'NECK' || m === 'KNEES' ? '#3A3A46' : '#2B2B35';
+/* photo de tête : déjà découpée à la forme du mannequin, stockée à part de S (ni synchro PC, ni sauvegarde) */
+const HD_K = 'focus.head', HD_P = [[42.449, 2.857], [40, 11.837], [42.041, 19.592], [46.122, 23.265], [49.796, 25.306], [54.694, 22.449], [57.551, 19.184], [59.184, 10.204], [57.143, 2.449], [49.796, 0]], HD_W = 19.184, HD_H = 25.306;
+let HDI = null, HDX = null; try { HDI = localStorage.getItem(HD_K); } catch (e) {}
+const bodyMe = (sd, col, w) => { const h = bodySvg(sd, col, w); return sd === 'a' && HDI ? h.replace('</svg>', `<image href="${HDI}" x="40" y="0" width="${HD_W}" height="${HD_H}" preserveAspectRatio="none"/></svg>`) : h; };
+const hdDraw = () => { $('#hdRow').innerHTML = HDI ? `<img src="${HDI}" alt=""><button class="press" data-hd="pick">Changer</button><button class="press" data-hd="del" aria-label="Retirer ma photo">×</button>` : '<button class="press" data-hd="pick">Choisir</button>'; };
+const hdSet = v => { try { v ? localStorage.setItem(HD_K, v) : localStorage.removeItem(HD_K); } catch (e) { toast('Plus de place pour la photo'); return; } HDI = v; hdDraw(); for (const k in rendered) rendered[k] = null; };
+hdDraw();
+$('#hdRow').onclick = e => { const b = e.target.closest('[data-hd]'); if (!b) return; sfx.tap(); buzz(); if (b.dataset.hd === 'del') { hdSet(null); toast('Photo retirée'); } else $('#hdFile').click(); };
+$('#hdFile').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const u = URL.createObjectURL(f), im = new Image();
+  im.onload = () => { const m = Math.min(1, 1600 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.naturalWidth * m)); c.height = Math.max(1, Math.round(im.naturalHeight * m)); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); hdEdit(c); };
+  im.onerror = () => { URL.revokeObjectURL(u); toast('Photo illisible'); }; im.src = u; };
+const hdEdit = src => { const ov = document.createElement('div'); ov.className = 'hde';
+  ov.innerHTML = '<canvas></canvas><b>Place ton visage</b><small>Glisse pour déplacer, pince pour zoomer</small><div><button class="btn ghost press" data-h="0">Annuler</button><button class="btn press" data-h="1">Valider</button></div>'; document.body.appendChild(ov);
+  const cv = ov.firstElementChild, cx = cv.getContext('2d'), W = innerWidth, H = innerHeight, D = Math.min(3, devicePixelRatio || 1); cv.width = W * D; cv.height = H * D;
+  const hw = Math.min(230, W * .6, H * .36), z = hw / HD_W, hh = HD_H * z, X0 = (W - hw) / 2, Y0 = (H - hh) / 2 - 20, min = Math.max(hw / src.width, hh / src.height); let k = min * 1.25, x = W / 2 - src.width * k / 2, y = Y0 + hh / 2 - src.height * k / 2;
+  const path = (c, q, ox, oy) => { HD_P.forEach((p, i) => c[i ? 'lineTo' : 'moveTo'](ox + (p[0] - 40) * q, oy + p[1] * q)); c.closePath(); };
+  const draw = () => { k = Math.min(min * 10, Math.max(min, k)); x = Math.min(X0, Math.max(X0 + hw - src.width * k, x)); y = Math.min(Y0, Math.max(Y0 + hh - src.height * k, y));
+    cx.setTransform(D, 0, 0, D, 0, 0); cx.fillStyle = '#0B0B0F'; cx.fillRect(0, 0, W, H); cx.drawImage(src, x, y, src.width * k, src.height * k);
+    cx.beginPath(); cx.rect(0, 0, W, H); path(cx, z, X0, Y0); cx.fillStyle = 'rgba(11,11,15,.78)'; cx.fill('evenodd'); cx.beginPath(); path(cx, z, X0, Y0); cx.strokeStyle = ACC1; cx.lineWidth = 2.5; cx.lineJoin = 'round'; cx.stroke(); };
+  const zoom = (f, px, py) => { const n = Math.min(min * 10, Math.max(min, k * f)); x = px - (px - x) * n / k; y = py - (py - y) * n / k; k = n; };
+  const P1 = new Map(), mid = () => { const a = [...P1.values()]; return a.length > 1 ? [(a[0][0] + a[1][0]) / 2, (a[0][1] + a[1][1]) / 2, Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1])] : [...a[0], 0]; };
+  cv.onpointerdown = e => { cv.setPointerCapture(e.pointerId); if (P1.size < 2) P1.set(e.pointerId, [e.clientX, e.clientY]); };
+  cv.onpointermove = e => { if (!P1.has(e.pointerId)) return; const a = mid(); P1.set(e.pointerId, [e.clientX, e.clientY]); const b = mid(); x += b[0] - a[0]; y += b[1] - a[1]; if (a[2] && b[2]) zoom(b[2] / a[2], b[0], b[1]); draw(); };
+  cv.onpointerup = cv.onpointercancel = e => P1.delete(e.pointerId); cv.onwheel = e => { zoom(e.deltaY < 0 ? 1.1 : .9, e.clientX, e.clientY); draw(); };
+  HDX = () => { HDX = null; ov.classList.remove('on'); setTimeout(() => ov.remove(), 250); };
+  ov.querySelector('[data-h="0"]').onclick = () => { if (HDX) HDX(); sfx.tap(); buzz(); };
+  ov.querySelector('[data-h="1"]').onclick = () => { if (!HDX) return; const o = document.createElement('canvas'), q = 384 / HD_W; o.width = 384; o.height = Math.round(HD_H * q); const c = o.getContext('2d'); c.beginPath(); path(c, q, 0, 0); c.clip(); const t = q / z; c.imageSmoothingQuality = 'high'; c.drawImage(src, (x - X0) * t, (y - Y0) * t, src.width * k * t, src.height * k * t); hdSet(o.toDataURL('image/webp', .9)); HDX(); if (HDI) toast('Ta tête est sur le mannequin'); sfx.tap(); buzz('success'); };
+  draw(); requestAnimationFrame(() => ov.classList.add('on')); };
 const exMusCol = x => m => x.pm.includes(m) ? '#FF5C3A' : x.sm.includes(m) ? '#FFB347' : bodyBase(m);
 const exSide = x => ['UPPER_BACK', 'LOWER_BACK', 'HAMSTRING', 'GLUTEAL', 'TRAPEZIUS', 'TRICEPS', 'BACK_DELTOIDS', 'CALVES'].includes(x.pm[0]) ? 'p' : 'a';
 /* photos : téléchargées une fois, compressées, gardées sur le téléphone */
@@ -7133,7 +7165,7 @@ const recDraw = async () => { const el = $('#gsRec'); if (!el) return; try { awa
   const tag = (c, lr) => { const v = R[c], n = ser[c] || 0, col = v ? colOf(v.rdy) : '#4A4A56', on = v || n;
     return `<div class="bx-tag ${lr} ${on ? '' : 'off'}" data-c="${esc(c)}" data-lr="${lr}" style="--c:${col}"><b>${esc(c)}</b><small><em>${v ? tl(v) : '—'}</em><span>${n} sér.</span></small></div>`; };
   el.innerHTML = `<div class="bx"><div class="bx-t"><i class="bx-i ${recSide === 'p' ? 'r' : ''}"></i><button data-rs="a" class="${recSide === 'a' ? 'on' : ''}">Face</button><button data-rs="p" class="${recSide === 'p' ? 'on' : ''}">Dos</button></div>
-    <div class="bx-v" id="bxV">${['a', 'p'].map(sd => `<div class="bx-l ${sd === recSide ? 'on' : ''}" data-sd="${sd}"><div class="bx-glow"></div><div class="bx-b">${bodySvg(sd, cf, 100)}</div><svg class="bx-ln"></svg>${[...REC_VIEW[sd].L.map(c => tag(c, 'L')), ...REC_VIEW[sd].R.map(c => tag(c, 'R'))].join('')}</div>`).join('')}</div>
+    <div class="bx-v" id="bxV">${['a', 'p'].map(sd => `<div class="bx-l ${sd === recSide ? 'on' : ''}" data-sd="${sd}"><div class="bx-glow"></div><div class="bx-b">${bodyMe(sd, cf, 100)}</div><svg class="bx-ln"></svg>${[...REC_VIEW[sd].L.map(c => tag(c, 'L')), ...REC_VIEW[sd].R.map(c => tag(c, 'R'))].join('')}</div>`).join('')}</div>
     <div class="bx-f"><b>${tot}</b> séries ${per}</div></div>`;
   const setSide = sd => { recSide = sd; $$('#bxV .bx-l').forEach(l => l.classList.toggle('on', l.dataset.sd === sd)); $$('#gsRec [data-rs]').forEach(x => x.classList.toggle('on', x.dataset.rs === sd)); const pi = $('#gsRec .bx-i'); if (pi && pi.classList.contains('r') !== (sd === 'p')) { pi.classList.toggle('r', sd === 'p'); pi.classList.remove('st'); void pi.offsetWidth; pi.classList.add('st'); } buzz(); };
   $$('#gsRec [data-rs]').forEach(b => b.onclick = () => setSide(b.dataset.rs)); $$('#bxV .bx-b').forEach(b => b.onclick = () => setSide(recSide === 'a' ? 'p' : 'a'));
@@ -7744,7 +7776,8 @@ const boot = () => {
   if (LN) LN.addListener('localNotificationActionPerformed', e => { if (e && e.notification && e.notification.id === 9000) whenLanded(() => setTimeout(weekStory, 400)); });
   if (P.App) P.App.addListener('backButton', () => {
     const top = stack.at(-1);
-    if ($('.wfs') && wChartClose) wChartClose();
+    if (HDX) HDX();
+    else if ($('.wfs') && wChartClose) wChartClose();
     else if (YR) yrClose();
     else if (BL) bilanClose();
     else if (SB) closeStory();
