@@ -3081,6 +3081,16 @@ html.ld body>:not(#splash){display:none!important}
 #splash:not(.go) *{animation-play-state:paused!important}
 #splash,#splash.fly{background:none}#splash::before{content:'';position:absolute;inset:0;background:var(--bg);transition:opacity .5s ease;will-change:opacity}#splash.fly::before{opacity:0}
 .sp-logo{will-change:transform}#splash.fly{pointer-events:none}
+.wo-b.one{overflow:hidden!important}.wo-b.one .wex-f{display:none!important}
+.wo-b.one .wex.sh{flex:1 1 0!important;min-height:0!important;opacity:1!important}.wo-b.one .wex.sh>*{flex-shrink:0!important}.wo-b.one .wex.sh>.wfill{flex:1 0 auto!important}.wo-b.one .wf-evo{min-height:150px!important}
+.wo-b.one .wex.sh .wnav{margin-top:auto!important;padding-top:12px}#wo.resting .wo-b.one .wex.sh .wxn{margin-top:0!important}
+.wo-b.one.c1{padding-top:6px!important}.wo-b.one.c1 .wex.sh{padding:12px 14px 10px!important}.wo-b.one.c1 .wex-h{margin-bottom:6px!important}.wo-b.one.c1 .wchips{margin-bottom:4px!important}.wo-b.one.c1 .wxs{margin-top:4px!important}.wo-b.one.c1 .wxs div{padding:6px 10px}.wo-b.one.c1 .wr-band{padding:7px 14px!important}.wo-b.one.c1 .wr-band b{font-size:34px!important}.wo-b.one.c1 .wr-band i{margin-top:5px!important;height:6px}.wo-b.one.c1 .wr-btn{margin-top:6px!important}.wo-b.one.c1 .wr-btn button{height:40px!important}
+.wo-b.one.c1 .wrest,.wo-b.one.c1 .wxn,.wo-b.one.c1 .wnav{padding-top:7px!important}.wo-b.one.c1 .wnv{height:48px!important}.wo-b.one.c1 .wf-evo{min-height:110px!important}.wo-b.one.c1 .wxn-c{padding:6px 12px}.wo-b.one.c1 .wxn-c .wmq{width:24px;height:53px}
+.wo-b.one.c2 .wxn{display:none!important}.wo-b.one.c2 .wi{height:44px!important}.wo-b.one.c2 .wset{margin-bottom:2px!important;padding:2px 4px}.wo-b.one.c2 .wf-n{min-height:44px!important;padding:7px 12px!important}
+.wo-b.one.c3 .wxs,.wo-b.one.c3 .wf-evo{display:none!important}.wo-b.one.c3 .wtip{padding:5px 10px!important;font-size:13px!important}
+.wo-b.one.c4 .wchips,.wo-b.one.c4 .wfill{display:none!important}.wo-b.one.c4 .wr-band em{display:none}.wo-b.one.c4 .wex-h b{font-size:20px!important}.wo-b.one.c4 .wex-i{width:36px!important;height:36px!important}
+.wo-b.one.ovf .wex.sh{overflow-y:auto!important}
+body.kb .wo-st{display:none}body.kb .wo-b.one{padding-bottom:8px!important}
 </style>
 </head>
 <body>
@@ -6402,7 +6412,7 @@ const renderWo = () => {
       row.querySelector('.wn').onclick = () => { if (st.done && Date.now() - (doneAt.get(st) || 0) < 600) return; if (st.done) { st.done = false; row.classList.remove('done'); row.querySelector('.wn').textContent = si + 1; row.closest('.wex').classList.remove('complete'); woProgress(); sfx.tap(); buzz(); woSave(); } else markDone(e, st, row, si, p, false); };
       row.querySelector('.wnb').onclick = () => openNote(st, p, () => {
         row.querySelector('.wnb').classList.toggle('has', !!st.note);
-        row.querySelector('.wnt').innerHTML = st.note ? `<span class="me">${esc(st.note)}</span>` : p && p.note ? `<span class="pv">Dernière fois : ${esc(p.note)}</span>` : ''; woSave(); });
+        row.querySelector('.wnt').innerHTML = st.note ? `<span class="me">${esc(st.note)}</span>` : p && p.note ? `<span class="pv">Dernière fois : ${esc(p.note)}</span>` : ''; woSave(); woFit(); });
     });
     box.querySelector('[data-add]').onclick = () => { const l = e.sets.at(-1); e.sets.push({ kg: l ? l.kg : '', reps:'', repsR:'', note:'', done:false }); woSave(); renderWo(); sfx.tap(); buzz(); };
     const d = box.querySelector('[data-del]'); if (d) d.onclick = () => { e.sets.pop(); woSave(); renderWo(); sfx.no(); buzz(); };
@@ -6441,7 +6451,14 @@ const evoInfo = (pts, i) => { const x = pts[i], y = pts[i - 1], dk = y ? Math.ro
 document.addEventListener('click', ev => { const d = ev.target.closest('.wf-dots i[data-pi]'); if (!d) return; const box = d.closest('.wf-evo'); let pts; try { pts = JSON.parse(box.dataset.pts); } catch (e) { return; }
   box.querySelectorAll('.wf-dots i').forEach(x => x.classList.toggle('l', x === d)); box.querySelector('.wf-ef').innerHTML = evoInfo(pts, +d.dataset.pi); buzz(); });
 const wFill = (e, prev) => (e.sets.length <= 1 ? wEvo(e) : '') + `<div class="wf-row"><button class="wf-c wf-n" data-memo="1"><small>Notes</small>${e.memo ? `<span>${esc(e.memo)}</span>` : '<span class="ph">Touche pour ajouter une note</span>'}</button></div>`;
-const wRestDraw = () => { const on = !!rest; $('#wo').classList.toggle('resting', on); const els = $$('#woBody .wrest'); if (!on) { els.forEach(x => x.innerHTML = ''); return; }
+/* un exercice = un écran : on resserre par paliers jusqu'à ce que la carte tienne sans défiler */
+const woFit = () => { const b = $('#woBody'), c = b && b.querySelector('.wex.sh'); if (!c) return; const L = ['c1', 'c2', 'c3', 'c4']; b.classList.remove(...L, 'ovf'); c.style.zoom = '';
+  if (!b.classList.contains('one') || !b.clientHeight) return; const over = () => c.scrollHeight - c.clientHeight > 1;
+  for (const l of L) { if (!over()) return; b.classList.add(l); }
+  for (let z = .95; over() && z >= .75; z -= .05) c.style.zoom = z.toFixed(2);
+  if (over()) { c.style.zoom = ''; b.classList.add('ovf'); } };
+addEventListener('resize', () => requestAnimationFrame(woFit));
+const wRestDraw = () => { const on = !!rest, chg = $('#wo').classList.contains('resting') !== on; $('#wo').classList.toggle('resting', on); if (chg) requestAnimationFrame(woFit); const els = $$('#woBody .wrest'); if (!on) { els.forEach(x => x.innerHTML = ''); return; }
   const left = Math.max(0, rest.end - Date.now()), pr = Math.max(0, left / rest.dur), C = 2 * Math.PI * 70;
   els.forEach(x => { if (!x.firstChild) x.innerHTML = `<div class="wr-ring"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="70" class="b"/><circle cx="80" cy="80" r="70" class="f" stroke-dasharray="${C}"/></svg><div><small>Repos</small><b>0:00</b><em></em></div></div>
       <div class="wr-band"><div><small>Repos</small><b>0:00</b><em></em></div><i><s></s></i></div>
@@ -6458,8 +6475,8 @@ const woNav = (dir, top) => { const w = woCur(), body = $('#woBody'), nav = $('#
   const tp = $('#woTop'); if (tp) { tp.innerHTML = opt && woAll ? `<button class="wone press" id="wOne"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/></svg>Revenir à un exercice à la fois</button>` : ''; if ($('#wOne')) $('#wOne').onclick = () => { woAll = false; woNav(0, true); sfx.tap(); buzz(); }; }
   wRestDraw();
   $$('#woBody .wex').forEach(b => { const sh = +b.dataset.e === w.cur; b.classList.toggle('sh', sh); if (sh && dir) { b.classList.remove('in-l', 'in-r'); void b.offsetWidth; b.classList.add(dir > 0 ? 'in-r' : 'in-l'); } });
-  if (!opt) { nav.innerHTML = ''; return; }
-  if (!one) { nav.innerHTML = ''; return; }
+  if (!one) { nav.innerHTML = ''; if (nav.parentNode !== body) body.insertBefore(nav, $('#woQuit')); woFit(); return; }
+  { const sh = body.querySelector('.wex.sh'); if (sh && nav.parentNode !== sh) sh.appendChild(nav); }
   const c = w.cur, cd = done(c);
   nav.innerHTML = `<button class="wnv press" data-nv="-1" ${c ? '' : 'disabled'} aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
     <div class="wnc"><b>${c + 1} <small>/ ${n}</small></b><div class="wdots">${w.ex.map((e, i) => `<i class="${i === c ? 'on' : done(i) ? 'ok' : ''}" style="--c:${catColor(e.cat)}"></i>`).join('')}</div></div>
@@ -6467,6 +6484,7 @@ const woNav = (dir, top) => { const w = woCur(), body = $('#woBody'), nav = $('#
     <button class="wnv nx press ${cd ? 'go' : ''}" data-nv="1" ${c < n - 1 ? '' : 'disabled'}>Suivant<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>`;
   nav.querySelectorAll('[data-nv]').forEach(b => b.onclick = () => { const d = +b.dataset.nv; w.cur = Math.max(0, Math.min(n - 1, w.cur + d)); woSave(); woNav(d, true); sfx.tap(); buzz(); });
   $('#wAll').onclick = () => { woAll = true; woNav(); sfx.tap(); buzz(); };
+  woFit();
   if (top) body.scrollTo({ top: 0, behavior: 'smooth' });
 };
 let anT = null;
