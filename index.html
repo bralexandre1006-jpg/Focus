@@ -2882,14 +2882,14 @@ img.rl{opacity:0;filter:blur(12px);transform:scale(1.04);transition:opacity .5s,
 .wsum h2 span{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(10px)}
 .wsum.on h2 span{animation:wsL .6s var(--ease) both;animation-delay:calc(.12s + var(--i) * .035s)}
 @keyframes wsL{to{opacity:1;filter:none;transform:none}}
-.ws-hero{position:relative;flex:1;min-height:0;margin:6px 0 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}.ws-h{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;flex:none}.ws-h span{padding:4px 9px;border-radius:20px;background:var(--acc);color:#111;font-size:11.5px;font-weight:800;opacity:0}.wsum.on .ws-h span{animation:liteIn .5s var(--spring) both}
+.ws-hero{position:relative;flex:1;min-height:0;margin:6px 0 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
 .ws-b{position:relative;flex:none}
 .ws-b svg{width:100%;height:100%;display:block;overflow:visible}.ws-b polygon{transition:fill .5s ease}
 .ws-t{position:absolute;display:flex;align-items:center;transform:translateY(-50%);opacity:0;pointer-events:none}
 .ws-t.l{flex-direction:row-reverse}
 .ws-t i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent);flex:none}
 .ws-t hr{border:0;height:1.5px;background:var(--acc);margin:0;width:0;flex:none}
-.ws-t span{padding:4px 9px;border-radius:20px;background:var(--acc);color:#111;font-size:11.5px;font-weight:800;white-space:nowrap;transform:scale(.4)}
+.ws-t span{padding:3px 7px;border-radius:20px;background:var(--acc);color:#111;font-size:10.5px;font-weight:800;white-space:nowrap;transform:scale(.4)}
 .wsum.on .ws-t{animation:wsF .3s both;animation-delay:var(--d)}.wsum.on .ws-t hr{animation:wsW .45s var(--ease) both;animation-delay:calc(var(--d) + .12s)}.wsum.on .ws-t span{animation:wsP .6s var(--spring) both;animation-delay:calc(var(--d) + .3s)}
 @keyframes wsF{to{opacity:1}}@keyframes wsW{to{width:var(--w)}}@keyframes wsP{to{transform:none}}
 .ws-sr{display:grid;grid-template-columns:repeat(3,1fr);margin:4px 0 14px}
@@ -6736,22 +6736,21 @@ const sumBody = async w => { const H = $('#sumHero'); H.innerHTML = ''; await ex
   const sum = L => L.reduce((t, c) => t + (sets[c] || 0), 0), sd = sum(REC_BACK) > sum(REC_FRONT) ? 'p' : 'a', mx = Math.max(1, ...Object.values(sets));
   const heat = {}; Object.entries(sets).forEach(([c, n]) => (BODY_OF[c] || []).forEach(m => { heat[m] = Math.max(heat[m] || 0, n / mx); }));
   H.innerHTML = `<div class="ws-b">${bodySvg(sd, bodyBase, 100)}</div>`; const B = H.firstElementChild, svg = B.firstElementChild; svg.removeAttribute('width');
-  const view = sd === 'a' ? EXL.body.a : EXL.body.p, seen = c => view.some(([m]) => BODY_OF[c].includes(m) && !m.endsWith('_SOLEUS')), all = Object.entries(own).sort((a, b) => b[1] - a[1]), hid = all.filter(([c]) => !seen(c));
-  if (hid.length) H.insertAdjacentHTML('beforeend', `<div class="ws-h">${hid.map(([c, n], i) => `<span style="animation-delay:${(1.5 + i * .08).toFixed(2)}s">${esc(c)} ${n}</span>`).join('')}</div>`);
-  { const hh = H.clientHeight - (hid.length ? H.lastElementChild.offsetHeight + 8 : 0), h = Math.min(hh, H.clientWidth * .7 * 2.2); B.style.cssText = `height:${h}px;width:${h / 2.2}px`; }
+  const view = sd === 'a' ? EXL.body.a : EXL.body.p, seen = c => view.some(([m]) => BODY_OF[c].includes(m) && !m.endsWith('_SOLEUS')), all = Object.entries(own).sort((a, b) => b[1] - a[1]);
+  { const h = Math.min(H.clientHeight, H.clientWidth * .7 * 2.2); B.style.cssText = `height:${h}px;width:${h / 2.2}px`; }
   const pg = [...svg.querySelectorAll('polygon')], D = (sd === 'a' ? EXL.body.a : EXL.body.p).filter(([m]) => m !== 'LEFT_SOLEUS' && m !== 'RIGHT_SOLEUS'); let k = 0;
   D.forEach(([m, ps]) => ps.forEach(() => { pg[k++].dataset.m = m; }));
   const mix = (a, b, t) => { const h = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)), A = h(a), Bc = h(b); return '#' + A.map((v, i) => Math.round(Bc[i] + (v - Bc[i]) * t).toString(16).padStart(2, '0')).join(''); };
   Object.keys(heat).forEach((m, i) => setTimeout(() => pg.filter(p => p.dataset.m === m).forEach(p => p.style.fill = mix(ACC1, '#2B2B35', .35 + .65 * heat[m])), 450 + i * 110));
   const V = REC_VIEW[sd], mid = [];
-  await new Promise(r => requestAnimationFrame(r)); const bw = B.offsetWidth, room = (H.clientWidth - bw) / 2 + 10;
+  await new Promise(r => requestAnimationFrame(r)); const bw = B.offsetWidth, room = (H.clientWidth - bw) / 2;
   all.filter(([c]) => seen(c)).forEach(([c, n]) => { const lr = V.L.includes(c) ? 'L' : 'R', cs = [];
     D.forEach(([m, ps]) => { if (!(BODY_OF[c] || []).includes(m)) return; ps.forEach(pt => { const v = pt.trim().split(/\s+/).map(Number), P = []; for (let j = 0; j + 1 < v.length; j += 2) P.push([v[j], v[j + 1]]); const X = P.map(a => a[0]), Y = P.map(a => a[1]), q = [(Math.min(...X) + Math.max(...X)) / 2, (Math.min(...Y) + Math.max(...Y)) / 2]; if ((lr === 'L') === (q[0] < 50)) cs.push(q); }); });
     if (cs.length) mid.push({ c, n, lr, x: cs.reduce((t, q) => t + q[0], 0) / cs.length, y: cs.reduce((t, q) => t + q[1], 0) / cs.length }); });
-  const last = {}, gap = 30 / B.offsetHeight * 220; mid.sort((a, b) => a.y - b.y).forEach(({ c, n, lr, x, y }, i) => { y = Math.max(y, (last[lr] ?? -99) + gap); last[lr] = y; const L = lr === 'L', t = document.createElement('div');
+  const last = {}, gap = 26 / B.offsetHeight * 220; mid.sort((a, b) => a.y - b.y).forEach(({ c, n, lr, x, y }, i) => { y = Math.max(y, (last[lr] ?? -99) + gap); last[lr] = y; const L = lr === 'L', t = document.createElement('div');
     t.className = 'ws-t ' + (L ? 'l' : 'r'); t.style.cssText = `top:${(y / 220 * 100).toFixed(1)}%;${L ? 'right:' + (100 - x).toFixed(1) : 'left:' + x.toFixed(1)}%;margin-${L ? 'right' : 'left'}:-3.5px;--d:${(1 + i * .1).toFixed(2)}s`;
     t.innerHTML = `<i></i><hr><span>${esc(c)} ${n}</span>`; B.appendChild(t); const px = (L ? x : 100 - x) / 100 * bw;
-    t.style.setProperty('--w', Math.round(Math.max(6, Math.min(Math.max(18, px * .6), px + room - t.lastElementChild.offsetWidth - 8))) + 'px'); });
+    t.style.setProperty('--w', Math.round(Math.max(6, Math.min(Math.max(18, px * .6), px + room - t.lastElementChild.offsetWidth - 4))) + 'px'); });
 };
 const sumClose = () => { $('#woSum').classList.remove('on'); sfx.tap(); buzz(); };
 { const hb = $('#sumOk'), f = hb.firstElementChild; let an = null, t0 = 0;
