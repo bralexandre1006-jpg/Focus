@@ -3092,6 +3092,11 @@ html.ld body>:not(#splash){display:none!important}
 .wo-b.one.ovf .wex.sh{overflow-y:auto!important}
 body.kb .wo-st{display:none}body.kb .wo-b.one{padding-bottom:8px!important}
 .wo-b.one .wex.in-r,.wo-b.one .wex.in-l{animation:none!important;transform:none!important}.wo-b.one .wex.sh:is(.in-r,.in-l)>:not(.wnav){animation:wexF .22s ease both}@keyframes wexF{from{opacity:0}}
+.wrx{display:none}.wo-b.one.evo .wex.sh>.wrx{display:flex;flex:1 1 0!important;min-height:0;padding-top:8px}.wo-b.one.evo .wrx .wf-evo{flex:1;min-height:0!important;min-width:0}
+.wo-b.one.evo .wex.sh>.wfill{flex:0 0 auto!important;margin-top:0!important;order:0}.wo-b.one.evos .wrx .wf-evo{padding:8px 12px!important}.wo-b.one.evos .wrx .wf-evo svg{margin-top:4px}.wo-b.one.evos .wrx :is(.wf-ef,.wf-dots){display:none}.wo-b.one.evos .wrx .wf-e0 span{font-size:12.5px;margin-top:2px}
+#wo.resting:not(.rv-bar) .wo-b.one.grow .wex.sh>.wrest{flex:1 0 auto!important;display:flex!important;flex-direction:column}#wo.resting.rv-band .wo-b.one.grow .wr-band{flex:1;display:flex!important;flex-direction:column;justify-content:center}.wo-b.one.grow .wr-band i{width:100%}
+.wo-b.one .wfill .wf-row{flex:1}
+.wo-b.one .wdots{flex-wrap:nowrap!important}.wo-b.one .wnc{min-width:0}
 </style>
 </head>
 <body>
@@ -6399,7 +6404,7 @@ const renderWo = () => {
           <button class="wnb ${st.note ? 'has' : ''}" aria-label="Note">${NOTE_IC}</button>
           <span class="wdc">${deltaOf(st, p, e.uni)}</span></div>
           <div class="wnt">${st.note ? `<span class="me">${esc(st.note)}</span>` : p && p.note ? `<span class="pv">Dernière fois : ${esc(p.note)}</span>` : ''}</div></div>`; }).join('')}
-      <div class="wfill">${wFill(e, prev)}</div><div class="wxs">${wStats(e, prev)}</div><div class="wrest"></div><div class="wxn">${wNext(w, ei)}</div>
+      <div class="wfill">${wFill(e, prev)}</div><div class="wxs">${wStats(e, prev)}</div><div class="wrx">${wEvo(e)}</div><div class="wrest"></div><div class="wxn">${wNext(w, ei)}</div>
       <div class="wex-f"><button data-add="1">+ Série</button>${e.sets.length > 1 ? '<button data-del="1">Retirer la dernière</button>' : ''}</div>
     </div>`; }).join('') + `<div class="wnav" id="woNav"></div><button class="wo-quit ${woEdit ? '' : 'hidden'}" id="woQuit">${woEdit ? 'Annuler les modifications' : 'Abandonner la séance'}</button>`;
   wMq();
@@ -6453,9 +6458,16 @@ document.addEventListener('click', ev => { const d = ev.target.closest('.wf-dots
   box.querySelectorAll('.wf-dots i').forEach(x => x.classList.toggle('l', x === d)); box.querySelector('.wf-ef').innerHTML = evoInfo(pts, +d.dataset.pi); buzz(); });
 const wFill = (e, prev) => (e.sets.length <= 1 ? wEvo(e) : '') + `<div class="wf-row"><button class="wf-c wf-n" data-memo="1"><small>Notes</small>${e.memo ? `<span>${esc(e.memo)}</span>` : '<span class="ph">Touche pour ajouter une note</span>'}</button></div>`;
 /* un exercice = un écran : on resserre par paliers jusqu'à ce que la carte tienne sans défiler */
-const woFit = () => { const b = $('#woBody'), c = b && b.querySelector('.wex.sh'); if (!c) return; const L = ['c1', 'c2', 'c3', 'c4']; b.classList.remove(...L, 'ovf'); c.style.zoom = '';
+const woFit = () => { const b = $('#woBody'), c = b && b.querySelector('.wex.sh'); if (!c) return; const L = ['c1', 'c2', 'c3', 'c4']; b.classList.remove(...L, 'ovf', 'evo', 'evos', 'grow'); c.style.zoom = '';
   if (!b.classList.contains('one') || !b.clientHeight) return; const over = () => c.scrollHeight - c.clientHeight > 1;
-  for (const l of L) { if (!over()) return; b.classList.add(l); }
+  /* place restante : la courbe si elle tient, sinon les blocs s'agrandissent */
+  const fill = () => { const n = $('#woNav'), kb = document.body.classList.contains('kb'); if (!n || n.parentNode !== c || kb) return; const ev = c.querySelector('.wfill .wf-evo');
+    if (ev && ev.offsetHeight) return; const f = c.querySelector('.wfill'); if (f) f.style.cssText = 'flex:0 0 auto!important;margin-top:0!important'; n.style.setProperty('margin-top', '0', 'important');
+    const room = () => { const last = Math.max(...[...c.children].filter(x => x !== n && x.offsetHeight).map(x => x.offsetTop + x.offsetHeight)), cs = getComputedStyle(c), free = c.clientHeight - parseFloat(cs.paddingBottom) - n.offsetHeight - last; return free; };
+    let free = room(); if (free > 24 && free < 150 && !b.classList.contains('c1')) { b.classList.add('c1'); if ((free = room()) < 72) { b.classList.remove('c1'); } }
+    n.style.removeProperty('margin-top'); if (f) f.style.cssText = ''; b.classList.add(free >= 72 ? 'evo' : 'grow'); if (free >= 72 && free < 150) b.classList.add('evos'); };
+  for (const l of L) { if (!over()) { fill(); return; } b.classList.add(l); }
+  if (!over()) { fill(); return; }
   for (let z = .95; over() && z >= .75; z -= .05) c.style.zoom = z.toFixed(2);
   if (over()) { c.style.zoom = ''; b.classList.add('ovf'); } };
 addEventListener('resize', () => requestAnimationFrame(woFit));
