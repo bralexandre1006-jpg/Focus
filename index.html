@@ -3131,6 +3131,7 @@ body.kb .wo-st{display:none}body.kb .wo-b.one{padding-bottom:8px!important}
 .wo-b.one .wex.sh .wex-h{align-items:center!important}.wo-b.one .wex.sh .wex-h b{margin:0}
 .wex.wex>.wchips.wchips{background:var(--acc);border-radius:14px}.wo-b .wex.wex>.wchips.wchips>span.wmus,.wo-b .wex.wex>.wchips.wchips>span{position:relative;margin:0!important;padding:0 8px!important;font-size:13px!important;color:#0B0B0F!important;background:none!important;clip-path:none!important;border-radius:0!important}.wo-b .wex.wex>.wchips>span+span::before{content:"";position:absolute;left:0;top:28%;bottom:28%;width:1px;background:rgba(11,11,15,.3)}.wex.wt3>.wchips>.wmus+span::before{display:none}
 .wex>.wchips .fic{color:#0B0B0F!important}.wex>.wchips .fic svg{width:15px;height:15px}.wo-b .wex.wex.wt>.wchips.wchips>span.wmus,.wo-b .wex.wex.wt>.wchips.wchips>span{font-size:12px!important;padding:0 6px!important}.wo-b .wex.wex.wt2>.wchips.wchips>span.wmus,.wo-b .wex.wex.wt2>.wchips.wchips>span{font-size:10.8px!important;padding:0 5px!important}.wo-b .wex.wex.wt3>.wchips.wchips>span.wcfgc{font-size:10.5px!important}
+.wrt>i s,#restP{transform:scaleX(0)}
 </style>
 </head>
 <body>
@@ -6504,12 +6505,12 @@ addEventListener('resize', () => requestAnimationFrame(woFit));
 const wRestDraw = () => { const on = !!rest, chg = $('#wo').classList.contains('resting') !== on; $('#wo').classList.toggle('resting', on); if (chg) requestAnimationFrame(woFit); const els = $$('#woBody .wrest'), mini = $$('#woBody .wrt'); if (!on) { [...els, ...mini].forEach(x => x.innerHTML = ''); return; }
   const left = Math.max(0, rest.end - Date.now()), pr = Math.max(0, left / rest.dur), C = 2 * Math.PI * 70;
   mini.forEach(x => { if (!x.firstChild) x.innerHTML = `<div><button data-wr="-15" aria-label="Moins 15 secondes">−15</button><b></b><button data-wr="15" aria-label="Plus 15 secondes">+15</button><button data-wr="x" aria-label="Passer le repos"><svg viewBox="0 0 24 24"><path d="M6 6l8 6-8 6zM18 6v12"/></svg></button></div><i><s></s></i>`;
-    x.querySelector('b').textContent = fmtClock(left); x.querySelector('s').style.transform = `scaleX(${pr})`; });
+    x.querySelector('b').textContent = fmtClock(left); x.querySelector('s').style.transform = `scaleX(${Math.min(1, 1 - pr)})`; });
   els.forEach(x => { if (!x.firstChild) x.innerHTML = `<div class="wr-ring"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="70" class="b"/><circle cx="80" cy="80" r="70" class="f" stroke-dasharray="${C}"/></svg><div><small>Repos</small><b>0:00</b><em></em></div></div>
       <div class="wr-band"><div><small>Repos</small><b>0:00</b><em></em></div><i><s></s></i></div>
       <div class="wr-btn"><button data-wr="-15">−15 s</button><button data-wr="15">+15 s</button><button data-wr="x">Passer</button></div>`;
     x.querySelectorAll('b').forEach(b => b.textContent = fmtClock(left)); x.querySelectorAll('em').forEach(m => m.textContent = rest.label ? ($('#restL').textContent.includes('ensuite') ? 'ensuite ' : '') + rest.label : '');
-    x.querySelector('.wr-ring .f').style.strokeDashoffset = C * (1 - pr); x.querySelector('.wr-band s').style.transform = `scaleX(${pr})`; }); };
+    x.querySelector('.wr-ring .f').style.strokeDashoffset = C * (1 - pr); x.querySelector('.wr-band s').style.transform = `scaleX(${Math.min(1, 1 - pr)})`; }); };
 $('#woBody').addEventListener('click', ev => { const b = ev.target.closest('[data-wr]'); if (!b || !rest) return; if (b.dataset.wr === 'x') { stopRest(false); } else { const d = +b.dataset.wr * 1000; rest.end = Math.max(Date.now() + 1000, rest.end + d); rest.dur = Math.max(rest.dur, rest.end - Date.now()); scheduleRestNotif(); tickRest(); } sfx.tap(); buzz(); });
 let woAll = false;
 const woNav = (dir, top) => { const w = woCur(), body = $('#woBody'), nav = $('#woNav'); if (!w || !nav) return;
@@ -6585,7 +6586,7 @@ const stopRest = (done) => {
 };
 const tickRest = () => { if (!rest) return; const left = rest.end - Date.now();
   if (left <= 0) { stopRest(true); return; }
-  $('#restT').textContent = fmtClock(left); $('#restP').style.transform = `scaleX(${Math.max(0, left / rest.dur)})`; wRestDraw(); };
+  $('#restT').textContent = fmtClock(left); $('#restP').style.transform = `scaleX(${Math.min(1, 1 - Math.max(0, left / rest.dur))})`; wRestDraw(); };
 $$('#rest [data-r]').forEach(b => b.onclick = () => { if (!rest) return; const d = +b.dataset.r * 1000; rest.end = Math.max(Date.now() + 1000, rest.end + d); rest.dur = Math.max(rest.dur, rest.end - Date.now()); scheduleRestNotif(); tickRest(); sfx.tap(); buzz(); });
 $('#restX').onclick = () => { stopRest(false); sfx.tap(); buzz(); };
 /* ===== Graphique du poids plein écran (paysage, déplaçable, zoomable) ===== */
