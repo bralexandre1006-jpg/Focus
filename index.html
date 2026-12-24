@@ -3109,6 +3109,8 @@ body.kb .wo-st{display:none}body.kb .wo-b.one{padding-bottom:8px!important}
 .wxs>div+div::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:1px;background:rgba(255,255,255,.13)}.wxs>div:nth-child(2) b{color:#FFC94D}
 .hdr{display:flex;align-items:center;gap:8px;flex:none}.hdr img{height:38px;width:auto;display:block}.hdr button{height:38px;min-width:38px;padding:0 13px;border-radius:12px;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc);font-size:13.5px;font-weight:800}.hdr [data-hd="del"]{padding:0;background:rgba(255,255,255,.07);color:var(--mut);font-size:18px}
 .hde{position:fixed;inset:0;z-index:400;background:#0B0B0F;opacity:0;transition:opacity .22s;display:flex;flex-direction:column;align-items:center;padding:calc(var(--st, 0px) + 34px) 18px calc(var(--sb, 0px) + 22px);color:#fff;text-align:center}.hde.on{opacity:1}.hde canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}.hde>b,.hde>small{position:relative;pointer-events:none}.hde>b{font-size:24px;letter-spacing:-.03em}.hde>small{font-size:13.5px;color:#B4B4BF;margin-top:4px}.hde>div{position:relative;margin-top:auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px}.hde>div .btn{margin:0}.hde label span{width:62px;text-align:left}.hde label{grid-column:1/3;display:flex;align-items:center;gap:14px;font-size:14px;font-weight:800;padding:0 6px}.hde input{flex:1;min-width:0;height:30px;accent-color:var(--acc)}
+.wo-st{position:relative;gap:0;margin:4px 14px 10px;padding:0 0 5px;border-radius:20px;background:rgba(255,255,255,.06);overflow:hidden;grid-template-columns:repeat(3,1fr);flex-shrink:0}.wst{position:relative;background:none;box-shadow:none;border-radius:0;padding:10px 6px 9px;text-align:center}.wst small{display:block;font-size:10.5px}.wst b{font-size:25px;line-height:1.15;letter-spacing:-.045em;margin-top:1px}.wst b u{text-decoration:none;font-size:15px;color:var(--mut);letter-spacing:-.02em}
+.wst+.wst::before{content:"";position:absolute;left:0;top:14px;bottom:13px;width:1px;background:rgba(255,255,255,.13)}.wst.hidden+.wst::before{display:none}.wo-st .wo-prog{position:absolute;left:0;right:0;bottom:0;margin:0;border-radius:0;height:5px!important}.wo-st .wo-prog i{border-radius:0 9px 9px 0}
 </style>
 </head>
 <body>
@@ -3614,11 +3616,11 @@ body.kb .wo-st{display:none}body.kb .wo-b.one{padding-bottom:8px!important}
     <button class="btn press" id="woEnd">Terminer</button>
   </div>
   <div class="wo-st">
-    <div class="wst" id="woClockW"><small><i class="wlive"></i>Durée</small><b id="woClock">0:00</b></div>
+    <div class="wst" id="woClockW"><small>Durée</small><b id="woClock">0:00</b></div>
     <div class="wst"><small>Séries</small><b id="woCnt">0/0</b></div>
     <div class="wst"><small>Volume</small><b id="woVol">0 kg</b></div>
+    <div class="wo-prog"><i id="woProg"></i></div>
   </div>
-  <div class="wo-prog"><i id="woProg"></i></div>
   <div class="wo-b" id="woBody"></div>
   <div class="wo-cur"><i class="cl"></i><i class="cr"></i><div class="ct"><small>C'est parti</small><b id="woCurN"></b><p id="woCurP"></p></div></div>
   <div class="wo-intro" id="woIntro"><div><span><svg viewBox="287 123 535 670"><path class="wi-a" pathLength="1" d="M305 427 L772 173 L772 290 C772 365 720 427 655 427 Z"/><path class="wi-b" pathLength="1" d="M272 495 L772 495 L692 578 C648 622 588 642 532 612 L532 808 C522 760 498 705 455 665 Z"/><defs><clipPath id="wiClip"><path d="M305 427 L772 173 L772 290 C772 365 720 427 655 427 Z"/><path d="M272 495 L772 495 L692 578 C648 622 588 642 532 612 L532 808 C522 760 498 705 455 665 Z"/></clipPath></defs><g clip-path="url(#wiClip)"><g transform="skewX(-18)"><rect class="wi-sh" x="200" y="80" width="120" height="800"/></g></g></svg></span><b id="woIntroN"></b><hr></div></div>
@@ -6357,8 +6359,8 @@ const closeWo = () => { $('#wo').classList.remove('on'); document.activeElement 
 const hideWo = () => { if (woEdit) { closeWo(); sfx.tap(); return; } $('#wo').classList.remove('on'); document.activeElement && document.activeElement.blur(); syncPill(); sfx.tap(); buzz(); };
 const syncPill = () => { const on = !!S.activeWo && !woOpen(); $('#woPill').classList.toggle('on', on); document.body.classList.toggle('pillon', on); if (S.activeWo) { $('#woPillN').textContent = S.activeWo.name; woProgress(); } startTick(); };
 const woProgress = () => { const w = woCur(); if (!w) return; setTimeout(() => { if (woCur() && $('#woNav')) woNav(); }, 0); const n = w.ex.reduce((t, e) => t + e.sets.length, 0), dn = w.ex.reduce((t, e) => t + e.sets.filter(x => x.done).length, 0), k = n ? dn / n : 0;
-  $('#woProg').style.transform = `scaleX(${k})`; $('#woCnt').textContent = `${dn}/${n}`;
-  $('#woVol').textContent = fmtKg(w.ex.reduce((t, e) => t + e.sets.filter(x => x.done).reduce((u, st) => u + setVol(st, e.uni), 0), 0));
+  $('#woProg').style.transform = `scaleX(${k})`; $('#woCnt').innerHTML = `${dn}<u>/${n}</u>`;
+  $('#woVol').innerHTML = fmtKg(w.ex.reduce((t, e) => t + e.sets.filter(x => x.done).reduce((u, st) => u + setVol(st, e.uni), 0), 0)).replace(/\s*(kg|t)$/, '<u> $1</u>');
   let cur0 = false; $$('#woBody .wex').forEach(b => { const ex = w.ex[+b.dataset.e], c = !cur0 && !woEdit && !ex.sets.every(x => x.done); if (c) cur0 = true; b.classList.toggle('cur', c); }); if (!woEdit) $('#woPillP').style.transform = `scaleX(${k})`; };
 const startTick = () => { clearInterval(woTick); if (!S.activeWo && !rest) return;
   const f = () => { if (S.activeWo) { const t = fmtClock(Date.now() - S.activeWo.start); if (!woEdit) $('#woClock').textContent = t;
