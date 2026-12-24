@@ -3138,6 +3138,7 @@ body.kb .wo-st{display:none}body.kb .wo-b.one{padding-bottom:8px!important}
 .wset:not(.done) .wrow>.wdc{width:calc(100% + 7px)!important;margin-right:0;padding:0 5px 0 12px;border-radius:0 16px 16px 0!important;background:var(--gs2)!important;clip-path:polygon(12px 0,100% 0,100% 100%,0 100%)}.wset:not(.done) .wrow>.wdc:has(.dn){background:color-mix(in srgb,var(--bad) 26%,#17181e)!important}.wset:not(.done) .wrow>.wdc:has(.wpr){background:color-mix(in srgb,#ffc94d 26%,#17181e)!important}.wset:not(.done) .wrow>.wdc:is(:empty,:has(.eq)){background:var(--gb)!important}
 .wset:not(.done) .wdc .wd{padding:0!important;background:none!important;min-height:0!important;white-space:normal!important;text-align:center;line-height:1.15!important}.wset:not(.done) .wi:focus{background:var(--gs2)!important}
 .wset:not(.done) .wi::placeholder{color:#8d93a3!important}
+.ws-t.bk span{background:#0B0B0F!important;color:var(--acc)!important;box-shadow:inset 0 0 0 1.5px var(--acc)}.ws-t.bk hr{background:repeating-linear-gradient(90deg,var(--acc) 0 4px,transparent 4px 7px)!important}.ws-t.bk i{background:#0B0B0F!important;box-shadow:inset 0 0 0 2px var(--acc)!important}
 </style>
 </head>
 <body>
@@ -6778,11 +6779,16 @@ const sumBody = async w => { const H = $('#sumHero'); H.innerHTML = ''; await ex
   Object.keys(heat).forEach((m, i) => setTimeout(() => pg.filter(p => p.dataset.m === m).forEach(p => p.style.fill = mix(ACC1, '#2B2B35', .35 + .65 * heat[m])), 450 + i * 110));
   const V = REC_VIEW[sd], mid = [];
   await new Promise(r => requestAnimationFrame(r)); const bw = B.offsetWidth, room = (H.clientWidth - bw) / 2;
-  all.filter(([c]) => seen(c)).forEach(([c, n]) => { const lr = V.L.includes(c) ? 'L' : 'R', cs = [];
-    D.forEach(([m, ps]) => { if (!(BODY_OF[c] || []).includes(m)) return; ps.forEach(pt => { const v = pt.trim().split(/\s+/).map(Number), P = []; for (let j = 0; j + 1 < v.length; j += 2) P.push([v[j], v[j + 1]]); const X = P.map(a => a[0]), Y = P.map(a => a[1]), q = [(Math.min(...X) + Math.max(...X)) / 2, (Math.min(...Y) + Math.max(...Y)) / 2]; if ((lr === 'L') === (q[0] < 50)) cs.push(q); }); });
-    if (cs.length) mid.push({ c, n, lr, x: cs.reduce((t, q) => t + q[0], 0) / cs.length, y: cs.reduce((t, q) => t + q[1], 0) / cs.length }); });
-  const last = {}, gap = 26 / B.offsetHeight * 220; mid.sort((a, b) => a.y - b.y).forEach(({ c, n, lr, x, y }, i) => { y = Math.max(y, (last[lr] ?? -99) + gap); last[lr] = y; const L = lr === 'L', t = document.createElement('div');
-    t.className = 'ws-t ' + (L ? 'l' : 'r'); t.style.cssText = `top:${(y / 220 * 100).toFixed(1)}%;${L ? 'right:' + (100 - x).toFixed(1) : 'left:' + x.toFixed(1)}%;margin-${L ? 'right' : 'left'}:-3.5px;--d:${(1 + i * .1).toFixed(2)}s`;
+  const OD = sd === 'a' ? EXL.body.p : EXL.body.a, at = (c, lr, DD) => { const cs = [];
+    DD.forEach(([m, ps]) => { if (!(BODY_OF[c] || []).includes(m)) return; ps.forEach(pt => { const v = pt.trim().split(/\s+/).map(Number), P = []; for (let j = 0; j + 1 < v.length; j += 2) P.push([v[j], v[j + 1]]); const X = P.map(a => a[0]), Y = P.map(a => a[1]), q = [(Math.min(...X) + Math.max(...X)) / 2, (Math.min(...Y) + Math.max(...Y)) / 2]; if ((lr === 'L') === (q[0] < 50)) cs.push(q); }); });
+    return cs.length ? { x: cs.reduce((t, q) => t + q[0], 0) / cs.length, y: cs.reduce((t, q) => t + q[1], 0) / cs.length } : null; };
+  all.filter(([c]) => seen(c)).forEach(([c, n]) => { const lr = V.L.includes(c) ? 'L' : 'R', q = at(c, lr, D); if (q) mid.push({ c, n, lr, ...q }); });
+  const last = {}, gap = 26 / B.offsetHeight * 220; mid.sort((a, b) => a.y - b.y).forEach(t => { t.y = Math.max(t.y, (last[t.lr] ?? -99) + gap); last[t.lr] = t.y; });
+  /* muscles de l'autre face : même endroit du corps, étiquette vide, à la place libre la plus proche */
+  all.filter(([c]) => !seen(c)).forEach(([c, n]) => { let best = null; ['R', 'L'].forEach(lr => { const q = at(c, lr, OD); if (!q) return; if (c === 'Ischios') q.y -= 9; const T = mid.filter(t => t.lr === lr).map(t => t.y);
+    [q.y, ...T.flatMap(y => [y - gap, y + gap])].forEach(y => { if (y < 30 || y > 212 || T.some(v => Math.abs(v - y) < gap - .01)) return; const d = Math.abs(y - q.y); if (!best || d < best.d - .5) best = { c, n, lr, x: q.x, y, d, bk: 1 }; }); }); if (best) mid.push(best); });
+  mid.sort((a, b) => a.y - b.y).forEach(({ c, n, lr, x, y, bk }, i) => { const L = lr === 'L', t = document.createElement('div');
+    t.className = 'ws-t ' + (L ? 'l' : 'r') + (bk ? ' bk' : ''); t.style.cssText = `top:${(y / 220 * 100).toFixed(1)}%;${L ? 'right:' + (100 - x).toFixed(1) : 'left:' + x.toFixed(1)}%;margin-${L ? 'right' : 'left'}:-3.5px;--d:${(1 + i * .1).toFixed(2)}s`;
     t.innerHTML = `<i></i><hr><span>${esc(c)} ${n}</span>`; B.appendChild(t); const px = (L ? x : 100 - x) / 100 * bw;
     t.style.setProperty('--w', Math.round(Math.max(6, Math.min(Math.max(18, px * .6), px + room - t.lastElementChild.offsetWidth - 4))) + 'px'); });
 };
