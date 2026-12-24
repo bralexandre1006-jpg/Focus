@@ -3114,6 +3114,9 @@ body.kb .wo-st{display:none}body.kb .wo-b.one{padding-bottom:8px!important}
 .wst,.wo-b.one .wex.sh>.wxs>div{--z:13px;background:rgba(255,255,255,.075);animation:none}.wst:nth-child(1),.wo-b.one .wex.sh>.wxs>div:nth-child(1){margin-right:-5px;clip-path:polygon(0 0,100% 0,calc(100% - var(--z)) 100%,0 100%)}.wst:nth-child(2),.wo-b.one .wex.sh>.wxs>div:nth-child(2){margin:0 -5px;clip-path:polygon(var(--z) 0,100% 0,calc(100% - var(--z)) 100%,0 100%)}.wst:nth-child(3),.wo-b.one .wex.sh>.wxs>div:nth-child(3){margin-left:-5px;clip-path:polygon(var(--z) 0,100% 0,100% 100%,0 100%)}
 #woClockW{background:color-mix(in srgb,var(--acc) 24%,transparent)}.wo-b.one .wex.sh>.wxs>div:nth-child(2){background:rgba(255,201,77,.19)}.wst.hidden+.wst{margin-left:0;clip-path:polygon(0 0,100% 0,calc(100% - var(--z)) 100%,0 100%)}.wo.editing .wo-st{grid-template-columns:1fr 1fr}.wxs b u{text-decoration:none;font-size:.82em;color:color-mix(in srgb,currentColor 62%,transparent)}
 #wkBadge{background:color-mix(in srgb,var(--spt) 20%,#17181e)}
+.hx-mini{gap:0}.hx-mini>span{--q:#ff8a5c;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:65px;padding:2px 4px;border:0;border-radius:0;background:color-mix(in srgb,var(--q) 18%,#191b23);font-weight:700;white-space:nowrap}
+.hx-mini>span:nth-child(1){margin-right:-5px;border-radius:18px 0 0 18px;clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)}.hx-mini>span:nth-child(2){--q:#b88cff;margin:0 -5px;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}.hx-mini>span:nth-child(3){--q:#6bd36e;margin-left:-5px;border-radius:0 18px 18px 0;clip-path:polygon(14px 0,100% 0,100% 100%,0 100%)}
+.hx-mini>span b{font-size:20px;line-height:1.15;letter-spacing:-.035em}.hx-mini b i{font-style:normal;font-size:.65em;color:var(--mut);letter-spacing:0;margin-left:2px}
 </style>
 </head>
 <body>
@@ -5503,7 +5506,7 @@ const renderHistory = () => {
     const ok = plan && done >= plan;
     return `<div class="hx-wk ${cur ? '' : 'past'}" style="animation-delay:${Math.min(wi, 4) * .06}s"><div class="hx-h"><b>${lbl}</b><span class="hx-hr"><span class="hx-pill ${ok ? 'g' : ''}">${plan ? `${done}/${plan} séance${plan > 1 ? 's' : ''}` : 'Repos'}</span><button class="hx-i press" data-hinfo aria-label="Légende">i</button></span></div>
       <div class="hx-hero"><div><b>${fmt(avg(stp))}</b><small>pas / jour</small></div>${hBars(days7, cur ? ACC1 : '#A99BFF')}</div>
-      <div class="hx-mini"><span>Kcal / jour<b>${cal.length ? fmt(avg(cal)) : '—'}</b></span><span>Prot / jour<b>${pr.length ? Math.round(avg(pr)) + ' g' : '—'}</b></span>
+      <div class="hx-mini"><span>Kcal / jour<b>${cal.length ? fmt(avg(cal)) : '—'}</b></span><span>Prot / jour<b>${pr.length ? Math.round(avg(pr)) + '<i>g</i>' : '—'}</b></span>
         ${(() => { if (!wk.length) return `<span>Poids moy.<b>—</b></span>`; const av = wk.reduce((t, k) => t + S.days[k].weight, 0) / wk.length;
           const pa = parseKey(W.w); pa.setDate(pa.getDate() - 7); const pk = key(pa), pw = Object.keys(S.days).filter(k => S.days[k].weight && k >= pk && k < W.w);
           const dd = pw.length ? Math.round((av - pw.reduce((t, k) => t + S.days[k].weight, 0) / pw.length) * 100) / 100 : null;
