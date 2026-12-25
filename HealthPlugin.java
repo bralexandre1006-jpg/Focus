@@ -1,11 +1,13 @@
 package com.alexandre.focus;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
 
 import androidx.activity.result.ActivityResult;
 import androidx.activity.result.contract.ActivityResultContract;
 import androidx.health.connect.client.HealthConnectClient;
+import androidx.health.connect.client.HealthConnectFeatures;
 import androidx.health.connect.client.PermissionController;
 import androidx.health.connect.client.records.StepsRecord;
 import androidx.health.connect.client.records.WeightRecord;
@@ -42,24 +44,33 @@ import kotlin.jvm.JvmClassMappingKt;
 public class HealthPlugin extends Plugin {
     static final String READ_WEIGHT = "android.permission.health.READ_WEIGHT";
     static final String READ_STEPS = "android.permission.health.READ_STEPS";
+    static final String READ_BG = "android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND";
     static final String PROVIDER = "com.google.android.apps.healthdata";
 
     interface Done { void ok(Object r); }
+    interface Fail { void ko(String m); }
+    interface Steps { void ok(JSArray srcs, Set<String> seen); }
 
     /** Appelle une fonction « suspend » Kotlin depuis Java. */
-    static Continuation<Object> cont(PluginCall call, Done d) {
+    static Continuation<Object> cont(PluginCall call, Done d) { return cont(d, call::reject); }
+    static Continuation<Object> cont(Done d, Fail f) {
         return new Continuation<Object>() {
             @Override public CoroutineContext getContext() { return EmptyCoroutineContext.INSTANCE; }
             @Override public void resumeWith(Object r) {
-                if (r instanceof kotlin.Result.Failure) { Throwable t = ((kotlin.Result.Failure) r).exception; call.reject(t != null ? String.valueOf(t.getMessage()) : "erreur"); }
-                else { try { d.ok(r); } catch (Throwable t) { call.reject(String.valueOf(t.getMessage())); } }
+                if (r instanceof kotlin.Result.Failure) { Throwable t = ((kotlin.Result.Failure) r).exception; f.ko(t != null ? String.valueOf(t.getMessage()) : "erreur"); }
+                else { try { d.ok(r); } catch (Throwable t) { f.ko(String.valueOf(t.getMessage())); } }
             }
         };
     }
     static void run(Object ret, Continuation<Object> c) { if (ret != IntrinsicsKt.getCOROUTINE_SUSPENDED()) c.resumeWith(ret); }
 
-    boolean available() {
-        return Build.VERSION.SDK_INT >= 26 && HealthConnectClient.getSdkStatus(getContext(), PROVIDER) == HealthConnectClient.SDK_AVAILABLE;
+    boolean available() { return available(getContext()); }
+    static boolean available(Context c) {
+        return Build.VERSION.SDK_INT >= 26 && HealthConnectClient.getSdkStatus(c, PROVIDER) == HealthConnectClient.SDK_AVAILABLE;
+    }
+    static boolean bgOk(Context c) {
+        try { return HealthConnectClient.getOrCreate(c).getFeatures().getFeatureStatus(HealthConnectFeatures.FEATURE_READ_HEALTH_DATA_IN_BACKGROUND) == HealthConnectFeatures.FEATURE_STATUS_AVAILABLE; }
+        catch (Throwable t) { return false; }
     }
 
     @PluginMethod
@@ -68,7 +79,7 @@ public class HealthPlugin extends Plugin {
         if (!available()) { o.put("available", false); o.put("granted", false); o.put("steps", false); call.resolve(o); return; }
         try {
             HealthConnectClient hc = HealthConnectClient.getOrCreate(getContext());
-            Continuation<Object> c = cont(call, r -> { o.put("available", true); o.put("granted", ((Set<?>) r).contains(READ_WEIGHT)); o.put("steps", ((Set<?>) r).contains(READ_STEPS)); call.resolve(o); });
+            Continuation<Object> c = cont(call, r -> { o.put("available", true); o.put("granted", ((Set<?>) r).contains(READ_WEIGHT)); o.put("steps", ((Set<?>) r).contains(READ_STEPS)); o.put("bg", ((Set<?>) r).contains(READ_BG)); o.put("bgOk", bgOk(getContext())); call.resolve(o); });
             run(hc.getPermissionController().getGrantedPermissions(c), c);
         } catch (Throwable t) { call.reject(String.valueOf(t.getMessage())); }
     }
@@ -78,7 +89,7 @@ public class HealthPlugin extends Plugin {
         if (!available()) { call.reject("indisponible"); return; }
         try {
             ActivityResultContract<Set<String>, Set<String>> ct = PermissionController.createRequestPermissionResultContract(PROVIDER);
-            Intent i = ct.createIntent(getContext(), new HashSet<>(Collections.singleton(wanted(call))));
+            Intent i = ct.createIntent(getContext(), wantedSet(call));
             startActivityForResult(call, i, "permDone");
         } catch (Throwable t) { call.reject(String.valueOf(t.getMessage())); }
     }
@@ -87,10 +98,15 @@ public class HealthPlugin extends Plugin {
     private void permDone(PluginCall call, ActivityResult res) {
         if (call == null) return;
         Set<String> got = PermissionController.createRequestPermissionResultContract(PROVIDER).parseResult(res.getResultCode(), res.getData());
-        JSObject o = new JSObject(); o.put("granted", got != null && got.contains(wanted(call))); call.resolve(o);
+        JSObject o = new JSObject(); o.put("granted", got != null && got.contains(wanted(call))); o.put("bg", got != null && got.contains(READ_BG)); call.resolve(o);
     }
 
     static String wanted(PluginCall call) { return "steps".equals(call.getString("type", "")) ? READ_STEPS : READ_WEIGHT; }
+    private Set<String> wantedSet(PluginCall call) {
+        Set<String> s = new HashSet<>(Collections.singleton(wanted(call)));
+        if (s.contains(READ_STEPS) && bgOk(getContext())) s.add(READ_BG);
+        return s;
+    }
 
     /** Ouvre l'écran Health Connect du téléphone (données et autorisations). */
     @PluginMethod
@@ -133,19 +149,25 @@ public class HealthPlugin extends Plugin {
     /** Pas des autres appareils (montre), par source : heure par heure, et à part les relevés trop longs pour être découpés. */
     @PluginMethod
     public void readSteps(PluginCall call) {
-        if (!available()) { call.reject("indisponible"); return; }
+        watchSteps(getContext(), call.getInt("days", 3), (a, seen) -> {
+            JSObject out = new JSObject(); out.put("srcs", a); JSArray p = new JSArray(); for (String k : seen) p.put(k); out.put("seen", p); call.resolve(out);
+        }, call::reject);
+    }
+
+    static void watchSteps(Context ctx, int days, Steps ok, Fail ko) {
+        if (!available(ctx)) { ko.ko("indisponible"); return; }
         try {
             Calendar c = Calendar.getInstance();
             c.set(Calendar.HOUR_OF_DAY, 0); c.set(Calendar.MINUTE, 0); c.set(Calendar.SECOND, 0); c.set(Calendar.MILLISECOND, 0);
-            c.add(Calendar.DAY_OF_YEAR, -(Math.max(1, Math.min(9, call.getInt("days", 3))) - 1));
-            stepsPage(call, HealthConnectClient.getOrCreate(getContext()), Instant.ofEpochMilli(c.getTimeInMillis()), null, new HashMap<>(), new HashSet<>());
-        } catch (Throwable t) { call.reject(String.valueOf(t.getMessage())); }
+            c.add(Calendar.DAY_OF_YEAR, -(Math.max(1, Math.min(9, days)) - 1));
+            stepsPage(ok, ko, HealthConnectClient.getOrCreate(ctx), Instant.ofEpochMilli(c.getTimeInMillis()), null, new HashMap<>(), new HashSet<>());
+        } catch (Throwable t) { ko.ko(String.valueOf(t.getMessage())); }
     }
 
-    private void stepsPage(PluginCall call, HealthConnectClient hc, Instant from, String token, Map<String, List<long[]>> by, Set<String> seen) {
+    private static void stepsPage(Steps ok, Fail ko, HealthConnectClient hc, Instant from, String token, Map<String, List<long[]>> by, Set<String> seen) {
         ReadRecordsRequest<StepsRecord> req = new ReadRecordsRequest<>(JvmClassMappingKt.getKotlinClass(StepsRecord.class),
             TimeRangeFilter.after(from), Collections.emptySet(), true, 2000, token);
-        Continuation<Object> c = cont(call, r -> {
+        Continuation<Object> c = cont(r -> {
             ReadRecordsResponse<?> res = (ReadRecordsResponse<?>) r;
             for (Object x : res.getRecords()) {
                 StepsRecord s = (StepsRecord) x; String pkg = s.getMetadata().getDataOrigin().getPackageName();
@@ -153,11 +175,11 @@ public class HealthPlugin extends Plugin {
                 by.computeIfAbsent(pkg, k -> new ArrayList<>()).add(new long[] { s.getStartTime().toEpochMilli(), s.getEndTime().toEpochMilli(), s.getCount() });
             }
             String next = res.getPageToken();
-            if (next != null && !next.isEmpty()) { stepsPage(call, hc, from, next, by, seen); return; }
+            if (next != null && !next.isEmpty()) { stepsPage(ok, ko, hc, from, next, by, seen); return; }
             JSArray a = new JSArray();
             for (Map.Entry<String, List<long[]>> e : by.entrySet()) a.put(StepHours.split(e.getKey(), e.getValue()));
-            JSObject out = new JSObject(); out.put("srcs", a); JSArray p = new JSArray(); for (String k : seen) p.put(k); out.put("seen", p); call.resolve(out);
-        });
+            ok.ok(a, seen);
+        }, ko);
         run(hc.readRecords(req, c), c);
     }
 

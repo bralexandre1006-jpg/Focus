@@ -41,7 +41,7 @@ jobs:
           npx cap add android
           cp StepCounterPlugin.java HealthPlugin.java OcrPlugin.java MainActivity.java android/app/src/main/java/com/alexandre/focus/
           if [ -f MidnightReceiver.java ]; then cp MidnightReceiver.java android/app/src/main/java/com/alexandre/focus/; fi
-          cp FocusWidget.java WidgetConfigActivity.java RestTimer.java WidgetTicker.java GoalAlert.java android/app/src/main/java/com/alexandre/focus/
+          cp FocusWidget.java WidgetConfigActivity.java RestTimer.java WidgetTicker.java GoalAlert.java WatchSync.java android/app/src/main/java/com/alexandre/focus/
 
       - name: Permissions Android
         run: |
@@ -86,6 +86,7 @@ jobs:
               <receiver android:name=".RestTimer$End" android:exported="false" />
               <receiver android:name=".WidgetTicker" android:exported="false" />
               <receiver android:name=".GoalAlert" android:exported="false" />
+              <receiver android:name=".WatchSync" android:exported="false" />
               </application>""", 1)
           open(p,'w').write(s)
           PY
@@ -99,6 +100,7 @@ jobs:
           s=s.replace('</manifest>', '''    <uses-sdk tools:overrideLibrary="androidx.health.connect.client" />
               <uses-permission android:name="android.permission.health.READ_WEIGHT" />
               <uses-permission android:name="android.permission.health.READ_STEPS" />
+              <uses-permission android:name="android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND" />
               <queries><package android:name="com.google.android.apps.healthdata" /></queries>
           </manifest>''', 1)
           s=s.replace('</application>', '''    <activity-alias android:name="HealthRationale" android:exported="true" android:targetActivity=".MainActivity">

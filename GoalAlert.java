@@ -93,7 +93,8 @@ public class GoalAlert extends BroadcastReceiver {
         int h = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
         if (!prefs(app).getBoolean("ga_on", true) || h < HOURS[slot] || (slot == 0 && h >= 17)) return;
         final PendingResult pending = goAsync();
-        final Runnable end = () -> { try { send(app, slot); } catch (Throwable ignored) {} if (pending != null) pending.finish(); };
+        final Runnable last = () -> { try { send(app, slot); } catch (Throwable ignored) {} if (pending != null) pending.finish(); };
+        final Runnable end = () -> WatchSync.merge(app, last);
         final SensorManager sm = (SensorManager) app.getSystemService(Context.SENSOR_SERVICE);
         final Sensor sensor = sm != null ? sm.getDefaultSensor(Sensor.TYPE_STEP_COUNTER) : null;
         if (sensor == null) { end.run(); return; }

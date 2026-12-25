@@ -57,6 +57,7 @@ public class StepCounterPlugin extends Plugin implements SensorEventListener {
             stepSensor = sensorManager.getDefaultSensor(Sensor.TYPE_STEP_COUNTER);
         }
         try { WidgetTicker.schedule(getContext()); } catch (Throwable t) {}
+        try { WatchSync.schedule(getContext()); } catch (Throwable t) {}
     }
 
     @PluginMethod
@@ -175,25 +176,31 @@ public class StepCounterPlugin extends Plugin implements SensorEventListener {
     /** Pas du telephone heure par heure (cle yyyy-MM-dd-HH), pour les croiser avec ceux de la montre. */
     @PluginMethod
     public void getHourlySteps(PluginCall call) {
-        final JSObject ret = new JSObject();
-        final JSObject hours = new JSObject();
-        if (!recordingAvailable() || getPermissionState("activity") != PermissionState.GRANTED) {
-            ret.put("available", false); ret.put("hours", hours); call.resolve(ret); return;
-        }
+        hourly(getContext(), call.getInt("days", 3), hours -> {
+            JSObject ret = new JSObject();
+            ret.put("available", hours != null); ret.put("hours", hours != null ? hours : new JSObject()); call.resolve(ret);
+        });
+    }
+
+    interface Hours { void ok(JSObject hours); }
+
+    /** Rend null si l'enregistreur n'est pas lisible. */
+    static void hourly(Context ctx, int days, Hours cb) {
         try {
-            int n = Math.max(1, Math.min(9, call.getInt("days", 3)));
+            if (GoogleApiAvailability.getInstance().isGooglePlayServicesAvailable(ctx, LocalRecordingClient.LOCAL_RECORDING_CLIENT_MIN_VERSION_CODE) != ConnectionResult.SUCCESS) { cb.ok(null); return; }
             Calendar c = Calendar.getInstance();
             long end = c.getTimeInMillis() / 1000;
             c.set(Calendar.HOUR_OF_DAY, 0); c.set(Calendar.MINUTE, 0); c.set(Calendar.SECOND, 0); c.set(Calendar.MILLISECOND, 0);
-            c.add(Calendar.DAY_OF_YEAR, -(n - 1));
+            c.add(Calendar.DAY_OF_YEAR, -(Math.max(1, Math.min(9, days)) - 1));
             LocalDataReadRequest req = new LocalDataReadRequest.Builder()
                 .aggregate(LocalDataType.TYPE_STEP_COUNT_DELTA)
                 .bucketByTime(1, TimeUnit.HOURS)
                 .setTimeRange(c.getTimeInMillis() / 1000, end, TimeUnit.SECONDS)
                 .build();
             final SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd-HH", Locale.US);
-            FitnessLocal.getLocalRecordingClient(getContext()).readData(req)
+            FitnessLocal.getLocalRecordingClient(ctx).readData(req)
                 .addOnSuccessListener(resp -> {
+                    JSObject hours = new JSObject();
                     for (LocalBucket b : resp.getBuckets()) {
                         String k = f.format(new Date(b.getStartTime(TimeUnit.MILLISECONDS)));
                         int v = 0;
@@ -202,12 +209,10 @@ public class StepCounterPlugin extends Plugin implements SensorEventListener {
                                 for (LocalField fl : dp.getDataType().getFields()) v += dp.getValue(fl).asInt();
                         if (v > 0) hours.put(k, hours.optInt(k) + v);
                     }
-                    ret.put("available", true); ret.put("hours", hours); call.resolve(ret);
+                    cb.ok(hours);
                 })
-                .addOnFailureListener(e -> { ret.put("available", false); ret.put("hours", hours); call.resolve(ret); });
-        } catch (Throwable t) {
-            ret.put("available", false); ret.put("hours", hours); call.resolve(ret);
-        }
+                .addOnFailureListener(e -> cb.ok(null));
+        } catch (Throwable t) { cb.ok(null); }
     }
 
     @PluginMethod
@@ -232,9 +237,12 @@ public class StepCounterPlugin extends Plugin implements SensorEventListener {
         e.putInt("ga_protGoal", call.getInt("protGoal", 0));
         e.putBoolean("ga_weighed", call.getBoolean("weighed", false));
         e.putBoolean("ga_on", call.getBoolean("alerts", true));
+        e.putBoolean("wt_on", call.getBoolean("watch", false));
+        e.putString("wt_skip", call.getBoolean("manual", false) ? call.getString("date", "") : "");
         e.apply();
         try { FocusWidget.push(getContext()); WidgetTicker.schedule(getContext()); } catch (Throwable t) {}
         try { GoalAlert.schedule(getContext()); } catch (Throwable t) {}
+        try { WatchSync.schedule(getContext()); } catch (Throwable t) {}
         call.resolve();
     }
 
