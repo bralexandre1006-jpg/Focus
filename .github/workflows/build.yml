@@ -98,6 +98,7 @@ jobs:
               s=s.replace('<manifest ', '<manifest xmlns:tools="http://schemas.android.com/tools" ', 1)
           s=s.replace('</manifest>', '''    <uses-sdk tools:overrideLibrary="androidx.health.connect.client" />
               <uses-permission android:name="android.permission.health.READ_WEIGHT" />
+              <uses-permission android:name="android.permission.health.READ_STEPS" />
               <queries><package android:name="com.google.android.apps.healthdata" /></queries>
           </manifest>''', 1)
           s=s.replace('</application>', '''    <activity-alias android:name="HealthRationale" android:exported="true" android:targetActivity=".MainActivity">

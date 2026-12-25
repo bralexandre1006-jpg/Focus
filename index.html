@@ -3441,6 +3441,14 @@ body.kb .wo-st{display:none}body.kb .wo-b.one{padding-bottom:8px!important}
       <div id="featList"></div>
       <button class="btn ghost full press" id="newsOpen" style="margin-top:10px">Voir les nouveautés</button>
     </div></div></div>
+<div class="card acc" id="accWt">
+      <button class="acc-h"><h3><i style="background:var(--acc)"></i>Montre connectée</h3><small id="accWtI"></small><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="acc-b"><div class="acc-i">
+      <div class="srow"><div class="l">Compter les pas de ma montre<small style="display:block;color:var(--mut);font-size:12px;font-weight:700;margin-top:2px">Croisés avec ceux du téléphone, sans doublon</small></div><button class="tgl" id="tWatch"></button></div>
+      <div id="wtInfo" class="hidden"></div>
+      <div class="hint" id="wtHelp">Dans Mi Fitness : Profil, puis Données tierces, puis Health Connect, et autorise les pas.</div>
+      <button class="btn ghost full press" id="wtOpen" style="margin-top:12px">Ouvrir Health Connect</button>
+    </div></div></div>
 <div class="card acc" id="accSync">
       <button class="acc-h"><h3><i style="background:var(--acc)"></i>Synchro PC</h3><small id="syncI"></small><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="acc-b"><div class="acc-i">
@@ -5098,7 +5106,9 @@ const pedoState = (txt, live) => { $('#pedoTxt').textContent = txt; $('#pedoPill
 // Si le téléphone a redémarré aujourd'hui, tout son compteur date d'aujourd'hui : la journée vaut au moins ce total.
 // Les pas sont découpés jour par jour grâce aux relevés que le téléphone prend chaque nuit à 00:00.
 // Deux sources : le capteur (ss) et l'enregistreur Google (sr). On affiche la plus haute.
-const mergeSteps = d => { d.steps = d.sm != null ? d.sm : Math.max(d.ss ?? d.steps ?? 0, d.sr || 0); };
+// Avec une montre : sw = total croisé téléphone + montre, swb = valeur du capteur à ce moment-là, les pas suivants du téléphone s'y ajoutent.
+const watchSteps = d => d.sw == null ? 0 : d.sw + (d.swb == null ? 0 : Math.max(0, (d.ss || 0) - d.swb));
+const mergeSteps = d => { d.steps = d.sm != null ? d.sm : Math.max(d.ss ?? d.steps ?? 0, d.sr || 0, watchSteps(d)); };
 const addSteps = (k, n) => { if (n > 0 && n < 100000) { const d = day(k); if (d.ss == null) d.ss = d.steps || 0; d.ss += n; mergeSteps(d); } };
 const syncRecording = async () => {
   const pl = P.StepCounter; if (!pl || !pl.getDailySteps) return;
@@ -5110,6 +5120,28 @@ const syncRecording = async () => {
     S.pedo.rec = true;
     if (ch) { save(); if (cur === 'today') renderSteps(); if (cur === 'settings') renderPedo(); }
   } catch(e) {}
+};
+// Heure par heure on garde le plus haut du téléphone et de la montre : portés ensemble, les pas ne comptent qu'une fois.
+const fuseSteps = (k, ph, srcs) => { let t = 0, pt = 0, w = 0; const H = {};
+  Object.entries(ph).forEach(([h, v]) => { if (h.startsWith(k)) { H[h] = v; pt += v; } });
+  srcs.forEach(s => { let n = 0, L = (s.long || {})[k] || 0; Object.entries(s.hours || {}).forEach(([h, v]) => { if (h.startsWith(k)) { n += v; H[h] = Math.max(H[h] || 0, v); } }); w = Math.max(w, n + L); });
+  Object.values(H).forEach(v => t += v); return { t: Math.max(t, pt, w), w, p: pt }; };
+let wakeAt = Date.now(), watchBusy = false;
+const watchInfo = () => { const el = $('#wtInfo'), l = S.settings.wt && S.settings.wtLast; if (!el) return; $('#tWatch').classList.toggle('on', !!S.settings.wt); $('#accWtI').textContent = S.settings.wt ? 'Activée' : ''; $('#wtHelp').classList.toggle('hidden', !!(l && l.last));
+  el.classList.toggle('hidden', !l || !l.last); if (l && l.last) el.innerHTML = `<div class="srow"><div class="l">Montre aujourd'hui</div><b>${fmt(l.day === today() ? l.w : 0)} pas</b></div><div class="srow"><div class="l">Téléphone aujourd'hui</div><b>${fmt(day().ss || 0)} pas</b></div><div class="srow"><div class="l">Total sans doublon</div><b>${fmt(day().steps || 0)} pas</b></div><div class="hint">Dernier relevé de la montre : ${new Date(l.last).toLocaleString('fr-BE', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</div>`; };
+const syncWatch = async (days = 3) => {
+  const h = P.Health, pl = P.StepCounter; if (!S.settings.wt || !h || !h.readSteps || watchBusy) return; watchBusy = true;
+  try {
+    const t0 = wakeAt; for (let i = 0; i < 20 && !(S.pedo.at >= t0); i++) await new Promise(r => setTimeout(r, 250));
+    const [r, ph] = await Promise.all([h.readSteps({ days }), pl && pl.getHourlySteps ? pl.getHourlySteps({ days }).catch(() => ({})) : {}]);
+    await pedoQ; if (!S.settings.wt) return;
+    const srcs = r.srcs || [], T = today(), live = S.pedo.at >= t0; let ch = false;
+    for (let i = 0; i < days; i++) { const k = addDays(T, -i), f = fuseSteps(k, ph.hours || {}, srcs); if (i === 0) S.settings.wtLast = { day: T, w: f.w, last: Math.max(0, ...srcs.map(s => s.last || 0)) };
+      if (!f.w) continue; const d = day(k), b = d.steps; if (d.ss == null) d.ss = d.steps || 0;
+      if (f.t >= watchSteps(d)) { d.sw = f.t; if (live) d.swb = d.ss; else delete d.swb; } mergeSteps(d); if (d.steps !== b) ch = true; }
+    save(); watchInfo(); if (ch) { if (cur === 'today') renderSteps(); if (cur === 'settings') renderPedo(); pushWidget(); }
+    return srcs.length;
+  } catch (e) {} finally { watchBusy = false; }
 };
 let pedoQ = Promise.resolve();
 const onSensorTotal = (total, boot) => { pedoQ = pedoQ.then(() => processSteps(total, boot)).catch(() => {}); };
@@ -5153,7 +5185,7 @@ const startNativePedometer = async () => {
     if (!a.available) { pedoState('Pas de capteur'); return false; }
     if (!pedoListening) { pedoListening = true; await pl.addListener('steps', m => onSensorTotal(m.total, m.bootTime)); }
     await pl.start();
-    pedoStarted = true; pedoState('Capteur actif', true); syncRecording(); return true;
+    pedoStarted = true; pedoState('Capteur actif', true); syncRecording().then(() => syncWatch()); return true;
   } catch(e){ pedoState('Autorise l\'activité physique'); return true; }
 };
 let motionOn = false;
@@ -7899,6 +7931,15 @@ const hcInfo = () => {
 hcInfo();
 document.addEventListener('visibilitychange', () => { if (!document.hidden) syncHC(); });
 setInterval(() => { if (!document.hidden) syncHC(); }, 60000);
+$('#tWatch').onclick = async () => { sfx.tap(); buzz();
+  if (S.settings.wt) { S.settings.wt = false; const d = day(); delete d.sw; delete d.swb; if (d.ss != null || d.sr) mergeSteps(d); save(); watchInfo(); return; }
+  if (!HC || !HC.readSteps) { toast('Disponible dans l\'app Android'); return; }
+  try { const st = await HC.status(); if (!st.available) { toast('Installe ou mets à jour Health Connect'); return; }
+    if (!st.steps && !(await HC.request({ type: 'steps' })).granted) { toast('Autorisation refusée'); return; }
+    S.settings.wt = true; save(); watchInfo(); const n = await syncWatch(7); toast(n ? 'Montre connectée ✓' : 'Aucun pas de montre trouvé pour l\'instant');
+  } catch (e) { toast('Health Connect indisponible'); } };
+$('#wtOpen').onclick = async () => { sfx.tap(); buzz(); try { await HC.openSettings(); } catch (e) { toast('Health Connect introuvable'); } };
+watchInfo();
 $('#hcOpen').onclick = async () => { sfx.tap(); buzz(); try { await HC.openSettings(); } catch (e) { toast('Health Connect introuvable'); } };
 $('#hcNow').onclick = () => { sfx.tap(); buzz(); if (!S.settings.hc) { toast('Active d\'abord la balance'); return; } S.settings.hcAt = 0; syncHC(true); };
 
@@ -7920,12 +7961,12 @@ setInterval(()=>{ if (today()!==lastDay){ lastDay=today(); RENDER[cur](); } }, 2
 let lastInput = null;
 document.addEventListener('visibilitychange', ()=>{
   if (document.hidden) { const a = document.activeElement; lastInput = a && /^(INPUT|TEXTAREA)$/.test(a.tagName) ? a : null; return; }
-  lastDay=today(); RENDER[cur](); startSteps(); syncRecording();
+  wakeAt = Date.now(); lastDay=today(); RENDER[cur](); startSteps(); syncRecording().then(() => syncWatch());
   // retour dans l'app : le clavier revient sur le champ qu'on remplissait
   const f = lastInput; lastInput = null;
   if (f && f.isConnected && f.offsetParent !== null) setTimeout(() => { f.focus({ preventScroll: true }); try { const n = f.value.length; f.setSelectionRange(n, n); } catch (e) {} }, 250);
 });
-setInterval(() => { if (!document.hidden) syncRecording(); }, 120000);
+setInterval(() => { if (!document.hidden) syncRecording().then(() => syncWatch()); }, 120000);
 let booted = false, isLanded = false; const landQ = [];
 const whenLanded = f => isLanded ? f() : landQ.push(f);
 /* tout ce qui est lourd attend que le logo soit posé, sinon l'animation saccade */

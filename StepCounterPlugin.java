@@ -172,6 +172,44 @@ public class StepCounterPlugin extends Plugin implements SensorEventListener {
         }
     }
 
+    /** Pas du telephone heure par heure (cle yyyy-MM-dd-HH), pour les croiser avec ceux de la montre. */
+    @PluginMethod
+    public void getHourlySteps(PluginCall call) {
+        final JSObject ret = new JSObject();
+        final JSObject hours = new JSObject();
+        if (!recordingAvailable() || getPermissionState("activity") != PermissionState.GRANTED) {
+            ret.put("available", false); ret.put("hours", hours); call.resolve(ret); return;
+        }
+        try {
+            int n = Math.max(1, Math.min(9, call.getInt("days", 3)));
+            Calendar c = Calendar.getInstance();
+            long end = c.getTimeInMillis() / 1000;
+            c.set(Calendar.HOUR_OF_DAY, 0); c.set(Calendar.MINUTE, 0); c.set(Calendar.SECOND, 0); c.set(Calendar.MILLISECOND, 0);
+            c.add(Calendar.DAY_OF_YEAR, -(n - 1));
+            LocalDataReadRequest req = new LocalDataReadRequest.Builder()
+                .aggregate(LocalDataType.TYPE_STEP_COUNT_DELTA)
+                .bucketByTime(1, TimeUnit.HOURS)
+                .setTimeRange(c.getTimeInMillis() / 1000, end, TimeUnit.SECONDS)
+                .build();
+            final SimpleDateFormat f = new SimpleDateFormat("yyyy-MM-dd-HH", Locale.US);
+            FitnessLocal.getLocalRecordingClient(getContext()).readData(req)
+                .addOnSuccessListener(resp -> {
+                    for (LocalBucket b : resp.getBuckets()) {
+                        String k = f.format(new Date(b.getStartTime(TimeUnit.MILLISECONDS)));
+                        int v = 0;
+                        for (LocalDataSet ds : b.getDataSets())
+                            for (LocalDataPoint dp : ds.getDataPoints())
+                                for (LocalField fl : dp.getDataType().getFields()) v += dp.getValue(fl).asInt();
+                        if (v > 0) hours.put(k, hours.optInt(k) + v);
+                    }
+                    ret.put("available", true); ret.put("hours", hours); call.resolve(ret);
+                })
+                .addOnFailureListener(e -> { ret.put("available", false); ret.put("hours", hours); call.resolve(ret); });
+        } catch (Throwable t) {
+            ret.put("available", false); ret.put("hours", hours); call.resolve(ret);
+        }
+    }
+
     @PluginMethod
     public void setWidget(PluginCall call) {
         android.content.SharedPreferences.Editor e = getContext().getSharedPreferences(FocusWidget.PREFS, Context.MODE_PRIVATE).edit();

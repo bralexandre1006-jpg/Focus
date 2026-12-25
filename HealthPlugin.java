@@ -7,6 +7,7 @@ import androidx.activity.result.ActivityResult;
 import androidx.activity.result.contract.ActivityResultContract;
 import androidx.health.connect.client.HealthConnectClient;
 import androidx.health.connect.client.PermissionController;
+import androidx.health.connect.client.records.StepsRecord;
 import androidx.health.connect.client.records.WeightRecord;
 import androidx.health.connect.client.request.ReadRecordsRequest;
 import androidx.health.connect.client.response.ReadRecordsResponse;
@@ -21,8 +22,13 @@ import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import kotlin.coroutines.Continuation;
@@ -31,10 +37,11 @@ import kotlin.coroutines.EmptyCoroutineContext;
 import kotlin.coroutines.intrinsics.IntrinsicsKt;
 import kotlin.jvm.JvmClassMappingKt;
 
-/** Poids lus dans Health Connect (ex. balance Tefal Goodvibes), en lecture seule. */
+/** Poids (balance) et pas (montre) lus dans Health Connect, en lecture seule. */
 @CapacitorPlugin(name = "Health")
 public class HealthPlugin extends Plugin {
     static final String READ_WEIGHT = "android.permission.health.READ_WEIGHT";
+    static final String READ_STEPS = "android.permission.health.READ_STEPS";
     static final String PROVIDER = "com.google.android.apps.healthdata";
 
     interface Done { void ok(Object r); }
@@ -58,10 +65,10 @@ public class HealthPlugin extends Plugin {
     @PluginMethod
     public void status(PluginCall call) {
         JSObject o = new JSObject();
-        if (!available()) { o.put("available", false); o.put("granted", false); call.resolve(o); return; }
+        if (!available()) { o.put("available", false); o.put("granted", false); o.put("steps", false); call.resolve(o); return; }
         try {
             HealthConnectClient hc = HealthConnectClient.getOrCreate(getContext());
-            Continuation<Object> c = cont(call, r -> { o.put("available", true); o.put("granted", ((Set<?>) r).contains(READ_WEIGHT)); call.resolve(o); });
+            Continuation<Object> c = cont(call, r -> { o.put("available", true); o.put("granted", ((Set<?>) r).contains(READ_WEIGHT)); o.put("steps", ((Set<?>) r).contains(READ_STEPS)); call.resolve(o); });
             run(hc.getPermissionController().getGrantedPermissions(c), c);
         } catch (Throwable t) { call.reject(String.valueOf(t.getMessage())); }
     }
@@ -71,7 +78,7 @@ public class HealthPlugin extends Plugin {
         if (!available()) { call.reject("indisponible"); return; }
         try {
             ActivityResultContract<Set<String>, Set<String>> ct = PermissionController.createRequestPermissionResultContract(PROVIDER);
-            Intent i = ct.createIntent(getContext(), new HashSet<>(Collections.singleton(READ_WEIGHT)));
+            Intent i = ct.createIntent(getContext(), new HashSet<>(Collections.singleton(wanted(call))));
             startActivityForResult(call, i, "permDone");
         } catch (Throwable t) { call.reject(String.valueOf(t.getMessage())); }
     }
@@ -80,8 +87,10 @@ public class HealthPlugin extends Plugin {
     private void permDone(PluginCall call, ActivityResult res) {
         if (call == null) return;
         Set<String> got = PermissionController.createRequestPermissionResultContract(PROVIDER).parseResult(res.getResultCode(), res.getData());
-        JSObject o = new JSObject(); o.put("granted", got != null && got.contains(READ_WEIGHT)); call.resolve(o);
+        JSObject o = new JSObject(); o.put("granted", got != null && got.contains(wanted(call))); call.resolve(o);
     }
+
+    static String wanted(PluginCall call) { return "steps".equals(call.getString("type", "")) ? READ_STEPS : READ_WEIGHT; }
 
     /** Ouvre l'écran Health Connect du téléphone (données et autorisations). */
     @PluginMethod
@@ -114,5 +123,62 @@ public class HealthPlugin extends Plugin {
             });
             run(hc.readRecords(req, c), c);
         } catch (Throwable t) { call.reject(String.valueOf(t.getMessage())); }
+    }
+
+    /** Compteurs du téléphone lui-même : Focus les a déjà par son propre capteur. */
+    static boolean isPhone(String pkg) {
+        return pkg.equals("android") || pkg.startsWith("com.android.healthconnect") || pkg.equals("com.google.android.apps.fitness") || pkg.equals("com.alexandre.focus");
+    }
+
+    /** Pas des autres appareils (montre), par source : heure par heure, et à part les relevés trop longs pour être découpés. */
+    @PluginMethod
+    public void readSteps(PluginCall call) {
+        if (!available()) { call.reject("indisponible"); return; }
+        try {
+            Calendar c = Calendar.getInstance();
+            c.set(Calendar.HOUR_OF_DAY, 0); c.set(Calendar.MINUTE, 0); c.set(Calendar.SECOND, 0); c.set(Calendar.MILLISECOND, 0);
+            c.add(Calendar.DAY_OF_YEAR, -(Math.max(1, Math.min(9, call.getInt("days", 3))) - 1));
+            stepsPage(call, HealthConnectClient.getOrCreate(getContext()), Instant.ofEpochMilli(c.getTimeInMillis()), null, new HashMap<>());
+        } catch (Throwable t) { call.reject(String.valueOf(t.getMessage())); }
+    }
+
+    private void stepsPage(PluginCall call, HealthConnectClient hc, Instant from, String token, Map<String, List<long[]>> by) {
+        ReadRecordsRequest<StepsRecord> req = new ReadRecordsRequest<>(JvmClassMappingKt.getKotlinClass(StepsRecord.class),
+            TimeRangeFilter.after(from), Collections.emptySet(), true, 2000, token);
+        Continuation<Object> c = cont(call, r -> {
+            ReadRecordsResponse<?> res = (ReadRecordsResponse<?>) r;
+            for (Object x : res.getRecords()) {
+                StepsRecord s = (StepsRecord) x; String pkg = s.getMetadata().getDataOrigin().getPackageName();
+                if (isPhone(pkg)) continue;
+                by.computeIfAbsent(pkg, k -> new ArrayList<>()).add(new long[] { s.getStartTime().toEpochMilli(), s.getEndTime().toEpochMilli(), s.getCount() });
+            }
+            String next = res.getPageToken();
+            if (next != null && !next.isEmpty()) { stepsPage(call, hc, from, next, by); return; }
+            JSArray a = new JSArray();
+            for (Map.Entry<String, List<long[]>> e : by.entrySet()) a.put(StepHours.split(e.getKey(), e.getValue()));
+            JSObject out = new JSObject(); out.put("srcs", a); call.resolve(out);
+        });
+        run(hc.readRecords(req, c), c);
+    }
+
+    static class StepHours {
+        static final long H = 3600000L;
+
+        static JSObject split(String pkg, List<long[]> l) {
+            // même début : le relevé le plus long d'abord, les morceaux déjà couverts ne sont pas recomptés
+            l.sort((p, q) -> p[0] != q[0] ? Long.compare(p[0], q[0]) : Long.compare(q[1], p[1]));
+            java.text.SimpleDateFormat fh = new java.text.SimpleDateFormat("yyyy-MM-dd-HH", java.util.Locale.US), fd = new java.text.SimpleDateFormat("yyyy-MM-dd", java.util.Locale.US);
+            Map<String, Double> hours = new HashMap<>(), lng = new HashMap<>(); long cur = 0, last = 0;
+            for (long[] r : l) {
+                long s = Math.max(r[0], cur), e = r[1]; if (e <= s) continue;
+                double per = r[2] / (double) (r[1] - r[0]); cur = e; last = e;
+                if (r[1] - r[0] > 2 * H) { lng.merge(fd.format(new java.util.Date(r[0])), per * (e - s), Double::sum); continue; }
+                while (s < e) { long n = Math.min(e, (s / H + 1) * H); hours.merge(fh.format(new java.util.Date(s)), per * (n - s), Double::sum); s = n; }
+            }
+            JSObject o = new JSObject(), h = new JSObject(), d = new JSObject();
+            for (Map.Entry<String, Double> e : hours.entrySet()) h.put(e.getKey(), (int) Math.round(e.getValue()));
+            for (Map.Entry<String, Double> e : lng.entrySet()) d.put(e.getKey(), (int) Math.round(e.getValue()));
+            o.put("pkg", pkg); o.put("last", last); o.put("hours", h); o.put("long", d); return o;
+        }
     }
 }
