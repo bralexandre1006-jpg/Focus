@@ -3154,6 +3154,16 @@ body.kb .wo-st{display:none}body.kb .wo-b.one{padding-bottom:8px!important}
 .yz-bd{display:flex;gap:0}.yz-bd div{flex:1;padding:9px 0;text-align:center;background:rgba(255,255,255,.07);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);margin:0 -3.5px}.yz-bd div:first-child{border-radius:15px 0 0 15px;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%);margin-left:0}.yz-bd div:last-child{border-radius:0 15px 15px 0;clip-path:polygon(12px 0,100% 0,100% 100%,0 100%);margin-right:0}.yz-bd b{font-size:19px;font-weight:800;letter-spacing:-.03em}
 .yz-wo{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:14px;color:var(--mut);white-space:nowrap}.yz-wo b{font-weight:800;overflow:hidden;text-overflow:ellipsis}.yz-wo.ok b{color:var(--txt)}.yz-wo span:last-child{margin-left:auto;font-size:12.5px;font-weight:700;color:var(--mut)}.yz-wo svg{width:20px;height:20px;display:block}.yz-wo.ok{color:var(--acc)}
 .yz-c{align-content:center;row-gap:7px}.yz-c i{width:min(100cqw,calc(100cqh - 20px),50px)}.yz-c em{font-style:normal;font-size:11px;line-height:13px;font-weight:700;color:var(--mut);font-variant-numeric:tabular-nums}.yz-c.on em{color:var(--txt)}
+/* historique muscu : billets */
+.glr .glmv{background:none}.glr .glsw{margin-bottom:10px!important;border-radius:16px!important}
+.glt{display:flex;padding:0!important;font-variant-numeric:tabular-nums}
+.glt-s,.glt-c{--n:radial-gradient(circle 8px at var(--nx) 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 8px at var(--nx) 100%,#0000 97%,#000) bottom/100% 51% no-repeat;-webkit-mask:var(--n);mask:var(--n)}
+.glt-s{--nx:100%;width:74px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:16px 0 0 16px;background:var(--acc);color:#0B0B0F;font-size:12.5px;font-weight:800}
+.glt-s b{font-size:29px;line-height:1;font-weight:900}
+.glt-c{--nx:0;flex:1;min-width:0;padding:13px 15px;border-radius:0 16px 16px 0;border-left:2px dashed rgba(255,255,255,.22);background:var(--card)}
+.glt-c>b{display:block;font-size:17px;font-weight:800;color:var(--txt)}.glt-c>b,.glt-c>p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.glt-c>p{margin:2px 0 9px;font-size:12.5px;font-weight:700;color:var(--mut)}
+.glt-c>div{display:flex;justify-content:space-between;font-size:13.5px;font-weight:800;color:var(--txt)}
 </style>
 </head>
 <body>
@@ -6832,11 +6842,10 @@ const renderGlog = () => {
   const pager = `<div class="hx-nav glnav"><button class="press" data-gw="1" ${glPage >= maxBack ? 'disabled' : ''} aria-label="Mois précédent">${AR('M15 6l-6 6 6 6')}</button><div><b>${ml.charAt(0).toUpperCase() + ml.slice(1)}</b></div><button class="press" data-gw="-1" ${glPage ? '' : 'disabled'} aria-label="Mois suivant">${AR('M9 6l6 6-6 6')}</button></div>`;
   el.innerHTML = pager + (g0.items.length ? '' : '<div class="card"><div class="empty">Aucune séance ce mois-ci.</div></div>') + [g0].filter(x => x.items.length).map(g => `
     ${g.items.map(w => { const d = new Date(w.start);
-      return `<div class="glr"><div class="gld"><small>${d.toLocaleDateString('fr-BE', { weekday:'short' }).replace('.', '')}</small><b>${String(d.getDate()).padStart(2, '0')}</b><small>${d.toLocaleDateString('fr-BE', { month:'short' }).replace('.', '')}</small></div>
-        <div class="glsw" data-w="${w.id}"><div class="glacts"><button class="ga-ed" data-ed="${w.id}">Modifier</button><button class="ga-del" data-dl="${w.id}">Supprimer</button></div>
-        <div class="glmv"><div class="card glc"><div class="glc-h"><b>${esc(w.name)}</b><span>${fmtDur(w.min)}</span></div>
-        <div class="glmeta">${w.ex.length} exercice${w.ex.length > 1 ? 's' : ''} · ${woSets(w)} séries · ${fmtKg(woVol(w))}</div>
-        <div class="glxs">${w.ex.map(e => `<span>${esc(e.name)}</span>`).join('')}</div></div></div></div></div>`; }).join('')}`).join('');
+      const f = o => d.toLocaleDateString('fr-BE', o).replace('.', '');
+      return `<div class="glr"><div class="glsw" data-w="${w.id}"><div class="glacts"><button class="ga-ed" data-ed="${w.id}">Modifier</button><button class="ga-del" data-dl="${w.id}">Supprimer</button></div>
+        <div class="glmv"><div class="glc glt"><div class="glt-s">${f({ weekday:'short' })}<b>${String(d.getDate()).padStart(2, '0')}</b>${f({ month:'short' })}</div>
+        <div class="glt-c"><b>${esc(w.name)}</b><p>${w.ex.map(e => esc(e.name)).join(', ')}</p><div><span>${fmtDur(w.min)}</span><span>${woSets(w)} séries</span><span>${fmtKg(woVol(w))}</span></div></div></div></div></div></div>`; }).join('')}`).join('');
   $$('#glList [data-gw]').forEach(b => b.onclick = () => { glPage += +b.dataset.gw; renderGlog(); $('#s-glog').scrollTo({ top: 0 }); sfx.tap(); buzz(); });
   $$('#glList .glsw').forEach(bindSwipe);
   $$('#glList [data-ed]').forEach(b => b.onclick = e => { e.stopPropagation(); closeSwipes(); editWorkout(b.dataset.ed); });
