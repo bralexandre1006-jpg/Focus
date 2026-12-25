@@ -2777,19 +2777,16 @@ body.oldcard #s-today .c-steps.card{--rs:106px}body.oldcard #s-today .c-steps.ca
 #badgeBody{overflow:hidden}
 .bc-ch{display:flex;gap:6px;margin-top:4px}.bc-ch button{flex:1;height:40px;border:0;border-radius:13px;background:var(--card);color:var(--mut);font:inherit;font-size:13px;font-weight:800;transition:background .3s,color .3s}
 .bc-ch button.on{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
-.bc-w{position:relative;width:100%;max-width:358px;aspect-ratio:1;margin:18px auto 0}
-.bc-t{position:absolute;inset:9.5%;border-radius:50%;border:1.5px solid rgba(255,255,255,.07)}
-.bc-p{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}.bc-p circle{fill:none;stroke:var(--c);stroke-opacity:.55;stroke-width:.9;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .9s var(--ease) .15s}
-.bc-b{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px;padding:0;border:0;background:none;transition:transform .7s var(--ease),opacity .4s}
-.bc-b svg{width:100%;height:100%;display:block;overflow:visible;transition:transform .35s var(--spring)}.bc-b.sel svg{transform:scale(1.16)}
-.bc-b.sel::after{content:"";position:absolute;inset:-12px;border-radius:50%;box-shadow:0 0 0 1.5px var(--c);pointer-events:none}
-.bc-b>b{position:absolute;right:-6px;top:-4px;min-width:22px;height:18px;padding:0 5px;border-radius:9px;background:#fff;color:#000;font-size:10.5px;font-weight:900;display:grid;place-items:center}
-.bc-c{position:absolute;left:50%;top:50%;width:200px;margin-left:-100px;transform:translateY(-50%);text-align:center}
-.bc-c.sw{animation:bcSw .45s var(--ease)}@keyframes bcSw{from{opacity:0;transform:translateY(-50%) scale(.85)}}
-.bc-m{width:104px;height:104px;margin:0 auto 6px}.bc-m svg{width:100%;height:100%;overflow:visible}
-.bc-c>b{display:block;font-size:18px;letter-spacing:-.02em}.bc-c small{display:block;font-size:12.5px;color:var(--mut);margin-top:-1px}
-.bc-c em{display:block;font-style:normal;font-size:12.5px;color:var(--mut);margin-top:3px}.bc-c em.ok{color:var(--ok)}
-.bc-s{margin-top:18px;padding:14px 16px;border-radius:20px;background:var(--card);display:flex;align-items:center;gap:12px}
+#badgeModal{top:0;border-radius:0;padding-top:calc(var(--st) + 4px)}#badgeModal .mgrab{display:none}
+#badgeBody{display:flex;flex-direction:column;padding-bottom:calc(var(--sb) + 18px)!important}
+.bv{position:relative;flex:1;min-height:0;margin:8px 0 16px}.bv>*{position:absolute}
+.bv-s{left:0;right:0;height:13px;border-radius:4px;background:linear-gradient(#3a3a46,#1c1c23);border-top:2px solid var(--c);transform-origin:50% 50%;animation:bvS .5s var(--ease) both}@keyframes bvS{from{transform:scaleX(0)}}
+.bv-b{padding:0;border:0;background:none;transform:translateX(-50%);animation:bvB .55s var(--spring) both}@keyframes bvB{from{opacity:0;transform:translate(-50%,-46px) scale(.8)}}
+.bv-b svg{width:100%;height:100%;display:block;overflow:visible;transition:transform .3s var(--spring)}.bv-b:active svg{transform:scale(.93)}
+.bv-b>b{position:absolute;right:-4px;top:-2px;min-width:24px;height:19px;padding:0 5px;border-radius:10px;background:#fff;color:#000;font-size:11px;font-weight:900;display:grid;place-items:center}
+.bm-g{animation:bmG .4s var(--ease) both}@keyframes bmG{from{opacity:0}}
+.bm-sh{animation:bmSh 1s ease-in-out 1s both}@keyframes bmSh{from{transform:translateX(-170px)}to{transform:translateX(230px)}}
+.bc-s{flex-shrink:0;padding:14px 16px;border-radius:20px;background:var(--card);display:flex;align-items:center;gap:12px}
 .bc-s b{font-size:20px}.bc-s small{color:var(--mut);font-size:12.5px}.bc-s em{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden}.bc-s em s{display:block;height:100%;border-radius:4px;background:#FFC44A}
 .hx-t0{pointer-events:none}
 #sumAi{display:none!important}
@@ -5937,40 +5934,52 @@ const bcRender = (G, won, all, nextB) => {
   GX = { G }; if (bcK == null) bcK = nextB ? G.indexOf(nextB.g) : 0;
   const bd = $('#badgeBody');
   bd.innerHTML = `<div class="bc-ch"><i class="bc-i"></i>${G.map((g, i) => `<button data-i="${i}" style="--c:${g.c}">${g.t.replace(/^(En une |En un |Au )/, '').replace(/^./, c => c.toUpperCase())}</button>`).join('')}</div>
-    <div class="bc-w" id="bcW"><i class="bc-t"></i><svg class="bc-p" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40.5" pathLength="100" id="bcP"/></svg><div class="bc-c" id="bcC"></div></div>
+    <div class="bv" id="bcW"></div>
     <div class="bc-s"><div><b>${won}</b><small> / ${all}</small></div><em><s style="width:${all ? Math.round(won / all * 100) : 0}%"></s></em><small>débloqués</small></div>`;
   bd.querySelectorAll('.bc-ch button').forEach(b => b.onclick = () => { if (+b.dataset.i === bcK) return; bcShow(+b.dataset.i); sfx.tap(); buzz(); });
-  $('#bcC').onclick = () => { gxDetail(bcK, GX.sel); };
   bcShow(bcK, true); };
-const bcShow = (k, first) => { const w = $('#bcW'), G = GX.G, g = G[k], n = g.list.length, Rp = w.clientWidth * .405;
-  w.querySelectorAll('.bc-b').forEach(b => { b.style.transitionDelay = '0s'; b.style.opacity = 0; b.style.transform += ' scale(.3)'; setTimeout(() => b.remove(), 420); });
+const bcShow = (k, first) => { const w = $('#bcW'), g = GX.G[k], n = g.list.length;
   const prev = bcK; bcK = k; w.style.setProperty('--c', g.c); const bs = [...$('#badgeBody').querySelectorAll('.bc-ch button')]; bs.forEach((b, i) => b.classList.toggle('on', i === k));
   { const ind = $('#badgeBody .bc-i'), A = bs[first ? k : prev] || bs[k], B = bs[k], L = Math.min(A.offsetLeft, B.offsetLeft), R2 = Math.max(A.offsetLeft + A.offsetWidth, B.offsetLeft + B.offsetWidth);
     ind.style.setProperty('--c', g.c); if (first) { ind.style.transition = 'none'; ind.style.left = B.offsetLeft + 'px'; ind.style.width = B.offsetWidth + 'px'; requestAnimationFrame(() => ind.style.transition = ''); }
     else { ind.style.left = L + 'px'; ind.style.width = (R2 - L) + 'px'; setTimeout(() => { ind.style.left = B.offsetLeft + 'px'; ind.style.width = B.offsetWidth + 'px'; }, 200); } }
-  let sel = g.items.findIndex(i => !i.n); if (sel < 0) sel = n - 1; GX.sel = sel;
-  g.items.forEach((it, j) => { const b = document.createElement('button'), a = -90 + j * 360 / n, a0 = a - 40;
-    b.className = 'bc-b'; b.dataset.j = j; b.innerHTML = medal(g.id, it.x, j, n, !!it.n, it.pr) + (it.n > 1 ? `<b>×${it.n}</b>` : '');
-    b.style.transform = `rotate(${a0}deg) translateX(${Rp * .55}px) rotate(${-a0}deg) scale(.4)`; b.style.opacity = 0; w.appendChild(b);
-    setTimeout(() => { b.style.transitionDelay = (j * .04) + 's'; b.style.opacity = 1; b.style.transform = `rotate(${a}deg) translateX(${Rp}px) rotate(${-a}deg)`; }, first ? 220 : 100);
-    b.onclick = () => { if (GX.sel === j) gxDetail(k, j); else { GX.sel = j; bcMark(); bcCtr(); } sfx.tap(); buzz(); }; });
-  const p = $('#bcP'); p.style.strokeDashoffset = 100; requestAnimationFrame(() => requestAnimationFrame(() => { p.style.strokeDashoffset = 100 - g.w / n * 100; }));
-  setTimeout(bcMark, first ? 260 : 140); bcCtr(); };
-const bcMark = () => $('#bcW').querySelectorAll('.bc-b').forEach(b => b.classList.toggle('sel', +b.dataset.j === GX.sel));
-const bcCtr = () => { const g = GX.G[bcK], j = GX.sel, it = g.items[j], c = $('#bcC'), left = Math.max(0, it.x - (g.once ? g.bv : g.cv));
-  c.innerHTML = `<div class="bc-m">${medal(g.id, it.x, j, g.list.length, !!it.n, it.pr)}</div><b>${fmt(it.x)} pas</b><small>${g.u.replace('pas ', '')}</small>${it.n ? `<em class="ok">Débloqué${it.n > 1 ? ' ×' + it.n : ''} ✓</em>` : `<em>${Math.round(it.pr * 100)} % · encore ${fmt(left)}</em>`}`;
-  c.classList.remove('sw'); void c.offsetWidth; c.classList.add('sw'); };
-const gxDetail = (k, j) => { const g = GX.G[k], it = g.items[j], gx = it.x, done = !!it.n;
-  let dl = $('#bdDet'); if (!dl) { dl = document.createElement('div'); dl.id = 'bdDet'; $('#badgeModal').appendChild(dl); }
-  dl.className = 'bdet ' + (done ? 'on-w' : 'on-l'); dl.style.setProperty('--bc', g.c);
-  dl.innerHTML = `<div class="bdet-c"><div class="bdet-im">${medal(g.id, gx, j, g.list.length, done, it.pr)}</div>
-    <small>${g.t}</small><h4>${fmt(gx)} ${g.u}</h4>
-    ${done ? `<p class="ok">Débloqué${it.n > 1 ? ` <b>${it.n} fois</b>` : ''} ✓</p>` : `<p>Encore <b>${fmt(Math.max(0, gx - (g.once ? g.bv : g.cv)))}</b> pas</p><em><s style="width:${Math.round(it.pr * 100)}%"></s></em>`}
-    <div class="bdet-k"><div><small>${g.lbl}</small><b>${fmt(g.bv)}</b></div>${g.cl ? `<div><small>${g.cl}</small><b>${fmt(g.cv)}</b></div>` : ''}</div>
-    <button class="btn full press" id="bdOk">${done ? 'Génial' : 'Je m\'y mets'}</button></div>`;
+  /* vitrine : le grand badge au milieu, un badge de chaque côté, le reste sur les étagères du haut et du bas */
+  const W = w.clientWidth, H = w.clientHeight, t = Math.ceil((n - 2) / 2), ids = g.items.map((_, i) => i), t0 = first ? .25 : 0; let y = 0, h = '';
+  const at = (cls, x, b, s, d, j, inner) => `<button class="${cls}" data-j="${j}" style="left:${x.toFixed(1)}px;top:${(b - s).toFixed(1)}px;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px;animation-delay:${(t0 + d).toFixed(2)}s">${inner}</button>`;
+  const bg = (i, x, b, s, d) => { const it = g.items[i]; return at('bv-b', x, b, s, d, i, medal(g.id, it.x, i, n, !!it.n, it.pr) + (it.n > 1 ? `<b>×${it.n}</b>` : '')); };
+  [[ids.slice(0, t), .27], [ids.slice(t, t + 2), .46], [ids.slice(t + 2), .27]].forEach(([R, f], r) => { const hh = H * f; y += hh; const b = y - 13;
+    h += `<div class="bv-s" style="top:${b.toFixed(1)}px;animation-delay:${(t0 + r * .08).toFixed(2)}s"></div>`;
+    if (r === 1) { const m = Math.min(206, hh - 24, W * .59), s = Math.min(82, (W - m) / 2 + 10); h += at('bv-b', W / 2, b - 2, m, .34, 'm', masterSvg(g.id, g.w, n, 1)) + bg(R[0], s / 2 + 2, b + 2, s, .2) + bg(R[1], W - s / 2 - 2, b + 2, s, .26); }
+    else { const s = Math.min(104, W / R.length - 10, hh - 26); R.forEach((i, q) => { h += bg(i, W / R.length * (q + .5), b + s * .03, s, .1 + r * .12 + q * .06); }); } });
+  w.innerHTML = h;
+  w.querySelectorAll('.bv-b').forEach(b => b.onclick = () => { b.dataset.j === 'm' ? gxMaster(k) : gxDetail(k, +b.dataset.j); }); };
+/* grand badge d'une catégorie : un segment par badge gagné, en or quand ils y sont tous */
+const masterSvg = (cat, lit, n, anim) => { const id = 'bm' + (GXU++), done = lit >= n, c = BCOL[cat], d = shpD(cat), R = 94, P = 2 * Math.PI * R, sg = P / n, gap = 9, M = done ? ['#FFF6C8', '#F7C948', '#A86A08', '#3A2502'] : ['#4A4A57', '#33333D', '#22222A', '#0E0E13'];
+  const star = (N, r0, r1, x = 100, y = 100) => { let s = ''; for (let i = 0; i < N * 2; i++) { const a = -Math.PI / 2 + i * Math.PI / N, q = i % 2 ? r1 : r0; s += (i ? 'L' : 'M') + (x + q * Math.cos(a)).toFixed(1) + ' ' + (y + q * Math.sin(a)).toFixed(1); } return s + 'Z'; };
+  const T = s => `transform="translate(100 100) scale(${s}) translate(-50 -50)"`, lg = (k, v) => `<linearGradient id="${id}${k}" ${v}><stop offset="0" stop-color="${M[0]}"/><stop offset=".5" stop-color="${M[1]}"/><stop offset="1" stop-color="${M[2]}"/></linearGradient>`, coin = star(20, 83, 75);
+  const segs = Array.from({ length: n }, (_, i) => `<circle cx="100" cy="100" r="${R}" fill="none" stroke="${i < lit ? c : '#2A2A33'}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(sg - gap).toFixed(2)} ${(P - sg + gap).toFixed(2)}" transform="rotate(${(-90 + i * 360 / n + gap / 2 / P * 360).toFixed(2)} 100 100)"${anim && i < lit ? ` class="bm-g" style="animation-delay:${(.7 + i * .07).toFixed(2)}s"` : ''}/>`).join('');
+  return `<svg class="gxs" viewBox="0 0 200 200"><defs>${lg('g', 'x1="0" y1="0" x2="1" y2="1"')}${lg('h', 'x1="1" y1="1" x2="0" y2="0"')}<linearGradient id="${id}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${done ? `color-mix(in srgb,${c} 62%,#0b0b10)` : '#1D1D25'}"/><stop offset="1" style="stop-color:${done ? `color-mix(in srgb,${c} 18%,#0b0b10)` : '#101015'}"/></linearGradient><clipPath id="${id}k"><path d="${coin}"/></clipPath></defs>
+    ${segs}<path d="${coin}" fill="url(#${id}g)" stroke="${M[3]}" stroke-width="1.5" stroke-linejoin="round"/><circle cx="100" cy="100" r="70" fill="url(#${id}h)"/><circle cx="100" cy="100" r="66" fill="${done ? '#1A1206' : '#15151B'}"/>
+    <path d="${d}" fill="url(#${id}g)" stroke="${M[3]}" ${T(1.24)}/><path d="${d}" fill="url(#${id}f)" stroke="${done ? c : '#3B3B47'}" stroke-width="2" ${T(1.04)}/>
+    <g transform="translate(100 98) scale(2.15) translate(-12 -12)" fill="${done ? '#fff' : 'none'}" fill-opacity=".16" stroke="${done ? '#fff' : '#6B6B7A'}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${BICO[cat]}"/></g>
+    <path d="${star(5, 7, 3.2, 100, 68)}${star(5, 5, 2.3, 82, 72.5)}${star(5, 5, 2.3, 118, 72.5)}" fill="url(#${id}g)"/>${done && anim ? `<g clip-path="url(#${id}k)"><path class="bm-sh" d="M10 0h34l-40 200h-34z" fill="#fff" opacity=".28"/></g>` : ''}</svg>`; };
+const gxSheet = (g, cls, html) => { let dl = $('#bdDet'); if (!dl) { dl = document.createElement('div'); dl.id = 'bdDet'; $('#badgeModal').appendChild(dl); }
+  dl.className = 'bdet ' + cls; dl.style.setProperty('--bc', g.c); dl.innerHTML = html;
   requestAnimationFrame(() => dl.classList.add('show'));
   dl.onclick = e => { if (e.target === dl || e.target.id === 'bdOk') dl.classList.remove('show'); };
   sfx.tap(); buzz(); };
+const gxMaster = k => { const g = GX.G[k], n = g.list.length, done = g.w >= n, nx = g.items.find(i => !i.n);
+  gxSheet(g, done ? 'on-w' : 'on-l', `<div class="bdet-c"><div class="bdet-im">${masterSvg(g.id, g.w, n, 1)}</div>
+    <small>${g.t}</small><h4>${done ? `Les ${n} badges gagnés` : `Gagne les ${n} badges`}</h4>
+    ${done ? '<p class="ok">Débloqué ✓</p>' : `<p><b>${g.w}</b> sur ${n}</p><em><s style="width:${Math.round(g.w / n * 100)}%"></s></em>`}
+    <div class="bdet-k"><div><small>${g.lbl}</small><b>${fmt(g.bv)}</b></div>${nx ? `<div><small>Prochain badge</small><b>${fmt(nx.x)}</b></div>` : ''}</div>
+    <button class="btn full press" id="bdOk">${done ? 'Génial' : 'Je m\'y mets'}</button></div>`); };
+const gxDetail = (k, j) => { const g = GX.G[k], it = g.items[j], gx = it.x, done = !!it.n;
+  gxSheet(g, done ? 'on-w' : 'on-l', `<div class="bdet-c"><div class="bdet-im">${medal(g.id, gx, j, g.list.length, done, it.pr)}</div>
+    <small>${g.t}</small><h4>${fmt(gx)} ${g.u}</h4>
+    ${done ? `<p class="ok">Débloqué${it.n > 1 ? ` <b>${it.n} fois</b>` : ''} ✓</p>` : `<p>Encore <b>${fmt(Math.max(0, gx - (g.once ? g.bv : g.cv)))}</b> pas</p><em><s style="width:${Math.round(it.pr * 100)}%"></s></em>`}
+    <div class="bdet-k"><div><small>${g.lbl}</small><b>${fmt(g.bv)}</b></div>${g.cl ? `<div><small>${g.cl}</small><b>${fmt(g.cv)}</b></div>` : ''}</div>
+    <button class="btn full press" id="bdOk">${done ? 'Génial' : 'Je m\'y mets'}</button></div>`); };
 $('#badgeBtn').onclick = e => { e.stopPropagation(); openBadges(); sfx.tap(); buzz(); };
 const warmBadges = () => { ['jour', 'semaine', 'mois', 'annee', 'total'].forEach(c => ({ jour: [1e4, 2e4, 25e3, 5e4, 75e3, 1e5], semaine: [5e4, 75e3, 1e5, 125e3, 15e4, 175e3, 2e5, 25e4], mois: [25e4, 3e5, 4e5, 5e5, 6e5, 7e5, 8e5], annee: [1e6, 15e5, 2e6, 25e5, 3e6], total: [1e6, 2e6, 3e6, 4e6, 5e6, 6e6, 7e6, 8e6, 9e6, 1e7] })[c].forEach(x => { const im = new Image(); im.decoding = 'async'; im.src = BIMG(c, x); })); };
 
