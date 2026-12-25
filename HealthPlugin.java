@@ -138,25 +138,25 @@ public class HealthPlugin extends Plugin {
             Calendar c = Calendar.getInstance();
             c.set(Calendar.HOUR_OF_DAY, 0); c.set(Calendar.MINUTE, 0); c.set(Calendar.SECOND, 0); c.set(Calendar.MILLISECOND, 0);
             c.add(Calendar.DAY_OF_YEAR, -(Math.max(1, Math.min(9, call.getInt("days", 3))) - 1));
-            stepsPage(call, HealthConnectClient.getOrCreate(getContext()), Instant.ofEpochMilli(c.getTimeInMillis()), null, new HashMap<>());
+            stepsPage(call, HealthConnectClient.getOrCreate(getContext()), Instant.ofEpochMilli(c.getTimeInMillis()), null, new HashMap<>(), new HashSet<>());
         } catch (Throwable t) { call.reject(String.valueOf(t.getMessage())); }
     }
 
-    private void stepsPage(PluginCall call, HealthConnectClient hc, Instant from, String token, Map<String, List<long[]>> by) {
+    private void stepsPage(PluginCall call, HealthConnectClient hc, Instant from, String token, Map<String, List<long[]>> by, Set<String> seen) {
         ReadRecordsRequest<StepsRecord> req = new ReadRecordsRequest<>(JvmClassMappingKt.getKotlinClass(StepsRecord.class),
             TimeRangeFilter.after(from), Collections.emptySet(), true, 2000, token);
         Continuation<Object> c = cont(call, r -> {
             ReadRecordsResponse<?> res = (ReadRecordsResponse<?>) r;
             for (Object x : res.getRecords()) {
                 StepsRecord s = (StepsRecord) x; String pkg = s.getMetadata().getDataOrigin().getPackageName();
-                if (isPhone(pkg)) continue;
+                seen.add(pkg); if (isPhone(pkg)) continue;
                 by.computeIfAbsent(pkg, k -> new ArrayList<>()).add(new long[] { s.getStartTime().toEpochMilli(), s.getEndTime().toEpochMilli(), s.getCount() });
             }
             String next = res.getPageToken();
-            if (next != null && !next.isEmpty()) { stepsPage(call, hc, from, next, by); return; }
+            if (next != null && !next.isEmpty()) { stepsPage(call, hc, from, next, by, seen); return; }
             JSArray a = new JSArray();
             for (Map.Entry<String, List<long[]>> e : by.entrySet()) a.put(StepHours.split(e.getKey(), e.getValue()));
-            JSObject out = new JSObject(); out.put("srcs", a); call.resolve(out);
+            JSObject out = new JSObject(); out.put("srcs", a); JSArray p = new JSArray(); for (String k : seen) p.put(k); out.put("seen", p); call.resolve(out);
         });
         run(hc.readRecords(req, c), c);
     }

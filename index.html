@@ -3446,8 +3446,8 @@ body.kb .wo-st{display:none}body.kb .wo-b.one{padding-bottom:8px!important}
       <div class="acc-b"><div class="acc-i">
       <div class="srow"><div class="l">Compter les pas de ma montre<small style="display:block;color:var(--mut);font-size:12px;font-weight:700;margin-top:2px">Croisés avec ceux du téléphone, sans doublon</small></div><button class="tgl" id="tWatch"></button></div>
       <div id="wtInfo" class="hidden"></div>
-      <div class="hint" id="wtHelp">Dans Mi Fitness : Profil, puis Données tierces, puis Health Connect, et autorise les pas.</div>
-      <button class="btn ghost full press" id="wtOpen" style="margin-top:12px">Ouvrir Health Connect</button>
+      <div class="hint" id="wtHelp"></div>
+      <button class="btn ghost full press" id="wtOpen" style="margin-top:12px">Ouvrir Santé Connect</button>
     </div></div></div>
 <div class="card acc" id="accSync">
       <button class="acc-h"><h3><i style="background:var(--acc)"></i>Synchro PC</h3><small id="syncI"></small><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -5127,21 +5127,23 @@ const fuseSteps = (k, ph, srcs) => { let t = 0, pt = 0, w = 0; const H = {};
   srcs.forEach(s => { let n = 0, L = (s.long || {})[k] || 0; Object.entries(s.hours || {}).forEach(([h, v]) => { if (h.startsWith(k)) { n += v; H[h] = Math.max(H[h] || 0, v); } }); w = Math.max(w, n + L); });
   Object.values(H).forEach(v => t += v); return { t: Math.max(t, pt, w), w, p: pt }; };
 let wakeAt = Date.now(), watchBusy = false;
-const watchInfo = () => { const el = $('#wtInfo'), l = S.settings.wt && S.settings.wtLast; if (!el) return; $('#tWatch').classList.toggle('on', !!S.settings.wt); $('#accWtI').textContent = S.settings.wt ? 'Activée' : ''; $('#wtHelp').classList.toggle('hidden', !!(l && l.last));
+const watchInfo = () => { const el = $('#wtInfo'), l = S.settings.wt && S.settings.wtLast; if (!el) return; $('#tWatch').classList.toggle('on', !!S.settings.wt); $('#accWtI').textContent = S.settings.wt ? 'Activée' : ''; { const e = S.settings.wt && S.settings.wtErr, h = $('#wtHelp'); h.classList.toggle('hidden', !!(l && l.last) && !e);
+    h.textContent = e === 'perm' ? 'Focus n\'a pas accès à tes pas. Ouvre Santé Connect, choisis Focus et autorise Pas en lecture.' : e === 'none' ? `Focus a bien accès à Santé Connect, mais Mi Fitness n'y a encore envoyé aucun pas.${l && l.seen && l.seen.length ? ' Sources trouvées : ' + l.seen.join(', ') + '.' : ''}` : e ? 'Lecture impossible : ' + e : 'Dans Mi Fitness : Profil, puis Données de tiers, puis Health Connect, et autorise les pas.'; }
   el.classList.toggle('hidden', !l || !l.last); if (l && l.last) el.innerHTML = `<div class="srow"><div class="l">Montre aujourd'hui</div><b>${fmt(l.day === today() ? l.w : 0)} pas</b></div><div class="srow"><div class="l">Téléphone aujourd'hui</div><b>${fmt(day().ss || 0)} pas</b></div><div class="srow"><div class="l">Total sans doublon</div><b>${fmt(day().steps || 0)} pas</b></div><div class="hint">Dernier relevé de la montre : ${new Date(l.last).toLocaleString('fr-BE', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}</div>`; };
 const syncWatch = async (days = 3) => {
   const h = P.Health, pl = P.StepCounter; if (!S.settings.wt || !h || !h.readSteps || watchBusy) return; watchBusy = true;
   try {
+    if (!(await h.status()).steps) { S.settings.wtErr = 'perm'; save(); watchInfo(); return; }
     const t0 = wakeAt; for (let i = 0; i < 20 && !(S.pedo.at >= t0); i++) await new Promise(r => setTimeout(r, 250));
     const [r, ph] = await Promise.all([h.readSteps({ days }), pl && pl.getHourlySteps ? pl.getHourlySteps({ days }).catch(() => ({})) : {}]);
     await pedoQ; if (!S.settings.wt) return;
     const srcs = r.srcs || [], T = today(), live = S.pedo.at >= t0; let ch = false;
-    for (let i = 0; i < days; i++) { const k = addDays(T, -i), f = fuseSteps(k, ph.hours || {}, srcs); if (i === 0) S.settings.wtLast = { day: T, w: f.w, last: Math.max(0, ...srcs.map(s => s.last || 0)) };
+    for (let i = 0; i < days; i++) { const k = addDays(T, -i), f = fuseSteps(k, ph.hours || {}, srcs); if (i === 0) S.settings.wtLast = { day: T, w: f.w, last: Math.max(0, ...srcs.map(s => s.last || 0)), seen: r.seen || [] };
       if (!f.w) continue; const d = day(k), b = d.steps; if (d.ss == null) d.ss = d.steps || 0;
       if (f.t >= watchSteps(d)) { d.sw = f.t; if (live) d.swb = d.ss; else delete d.swb; } mergeSteps(d); if (d.steps !== b) ch = true; }
-    save(); watchInfo(); if (ch) { if (cur === 'today') renderSteps(); if (cur === 'settings') renderPedo(); pushWidget(); }
+    S.settings.wtErr = srcs.length ? '' : 'none'; save(); watchInfo(); if (ch) { if (cur === 'today') renderSteps(); if (cur === 'settings') renderPedo(); pushWidget(); }
     return srcs.length;
-  } catch (e) {} finally { watchBusy = false; }
+  } catch (e) { S.settings.wtErr = String((e && e.message) || e || 'erreur'); save(); watchInfo(); } finally { watchBusy = false; }
 };
 let pedoQ = Promise.resolve();
 const onSensorTotal = (total, boot) => { pedoQ = pedoQ.then(() => processSteps(total, boot)).catch(() => {}); };
@@ -7936,7 +7938,7 @@ $('#tWatch').onclick = async () => { sfx.tap(); buzz();
   if (!HC || !HC.readSteps) { toast('Disponible dans l\'app Android'); return; }
   try { const st = await HC.status(); if (!st.available) { toast('Installe ou mets à jour Health Connect'); return; }
     if (!st.steps && !(await HC.request({ type: 'steps' })).granted) { toast('Autorisation refusée'); return; }
-    S.settings.wt = true; save(); watchInfo(); const n = await syncWatch(7); toast(n ? 'Montre connectée ✓' : 'Aucun pas de montre trouvé pour l\'instant');
+    S.settings.wt = true; save(); watchInfo(); const n = await syncWatch(7); const er = S.settings.wtErr; toast(n ? 'Montre connectée ✓' : er === 'perm' ? 'Focus n\'a pas accès à tes pas' : er === 'none' ? 'Mi Fitness n\'a encore envoyé aucun pas' : 'Lecture des pas impossible');
   } catch (e) { toast('Health Connect indisponible'); } };
 $('#wtOpen').onclick = async () => { sfx.tap(); buzz(); try { await HC.openSettings(); } catch (e) { toast('Health Connect introuvable'); } };
 watchInfo();
