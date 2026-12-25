@@ -1565,8 +1565,8 @@ body.kb .modal .mfoot{padding:6px 14px 6px!important}body.kb .modal .mfoot .btn{
 .gtab2 button.on{color:#0B0B0F}
 .gtab2-i{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:12px;background:var(--acc);transition:transform .45s cubic-bezier(.3,1.3,.4,1)}
 .gtab2.r .gtab2-i{transform:translateX(100%)}
-#s-gstats.t-rec .gs-prog,#s-gstats.t-rec .gs-more,#s-gstats.t-prog .gs-rec{display:none!important}
-#s-gstats.t-rec .gs-rec,#s-gstats.t-prog .gs-more,#s-gstats.t-prog .gs-prog{animation:rise .4s var(--ease) both}
+#s-gstats.t-rec .gs-prog,#s-gstats.t-prog .gs-rec{display:none!important}
+#s-gstats.t-rec .gs-rec,#s-gstats.t-prog .gs-prog{animation:rise .4s var(--ease) both}
 #s-gstats .card.gs-rec{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;margin-bottom:0!important}
 #s-gstats .gs-rec #gsRec{flex:1;display:flex!important;flex-direction:column;min-height:0}
 #s-gstats .gs-rec .rcx{flex:1;min-height:0;align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:6px}
@@ -1578,7 +1578,6 @@ body.kb .modal .mfoot{padding:6px 14px 6px!important}body.kb .modal .mfoot .btn{
 #s-gstats .gs-rec .rcx-b{width:100%!important;max-width:190px;height:auto!important;aspect-ratio:100/220}
 #s-gstats .gs-rec .rcx-b svg{width:100%!important;height:auto}
 #s-gstats .gs-rec .rcx-f{justify-content:flex-end;border:0;margin-top:6px;padding-top:0}
-.gs-more{padding:10px!important;margin-bottom:10px!important}
 .gm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .gm div{padding:9px 10px;border-radius:13px;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 10%,transparent),rgba(255,255,255,.03));min-width:0;overflow:hidden}
 .gm small{display:block;font-size:9.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
@@ -1596,7 +1595,6 @@ body.kb .modal .mfoot{padding:6px 14px 6px!important}body.kb .modal .mfoot .btn{
 #s-gstats{display:flex;flex-direction:column}
 #s-gstats>*{flex-shrink:0}
 #s-gstats{padding-bottom:calc(var(--sb) + var(--gsnav, 168px))!important;overflow-y:auto}
-#s-gstats .card.gs-prog{overflow:hidden}
 .gpx-ch u{position:absolute;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:var(--card);box-shadow:0 0 0 1.6px rgba(255,255,255,.75);pointer-events:none}
 .gpx-ch u s{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);text-decoration:none;font-size:9.5px;font-weight:800;color:rgba(255,255,255,.6);opacity:0}
 .gpx-ch u.on{background:#fff}.gpx-ch u.on s,.gpx-ch u:last-of-type s{opacity:1}
@@ -1604,7 +1602,7 @@ body.kb .modal .mfoot{padding:6px 14px 6px!important}body.kb .modal .mfoot .btn{
 .gpx-lg{display:flex;gap:14px;justify-content:center;font-size:11.5px;font-weight:800;color:var(--mut);margin:-2px 0 8px}
 .gpx-lg span{display:flex;align-items:center;gap:6px}.gpx-lg i{width:14px;height:3px;border-radius:2px;background:var(--c)}.gpx-lg i.r{background:repeating-linear-gradient(90deg,rgba(255,255,255,.8) 0 4px,transparent 4px 7px)}
 #s-gstats .head{margin-bottom:8px!important}#s-gstats .head h1{font-size:clamp(24px,3.6vh,32px)}
-#s-gstats .card.gs-prog{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;margin-bottom:0!important}
+#s-gstats .gs-prog{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;margin-bottom:0!important}
 #s-gstats .gs-prog #gsProg{flex:1;display:flex;flex-direction:column;min-height:0}
 #s-gstats .gs-prog .gpx-ch{flex:1 1 auto;height:auto!important;min-height:70px}
 #s-gstats .gs-prog .gpx-ex{margin-bottom:6px!important}
@@ -2915,13 +2913,8 @@ img.rl{opacity:0;filter:blur(12px);transform:scale(1.04);transition:opacity .5s,
 .bx-i.st{animation:bxSt .42s cubic-bezier(.3,.7,.2,1)}@keyframes bxSt{40%{width:150px;scale:1 .82}100%{width:112px}}
 .bx-i.r.st{animation-name:bxStR}@keyframes bxStR{40%{width:150px;margin-left:-38px;scale:1 .82}100%{width:112px;margin-left:0}}
 
-#s-gstats .gs-prog #gsProg{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}#s-gstats .gs-prog #gsProg::-webkit-scrollbar{display:none}
-.gpl{display:flex;flex-direction:column;gap:7px}
 .gpl-r{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:16px;background:var(--card2);text-align:left;color:var(--txt);font:inherit}
 .gpl-n{flex:1;min-width:0}.gpl-n b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gpl-n small{font-size:12px;color:var(--mut);font-weight:700}
-.gpl-r>svg:not(.gpl-c){width:70px;height:28px;flex:none;overflow:visible}.gpl-r polyline{fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.gpl-r>span{width:70px;flex:none}
-.gpl-r em{flex:none;min-width:62px;text-align:center;font-style:normal;font-size:12px;font-weight:800;padding:4px 7px;border-radius:9px;background:rgba(255,255,255,.06);color:var(--mut)}.gpl-r em.up{background:rgba(61,220,132,.14);color:var(--ok)}.gpl-r em.dn{background:rgba(255,77,106,.14);color:var(--bad)}
-.gpl-c{width:15px;height:15px;flex:none;fill:none;stroke:var(--mut);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .gpxf{position:fixed;inset:0;z-index:180;background:var(--bg,#0B0B0F);opacity:0;visibility:hidden;transform:scale(.94);transition:opacity .28s,transform .45s cubic-bezier(.22,1,.36,1),visibility 0s .45s}
 .gpxf.on{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .45s cubic-bezier(.22,1,.36,1)}
 .gpxf-in{height:100%;display:flex;flex-direction:column;padding:calc(var(--st) + 16px) 18px calc(var(--sb) + 18px)}
@@ -2936,24 +2929,7 @@ img.rl{opacity:0;filter:blur(12px);transform:scale(1.04);transition:opacity .5s,
 .gpxf-ch circle{fill:var(--acc);stroke:none}.gpxf-ch circle.on{fill:var(--bg,#0B0B0F);stroke:#fff;stroke-width:2.5}
 .gpxf-s{display:flex;background:var(--card);border-radius:14px;padding:3px;margin-top:8px}.gpxf-s button{flex:1;height:36px;border-radius:11px;font-size:13px;font-weight:800;color:var(--mut)}.gpxf-s button.on{background:var(--card2);color:var(--txt)}
 
-.gm2{display:flex;gap:10px;height:140px;align-items:stretch}
-.gm2-b{flex:none;display:flex;gap:4px;height:100%}
-.gm2-b>div{position:relative;height:100%;aspect-ratio:100/232;display:flex;flex-direction:column;align-items:center}
-.gm2-b svg{width:100%;height:auto;flex:1;min-height:0;display:block}.gm2-b polygon{transition:fill .5s}
-.gm2-b small{font-size:9px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
-.gm2-i{flex:1;min-width:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px}
-.gm2-r{padding:8px 10px;border-radius:13px;background:rgba(255,255,255,.035);min-width:0;display:flex;flex-direction:column;justify-content:center}
-.gm2-r small{font-size:9.5px;font-weight:800;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gm2-r b{font-size:17px;letter-spacing:-.03em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gm2-r b i{font-style:normal;font-size:12px;color:var(--mut)}.gm2-r b.lo{color:#FFB347}
-.gm2-r span{font-size:10.5px;color:var(--mut);white-space:nowrap}.gm2-r em{font-style:normal;font-weight:800}.gm2-r em.up{color:var(--ok)}.gm2-r em.dn{color:var(--bad)}
 
-.gm2{gap:14px!important;padding:2px 4px}
-.gm2-i{display:flex!important;flex-direction:column;justify-content:space-between;padding:2px 0}
-.gm2-r{flex-direction:row!important;justify-content:space-between!important;align-items:baseline;gap:8px;padding:0 0 8px!important;border-radius:0!important;background:none!important;border-bottom:1px solid rgba(255,255,255,.06)}
-.gm2-r:last-child{border:0;padding:0!important}
-.gm2-r span{font-size:13px!important;color:var(--mut);font-weight:700}
-.gm2-r b{font-size:16.5px!important;margin:0!important}.gm2-r b em{font-size:11.5px;margin-right:4px}
-.gm2-r b.up{color:var(--ok)}.gm2-r b.dn{color:var(--bad)}
 body.lite.nograd .card{border:1px solid rgba(255,255,255,.06)!important;box-shadow:0 8px 22px rgba(0,0,0,.28)!important}
 body.lite.nograd .card::before{display:none!important}
 body.lite.nograd:not([data-th=noel]):not([data-th=espace]) .card,body.lite.nograd .card:not(:is(#s-today,#s-stats)>.card){background-image:none!important}
@@ -3135,7 +3111,25 @@ body.kb .wo-st{display:none}body.kb .wo-b.one{padding-bottom:8px!important}
 .wset:not(.done) .wdc .wd{padding:0!important;background:none!important;min-height:0!important;white-space:normal!important;text-align:center;line-height:1.15!important}.wset:not(.done) .wi:focus{background:var(--gs2)!important}
 .wset:not(.done) .wi::placeholder{color:#8d93a3!important}
 .ws-t.bk span{background:#0B0B0F!important;color:var(--acc)!important;box-shadow:inset 0 0 0 1.5px var(--acc)}.ws-t.bk hr{background:repeating-linear-gradient(90deg,var(--acc) 0 4px,transparent 4px 7px)!important}.ws-t.bk i{background:#0B0B0F!important;box-shadow:inset 0 0 0 2px var(--acc)!important}
-.gpl-r{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:pan-y}.gpl-r.hold{transform:scale(.97);transition:transform .45s ease}.gpl-r.sel{box-shadow:inset 0 0 0 1.5px var(--acc)}.gpl.sorting .gpl-r{transition:transform .22s var(--ease)}.gpl.sorting .gpl-r.lift{transition:box-shadow .2s;position:relative;z-index:3;background:color-mix(in srgb,var(--acc) 16%,var(--card2));box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 0 0 1.5px var(--acc)}.gpl.sorting .gpl-r.lift.drop{transition:transform .22s var(--ease)}.gpl{position:relative}
+.pf{position:relative;font-variant-numeric:tabular-nums}.pf-z{position:relative}.pf-z>*{position:absolute}
+.pf-m{perspective:700px}.pf-m>div{width:100%;height:100%}.pf-m svg{display:block;width:100%;height:100%}.pf-m polygon{fill:var(--f);transition:fill .45s}
+.pf-o{border-radius:50%;background:#15151b;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--acc) 45%,transparent)}
+.pf-l{inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.pf-l path{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:1}.pf-l.on path{stroke-dashoffset:0;transition:stroke-dashoffset .45s var(--ease)}
+.pf-l circle{fill:#fff;opacity:0}.pf-l.on circle{opacity:1;transition:opacity .2s .35s}.pf-l circle+circle{transform-box:fill-box;transform-origin:center}.pf-l.on circle+circle{animation:pfP 1.8s ease-out .5s infinite}@keyframes pfP{from{transform:scale(1);opacity:.55}to{transform:scale(3.4);opacity:0}}
+.pf-n{inset:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}.pf-n::-webkit-scrollbar{display:none}.pf-n.sc{-webkit-mask:linear-gradient(#0000,#000 14px,#000 calc(100% - 26px),#0000);mask:linear-gradient(#0000,#000 14px,#000 calc(100% - 26px),#0000)}
+.pf-nn{position:relative;width:100%}
+.pf-x{position:absolute;left:-48px;top:0;width:96px;padding:0;border:0;background:none;color:var(--txt);font:inherit;text-align:center;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:pan-y;transition:transform .32s var(--ease)}
+.pf-i{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:var(--d);height:var(--d);margin:0 auto;border-radius:50%;background:var(--card);line-height:1.05;transition:transform .35s var(--spring),background .3s;animation:pfI .5s var(--spring) both;animation-delay:var(--w)}@keyframes pfI{from{transform:scale(0)}}
+.pf-i svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.pf-i circle{fill:none;stroke-width:7}.pf-i circle:first-child{stroke:rgba(255,255,255,.08)}.pf-i circle+circle{stroke:var(--acc);stroke-linecap:round;stroke-dasharray:var(--g) 300;animation:pfG .9s var(--ease) both;animation-delay:calc(var(--w) + .2s)}@keyframes pfG{from{stroke-dasharray:0 300}}
+.pf-i b{font-size:max(13px,calc(var(--d)*.277));font-weight:900;letter-spacing:-.02em}.pf-i em{font-style:normal;font-size:max(9.5px,calc(var(--d)*.188));font-weight:800;color:var(--mut)}.pf .up{color:var(--ok)!important}.pf .dn{color:var(--bad)!important}.pf-x.neg circle+circle{stroke:var(--bad)}
+.pf-x small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--l);overflow:hidden;margin:4px auto 0;max-width:92px;font-size:11px;line-height:1.12;font-weight:700;color:#A3A3B0;transition:color .3s}
+.pf-x.on .pf-i{transform:scale(1.13);background:color-mix(in srgb,var(--acc) 30%,var(--card))}.pf-x.on small{color:#fff}.pf-x.pfh .pf-i{transform:scale(.93);transition:transform .4s}
+.pf-x.lift{z-index:4;transition:none}.pf-x.lift .pf-i{transform:scale(1.2);background:color-mix(in srgb,var(--acc) 42%,var(--card));box-shadow:0 10px 24px rgba(0,0,0,.55)}.pf-x.lift.drop{transition:transform .22s var(--ease)}.pf-x.out{opacity:0;transition:opacity .25s,transform .25s}
+.pf.na .pf-i,.pf.na .pf-i circle{animation:none!important}
+.pf-h{left:50%;transform:translateX(-50%);bottom:0;height:28px;padding:0 11px;border-radius:10px;display:flex;align-items:center;gap:5px;background:var(--card);color:var(--mut);font-size:12px;font-weight:800;white-space:nowrap}.pf-h svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}.pf-h.on svg{transform:rotate(180deg)}
+.pf-b{position:relative;margin-top:10px;border-radius:22px;background:var(--card);overflow:hidden}
+.pf-t{position:absolute;left:16px;right:16px;top:13px;display:flex;justify-content:space-between;gap:12px;pointer-events:none}.pf-t>div:first-child{min-width:0}.pf-t b{display:block;font-size:19px;font-weight:900;line-height:1.15;letter-spacing:-.02em}.pf-t small{display:block;font-size:13px;font-weight:700;color:var(--mut);margin-top:2px}.pf-t>div:last-child{text-align:right;white-space:nowrap}.pf-t>div:last-child b{font-size:31px;line-height:1}.pf-t u{text-decoration:none;font-size:15px;margin-left:3px}.pf-t>div:last-child small{font-size:13.5px;font-weight:800}
+.pf-b>svg{display:block;width:100%;height:100%}.pf-r{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:8px;display:flex;flex-direction:column;gap:6px;scrollbar-width:none}.pf-r>*{flex-shrink:0}
 .gpl-h{padding:7px 7px 7px 12px}.gpl-h .gpl-n{opacity:.55}.gpl-h button{height:34px;padding:0 13px;border-radius:11px;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc);font-size:13px;font-weight:800}
 .gpl-back svg{width:14px;height:14px;margin-left:6px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}.gpl-back.on svg{transform:rotate(180deg)}
 .gpl-back{display:flex;align-items:center;justify-content:center;width:100%;flex:none;height:44px;color:var(--mut);font-size:13px;font-weight:800;text-align:center}
@@ -3378,8 +3372,7 @@ body.kb .wo-st{display:none}body.kb .wo-b.one{padding-bottom:8px!important}
     <div class="gtab2" id="gsTab"><i class="gtab2-i"></i><button data-gt="rec" class="on"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg>Forme</button><button data-gt="prog"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Progrès</button></div>
     <div class="hidden"><div id="gsBilan"></div></div>
     <div class="card gs-rec"><h3><i style="background:var(--acc)"></i>Récupération musculaire<button class="gs-i press" id="recHowI" aria-label="Comment c'est calculé">i</button></h3><div id="gsRec"><div class="empty" style="padding:10px 0">Chargement…</div></div></div>
-    <div class="card gs-more"><div class="gm" id="gsMore"></div></div>
-    <div class="card gs-prog"><h3><i style="background:var(--acc)"></i>Progression par exercice</h3><div class="gpx-ex" id="gsExL"></div><div id="gsProg"></div></div>
+    <div class="gs-prog"><div id="gsProg"></div></div>
     <div class="hidden"><div id="gsCatL"></div><div id="gsCats"></div><div id="gsPR"></div></div>
   </section>
 
@@ -6928,7 +6921,6 @@ let gPeriod = 'week';
 $$('#gSeg button').forEach((b, i) => b.onclick = () => { gPeriod = b.dataset.p; $$('#gSeg button').forEach(x => x.classList.toggle('on', x === b));
   { const si = $('#gSeg .si'); si.style.transform = `translateX(${i * 100}%)`; si.classList.remove('st'); void si.offsetWidth; si.classList.add('st'); } sfx.tap(); buzz(); renderGstats(); });
 const bestSet = sets => sets.reduce((m, st) => e1rm(st) > m.e ? { e: e1rm(st), kg: num(st.kg), reps: Math.max(st.reps || 0, st.repsR || 0) } : m, { e: -1, kg: 0, reps: 0 });
-let gsEx = null, gsM = 'kg', gsSel = null;
 const exHist = k => S.workouts.filter(w => w.ex.some(e => exKey(e.name) === k)).sort((a, b) => a.start - b.start).map(w => { const e = w.ex.find(z => exKey(z.name) === k), ok = e.sets.filter(st => num(st.reps) > 0);
   if (!ok.length) return null; const b = ok.reduce((m, st) => num(st.kg) > num(m.kg) || (num(st.kg) === num(m.kg) && +st.reps > +m.reps) ? st : m, ok[0]);
   return { t: w.start, name: e.name, cat: e.cat, kg: num(b.kg), r: +b.reps, e1: Math.max(...ok.map(e1rm)), vol: ok.reduce((t, st) => t + setVol(st, e.uni), 0), n: ok.length, mr: Math.max(...ok.map(st => +st.reps)) }; }).filter(Boolean);
@@ -6966,40 +6958,89 @@ const gpxDraw = () => { const el = $('#gpxF'); if (!el || !gpxK) return; const a
   const pick = e => { const C2 = $('#gpxC'); if (!C2) return; const r = C2.getBoundingClientRect(), x = e.clientX - r.left; let bi = 0, bd = 1e9; H.forEach((_, i) => { const dd = Math.abs(X(i) - x); if (dd < bd) { bd = dd; bi = i; } }); if (bi !== sel) { gpxSel = bi; buzz(); gpxDraw(); } };
   C.onpointerdown = e => { el._drag = true; pick(e); };
   el.onpointermove = e => { if (el._drag) pick(e); }; el.onpointerup = el.onpointercancel = () => { el._drag = false; }; };
-/* appui long : relâcher sur place retire l'exercice de la liste (séances intactes), glisser change sa place */
-let gpOpen = false;
+/* Progrès : les exercices autour du mannequin. Toucher choisit, retoucher ouvre le graphique,
+   appui long : relâcher sur place retire l'exercice de la page (séances intactes), glisser change sa place */
+let gpOpen = false, pfK = null, pfRaf = 0;
+const PF = { L: [], freq: {}, hid: [], W: 0, H: 0, sd: null, fresh: true, now: null };
 const gpSort = freq => { const o = S.settings.gpOrd || [], ks = Object.keys(freq).sort((a, b) => freq[b].n - freq[a].n); return [...o.filter(k => freq[k]), ...ks.filter(k => !o.includes(k))]; };
 const gpSave = (freq, vis) => { const o = S.settings.gpOrd || [], q = [...vis]; S.settings.gpOrd = [...o, ...gpSort(freq).filter(k => !o.includes(k))].map(k => vis.includes(k) ? q.shift() : k); save(); };
-const gpBind = (bt, name, freq) => { let tm = 0, x = 0, y = 0, held = false, dg = null, raf = 0; const k = bt.dataset.gx, sc = $('#gsProg');
-  const redraw = () => { const st = sc.scrollTop; renderGstats(); sc.scrollTop = st; };
-  const ask = async () => { bt.classList.add('sel');
-    const ok = await confirmSheet('Retirer de la liste ?', `${name} disparaît de cette liste. Tes séances et tes records sont gardés.`, { yes: 'Retirer', danger: false }); bt.classList.remove('sel'); if (!ok) return;
-    S.settings.gpHide = [...new Set([...(S.settings.gpHide || []), k])]; save(); sfx.no(); buzz('success');
-    const h = bt.offsetHeight, a = bt.animate([{ height: h + 'px', minHeight: h + 'px', opacity: 1, transform: 'none' }, { height: h + 'px', minHeight: h + 'px', opacity: 0, transform: 'translateX(-60px)', offset: .5 }, { height: 0, minHeight: 0, paddingTop: 0, paddingBottom: 0, marginTop: 0, marginBottom: 0, opacity: 0, transform: 'translateX(-60px)' }], { duration: 340, easing: 'ease', fill: 'forwards' }); a.onfinish = redraw; };
-  const lift = () => { held = true; bt.classList.remove('hold'); const L = [...sc.querySelectorAll('[data-gx]')], i = L.indexOf(bt);
-    dg = { L, i, to: i, y0: y, cy: y, st: sc.scrollTop, mv: false, top: L.map(e => e.offsetTop), h: L.map(e => e.offsetHeight), step: bt.offsetHeight + 7 };
-    bt.classList.add('lift'); bt.parentNode.classList.add('sorting'); buzz('heavy'); sfx.tap(); };
-  const place = () => { if (!dg) return; const d = dg, dy = d.cy - d.y0 + sc.scrollTop - d.st, t = d.top[d.i] + dy; let to = 0;
-    d.L.forEach((e, j) => { if (j !== d.i && (j < d.i ? t : t + d.h[d.i]) > d.top[j] + d.h[j] / 2) to++; }); if (to !== d.to) { d.to = to; buzz(); }
-    const a = d.top[0] - d.top[d.i] - 10, b = d.top.at(-1) + d.h.at(-1) - d.top[d.i] - d.h[d.i] + 10;
-    bt.style.transform = `translateY(${Math.max(a, Math.min(b, dy)).toFixed(1)}px)`;
-    d.L.forEach((e, j) => { if (j !== d.i) e.style.transform = j > d.i && j <= to ? `translateY(${-d.step}px)` : j < d.i && j >= to ? `translateY(${d.step}px)` : ''; }); };
-  const auto = () => { if (!dg) return; const r = sc.getBoundingClientRect(), bot = r.bottom - (parseFloat(sc.style.paddingBottom) || 0), v = dg.cy < r.top + 46 ? dg.cy - r.top - 46 : dg.cy > bot - 46 ? dg.cy - bot + 46 : 0;
-    if (v) { const mx = Math.max(0, sc.scrollHeight - sc.clientHeight); sc.scrollTop = Math.max(0, Math.min(mx, sc.scrollTop + Math.max(-11, Math.min(11, v * .22)))); place(); } raf = requestAnimationFrame(auto); };
-  const stop = cancel => { clearTimeout(tm); bt.classList.remove('hold'); if (!dg) return; const d = dg; dg = null; cancelAnimationFrame(raf);
-    const end = () => { bt.classList.remove('lift'); bt.parentNode && bt.parentNode.classList.remove('sorting'); d.L.forEach(e => e.style.transform = ''); };
-    if (!d.mv) { end(); if (cancel !== true) ask(); return; }
-    bt.classList.add('drop'); const to = cancel === true ? d.i : d.to; if (cancel === true) d.L.forEach(e => { if (e !== bt) e.style.transform = ''; });
-    bt.style.transform = to === d.i ? '' : `translateY(${to > d.i ? d.top[to] + d.h[to] - d.top[d.i] - d.h[d.i] : d.top[to] - d.top[d.i]}px)`; sfx.tap(); buzz();
-    setTimeout(() => { if (to !== d.i) { const o = d.L.map(e => e.dataset.gx); o.splice(to, 0, o.splice(d.i, 1)[0]); gpSave(freq, o); } bt.classList.remove('drop'); end(); if (to !== d.i) redraw(); }, 220); };
-  bt.addEventListener('pointerdown', e => { if (e.button || !e.isPrimary || sc.querySelector('.lift')) return; held = false; x = e.clientX; y = e.clientY; clearTimeout(tm); bt.classList.add('hold'); try { bt.setPointerCapture(e.pointerId); } catch (_) {} tm = setTimeout(lift, 420); });
+const pfCat = e => REC_MERGE[e.cat] || e.cat, pfSide = e => REC_BACK.includes(pfCat(e)) ? 'p' : 'a', pfDt = d => (d > 0 ? '+' : d < 0 ? '−' : '±') + kgTxt(Math.abs(d)), pfCl = d => d > 0 ? 'up' : d < 0 ? 'dn' : '';
+const pfSize = () => { const g = $('#gsProg'); return [g.clientWidth, Math.round(g.clientHeight - (parseFloat(g.style.paddingBottom) || 0))]; };
+const pfFit = () => { if (gsTab !== 'prog') return; const [w, h] = pfSize(); if (w && h > 0 && (w !== PF.W || h !== PF.H)) pfDraw(); };
+const pfData = () => { const freq = {}; S.workouts.filter(w => w.start >= Date.now() - 90 * 864e5).forEach(w => w.ex.forEach(e => { const k = exKey(e.name); (freq[k] ||= { n: 0, name: e.name, cat: e.cat }).n++; }));
+  PF.freq = freq; PF.hid = (S.settings.gpHide || []).filter(k => freq[k]); if (!PF.hid.length) gpOpen = false;
+  PF.L = gpSort(freq).filter(k => !PF.hid.includes(k)).map(k => { const H = exHist(k).slice(-12); if (!H.length) return null; const V = H.map(h => h.kg), d = Math.round((V.at(-1) - V[0]) * 100) / 100; return { k, name: freq[k].name, cat: freq[k].cat, V, d, kg: V.at(-1), r: H.at(-1).r, q: Math.min(1, Math.abs(d) / Math.max(1, V[0])) }; }).filter(Boolean);
+  const mx = Math.max(.01, ...PF.L.map(e => e.q)); PF.L.forEach(e => e.g = e.d ? Math.max(.08, e.q / mx) : 0); if (!PF.L.some(e => e.k === pfK)) pfK = PF.L.length ? PF.L[0].k : null; };
+const pfDraw = () => { const pg = $('#gsProg'), [W, H] = pfSize(); if (!W || H < 200) return; PF.W = W; PF.H = H; cancelAnimationFrame(pfRaf); const L = PF.L, n = L.length, hid = PF.hid;
+  if (!n && !hid.length) { pg.innerHTML = '<div class="empty" style="padding:12px 0">Lance une séance pour suivre ta progression</div>'; return; }
+  const Z = PF.Z = Math.round(H * .645), rows = Math.ceil(n / 2), sp = PF.sp = rows > 5 ? Z / 4.65 : Math.min(118, Z / Math.max(1, rows)), ln = sp >= 66 ? 2 : 1, d = PF.d = Math.min(56, sp - (ln > 1 ? 31 : 21));
+  PF.y0 = rows > 5 ? 6 : Math.max(0, (Z - sp * rows) / 2) + Math.max(0, (sp - d - 4 - ln * 12.5) / 2);
+  const fw = Math.min(W - 164, (Z - (hid.length ? 46 : 18)) / 2.08), fh = fw * 2.2, fx = (W - fw) / 2; PF.f = [fx, 2, fw, fh]; PF.sd = null;
+  const st = pg.querySelector('.pf-n'), top = st ? st.scrollTop : 0;
+  pg.innerHTML = `<div class="pf ${PF.fresh ? '' : 'na'}"><div class="pf-z" style="height:${Z}px"><div class="pf-o" style="left:${W / 2 - 66}px;top:${2 + fh * .945 - 9}px;width:132px;height:17px"></div><div class="pf-m" style="left:${fx}px;top:2px;width:${fw}px;height:${fh}px"><div></div></div>
+    <svg class="pf-l"><path pathLength="1"/><circle r="4.5"/><circle r="4.5"/></svg>
+    <div class="pf-n ${rows > 5 ? 'sc' : ''}"><div class="pf-nn" style="height:${rows > 5 ? Math.round(PF.y0 + sp * rows + 14) : Z}px">${L.map((e, i) => `<button class="pf-x ${e.d < 0 ? 'neg' : ''}" data-gx="${esc(e.k)}" style="--d:${d}px;--l:${ln};--g:${(e.g * 289).toFixed(1)};--w:${(.08 + Math.min(i, 12) * .05).toFixed(2)}s"><span class="pf-i"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/>${e.g ? '<circle cx="50" cy="50" r="46"/>' : ''}</svg><b>${kgTxt(e.kg)}</b><em class="${pfCl(e.d)}">${e.V.length > 1 ? pfDt(e.d) : 'nouv.'}</em></span><small>${esc(e.name)}</small></button>`).join('')}</div></div>
+    ${hid.length ? `<button class="pf-h press ${gpOpen ? 'on' : ''}" id="gpBack">${hid.length} retiré${hid.length > 1 ? 's' : ''}<svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>` : ''}</div><div class="pf-b" style="height:${H - Z - 10}px"></div></div>`;
+  const N = pg.querySelector('.pf-n'); N.scrollTop = top; N.onscroll = () => pfLine();
+  pg.querySelectorAll('[data-gx]').forEach((b, i) => { b.style.transform = pfAt(i); pfBind(b); });
+  N.onclick = e => { if (e.target.closest('[data-gx]')) return; const p = document.elementsFromPoint(e.clientX, e.clientY).find(x => x.dataset && x.dataset.m); if (!p) return;
+    const c = PF.L.filter(x => (BODY_OF[pfCat(x)] || []).includes(p.dataset.m)); if (c.length) pfPick(c[(c.findIndex(x => x.k === pfK) + 1) % c.length].k); };
+  if (hid.length) $('#gpBack').onclick = () => { gpOpen = !gpOpen; $('#gpBack').classList.toggle('on', gpOpen); pfPanel(); sfx.tap(); buzz(); };
+  PF.now = null; pfPanel(); pfMark(); exLoad().then(() => pfBody(true)).catch(() => {}).finally(() => { PF.fresh = false; }); };
+const pfXY = i => [i % 2 ? PF.W - 46 : 46, PF.y0 + (i >> 1) * PF.sp];
+const pfAt = i => { const [x, y] = pfXY(i); return `translate(${x}px,${y.toFixed(1)}px)`; };
+const pfMark = () => $$('#gsProg [data-gx]').forEach(b => b.classList.toggle('on', b.dataset.gx === pfK));
+const pfPick = k => { if (k === pfK && !gpOpen) return gpxOpen(k, $('#gsProg .pf-b')); const same = k === pfK; pfK = k; if (gpOpen) { gpOpen = false; $('#gpBack').classList.remove('on'); PF.now = null; } pfMark(); pfPanel(); if (!same) pfBody(); sfx.tap(); buzz(); };
+/* mannequin : se retourne quand le muscle est de l'autre côté */
+const pfBody = first => { const M = $('#gsProg .pf-m>div'), e = PF.L.find(x => x.k === pfK); if (!M || !EXL) return; const sd = e ? pfSide(e) : 'a', own = new Set(PF.L.flatMap(x => BODY_OF[pfCat(x)] || [])), sel = e ? BODY_OF[pfCat(e)] || [] : [];
+  const col = m => sel.includes(m) ? 'var(--acc)' : own.has(m) ? 'color-mix(in srgb,var(--acc) 24%,#2B2B35)' : bodyBase(m);
+  const paint = () => M.querySelectorAll('polygon').forEach(p => { if (p.dataset.m) p.style.setProperty('--f', col(p.dataset.m)); });
+  const build = () => { M.innerHTML = bodyMe(sd, bodyBase, 100); let i = 0; const pg = M.querySelectorAll('polygon'); (sd === 'a' ? EXL.body.a : EXL.body.p).forEach(([m, ps]) => { if (m === 'LEFT_SOLEUS' || m === 'RIGHT_SOLEUS') return; ps.forEach(() => { if (pg[i]) pg[i].dataset.m = m; i++; }); }); paint(); };
+  const L = $('#gsProg .pf-l'); L.classList.remove('on'); clearTimeout(PF.t); const line = ms => { PF.t = setTimeout(() => { pfLine(); void L.getBoundingClientRect(); L.classList.add('on'); }, ms); };
+  M.getAnimations().forEach(a => a.cancel());
+  if (PF.sd === sd) { paint(); return line(60); } const flip = PF.sd; PF.sd = sd;
+  if (!flip || first) { build(); if (PF.fresh) M.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.2,.8,.2,1)' }); return line(PF.fresh ? 700 : 40); }
+  M.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(90deg)' }], { duration: 170, easing: 'ease-in', fill: 'forwards' }).onfinish = () => { M.getAnimations().forEach(a => a.cancel()); build(); M.animate([{ transform: 'rotateY(-90deg)' }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }); };
+  line(400); };
+const pfLine = () => { const L = $('#gsProg .pf-l'), i = PF.L.findIndex(x => x.k === pfK); if (!L || i < 0) return; const e = PF.L[i], c = pfCat(e), lf = i % 2 === 0, [x, y] = pfXY(i), cy = y + PF.d / 2 - $('#gsProg .pf-n').scrollTop, ok = BODY_OF[c] && cy > 4 && cy < PF.Z - 8; L.style.opacity = ok ? 1 : 0; if (!ok) return;
+  const a = bodyAnchor(PF.sd || 'a', c, lf ? 'L' : 'R'), [fx, fy, fw, fh] = PF.f, x2 = fx + a[0] / 100 * fw, y2 = fy + a[1] / 220 * fh, x1 = x + (lf ? 1 : -1) * (PF.d * .565 + 3), m = (x1 + x2) / 2;
+  L.querySelector('path').setAttribute('d', `M${x1.toFixed(1)} ${cy.toFixed(1)}C${m.toFixed(1)} ${cy.toFixed(1)} ${m.toFixed(1)} ${y2.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`); L.querySelectorAll('circle').forEach(q => { q.setAttribute('cx', x2); q.setAttribute('cy', y2); }); };
+/* encadré du bas : le chiffre et la courbe glissent d'un exercice à l'autre */
+const pfPanel = () => { const B = $('#gsProg .pf-b'), e = PF.L.find(x => x.k === pfK); if (!B) return; cancelAnimationFrame(pfRaf);
+  if (gpOpen || !e) { B.onclick = null; const put = l => { S.settings.gpHide = l; save(); renderGstats(); sfx.ok(); buzz('success'); };
+    B.innerHTML = `<div class="pf-r">${PF.hid.map(k => `<div class="gpl-r gpl-h"><div class="gpl-n"><b>${esc(PF.freq[k].name)}</b></div><button class="press" data-gr="${esc(k)}">Remettre</button></div>`).join('')}${PF.hid.length > 1 ? '<button class="gpl-back press" id="gpAll">Tout remettre</button>' : ''}</div>`;
+    B.querySelectorAll('[data-gr]').forEach(b => b.onclick = () => put((S.settings.gpHide || []).filter(k => k !== b.dataset.gr))); if ($('#gpAll')) $('#gpAll').onclick = () => put([]); return; }
+  const n = e.V.length, lo = Math.min(...e.V), hi = Math.max(...e.V), T = e.V.map(v => hi === lo ? .45 : (v - lo) / (hi - lo)), o = PF.now, W = PF.W, h = PF.H - PF.Z - 10, tp = 78, bt = 18, X = i => n > 1 ? 18 + i / (n - 1) * (W - 36) : W / 2;
+  const F = o ? T.map((_, i) => { const q = n > 1 ? i / (n - 1) * (o.N.length - 1) : 0, a = Math.floor(q); return o.N[a] + ((o.N[a + 1] ?? o.N[a]) - o.N[a]) * (q - a); }) : T.map(() => 0), k0 = o ? o.kg : 0;
+  B.innerHTML = `<svg viewBox="0 0 ${W} ${h}"><path fill="var(--acc)" opacity=".15"/><path fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${T.map((_, i) => `<circle r="${i === n - 1 ? 6 : 3}" fill="var(--acc)" ${i === n - 1 ? 'stroke="#fff" stroke-width="2.4"' : ''}/>`).join('')}</svg><div class="pf-t"><div><b>${esc(e.name)}</b><small>${e.r} rép</small></div><div><b><span></span><u>kg</u></b><small class="${pfCl(e.d)}">${n > 1 ? pfDt(e.d) + ' kg' : 'nouveau'}</small></div></div>`;
+  B.onclick = () => gpxOpen(e.k, B); const [ar, ln] = B.querySelectorAll('path'), C = B.querySelectorAll('circle'), num = B.querySelector('.pf-t span'), t0 = performance.now(), D = o ? 420 : 800, wait = PF.fresh ? 350 : 0;
+  const step = t => { const q = Math.max(0, Math.min(1, (t - t0 - wait) / D)), z = 1 - Math.pow(1 - q, 3), N = T.map((v, i) => F[i] + (v - F[i]) * z), P = N.map((v, i) => [X(i), h - bt - v * (h - tp - bt)]);
+    let d = `M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`; for (let i = 1; i < n; i++) { const a = P[i - 1], b = P[i], m = ((a[0] + b[0]) / 2).toFixed(1); d += `C${m} ${a[1].toFixed(1)} ${m} ${b[1].toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`; }
+    ln.setAttribute('d', d); ar.setAttribute('d', n > 1 ? `${d}L${X(n - 1)} ${h}L${X(0)} ${h}Z` : ''); P.forEach((c, i) => { C[i].setAttribute('cx', c[0]); C[i].setAttribute('cy', c[1]); });
+    const kg = k0 + (e.kg - k0) * z; num.textContent = kgTxt(q < 1 ? Math.round(kg * 2) / 2 : e.kg); PF.now = { N, kg }; if (q < 1) pfRaf = requestAnimationFrame(step); };
+  step(t0); };
+const pfBind = bt => { let tm = 0, x = 0, y = 0, held = false, dg = null, raf = 0; const k = bt.dataset.gx, sc = bt.closest('.pf-n'), nn = bt.parentNode;
+  const ask = async () => { const e = PF.L.find(z => z.k === k); if (!(await confirmSheet('Retirer de la page ?', `${e.name} disparaît de cette page. Tes séances et tes records sont gardés.`, { yes: 'Retirer', danger: false }))) return;
+    S.settings.gpHide = [...new Set([...(S.settings.gpHide || []), k])]; save(); sfx.no(); buzz('success'); bt.classList.add('out'); setTimeout(renderGstats, 240); };
+  const lift = () => { held = true; bt.closest('.pf').classList.add('na'); bt.classList.remove('pfh'); const B = [...nn.children], i = B.indexOf(bt), r = nn.getBoundingClientRect(), [a, b] = pfXY(i);
+    dg = { B, i, to: i, ox: a - (x - r.left), oy: b - (y - r.top), cx: x, cy: y, mv: false }; bt.classList.add('lift'); buzz('heavy'); sfx.tap(); };
+  const place = () => { if (!dg) return; const r = nn.getBoundingClientRect(), px = dg.cx - r.left + dg.ox, py = dg.cy - r.top + dg.oy; bt.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px)`;
+    let to = 0, bd = 1e9; dg.B.forEach((_, j) => { const [a, b] = pfXY(j), q = Math.hypot((a - px) * .6, b - py); if (q < bd) { bd = q; to = j; } }); if (to === dg.to) return; dg.to = to; buzz();
+    dg.B.forEach((e, j) => { if (j !== dg.i) e.style.transform = pfAt(j > dg.i && j <= to ? j - 1 : j < dg.i && j >= to ? j + 1 : j); }); };
+  const auto = () => { if (!dg) return; const r = sc.getBoundingClientRect(), v = dg.cy < r.top + 40 ? dg.cy - r.top - 40 : dg.cy > r.bottom - 40 ? dg.cy - r.bottom + 40 : 0; if (v) { sc.scrollTop += Math.max(-10, Math.min(10, v * .22)); place(); } raf = requestAnimationFrame(auto); };
+  const stop = cancel => { clearTimeout(tm); bt.classList.remove('pfh'); if (!dg) return; const d = dg; dg = null; cancelAnimationFrame(raf);
+    if (!d.mv) { bt.classList.remove('lift'); if (cancel !== true) ask(); return; }
+    const to = cancel === true ? d.i : d.to; bt.classList.add('drop'); bt.style.transform = pfAt(to); if (cancel === true) d.B.forEach((e, j) => e.style.transform = pfAt(j)); sfx.tap(); buzz();
+    setTimeout(() => { bt.classList.remove('lift', 'drop'); if (to !== d.i) { const o = d.B.map(e => e.dataset.gx); o.splice(to, 0, o.splice(d.i, 1)[0]); gpSave(PF.freq, o); pfData(); o.forEach((q, j) => { const b = d.B.find(e => e.dataset.gx === q); nn.appendChild(b); b.style.transform = pfAt(j); }); }
+      const L = $('#gsProg .pf-l'); if (L) { pfLine(); L.classList.add('on'); } }, 220); };
+  bt.addEventListener('pointerdown', e => { if (e.button || !e.isPrimary || nn.querySelector('.lift')) return; held = false; x = e.clientX; y = e.clientY; clearTimeout(tm); bt.classList.add('pfh'); try { bt.setPointerCapture(e.pointerId); } catch (_) {} tm = setTimeout(lift, 420); });
   bt.addEventListener('pointermove', e => { if (!dg) { if (Math.hypot(e.clientX - x, e.clientY - y) > 9) stop(); return; }
-    dg.cy = e.clientY; if (!dg.mv && Math.abs(dg.cy - dg.y0) > 6) { dg.mv = true; auto(); } if (dg.mv) place(); });
+    dg.cx = e.clientX; dg.cy = e.clientY; if (!dg.mv && Math.hypot(dg.cx - x, dg.cy - y) > 6) { dg.mv = true; $('#gsProg .pf-l').classList.remove('on'); auto(); } if (dg.mv) place(); });
   bt.addEventListener('pointerup', () => stop()); bt.addEventListener('pointercancel', () => stop(true));
   bt.addEventListener('touchmove', e => { if (dg && e.cancelable) e.preventDefault(); }, { passive: false });
   bt.addEventListener('touchend', e => { if (held && e.cancelable) e.preventDefault(); }, { passive: false });
   bt.addEventListener('contextmenu', e => e.preventDefault());
-  bt.onclick = () => { if (held) { held = false; return; } gpxOpen(k, bt); }; };
+  bt.onclick = () => { if (held) { held = false; return; } pfPick(k); }; };
 const renderGstats = () => {
   const [a, b] = rangeFor(gPeriod), [pa] = rangeFor(gPeriod, 1), aT = a.getTime(), bT = b.getTime() + 864e5, paT = pa.getTime();
   const ws = S.workouts.filter(w => w.start >= aT && w.start < bT), prev = S.workouts.filter(w => w.start >= paT && w.start < aT);
@@ -7008,21 +7049,7 @@ const renderGstats = () => {
   const per = gPeriod === 'week' ? 'sem. passée' : gPeriod === 'month' ? 'mois passé' : 'an passé';
   $('#gsBilan').innerHTML = [['Séances', c.n, p.n, x => x, v => (v > 0 ? '' : '') + v], ['Volume', c.v, p.v, fmtKg], ['Séries', c.s, p.s, x => x, v => v], ['Durée moy.', c.m, p.m, x => fmtDur(Math.round(x)), v => fmtDur(Math.round(v))]]
     .map(([l, x, y, f, fd]) => `<div><small>${l}</small><b>${x ? f(x) : '—'}</b>${dl(x, y, fd)}</div>`).join('');
-  // progression par exercice
-  const freq = {}; S.workouts.filter(w => w.start >= Date.now() - 90 * 864e5).forEach(w => w.ex.forEach(e => { const k = exKey(e.name); (freq[k] ||= { n: 0, name: e.name, cat: e.cat }).n++; }));
-  const hid = (S.settings.gpHide || []).filter(k => freq[k]), exs = gpSort(freq).filter(k => !hid.includes(k)).map(k => [k, freq[k]]); if (!gsEx || !freq[gsEx]) gsEx = exs.length ? exs[0][0] : null;
-  $('#gsExL').innerHTML = '';
-  const pg = $('#gsProg');
-  const back = !hid.length ? '' : `<button class="gpl-back press ${gpOpen ? 'on' : ''}" id="gpBack">${hid.length} exercice${hid.length > 1 ? 's' : ''} retiré${hid.length > 1 ? 's' : ''}<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>${gpOpen ? hid.map(k => `<div class="gpl-r gpl-h"><div class="gpl-n"><b>${esc(freq[k].name)}</b></div><button class="press" data-gr="${esc(k)}">Remettre</button></div>`).join('') + (hid.length > 1 ? '<button class="gpl-back press" id="gpAll">Tout remettre</button>' : '') : ''}`;
-  if (!exs.length) pg.innerHTML = back ? `<div class="gpl">${back}</div>` : '<div class="empty" style="padding:12px 0">Lance une séance pour suivre ta progression</div>';
-  else { pg.innerHTML = `<div class="gpl">${exs.map(([k, x]) => { const H = exHist(k).slice(-12); if (!H.length) return ''; const L = H.at(-1), V = H.map(h => h.kg), lo = Math.min(...V), hi = Math.max(...V), dv = V.at(-1) - V[0];
-      const pts = V.map((v, i) => `${(V.length > 1 ? i / (V.length - 1) * 70 : 35).toFixed(1)},${(24 - (v - lo) / ((hi - lo) || 1) * 20).toFixed(1)}`).join(' ');
-      return `<button class="gpl-r press" data-gx="${esc(k)}"><div class="gpl-n"><b>${esc(x.name)}</b><small>${kgTxt(L.kg)} kg × ${L.r}</small></div>${V.length > 1 ? `<svg viewBox="-2 0 74 28"><polyline points="${pts}"/></svg>` : '<span></span>'}<em class="${dv > 0 ? 'up' : dv < 0 ? 'dn' : ''}">${V.length > 1 ? `${dv > 0 ? '+' : dv < 0 ? '−' : '±'}${kgTxt(Math.abs(dv))} kg` : 'nouveau'}</em><svg class="gpl-c" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`; }).join('')}${back}</div>`;
-    $$('#gsProg [data-gx]').forEach(bt => gpBind(bt, freq[bt.dataset.gx].name, freq)); }
-  if (!hid.length) gpOpen = false;
-  if (back) { const re = f => { const st = pg.scrollTop; f(); renderGstats(); pg.scrollTop = st; }, put = l => re(() => { S.settings.gpHide = l; save(); sfx.ok(); buzz('success'); });
-    $('#gpBack').onclick = () => { re(() => { gpOpen = !gpOpen; }); if (gpOpen) pg.scrollTo({ top: pg.scrollHeight, behavior: 'smooth' }); sfx.tap(); buzz(); };
-    $$('#gsProg [data-gr]').forEach(b => b.onclick = () => put((S.settings.gpHide || []).filter(k => k !== b.dataset.gr))); if (hid.length > 1 && gpOpen) $('#gpAll').onclick = () => put([]); }
+  pfData(); if (gsTab === 'prog' && PF.W) pfDraw();
   // séries par muscle
   const byCat = {}, pCat = {}; ws.forEach(w => w.ex.forEach(e => byCat[e.cat] = (byCat[e.cat] || 0) + e.sets.length)); prev.forEach(w => w.ex.forEach(e => pCat[e.cat] = (pCat[e.cat] || 0) + e.sets.length));
   const cats = Object.entries(byCat).sort((x, y) => y[1] - x[1]), cm = Math.max(1, ...cats.map(c => c[1])), nW = Math.max(1, Math.round((bT - aT) / (7 * 864e5)));
@@ -7041,29 +7068,13 @@ const renderGstats = () => {
     : '<div class="empty" style="padding:12px 0">Pas de nouveau PR sur cette période.</div>';
 };
 let gsTab = 'rec';
-const gsMoreDraw = () => { const el = $('#gsMore'); if (!el) return; const now = Date.now(), D = 864e5, w7 = S.workouts.filter(w => w.start >= now - 7 * D), w30 = S.workouts.filter(w => w.start >= now - 30 * D), p30 = S.workouts.filter(w => w.start >= now - 60 * D && w.start < now - 30 * D);
-  const vol = l => l.reduce((t, w) => t + woVol(w), 0), sets = l => l.reduce((t, w) => t + woSets(w), 0), v30 = vol(w30), pv = vol(p30), dv = pv ? Math.round((v30 - pv) / pv * 100) : null;
-  const best = {}; let prs = 0; [...S.workouts].sort((a, b) => a.start - b.start).forEach(w => w.ex.forEach(e => { const k = exKey(e.name), b = bestSet(e.sets).e; if (b <= 0) return; if (w.start >= now - 30 * D && best[k] != null && b > best[k] + .01) prs++; if (best[k] == null || b > best[k]) best[k] = b; }));
-  const cnt = {}; w30.forEach(w => w.ex.forEach(e => { cnt[e.name] = (cnt[e.name] || 0) + e.sets.length; })); const top = Object.entries(cnt).sort((a, b) => b[1] - a[1])[0];
-  const dur = w30.length ? Math.round(w30.reduce((t, w) => t + (w.min || 0), 0) / w30.length) : 0;
-  const T = (l, v, sub, c) => `<div style="--c:${c}"><small>${l}</small><b>${v}</b><span>${sub}</span></div>`;
-  const mc = {}; w30.forEach(w => w.ex.forEach(e => { const c = REC_MERGE[e.cat] || e.cat; mc[c] = (mc[c] || 0) + e.sets.length; })); const tm = Object.entries(mc).sort((a, b) => b[1] - a[1])[0];
-  const bst = l => { const o = {}; l.forEach(w => w.ex.forEach(e => { const b = bestSet(e.sets); if (!(b.e > 0)) return; const k = exKey(e.name); o[k] = Math.max(o[k] || 0, b.e); })); return o; };
-  const bN = bst(w30), bP = bst(p30), cm = Object.keys(bN).filter(k => bP[k]), fo = cm.length ? Math.round(cm.reduce((t, k) => t + bN[k] / bP[k] - 1, 0) / cm.length * 100) : null;
-  const mx = Math.max(1, ...Object.values(mc));
-  const R = (l, v, sub, cl = '') => `<div class="gm2-r"><span>${l}</span><b class="${cl}">${sub ? `${sub} ` : ''}${v}</b></div>`;
-  el.className = 'gm2'; el.innerHTML = `<div class="gm2-b" id="gmB"></div><div class="gm2-i">${R('Volume 30 j', fmtKg(v30), dv == null ? '' : `<em class="${dv >= 0 ? 'up' : 'dn'}">${dv >= 0 ? '+' : ''}${dv} %</em>`)}${R('Séries', sets(w30), '')}${R('Force', fo == null ? '—' : `${fo > 0 ? '+' : fo < 0 ? '−' : ''}${Math.abs(fo)} %`, '', fo > 0 ? 'up' : fo < 0 ? 'dn' : '')}${R('Meilleure séance', w30.length ? fmtKg(Math.max(...w30.map(woVol))) : '—', '')}</div>`;
-  exLoad().then(() => { const B = $('#gmB'); if (!B || !EXL) return; const heat = {}; Object.entries(mc).forEach(([c, n]) => (BODY_OF[c] || []).forEach(m => { heat[m] = Math.max(heat[m] || 0, n / mx); }));
-    const mix = (a, b2, t) => { const h = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)), A1 = h(a), B1 = h(b2); return '#' + A1.map((v, i) => Math.round(B1[i] + (v - B1[i]) * t).toString(16).padStart(2, '0')).join(''); };
-    const col = m => heat[m] ? mix(ACC1, '#2B2B35', .3 + .7 * heat[m]) : bodyBase(m);
-    B.innerHTML = `<div>${bodyMe('a', col, 100)}<small>Face</small></div><div>${bodySvg('p', col, 100)}<small>Dos</small></div>`; B.querySelectorAll('svg').forEach(v => v.removeAttribute('width')); }).catch(() => {}); };
 const gsFit = () => { const sc = $('#s-gstats'); if (!sc) return; let top = innerHeight; ['.gymbar', '.tabbar'].forEach(q => { const e = $(q); if (!e) return; const r = e.getBoundingClientRect(); if (r.height && r.top < innerHeight && getComputedStyle(e).opacity !== '0') top = Math.min(top, r.top); });
   sc.style.setProperty('padding-bottom', Math.max(16, innerHeight - top + 10) + 'px', 'important'); recLayout();
-  const pl = $('#woPill'), g = $('#gsProg'), a = pl.getBoundingClientRect(), b = g.getBoundingClientRect(); g.style.paddingBottom = S.activeWo && a.height && b.height && a.top < b.bottom ? Math.min(120, Math.round(b.bottom - a.top + 8)) + 'px' : ''; };
+  const pl = $('#woPill'), g = $('#gsProg'), a = pl.getBoundingClientRect(), b = g.getBoundingClientRect(); g.style.paddingBottom = S.activeWo && a.height && b.height && a.top < b.bottom ? Math.min(120, Math.round(b.bottom - a.top + 8)) + 'px' : ''; pfFit(); };
 addEventListener('resize', () => setTimeout(gsFit, 50));
-const gsTabSet = t => { gsTab = t; requestAnimationFrame(gsFit); setTimeout(gsFit, 450); const sc = $('#s-gstats'); sc.classList.toggle('t-rec', t === 'rec'); sc.classList.toggle('t-prog', t === 'prog'); $$('#gsTab [data-gt]').forEach(b => b.classList.toggle('on', b.dataset.gt === t)); $('#gsTab').classList.toggle('r', t === 'prog'); sc.scrollTop = 0; };
+const gsTabSet = t => { gsTab = t; PF.W = 0; PF.fresh = true; requestAnimationFrame(gsFit); setTimeout(gsFit, 450); const sc = $('#s-gstats'); sc.classList.toggle('t-rec', t === 'rec'); sc.classList.toggle('t-prog', t === 'prog'); $$('#gsTab [data-gt]').forEach(b => b.classList.toggle('on', b.dataset.gt === t)); $('#gsTab').classList.toggle('r', t === 'prog'); sc.scrollTop = 0; };
 $$('#gsTab [data-gt]').forEach(b => b.onclick = () => { if (b.dataset.gt === gsTab) return; gsTabSet(b.dataset.gt); sfx.tap(); buzz(); });
-RENDER.gstats = () => { renderGstats(); recDraw(); gsMoreDraw(); gsTabSet(gsTab); };
+RENDER.gstats = () => { PF.W = 0; renderGstats(); recDraw(); gsTabSet(gsTab); };
 
 /* ===== Bibliothèque d'exercices ===== */
 const EXIMG = 'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/';
