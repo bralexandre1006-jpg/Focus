@@ -3135,7 +3135,10 @@ body.kb .wo-st{display:none}body.kb .wo-b.one{padding-bottom:8px!important}
 .wset:not(.done) .wdc .wd{padding:0!important;background:none!important;min-height:0!important;white-space:normal!important;text-align:center;line-height:1.15!important}.wset:not(.done) .wi:focus{background:var(--gs2)!important}
 .wset:not(.done) .wi::placeholder{color:#8d93a3!important}
 .ws-t.bk span{background:#0B0B0F!important;color:var(--acc)!important;box-shadow:inset 0 0 0 1.5px var(--acc)}.ws-t.bk hr{background:repeating-linear-gradient(90deg,var(--acc) 0 4px,transparent 4px 7px)!important}.ws-t.bk i{background:#0B0B0F!important;box-shadow:inset 0 0 0 2px var(--acc)!important}
-.gpl-r{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:pan-y}.gpl-r.hold{transform:scale(.97);transition:transform .45s ease}.gpl-r.sel{box-shadow:inset 0 0 0 1.5px var(--acc)}.gpl-back{display:block;width:100%;flex:none;height:44px;color:var(--mut);font-size:13px;font-weight:800;text-align:center}
+.gpl-r{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:pan-y}.gpl-r.hold{transform:scale(.97);transition:transform .45s ease}.gpl-r.sel{box-shadow:inset 0 0 0 1.5px var(--acc)}.gpl.sorting .gpl-r{transition:transform .22s var(--ease)}.gpl.sorting .gpl-r.lift{transition:box-shadow .2s;position:relative;z-index:3;background:color-mix(in srgb,var(--acc) 16%,var(--card2));box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 0 0 1.5px var(--acc)}.gpl.sorting .gpl-r.lift.drop{transition:transform .22s var(--ease)}.gpl{position:relative}
+.gpl-h{padding:7px 7px 7px 12px}.gpl-h .gpl-n{opacity:.55}.gpl-h button{height:34px;padding:0 13px;border-radius:11px;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc);font-size:13px;font-weight:800}
+.gpl-back svg{width:14px;height:14px;margin-left:6px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}.gpl-back.on svg{transform:rotate(180deg)}
+.gpl-back{display:flex;align-items:center;justify-content:center;width:100%;flex:none;height:44px;color:var(--mut);font-size:13px;font-weight:800;text-align:center}
 .xs-hero img.rl.f2.in{opacity:0;transition:opacity .35s ease}.xs-hero.end img.rl.f2.in{opacity:1}
 .yz{position:absolute;inset:0;background:var(--bg);display:none;flex-direction:column;padding:calc(var(--st) + 16px) 20px calc(var(--sb) + 18px)}.yz.on{display:flex}
 .yz-hd{display:flex;align-items:center;gap:12px;flex:none}.yz-hd>div:nth-child(2){flex:1;min-width:0}.yz-hd h2{font-size:25px;font-weight:800;letter-spacing:-.04em;line-height:1.1;text-transform:capitalize;white-space:nowrap}.yz-hd h2 u{text-decoration:none;color:var(--mut)}.yz-hd small{font-size:12.5px;font-weight:700;color:var(--mut)}
@@ -6963,16 +6966,37 @@ const gpxDraw = () => { const el = $('#gpxF'); if (!el || !gpxK) return; const a
   const pick = e => { const C2 = $('#gpxC'); if (!C2) return; const r = C2.getBoundingClientRect(), x = e.clientX - r.left; let bi = 0, bd = 1e9; H.forEach((_, i) => { const dd = Math.abs(X(i) - x); if (dd < bd) { bd = dd; bi = i; } }); if (bi !== sel) { gpxSel = bi; buzz(); gpxDraw(); } };
   C.onpointerdown = e => { el._drag = true; pick(e); };
   el.onpointermove = e => { if (el._drag) pick(e); }; el.onpointerup = el.onpointercancel = () => { el._drag = false; }; };
-/* appui long : retire l'exercice de la liste, les séances restent intactes */
-const gpBind = (bt, name) => { let tm = 0, x = 0, y = 0, held = false; const k = bt.dataset.gx, stop = () => { clearTimeout(tm); bt.classList.remove('hold'); };
-  const ask = async () => { held = true; bt.classList.remove('hold'); bt.classList.add('sel'); buzz('heavy'); sfx.tap();
+/* appui long : relâcher sur place retire l'exercice de la liste (séances intactes), glisser change sa place */
+let gpOpen = false;
+const gpSort = freq => { const o = S.settings.gpOrd || [], ks = Object.keys(freq).sort((a, b) => freq[b].n - freq[a].n); return [...o.filter(k => freq[k]), ...ks.filter(k => !o.includes(k))]; };
+const gpSave = (freq, vis) => { const o = S.settings.gpOrd || [], q = [...vis]; S.settings.gpOrd = [...o, ...gpSort(freq).filter(k => !o.includes(k))].map(k => vis.includes(k) ? q.shift() : k); save(); };
+const gpBind = (bt, name, freq) => { let tm = 0, x = 0, y = 0, held = false, dg = null, raf = 0; const k = bt.dataset.gx, sc = $('#gsProg');
+  const redraw = () => { const st = sc.scrollTop; renderGstats(); sc.scrollTop = st; };
+  const ask = async () => { bt.classList.add('sel');
     const ok = await confirmSheet('Retirer de la liste ?', `${name} disparaît de cette liste. Tes séances et tes records sont gardés.`, { yes: 'Retirer', danger: false }); bt.classList.remove('sel'); if (!ok) return;
     S.settings.gpHide = [...new Set([...(S.settings.gpHide || []), k])]; save(); sfx.no(); buzz('success');
-    const sc = $('#gsProg'), st = sc.scrollTop, done = () => { renderGstats(); sc.scrollTop = st; };
-    const h = bt.offsetHeight, a = bt.animate([{ height: h + 'px', minHeight: h + 'px', opacity: 1, transform: 'none' }, { height: h + 'px', minHeight: h + 'px', opacity: 0, transform: 'translateX(-60px)', offset: .5 }, { height: 0, minHeight: 0, paddingTop: 0, paddingBottom: 0, marginTop: 0, marginBottom: 0, opacity: 0, transform: 'translateX(-60px)' }], { duration: 340, easing: 'ease', fill: 'forwards' }); a.onfinish = done; };
-  bt.addEventListener('pointerdown', e => { if (e.button) return; held = false; x = e.clientX; y = e.clientY; clearTimeout(tm); bt.classList.add('hold'); tm = setTimeout(ask, 480); });
-  bt.addEventListener('pointermove', e => { if (Math.hypot(e.clientX - x, e.clientY - y) > 9) stop(); });
-  ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => bt.addEventListener(t, stop));
+    const h = bt.offsetHeight, a = bt.animate([{ height: h + 'px', minHeight: h + 'px', opacity: 1, transform: 'none' }, { height: h + 'px', minHeight: h + 'px', opacity: 0, transform: 'translateX(-60px)', offset: .5 }, { height: 0, minHeight: 0, paddingTop: 0, paddingBottom: 0, marginTop: 0, marginBottom: 0, opacity: 0, transform: 'translateX(-60px)' }], { duration: 340, easing: 'ease', fill: 'forwards' }); a.onfinish = redraw; };
+  const lift = () => { held = true; bt.classList.remove('hold'); const L = [...sc.querySelectorAll('[data-gx]')], i = L.indexOf(bt);
+    dg = { L, i, to: i, y0: y, cy: y, st: sc.scrollTop, mv: false, top: L.map(e => e.offsetTop), h: L.map(e => e.offsetHeight), step: bt.offsetHeight + 7 };
+    bt.classList.add('lift'); bt.parentNode.classList.add('sorting'); buzz('heavy'); sfx.tap(); };
+  const place = () => { if (!dg) return; const d = dg, dy = d.cy - d.y0 + sc.scrollTop - d.st, t = d.top[d.i] + dy; let to = 0;
+    d.L.forEach((e, j) => { if (j !== d.i && (j < d.i ? t : t + d.h[d.i]) > d.top[j] + d.h[j] / 2) to++; }); if (to !== d.to) { d.to = to; buzz(); }
+    const a = d.top[0] - d.top[d.i] - 10, b = d.top.at(-1) + d.h.at(-1) - d.top[d.i] - d.h[d.i] + 10;
+    bt.style.transform = `translateY(${Math.max(a, Math.min(b, dy)).toFixed(1)}px)`;
+    d.L.forEach((e, j) => { if (j !== d.i) e.style.transform = j > d.i && j <= to ? `translateY(${-d.step}px)` : j < d.i && j >= to ? `translateY(${d.step}px)` : ''; }); };
+  const auto = () => { if (!dg) return; const r = sc.getBoundingClientRect(), bot = r.bottom - (parseFloat(sc.style.paddingBottom) || 0), v = dg.cy < r.top + 46 ? dg.cy - r.top - 46 : dg.cy > bot - 46 ? dg.cy - bot + 46 : 0;
+    if (v) { const mx = Math.max(0, sc.scrollHeight - sc.clientHeight); sc.scrollTop = Math.max(0, Math.min(mx, sc.scrollTop + Math.max(-11, Math.min(11, v * .22)))); place(); } raf = requestAnimationFrame(auto); };
+  const stop = cancel => { clearTimeout(tm); bt.classList.remove('hold'); if (!dg) return; const d = dg; dg = null; cancelAnimationFrame(raf);
+    const end = () => { bt.classList.remove('lift'); bt.parentNode && bt.parentNode.classList.remove('sorting'); d.L.forEach(e => e.style.transform = ''); };
+    if (!d.mv) { end(); if (cancel !== true) ask(); return; }
+    bt.classList.add('drop'); const to = cancel === true ? d.i : d.to; if (cancel === true) d.L.forEach(e => { if (e !== bt) e.style.transform = ''; });
+    bt.style.transform = to === d.i ? '' : `translateY(${to > d.i ? d.top[to] + d.h[to] - d.top[d.i] - d.h[d.i] : d.top[to] - d.top[d.i]}px)`; sfx.tap(); buzz();
+    setTimeout(() => { if (to !== d.i) { const o = d.L.map(e => e.dataset.gx); o.splice(to, 0, o.splice(d.i, 1)[0]); gpSave(freq, o); } bt.classList.remove('drop'); end(); if (to !== d.i) redraw(); }, 220); };
+  bt.addEventListener('pointerdown', e => { if (e.button || !e.isPrimary || sc.querySelector('.lift')) return; held = false; x = e.clientX; y = e.clientY; clearTimeout(tm); bt.classList.add('hold'); try { bt.setPointerCapture(e.pointerId); } catch (_) {} tm = setTimeout(lift, 420); });
+  bt.addEventListener('pointermove', e => { if (!dg) { if (Math.hypot(e.clientX - x, e.clientY - y) > 9) stop(); return; }
+    dg.cy = e.clientY; if (!dg.mv && Math.abs(dg.cy - dg.y0) > 6) { dg.mv = true; auto(); } if (dg.mv) place(); });
+  bt.addEventListener('pointerup', () => stop()); bt.addEventListener('pointercancel', () => stop(true));
+  bt.addEventListener('touchmove', e => { if (dg && e.cancelable) e.preventDefault(); }, { passive: false });
   bt.addEventListener('touchend', e => { if (held && e.cancelable) e.preventDefault(); }, { passive: false });
   bt.addEventListener('contextmenu', e => e.preventDefault());
   bt.onclick = () => { if (held) { held = false; return; } gpxOpen(k, bt); }; };
@@ -6986,16 +7010,19 @@ const renderGstats = () => {
     .map(([l, x, y, f, fd]) => `<div><small>${l}</small><b>${x ? f(x) : '—'}</b>${dl(x, y, fd)}</div>`).join('');
   // progression par exercice
   const freq = {}; S.workouts.filter(w => w.start >= Date.now() - 90 * 864e5).forEach(w => w.ex.forEach(e => { const k = exKey(e.name); (freq[k] ||= { n: 0, name: e.name, cat: e.cat }).n++; }));
-  const hid = (S.settings.gpHide || []).filter(k => freq[k]), exs = Object.entries(freq).filter(([k]) => !hid.includes(k)).sort((x, y) => y[1].n - x[1].n); if (!gsEx || !freq[gsEx]) gsEx = exs.length ? exs[0][0] : null;
+  const hid = (S.settings.gpHide || []).filter(k => freq[k]), exs = gpSort(freq).filter(k => !hid.includes(k)).map(k => [k, freq[k]]); if (!gsEx || !freq[gsEx]) gsEx = exs.length ? exs[0][0] : null;
   $('#gsExL').innerHTML = '';
   const pg = $('#gsProg');
-  const back = hid.length ? `<button class="gpl-back press" id="gpBack">Remettre ${hid.length > 1 ? `les ${hid.length} exercices retirés` : 'l\'exercice retiré'}</button>` : '';
+  const back = !hid.length ? '' : `<button class="gpl-back press ${gpOpen ? 'on' : ''}" id="gpBack">${hid.length} exercice${hid.length > 1 ? 's' : ''} retiré${hid.length > 1 ? 's' : ''}<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>${gpOpen ? hid.map(k => `<div class="gpl-r gpl-h"><div class="gpl-n"><b>${esc(freq[k].name)}</b></div><button class="press" data-gr="${esc(k)}">Remettre</button></div>`).join('') + (hid.length > 1 ? '<button class="gpl-back press" id="gpAll">Tout remettre</button>' : '') : ''}`;
   if (!exs.length) pg.innerHTML = back ? `<div class="gpl">${back}</div>` : '<div class="empty" style="padding:12px 0">Lance une séance pour suivre ta progression</div>';
   else { pg.innerHTML = `<div class="gpl">${exs.map(([k, x]) => { const H = exHist(k).slice(-12); if (!H.length) return ''; const L = H.at(-1), V = H.map(h => h.kg), lo = Math.min(...V), hi = Math.max(...V), dv = V.at(-1) - V[0];
       const pts = V.map((v, i) => `${(V.length > 1 ? i / (V.length - 1) * 70 : 35).toFixed(1)},${(24 - (v - lo) / ((hi - lo) || 1) * 20).toFixed(1)}`).join(' ');
       return `<button class="gpl-r press" data-gx="${esc(k)}"><div class="gpl-n"><b>${esc(x.name)}</b><small>${kgTxt(L.kg)} kg × ${L.r}</small></div>${V.length > 1 ? `<svg viewBox="-2 0 74 28"><polyline points="${pts}"/></svg>` : '<span></span>'}<em class="${dv > 0 ? 'up' : dv < 0 ? 'dn' : ''}">${V.length > 1 ? `${dv > 0 ? '+' : dv < 0 ? '−' : '±'}${kgTxt(Math.abs(dv))} kg` : 'nouveau'}</em><svg class="gpl-c" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`; }).join('')}${back}</div>`;
-    $$('#gsProg [data-gx]').forEach(bt => gpBind(bt, freq[bt.dataset.gx].name)); }
-  if (back) $('#gpBack').onclick = () => { S.settings.gpHide = []; save(); renderGstats(); sfx.ok(); buzz('success'); };
+    $$('#gsProg [data-gx]').forEach(bt => gpBind(bt, freq[bt.dataset.gx].name, freq)); }
+  if (!hid.length) gpOpen = false;
+  if (back) { const re = f => { const st = pg.scrollTop; f(); renderGstats(); pg.scrollTop = st; }, put = l => re(() => { S.settings.gpHide = l; save(); sfx.ok(); buzz('success'); });
+    $('#gpBack').onclick = () => { re(() => { gpOpen = !gpOpen; }); if (gpOpen) pg.scrollTo({ top: pg.scrollHeight, behavior: 'smooth' }); sfx.tap(); buzz(); };
+    $$('#gsProg [data-gr]').forEach(b => b.onclick = () => put((S.settings.gpHide || []).filter(k => k !== b.dataset.gr))); if (hid.length > 1 && gpOpen) $('#gpAll').onclick = () => put([]); }
   // séries par muscle
   const byCat = {}, pCat = {}; ws.forEach(w => w.ex.forEach(e => byCat[e.cat] = (byCat[e.cat] || 0) + e.sets.length)); prev.forEach(w => w.ex.forEach(e => pCat[e.cat] = (pCat[e.cat] || 0) + e.sets.length));
   const cats = Object.entries(byCat).sort((x, y) => y[1] - x[1]), cm = Math.max(1, ...cats.map(c => c[1])), nW = Math.max(1, Math.round((bT - aT) / (7 * 864e5)));
