@@ -42,6 +42,7 @@ public class MidnightReceiver extends BroadcastReceiver {
         if (!ACTION.equals(action)) {
             schedule(app);
             try { WidgetTicker.schedule(app); } catch (Throwable t) {}
+            try { GoalAlert.schedule(app); } catch (Throwable t) {}
             return;
         }
 

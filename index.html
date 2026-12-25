@@ -3405,6 +3405,7 @@ body.kb .wo-st{display:none}body.kb .wo-b.one{padding-bottom:8px!important}
       <button class="acc-h"><h3><i style="background:var(--acc)"></i>Rappels</h3><small id="accRemI"></small><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="acc-b"><div class="acc-i">
       <div class="srow"><div class="l">Bilan du dimanche à 19 h</div><button class="tgl" id="tRecap"></button></div>
+      <div class="srow"><div class="l">Alertes objectifs à 13 h et 20 h<small style="display:block;color:var(--mut);font-size:12px;font-weight:700;margin-top:2px">Protéines, pas ou poids qui manquent encore</small></div><button class="tgl" id="tGoalAl"></button></div>
       <div id="remList"></div>
       <button class="btn ghost full press" id="remAdd" style="margin-top:12px">+ Ajouter un rappel</button>
     </div></div></div>
@@ -5994,6 +5995,7 @@ const accInfo = () => {
 S.settings.lite = true; S.settings.perf = true; S.settings.icons = 'pk'; S.settings.woOne = true; S.settings.woSets = true; S.settings.restIn = 'band'; S.settings.restSnd = 'systeme'; S.settings.hc = false;
 if (!['noir', 'amoled', 'nuit', 'espace', 'halloween', 'noel', 'ete', 'prairie'].includes(S.settings.bgTh)) S.settings.bgTh = 'noir';
 applyLite();
+$('#tGoalAl').onclick = async () => { const on = S.settings.goalAl === false; S.settings.goalAl = on; save(); $('#tGoalAl').classList.toggle('on', on); sfx.tap(); buzz(); if (on && !(await askNotif())) toast('Autorise les notifications de Focus'); pushWidget(); };
 $('#tRecap').onclick = async () => {
   S.settings.recap = S.settings.recap === false; save(); $('#tRecap').classList.toggle('on', S.settings.recap);
   if (S.settings.recap) await askNotif(); scheduleAll(); sfx.tap(); buzz();
@@ -6070,7 +6072,7 @@ const renderSettings = () => {
   $('#pDaysW').classList.toggle('hidden', alt); $('#pAltW').classList.toggle('hidden', !alt);
   $$('#pAltNext button').forEach(b => b.classList.toggle('on', alt && sg && String(isTDay(today()) ? 0 : 1) === b.dataset.n));
   $('#tSound').classList.toggle('on',S.settings.sound); $('#tHaptic').classList.toggle('on',S.settings.haptic);
-  $('#tRecap').classList.toggle('on', S.settings.recap !== false);
+  $('#tRecap').classList.toggle('on', S.settings.recap !== false); $('#tGoalAl').classList.toggle('on', S.settings.goalAl !== false);
   $$('#pSex button').forEach(b => b.classList.toggle('on', b.dataset.x === (S.profile.sex || 'm')));
   $('#tGrad').classList.toggle('on', S.settings.grad === true); $('#tWoOne').classList.toggle('on', S.settings.woOne !== false); $('#tWoSets').classList.toggle('on', !!S.settings.woSets); $$('#tRestIn button').forEach(x => x.classList.toggle('on', x.dataset.v === (S.settings.restIn || 'band'))); $('#tPerf').classList.toggle('on', !!S.settings.perf); $('#gradRow').classList.toggle('hidden', !S.settings.lite);
   accInfo();
@@ -7358,10 +7360,11 @@ const applyAccent = () => {
 let qwT = null;
 const pushWidget = () => { if (!feat('widget') || !P.StepCounter || !P.StepCounter.setWidget) return; const d = day(), G = goals();
   const n = new Date(), mon = new Date(n.getFullYear(), n.getMonth(), n.getDate() - wd(n)), ks = Array.from({ length: 7 }, (_, i) => key(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i)));
-  P.StepCounter.setWidget({ steps: Math.round(d.steps || 0), stepGoal: Math.round(G.steps || 0), kcal: Math.round(d.calories || 0), kcalGoal: Math.round(G.kcal || 0), kpp: stepKcal(1000) / 1000, date: today(),
+  P.StepCounter.setWidget({ steps: Math.round(d.steps || 0), stepGoal: Math.round(G.steps || 0), kcal: Math.round(d.calories || 0), kcalGoal: Math.round(G.kcal || 0), kpp: stepKcal(1000) / 1000, date: today(), prot: Math.round(sumMeals(d.meals || []).p || 0), protGoal: Math.round(G.protein || 0), weighed: d.weight > 0, alerts: S.settings.goalAl !== false,
     s7: ks.map(k => Math.round((S.days[k] || {}).steps || 0)).join(','), k7: ks.map(k => Math.round((S.days[k] || {}).calories || 0)).join(','), w7d: ks[0],
     wk: d.workout === true ? 1 : d.off ? 3 : !isTDay(today()) ? 2 : 0, tdTom: isTDay(key(new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1))), moKey: today().slice(0, 7), mo: Array.from({ length: new Date().getDate() }, (_, i) => Math.round((S.days[today().slice(0, 8) + String(i + 1).padStart(2, '0')] || {}).steps || 0)).join(',') }).catch(() => {}); };
-window.__qw = () => { clearTimeout(qwT); qwT = setTimeout(pushWidget, 1500); };
+window.__qw = () => { clearTimeout(qwT); qwT = setTimeout(() => { qwT = null; pushWidget(); }, 1500); };
+document.addEventListener('visibilitychange', () => { if (document.hidden && qwT) { clearTimeout(qwT); qwT = null; pushWidget(); } });
 /* sauvegarde hebdo */
 const doBackup = async (force) => {
   if (!P.Filesystem) { if (force) toast('Sauvegarde disponible dans l\'app Android'); return; }

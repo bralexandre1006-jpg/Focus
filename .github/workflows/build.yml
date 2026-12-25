@@ -41,7 +41,7 @@ jobs:
           npx cap add android
           cp StepCounterPlugin.java HealthPlugin.java OcrPlugin.java MainActivity.java android/app/src/main/java/com/alexandre/focus/
           if [ -f MidnightReceiver.java ]; then cp MidnightReceiver.java android/app/src/main/java/com/alexandre/focus/; fi
-          cp FocusWidget.java WidgetConfigActivity.java RestTimer.java WidgetTicker.java android/app/src/main/java/com/alexandre/focus/
+          cp FocusWidget.java WidgetConfigActivity.java RestTimer.java WidgetTicker.java GoalAlert.java android/app/src/main/java/com/alexandre/focus/
 
       - name: Permissions Android
         run: |
@@ -85,6 +85,7 @@ jobs:
                   </activity>
               <receiver android:name=".RestTimer$End" android:exported="false" />
               <receiver android:name=".WidgetTicker" android:exported="false" />
+              <receiver android:name=".GoalAlert" android:exported="false" />
               </application>""", 1)
           open(p,'w').write(s)
           PY

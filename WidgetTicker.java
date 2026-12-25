@@ -92,7 +92,7 @@ public class WidgetTicker extends BroadcastReceiver {
     }
 
     /** Repli : l'enregistreur de pas Google Play, qui compte aussi en arrière-plan. */
-    static void fromRecording(Context c, PendingResult pending) {
+    static void fromRecording(Context c, Runnable fin) {
         try {
             java.util.Calendar cal = java.util.Calendar.getInstance();
             long end = cal.getTimeInMillis() / 1000;
@@ -115,10 +115,10 @@ public class WidgetTicker extends BroadcastReceiver {
                         if (!same) e.putInt("kcal", 0);
                         e.apply();
                     }
-                    FocusWidget.push(c); pcSync(c); pending.finish();
+                    FocusWidget.push(c); pcSync(c); fin.run();
                 })
-                .addOnFailureListener(x -> { FocusWidget.push(c); pending.finish(); });
-        } catch (Throwable t) { try { FocusWidget.push(c); } catch (Throwable ignored) {} pending.finish(); }
+                .addOnFailureListener(x -> { FocusWidget.push(c); fin.run(); });
+        } catch (Throwable t) { try { FocusWidget.push(c); } catch (Throwable ignored) {} fin.run(); }
     }
 
     @Override
@@ -143,6 +143,6 @@ public class WidgetTicker extends BroadcastReceiver {
         };
         try { sm.registerListener(l, sensor, SensorManager.SENSOR_DELAY_NORMAL, h); }
         catch (Exception ex) { pending.finish(); return; }
-        h.postDelayed(() -> { if (done[0]) return; done[0] = true; sm.unregisterListener(l); fromRecording(app, pending); }, 6000);
+        h.postDelayed(() -> { if (done[0]) return; done[0] = true; sm.unregisterListener(l); fromRecording(app, pending::finish); }, 6000);
     }
 }

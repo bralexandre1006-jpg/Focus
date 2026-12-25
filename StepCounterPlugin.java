@@ -189,8 +189,14 @@ public class StepCounterPlugin extends Plugin implements SensorEventListener {
         e.putBoolean("tdTom", call.getBoolean("tdTom", true));
         e.putLong("refTotal", lastTotal);
         e.putFloat("kpp", (float) call.getData().optDouble("kpp", 0.04));
+        e.putString("ga_date", call.getString("date", ""));
+        e.putInt("ga_prot", call.getInt("prot", 0));
+        e.putInt("ga_protGoal", call.getInt("protGoal", 0));
+        e.putBoolean("ga_weighed", call.getBoolean("weighed", false));
+        e.putBoolean("ga_on", call.getBoolean("alerts", true));
         e.apply();
         try { FocusWidget.push(getContext()); WidgetTicker.schedule(getContext()); } catch (Throwable t) {}
+        try { GoalAlert.schedule(getContext()); } catch (Throwable t) {}
         call.resolve();
     }
 
