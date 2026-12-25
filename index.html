@@ -3139,6 +3139,7 @@ body.kb .wo-st{display:none}body.kb .wo-b.one{padding-bottom:8px!important}
 .wset:not(.done) .wdc .wd{padding:0!important;background:none!important;min-height:0!important;white-space:normal!important;text-align:center;line-height:1.15!important}.wset:not(.done) .wi:focus{background:var(--gs2)!important}
 .wset:not(.done) .wi::placeholder{color:#8d93a3!important}
 .ws-t.bk span{background:#0B0B0F!important;color:var(--acc)!important;box-shadow:inset 0 0 0 1.5px var(--acc)}.ws-t.bk hr{background:repeating-linear-gradient(90deg,var(--acc) 0 4px,transparent 4px 7px)!important}.ws-t.bk i{background:#0B0B0F!important;box-shadow:inset 0 0 0 2px var(--acc)!important}
+.gpl-r{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:pan-y}.gpl-r.hold{transform:scale(.97);transition:transform .45s ease}.gpl-r.sel{box-shadow:inset 0 0 0 1.5px var(--acc)}.gpl-back{display:block;width:100%;flex:none;height:44px;color:var(--mut);font-size:13px;font-weight:800;text-align:center}
 </style>
 </head>
 <body>
@@ -6927,6 +6928,19 @@ const gpxDraw = () => { const el = $('#gpxF'); if (!el || !gpxK) return; const a
   const pick = e => { const C2 = $('#gpxC'); if (!C2) return; const r = C2.getBoundingClientRect(), x = e.clientX - r.left; let bi = 0, bd = 1e9; H.forEach((_, i) => { const dd = Math.abs(X(i) - x); if (dd < bd) { bd = dd; bi = i; } }); if (bi !== sel) { gpxSel = bi; buzz(); gpxDraw(); } };
   C.onpointerdown = e => { el._drag = true; pick(e); };
   el.onpointermove = e => { if (el._drag) pick(e); }; el.onpointerup = el.onpointercancel = () => { el._drag = false; }; };
+/* appui long : retire l'exercice de la liste, les séances restent intactes */
+const gpBind = (bt, name) => { let tm = 0, x = 0, y = 0, held = false; const k = bt.dataset.gx, stop = () => { clearTimeout(tm); bt.classList.remove('hold'); };
+  const ask = async () => { held = true; bt.classList.remove('hold'); bt.classList.add('sel'); buzz('heavy'); sfx.tap();
+    const ok = await confirmSheet('Retirer de la liste ?', `${name} disparaît de cette liste. Tes séances et tes records sont gardés.`, { yes: 'Retirer', danger: false }); bt.classList.remove('sel'); if (!ok) return;
+    S.settings.gpHide = [...new Set([...(S.settings.gpHide || []), k])]; save(); sfx.no(); buzz('success');
+    const sc = $('#gsProg'), st = sc.scrollTop, done = () => { renderGstats(); sc.scrollTop = st; };
+    const h = bt.offsetHeight, a = bt.animate([{ height: h + 'px', minHeight: h + 'px', opacity: 1, transform: 'none' }, { height: h + 'px', minHeight: h + 'px', opacity: 0, transform: 'translateX(-60px)', offset: .5 }, { height: 0, minHeight: 0, paddingTop: 0, paddingBottom: 0, marginTop: 0, marginBottom: 0, opacity: 0, transform: 'translateX(-60px)' }], { duration: 340, easing: 'ease', fill: 'forwards' }); a.onfinish = done; };
+  bt.addEventListener('pointerdown', e => { if (e.button) return; held = false; x = e.clientX; y = e.clientY; clearTimeout(tm); bt.classList.add('hold'); tm = setTimeout(ask, 480); });
+  bt.addEventListener('pointermove', e => { if (Math.hypot(e.clientX - x, e.clientY - y) > 9) stop(); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => bt.addEventListener(t, stop));
+  bt.addEventListener('touchend', e => { if (held && e.cancelable) e.preventDefault(); }, { passive: false });
+  bt.addEventListener('contextmenu', e => e.preventDefault());
+  bt.onclick = () => { if (held) { held = false; return; } gpxOpen(k, bt); }; };
 const renderGstats = () => {
   const [a, b] = rangeFor(gPeriod), [pa] = rangeFor(gPeriod, 1), aT = a.getTime(), bT = b.getTime() + 864e5, paT = pa.getTime();
   const ws = S.workouts.filter(w => w.start >= aT && w.start < bT), prev = S.workouts.filter(w => w.start >= paT && w.start < aT);
@@ -6937,14 +6951,16 @@ const renderGstats = () => {
     .map(([l, x, y, f, fd]) => `<div><small>${l}</small><b>${x ? f(x) : '—'}</b>${dl(x, y, fd)}</div>`).join('');
   // progression par exercice
   const freq = {}; S.workouts.filter(w => w.start >= Date.now() - 90 * 864e5).forEach(w => w.ex.forEach(e => { const k = exKey(e.name); (freq[k] ||= { n: 0, name: e.name, cat: e.cat }).n++; }));
-  const exs = Object.entries(freq).sort((x, y) => y[1].n - x[1].n); if (!gsEx || !freq[gsEx]) gsEx = exs.length ? exs[0][0] : null;
+  const hid = (S.settings.gpHide || []).filter(k => freq[k]), exs = Object.entries(freq).filter(([k]) => !hid.includes(k)).sort((x, y) => y[1].n - x[1].n); if (!gsEx || !freq[gsEx]) gsEx = exs.length ? exs[0][0] : null;
   $('#gsExL').innerHTML = '';
   const pg = $('#gsProg');
-  if (!exs.length) pg.innerHTML = '<div class="empty" style="padding:12px 0">Lance une séance pour suivre ta progression</div>';
+  const back = hid.length ? `<button class="gpl-back press" id="gpBack">Remettre ${hid.length > 1 ? `les ${hid.length} exercices retirés` : 'l\'exercice retiré'}</button>` : '';
+  if (!exs.length) pg.innerHTML = back ? `<div class="gpl">${back}</div>` : '<div class="empty" style="padding:12px 0">Lance une séance pour suivre ta progression</div>';
   else { pg.innerHTML = `<div class="gpl">${exs.map(([k, x]) => { const H = exHist(k).slice(-12); if (!H.length) return ''; const L = H.at(-1), V = H.map(h => h.kg), lo = Math.min(...V), hi = Math.max(...V), dv = V.at(-1) - V[0];
       const pts = V.map((v, i) => `${(V.length > 1 ? i / (V.length - 1) * 70 : 35).toFixed(1)},${(24 - (v - lo) / ((hi - lo) || 1) * 20).toFixed(1)}`).join(' ');
-      return `<button class="gpl-r press" data-gx="${esc(k)}"><div class="gpl-n"><b>${esc(x.name)}</b><small>${kgTxt(L.kg)} kg × ${L.r}</small></div>${V.length > 1 ? `<svg viewBox="-2 0 74 28"><polyline points="${pts}"/></svg>` : '<span></span>'}<em class="${dv > 0 ? 'up' : dv < 0 ? 'dn' : ''}">${V.length > 1 ? `${dv > 0 ? '+' : dv < 0 ? '−' : '±'}${kgTxt(Math.abs(dv))} kg` : 'nouveau'}</em><svg class="gpl-c" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`; }).join('')}</div>`;
-    $$('#gsProg [data-gx]').forEach(bt => bt.onclick = () => gpxOpen(bt.dataset.gx, bt)); }
+      return `<button class="gpl-r press" data-gx="${esc(k)}"><div class="gpl-n"><b>${esc(x.name)}</b><small>${kgTxt(L.kg)} kg × ${L.r}</small></div>${V.length > 1 ? `<svg viewBox="-2 0 74 28"><polyline points="${pts}"/></svg>` : '<span></span>'}<em class="${dv > 0 ? 'up' : dv < 0 ? 'dn' : ''}">${V.length > 1 ? `${dv > 0 ? '+' : dv < 0 ? '−' : '±'}${kgTxt(Math.abs(dv))} kg` : 'nouveau'}</em><svg class="gpl-c" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`; }).join('')}${back}</div>`;
+    $$('#gsProg [data-gx]').forEach(bt => gpBind(bt, freq[bt.dataset.gx].name)); }
+  if (back) $('#gpBack').onclick = () => { S.settings.gpHide = []; save(); renderGstats(); sfx.ok(); buzz('success'); };
   // séries par muscle
   const byCat = {}, pCat = {}; ws.forEach(w => w.ex.forEach(e => byCat[e.cat] = (byCat[e.cat] || 0) + e.sets.length)); prev.forEach(w => w.ex.forEach(e => pCat[e.cat] = (pCat[e.cat] || 0) + e.sets.length));
   const cats = Object.entries(byCat).sort((x, y) => y[1] - x[1]), cm = Math.max(1, ...cats.map(c => c[1])), nW = Math.max(1, Math.round((bT - aT) / (7 * 864e5)));
@@ -6980,7 +6996,8 @@ const gsMoreDraw = () => { const el = $('#gsMore'); if (!el) return; const now =
     const col = m => heat[m] ? mix(ACC1, '#2B2B35', .3 + .7 * heat[m]) : bodyBase(m);
     B.innerHTML = `<div>${bodyMe('a', col, 100)}<small>Face</small></div><div>${bodySvg('p', col, 100)}<small>Dos</small></div>`; B.querySelectorAll('svg').forEach(v => v.removeAttribute('width')); }).catch(() => {}); };
 const gsFit = () => { const sc = $('#s-gstats'); if (!sc) return; let top = innerHeight; ['.gymbar', '.tabbar'].forEach(q => { const e = $(q); if (!e) return; const r = e.getBoundingClientRect(); if (r.height && r.top < innerHeight && getComputedStyle(e).opacity !== '0') top = Math.min(top, r.top); });
-  sc.style.setProperty('padding-bottom', Math.max(16, innerHeight - top + 10) + 'px', 'important'); recLayout(); };
+  sc.style.setProperty('padding-bottom', Math.max(16, innerHeight - top + 10) + 'px', 'important'); recLayout();
+  const pl = $('#woPill'), g = $('#gsProg'), a = pl.getBoundingClientRect(), b = g.getBoundingClientRect(); g.style.paddingBottom = S.activeWo && a.height && b.height && a.top < b.bottom ? Math.min(120, Math.round(b.bottom - a.top + 8)) + 'px' : ''; };
 addEventListener('resize', () => setTimeout(gsFit, 50));
 const gsTabSet = t => { gsTab = t; requestAnimationFrame(gsFit); setTimeout(gsFit, 450); const sc = $('#s-gstats'); sc.classList.toggle('t-rec', t === 'rec'); sc.classList.toggle('t-prog', t === 'prog'); $$('#gsTab [data-gt]').forEach(b => b.classList.toggle('on', b.dataset.gt === t)); $('#gsTab').classList.toggle('r', t === 'prog'); sc.scrollTop = 0; };
 $$('#gsTab [data-gt]').forEach(b => b.onclick = () => { if (b.dataset.gt === gsTab) return; gsTabSet(b.dataset.gt); sfx.tap(); buzz(); });
