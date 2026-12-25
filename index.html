@@ -3153,8 +3153,8 @@ body.kb .wo-st{display:none}body.kb .wo-b.one{padding-bottom:8px!important}
 .glr .glmv{background:none}.glr .glsw{margin-bottom:10px!important;border-radius:16px!important}
 .glt{display:flex;padding:0!important;font-variant-numeric:tabular-nums}
 .glt-s,.glt-c{--n:radial-gradient(circle 8px at var(--nx) 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 8px at var(--nx) 100%,#0000 97%,#000) bottom/100% 51% no-repeat;-webkit-mask:var(--n);mask:var(--n)}
-.glt-s{--nx:100%;width:74px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:16px 0 0 16px;background:var(--acc);color:#0B0B0F;font-size:12.5px;font-weight:800}
-.glt-s b{font-size:29px;line-height:1;font-weight:900}
+.glt-s{--nx:100%;width:74px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;border-radius:16px 0 0 16px;background:color-mix(in srgb,var(--acc) 12%,var(--card));color:#A9B4C2;font-size:12.5px;font-weight:800}.glt-s i{align-self:stretch;height:27px;line-height:27px;text-align:center;font-style:normal;background:var(--acc);color:#0B0B0F}
+.glt-s b{margin:auto 0 1px;font-size:29px;line-height:1;font-weight:900;color:var(--txt)}.glt-s u{margin-bottom:auto;text-decoration:none}
 .glt-c{--nx:0;flex:1;min-width:0;padding:13px 15px;border-radius:0 16px 16px 0;border-left:2px dashed rgba(255,255,255,.22);background:var(--card)}
 .glt-c>b{display:block;font-size:17px;font-weight:800;color:var(--txt)}.glt-c>b,.glt-c>p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .glt-c>p{margin:2px 0 9px;font-size:12.5px;font-weight:700;color:var(--mut)}
@@ -6850,7 +6850,7 @@ const renderGlog = () => {
     ${g.items.map(w => { const d = new Date(w.start);
       const f = o => d.toLocaleDateString('fr-BE', o).replace('.', '');
       return `<div class="glr"><div class="glsw" data-w="${w.id}"><div class="glacts"><button class="ga-ed" data-ed="${w.id}">Modifier</button><button class="ga-del" data-dl="${w.id}">Supprimer</button></div>
-        <div class="glmv"><div class="glc glt"><div class="glt-s">${f({ weekday:'short' })}<b>${String(d.getDate()).padStart(2, '0')}</b>${f({ month:'short' })}</div>
+        <div class="glmv"><div class="glc glt"><div class="glt-s"><i>${f({ weekday:'short' })}</i><b>${String(d.getDate()).padStart(2, '0')}</b><u>${f({ month:'short' })}</u></div>
         <div class="glt-c"><b>${esc(w.name)}</b><p>${w.ex.map(e => esc(e.name)).join(', ')}</p><div><span>${fmtDur(w.min)}</span><span>${woSets(w)} séries</span><span>${fmtKg(woVol(w))}</span></div></div></div></div></div></div>`; }).join('')}`).join('');
   $$('#glList [data-gw]').forEach(b => b.onclick = () => { glPage += +b.dataset.gw; renderGlog(); $('#s-glog').scrollTo({ top: 0 }); sfx.tap(); buzz(); });
   $$('#glList .glsw').forEach(bindSwipe);
