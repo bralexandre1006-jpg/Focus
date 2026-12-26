@@ -7,12 +7,11 @@ echo "Simulateur : $(xcrun simctl list devices | grep "$DEV")"
 xcrun simctl boot "$DEV"; xcrun simctl bootstatus "$DEV" -b
 xcrun simctl install "$DEV" "$APP" || exit 1
 xcrun simctl launch "$DEV" com.alexandre.focus || exit 1
-sleep 12; xcrun simctl io "$DEV" screenshot "$OUT/00-premier-lancement.png"
+sleep 25; xcrun simctl io "$DEV" screenshot "$OUT/00-premier-lancement.png"
 SEED="$(cat "$(dirname "$0")/demo.js")"
-xcrun simctl terminate "$DEV" com.alexandre.focus
-SIMCTL_CHILD_FOCUS_JS="$SEED" xcrun simctl launch "$DEV" com.alexandre.focus
-sleep 20
+export SIMCTL_CHILD_FOCUS_SEED="$SEED"
 i=1
+xcrun simctl status_bar "$DEV" override --time 9:41 --batteryState charged --batteryLevel 100
 for P in today meals stats history glog routines exlib gstats settings; do
   xcrun simctl terminate "$DEV" com.alexandre.focus
   SIMCTL_CHILD_FOCUS_JS="var b=document.querySelector('[data-go=$P]');b&&b.click()" xcrun simctl launch "$DEV" com.alexandre.focus
