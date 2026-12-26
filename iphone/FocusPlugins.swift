@@ -5,7 +5,6 @@ import HealthKit
 import UIKit
 import UserNotifications
 import Vision
-import WebKit
 
 /// Écran principal : déclare les fonctions natives appelées par index.html (mêmes noms que sur Android).
 @objc(FocusViewController)
@@ -16,15 +15,6 @@ class FocusViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(FocusOcr())
         bridge?.registerPluginInstance(FocusScanner())
         webView?.scrollView.bounces = false
-        #if targetEnvironment(simulator)
-        // Captures automatiques du workflow : données d'exemple avant la page, puis script après le lancement
-        if let seed = ProcessInfo.processInfo.environment["FOCUS_SEED"], !seed.isEmpty {
-            webView?.configuration.userContentController.addUserScript(WKUserScript(source: seed, injectionTime: .atDocumentStart, forMainFrameOnly: true))
-        }
-        if let js = ProcessInfo.processInfo.environment["FOCUS_JS"], !js.isEmpty {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 8) { [weak self] in self?.webView?.evaluateJavaScript(js, completionHandler: nil) }
-        }
-        #endif
     }
 }
 
@@ -69,7 +59,7 @@ class FocusSteps: CAPPlugin, CAPBridgedPlugin {
         startLive()
         #if targetEnvironment(simulator)
         // La fenêtre d'autorisation d'Apple cacherait les captures
-        if ProcessInfo.processInfo.environment["FOCUS_SEED"] != nil { call.resolve(); return }
+        if ProcessInfo.processInfo.arguments.contains("-captures") { call.resolve(); return }
         #endif
         guard HKHealthStore.isHealthDataAvailable(), let type = HKObjectType.quantityType(forIdentifier: .stepCount) else { call.resolve(); return }
         store.requestAuthorization(toShare: nil, read: [type]) { _, _ in call.resolve() }
