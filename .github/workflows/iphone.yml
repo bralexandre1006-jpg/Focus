@@ -1,0 +1,62 @@
+name: Construire Focus iPhone
+
+on:
+  push:
+    paths:
+      - 'iphone/**'
+      - '.github/workflows/iphone.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Preparer le projet
+        run: |
+          mkdir -p www
+          cp index.html exlib.js www/
+          cp -r badges www/badges
+          npm init -y
+          npm i @capacitor/core@9.0.0 @capacitor/cli@8.3.7 @capacitor/ios@9.0.0 @capacitor/local-notifications@8.3.1 @capacitor/haptics@9.0.0 @capacitor/filesystem@8.1.6 @capacitor/share@9.0.2 @capacitor/app@9.0.2
+          python3 iphone/prepare.py web
+          npx cap add ios
+          python3 iphone/prepare.py ios
+          plutil -lint ios/App/App.xcodeproj/project.pbxproj ios/App/App/Info.plist ios/App/App/App.entitlements
+
+      - name: Compiler pour le simulateur
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build ONLY_ACTIVE_ARCH=NO ARCHS=arm64 CODE_SIGN_IDENTITY=- build | tee xcode-sim.log | grep -E 'error|warning: unre|BUILD' || { grep -nE 'error' xcode-sim.log | head -40; exit 1; }
+
+      - name: Captures
+        run: bash iphone/captures.sh build/Build/Products/Debug-iphonesimulator/App.app captures
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: captures-iphone
+          path: |
+            captures
+            xcode-*.log
+
+      - name: Compiler pour iPhone (sans signature)
+        run: |
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tee xcode-ios.log | grep -E 'error|BUILD' || { grep -nE 'error' xcode-ios.log | head -40; exit 1; }
+          mkdir -p ipa/Payload && cp -R build/Build/Products/Release-iphoneos/App.app ipa/Payload/
+          (cd ipa && zip -qry ../Focus.ipa Payload)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Focus-iPhone
+          path: Focus.ipa

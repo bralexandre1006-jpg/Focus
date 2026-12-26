@@ -5,6 +5,8 @@ on:
     paths-ignore:
       - 'desktop/**'
       - '.github/workflows/build-desktop.yml'
+      - 'iphone/**'
+      - '.github/workflows/iphone.yml'
   workflow_dispatch:
 
 jobs:
