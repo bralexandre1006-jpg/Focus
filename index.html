@@ -3083,9 +3083,13 @@ body.kb #recModal .nu-h{display:none}body.kb #recModal .nu-n{padding-top:12px}.n
 .nu svg{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .nu-a,.nu-b{display:none;flex-direction:column;flex:1;min-height:0}.nu[data-st=list] .nu-a,.nu[data-st=val] .nu-b{display:flex}
 .nu-i{width:38px;height:38px;border-radius:12px;background:var(--card);color:#C9C9D2;display:grid;place-items:center;flex:none}.nu-i svg{width:18px;height:18px}.nu-i svg.bc{width:20px;height:20px}
-.nu-s{display:flex;align-items:center;gap:8px;height:62px;margin:0 18px;border-bottom:2px solid var(--line);flex:none;transition:border-color .2s}.nu-s:focus-within{border-color:var(--acc)}.nu-s>svg{width:22px;height:22px;color:var(--mut);flex:none}
-.nu-s input{flex:1;font-size:25px;font-weight:800;letter-spacing:-.03em}
-.nu-t{display:flex;align-items:center;justify-content:space-between;padding:12px 18px 2px;font-size:14px;flex:none}.nu-t b{color:var(--mut);display:flex;align-items:center;gap:6px}.nu-t div{display:flex;gap:16px}.nu-t button{font-size:14px;font-weight:800;color:#5C5C68;padding:6px 0}.nu-t button.on{color:var(--acc)}
+.nu-s{display:flex;align-items:center;gap:7px;padding:14px 14px 0;flex:none}.nu-s>label{flex:1;min-width:0;height:46px;border-radius:15px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 11px;transition:border-color .2s}.nu-s>label:focus-within{border-color:var(--acc)}.nu-s label svg{width:19px;height:19px;color:var(--mut);flex:none}.nu-s .nu-i{width:44px;height:46px;border-radius:15px}
+.nu-s input{flex:1;font-size:16px;font-weight:700;letter-spacing:-.02em;text-overflow:ellipsis}.nu .nu-s input::placeholder{color:#80808C}
+@media(max-width:375px){.nu-s input{font-size:14px!important;letter-spacing:-.035em}.nu-s label{gap:6px!important;padding:0 8px!important}}#addTitle{display:none}#addSeg{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 14px 0;flex:none}#addSeg.hidden{display:none}
+#addSeg button{height:74px;border-radius:20px;background:var(--card);color:var(--mut);display:flex;align-items:center;gap:9px;padding:0 14px;transition:background .2s,color .2s,transform .15s,height .2s}#addSeg button:active{transform:scale(.97)}#addSeg button.on{background:var(--acc);color:#0A1420}
+#addSeg svg{width:25px;height:25px;flex:none}#addSeg b{flex:1;text-align:left;font-size:16.5px;font-weight:800;letter-spacing:-.02em}#addSeg small{font-size:14px;font-weight:800}body.kb #addSeg button{height:46px;border-radius:15px}
+.nq{width:100%;text-align:left;user-select:none;-webkit-user-select:none;padding-right:14px!important;margin-bottom:8px!important;transition:transform .15s,border-color .2s}.nq:active{transform:scale(.985)}.nq.on{border-color:var(--acc)}.nq.held{border-color:var(--bad)}.nq.held .fi>b{color:var(--bad)}.nu #nuList{padding:12px 14px 14px}
+.nu-d{display:flex;gap:9px;padding:10px 14px calc(14px + var(--sb));flex:none}.nu-d:empty{display:none}.nu-d button{height:48px;border-radius:16px;font-size:15px;font-weight:800;padding:0 14px;background:var(--card);color:var(--txt);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}.nu-d #nuNew{flex:1.35;background:color-mix(in srgb,var(--acc) 17%,var(--bg));color:var(--acc)}
 .nu .nu-l{padding:2px 18px 18px}
 .nu-r{display:flex;align-items:center;gap:12px;min-height:54px;width:100%;text-align:left;user-select:none;-webkit-user-select:none}
 .nu-r b{flex:1;min-width:0;font-size:19px;font-weight:700;letter-spacing:-.02em;color:#A6A6B2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nu-r em{font-style:normal;font-size:17px;font-weight:700;color:var(--mut);flex:none}
@@ -3524,9 +3528,11 @@ body.kb #recModal .nu-h{display:none}body.kb #recModal .nu-n{padding-top:12px}.n
 <!-- ADD MEAL MODAL -->
 <div class="modal nu" id="addModal" data-st="list">
   <div class="nu-a">
-    <div class="nu-s"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg><input id="qSearch" placeholder="Chercher" autocomplete="off" enterkeyhint="search"><button class="nu-i press" id="qScan" aria-label="Scanner"><svg class="bc"><use href="#bcIco"/></svg></button><button class="nu-i press" id="qAi" aria-label="Photo IA"><svg viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="nu-i press" data-close aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="nu-t"><b id="addTitle"></b><div id="addSeg"><button data-m="rec">Recettes</button><button data-m="quick">Aliments</button></div></div>
+    <div class="nu-s"><label><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg><input id="qSearch" placeholder="Chercher" autocomplete="off" enterkeyhint="search"></label><button class="nu-i press" id="qScan" aria-label="Scanner"><svg class="bc"><use href="#bcIco"/></svg></button><button class="nu-i press" id="qAi" aria-label="Photo IA"><svg viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="nu-i press" data-close aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <b id="addTitle"></b>
+    <div id="addSeg"><button data-m="rec"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0zM9 7.5c0-1.7 1.2-1.7 1.2-3.4M13.5 7.5c0-1.7 1.2-1.7 1.2-3.4"/></svg><b>Recettes</b><small id="segR"></small></button><button data-m="quick"><svg viewBox="0 0 24 24"><path d="M12 8c-3-2.4-7-.8-7 4 0 4.2 2.8 8 5 8 .9 0 1.3-.5 2-.5s1.1.5 2 .5c2.2 0 5-3.8 5-8 0-4.8-4-6.4-7-4zM12 8c0-2 1-3.6 3-4.2"/></svg><b>Aliments</b><small id="segA"></small></button></div>
     <div class="mbody nu-l" id="nuList"></div>
+    <div class="nu-d" id="nuDock"></div>
   </div>
   <div class="nu-b">
     <div class="nu-h"><button class="nu-i press" id="nuBack" aria-label="Retour"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><input id="qName" placeholder="Nom de l'aliment" autocomplete="off" enterkeyhint="next"><button class="nu-i press" data-close aria-label="Fermer"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -4395,13 +4401,13 @@ const nuReset = () => { pickId = null; portions = 1; qAll = false; aiImg = null;
 const openAdd = slot => {
   addSlot = slot; nuM = 'food'; nuI = null; nuReset();
   const s = SLOTS.find(x=>x[0]===slot);
-  $('#addTitle').innerHTML = `${ic(s[2])} ${s[1]}`; $('#addSeg').classList.remove('hidden'); $('#qAi').classList.remove('hidden');
+  $('#addTitle').textContent = s[1]; $('#qSearch').placeholder = { breakfast: 'Ajouter au petit-déj', lunch: 'Ajouter à midi', dinner: 'Ajouter au soir', snack: 'Ajouter en collation' }[slot] || 'Chercher'; $('#addSeg').classList.remove('hidden'); $('#qAi').classList.remove('hidden');
   setQMode(false); setAddMode(S.recipes.length ? 'rec' : 'quick');
   nuStep('list'); openOv('addModal'); sfx.tap(); buzz();
 };
 const openIng = i => {
   nuM = 'ing'; nuI = i; nuReset(); addMode = 'quick'; qTot = false;
-  $('#addTitle').textContent = 'Ingrédient'; $('#addSeg').classList.add('hidden'); $('#qAi').classList.add('hidden');
+  $('#addTitle').textContent = 'Ingrédient'; $('#qSearch').placeholder = 'Chercher un ingrédient'; $('#addSeg').classList.add('hidden'); $('#qAi').classList.add('hidden');
   if (i == null) { nuList(); nuStep('list'); setTimeout(() => { if ($('#addModal').dataset.st === 'list') $('#qSearch').focus(); }, 350); }
   else { const g = draft.ingredients[i], v = x => x == null ? '' : String(x).replace('.', ','); nuPc = g.unit === 'pc';
     [['qName','name'],['qKcal','kcal'],['qP','p'],['qC','c'],['qF','f'],['qGrams','qty'],['qPw','pw']].forEach(([a, k]) => $('#'+a).value = v(g[k])); nuStep('val'); nuCalc(); }
@@ -4410,14 +4416,15 @@ const openIng = i => {
 const setAddMode = m => { addMode = m; $$('#addSeg button').forEach(b=>b.classList.toggle('on', b.dataset.m===m)); nuList(); };
 $$('#addSeg button').forEach(b => b.onclick = () => { setAddMode(b.dataset.m); $('#nuList').scrollTop = 0; sfx.tap(); buzz(); });
 $('#nuBack').onclick = () => { if (nuI != null) closeOv('addModal'); else { nuM = nuM === 'rec' ? 'food' : nuM; nuList(); nuStep('list'); } sfx.tap(); buzz(); };
-const nuList = () => { if (addMode === 'rec') renderPick(); else renderQuick(); };
+const nuCard = (at, f, u, on) => `<button class="fitem2 nq ${on ? 'on' : ''}" ${at}><div class="fi"><b>${esc(f.name)}</b><div class="fi-m"><span style="color:var(--pro)">P<b>${s1(f.p)}</b></span><span style="color:var(--carb)">G<b>${s1(f.c)}</b></span><span style="color:var(--fat)">L<b>${s1(f.f)}</b></span></div></div><div class="fi-k"><b>${fmt(f.kcal)}</b><small>kcal ${u}</small></div></button>`;
+const nuList = () => { $('#segR').textContent = S.recipes.length || ''; $('#segA').textContent = Object.values(S.foods).filter(f => f && f.name).length || ''; $('#nuDock').innerHTML = ''; if (addMode === 'rec') renderPick(); else renderQuick(); };
 const nuOpen = foc => { nuStep('val'); nuCalc(); if (foc) setTimeout(() => { const e = $('#'+foc); e.focus(); e.select(); }, 60); };
 const renderPick = () => {
   const q = norm($('#qSearch').value), el = $('#nuList');
   const list = S.recipes.filter(r => !q || norm(r.name).includes(q)).sort((a, b) => (!!b.fav - !!a.fav) || a.name.localeCompare(b.name, 'fr'));
   if (!S.recipes.length) { el.innerHTML = '<button class="nu-r ad press" id="goNewRec"><b>+ Créer ma première recette</b></button>';
     $('#goNewRec').onclick = () => { closeOv('addModal'); openRecipe(null); }; return; }
-  el.innerHTML = list.map((r, i) => `<button class="nu-r ${q && !i ? 'on' : ''}" data-id="${r.id}"><b>${esc(r.name)}</b><em>${fmt(recTotals(r).per.kcal)}</em></button>`).join('') || '<div class="empty">Aucune recette trouvée</div>';
+  el.innerHTML = list.map((r, i) => { const { per: t } = recTotals(r); return nuCard(`data-id="${r.id}"`, { name: r.name, kcal: Math.round(t.kcal), p: Math.round(t.p), c: Math.round(t.c), f: Math.round(t.f) }, 'la portion', q && !i); }).join('') || '<div class="empty">Aucune recette trouvée</div>';
   $$('#nuList [data-id]').forEach(b => b.onclick = () => { const r = S.recipes.find(x => x.id === b.dataset.id), { per } = recTotals(r); pickId = r.id; portions = 1; nuM = 'rec';
     $('#qName').value = r.name; $('#qGrams').value = '1'; [['qKcal', Math.round(per.kcal)], ['qP', s1(per.p)], ['qC', s1(per.c)], ['qF', s1(per.f)]].forEach(([k, v]) => $('#'+k).value = v);
     nuOpen(); sfx.tap(); buzz(); });
@@ -4542,10 +4549,10 @@ const renderQuick = () => {
     .sort((a, b) => (nq ? norm(b[1].name).startsWith(nq) - norm(a[1].name).startsWith(nq) : 0) || (b[1].last || 0) - (a[1].last || 0) || a[1].name.localeCompare(b[1].name, 'fr'));
   const mineN = new Set(Object.values(S.foods).map(f => norm(f && f.name)));
   const base = baseSearch(raw).filter(b => !mineN.has(b.n)).slice(0, 12), shown = qAll || nq ? mine.slice(0, 300) : mine.slice(0, 8);
-  const row = (at, f, i) => `<button class="nu-r ${nq && !i ? 'on' : ''}" ${at}><b>${esc(f.name)}</b><em>${fmt(f.kcal)}</em></button>`;
-  el.innerHTML = shown.map(([k, f], i) => row(`data-f="${esc(k)}"`, f, i)).join('') + base.map((b, i) => row(`data-b="${esc(b.n)}"`, b, i + shown.length)).join('')
-    + (!nq && !qAll && mine.length > shown.length ? `<button class="nu-r ad" id="qMore"><b>Voir les ${mine.length} aliments</b></button>` : '')
-    + (mine.some(([, f]) => norm(f.name) === nq) || base.some(b => b.n === nq) ? '' : `<button class="nu-r ad" id="nuNew"><b>+ ${raw ? `Créer « ${esc(raw)} »` : 'Nouvel aliment'}</b></button>`);
+  const row = (at, f, i) => nuCard(at, f, f.tot ? 'la portion' : 'pour 100 g', nq && !i);
+  el.innerHTML = shown.map(([k, f], i) => row(`data-f="${esc(k)}"`, f, i)).join('') + base.map((b, i) => row(`data-b="${esc(b.n)}"`, b, i + shown.length)).join('');
+  $('#nuDock').innerHTML = (!nq && !qAll && mine.length > shown.length ? `<button class="press" id="qMore">Voir les ${mine.length}</button>` : '')
+    + (mine.some(([, f]) => norm(f.name) === nq) || base.some(b => b.n === nq) ? '' : `<button class="press" id="nuNew">+ ${raw ? `Créer « ${esc(raw)} »` : 'Nouvel aliment'}</button>`);
   $$('#nuList [data-f]').forEach(b => { let tm = 0, held = false, y0 = 0; const stop = () => { clearTimeout(tm); b.classList.remove('held'); };
     b.addEventListener('pointerdown', e => { held = false; y0 = e.clientY; tm = setTimeout(async () => { held = true; b.classList.add('held'); buzz('medium'); const f = S.foods[b.dataset.f]; document.activeElement && document.activeElement.blur();
       if (f && await confirmSheet(`Retirer « ${f.name} » ?`, 'Il disparaît de ta liste. Tes repas déjà notés restent en place.', { yes:'Retirer' })) { delete S.foods[b.dataset.f]; save(); renderQuick(); sfx.no(); } else stop(); }, 550); });
