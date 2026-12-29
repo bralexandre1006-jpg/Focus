@@ -4003,7 +4003,12 @@ $('#shYes').onclick = () => { if (!$('#shYes').classList.contains('hold')) endSh
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => y.addEventListener(t, stop)); }
 $('#shNo').onclick = () => endSheet(false);
 $('#dim').onclick = () => { if (Date.now() - woOpenedAt < 600) return; const top = stack.at(-1); if (top==='sheet') endSheet(false); else if (top) { closeOv(top); sfx.tap(); } };
-$$('[data-close]').forEach(b => b.onclick = () => { closeOv(b.closest('.modal').id); sfx.tap(); buzz(); });
+/* après une croix, le même appui ne doit pas toucher le bouton qui se trouve dessous */
+let xPt = null;
+const xGuard = b => { const r = b.getBoundingClientRect(); xPt = { x: r.left + r.width / 2, y: r.top + r.height / 2, t: Date.now(), dn: false }; };
+document.addEventListener('touchend', () => { if (xPt && xPt.dn) { xPt.dn = false; xPt.t = Date.now(); } }, true);
+document.addEventListener('click', e => { if (!xPt || !e.isTrusted || !(xPt.dn || Date.now() - xPt.t < 350)) return; if (Math.hypot(e.clientX - xPt.x, e.clientY - xPt.y) < 48) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+$$('[data-close]').forEach(b => b.onclick = () => { xGuard(b); closeOv(b.closest('.modal').id); sfx.tap(); buzz(); });
 
 /* ---------- count-up ---------- */
 let preB = null;
@@ -5899,7 +5904,7 @@ $('#tGrad').onclick = () => {
   applyLite(); sfx.tap(); buzz();
 };
 const setAcc = (id, open) => { const c = $('#' + id); c.classList.toggle('open', open); c.querySelector('.acc-h').setAttribute('aria-expanded', open); };
-{ const x = $('#foodsModal [data-close]'); if (x) x.addEventListener('touchstart', e => { e.preventDefault(); closeOv('foodsModal'); sfx.tap(); buzz(); }, { passive: false }); }
+{ const x = $('#foodsModal [data-close]'); if (x) x.addEventListener('touchstart', e => { e.preventDefault(); xGuard(x); xPt.dn = true; closeOv('foodsModal'); sfx.tap(); buzz(); }, { passive: false }); }
 { const fb = $('#foodsBody'), ai = $('#accFoods .acc-i'); if (fb && ai) while (ai.firstChild) fb.appendChild(ai.firstChild); }
 $$('.acc').forEach(c => c.querySelector('.acc-h').onclick = () => { if (c.id === 'accFoods') { openOv('foodsModal'); sfx.tap(); buzz(); return; } const o = !c.classList.contains('open'); setAcc(c.id, o); sfx.tap(); buzz();
   if (o && c.closest('#s-settings')) { const sc = $('#s-settings'), bd = c.querySelector('.acc-b'), nv = $('#tabbar'), t0 = performance.now(); const step = t => { const rc = c.getBoundingClientRect(), fb = rc.bottom - bd.offsetHeight + (bd.firstElementChild ? bd.firstElementChild.scrollHeight : 0), lim = (nv ? nv.getBoundingClientRect().top : innerHeight - 100) - 20, d = Math.min(fb - lim, rc.top - 16); if (d > 1) sc.scrollTop += Math.max(1, d * .28); if (t - t0 < 650) requestAnimationFrame(step); }; requestAnimationFrame(step); } });
