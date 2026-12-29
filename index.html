@@ -7654,7 +7654,7 @@ const rtGround = (x, W, H, y, off) => { x.fillStyle = '#2E7A46'; x.fillRect(0, y
 /* x : dessin · W,H : grille · t : secondes depuis l'arrivée sur la page · T : début du contenu · B : fin du contenu */
 const RTP = {
   start: (x, W, H, t, T, B, d) => { const m = (T + B) / 2, q = Math.min(1, t * 2.5), k = Math.round((1 - q) * -60);
-    rtStars(x, W, H, t); rtTxt(x, 'FOCUS', W / 2, m - 100 + k, ACC1, 5, 'c', '#1C2A55'); if (t > .4) rtTxt(x, String(d.y), W / 2, m - 52, '#FFD54F', 4, 'c', '#7A5410');
+    rtStars(x, W, H, t); rtTxt(x, 'FOCUS', W / 2, m - 100 + k, ACC1, 5, 'c', '#1C2A55'); if (t > .4) rtTxt(x, `TON BILAN ${d.y}`, W / 2, m - 50, '#FFD54F', 2, 'c', '#7A5410');
     rtGround(x, W, H, Math.round(m + 48), 0); const h = Math.abs(Math.sin(t * 5)) * 7; rtSp(x, t % 2 < 1 ? 'up' : 'id', W / 2 - 24, m - h * (t % 2 < 1 ? 1 : 0), 4, rtHero());
     if (t > .7) rtTxt(x, 'JOUEUR 1', W / 2, m + 68, '#8E9BC4'); if (t > .7) { const n = (S.profile.name || '').trim() || 'CHAMPION'; rtTxt(x, n.slice(0, 14), W / 2, m + 82, '#fff', rtFit(n.slice(0, 14), W - 20, 2)); }
     if (t > 1 && t % 1 < .62) rtTxt(x, '▶ TOUCHE POUR JOUER', W / 2, m + 112, '#7CF29A'); },
@@ -7682,7 +7682,7 @@ const RTP = {
       if (a > .4) { let yy = g + 54; if (dk > 0 || (!dk && dr > 0)) { rtTxt(x, `+${dk > 0 ? kgTxt(dk) + ' KG' : dr + (dr > 1 ? ' REPS' : ' REP')} EN ${d.y}`, W / 2, yy, '#fff'); yy += 15; } if (d.nPr) rtTxt(x, d.nPr > 1 ? `${d.nPr} RECORDS BATTUS` : '1 RECORD BATTU', W / 2, yy, '#8E9BC4'); } } },
   score: (x, W, H, t, T, B, d) => { rtStars(x, W, H, t, 14); rtTxt(x, 'HIGH SCORES', W / 2, T, '#7CF29A', 2); rtTxt(x, String(d.y), W / 2, T + 24, '#FFD54F', 2);
     const R = [d.vol && [d.vol >= 1000 ? 'TONNES' : 'KILOS', d.vol >= 1000 ? (d.vol >= 1e5 ? fmt(Math.floor(d.vol / 1000)) : f1(d.vol / 1000)) : fmt(d.vol)], d.steps && ['KM', d.km >= 100 ? fmt(Math.floor(d.km)) : f1(d.km)], d.n && ['SÉANCES', fmt(d.n)], d.nPr && ['RECORDS', fmt(d.nPr)], d.run && ['SÉRIE', d.run + ' J']].filter(Boolean);
-    const y0 = T + 58, g = B - 30, st = Math.min(27, Math.floor((g - 56 - y0) / R.length)); R.forEach((q, i) => { if (t < .3 + i * .22) return; const y = y0 + i * st, c = ['#FFD54F', '#C9D3EE', '#E59A5B', '#fff', '#fff'][i]; rtTxt(x, String(i + 1), 10, y, '#FF5C8A', 2, 'l'); rtTxt(x, q[0], 30, y, '#fff', rtW(q[0], 2) + rtW(q[1], 2) > W - 52 ? 1 : 2, 'l'); rtTxt(x, q[1], W - 10, y, c, 2, 'r'); });
+    const y0 = T + 58, g = B - 30, st = Math.min(27, Math.floor((g - 56 - y0) / R.length)); R.forEach((q, i) => { if (t < .3 + i * .22) return; const y = y0 + i * st, c = ['#FFD54F', '#C9D3EE', '#E59A5B', '#fff', '#fff'][i]; rtTxt(x, q[0], 12, y, '#fff', rtW(q[0], 2) + rtW(q[1], 2) > W - 34 ? 1 : 2, 'l'); rtTxt(x, q[1], W - 12, y, c, 2, 'r'); });
     rtGround(x, W, H, g, 0); const j = Math.floor(t * 3) % 2; rtSp(x, j ? 'up' : 'id', W / 2 - 18, g - 36 - (j ? 4 : 0), 3, rtHero()); [30, W - 50].forEach((q, i) => rtSp(x, 'cup', q, g - 20, 2, RTG));
     if (t % 1 < .65) rtTxt(x, `REJOUER EN ${d.y + 1} ?`, W / 2, g + 16, '#7CF29A'); } };
 let RT = null;
