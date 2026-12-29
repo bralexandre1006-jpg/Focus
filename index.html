@@ -47,7 +47,6 @@ button{border:0;background:none;cursor:pointer}
 .rpm button{display:flex;justify-content:space-between;align-items:center;width:100%;height:52px;color:var(--txt)}.rpm button+button{border-top:1px solid #2A2B33}.rpm b{font-size:16px;font-weight:800;letter-spacing:-.02em}.rpm span{font-size:13.5px;font-weight:700;color:var(--mut)}.rpm button:active{opacity:.55}
 .stk .fic{font-size:20px}
 .stk b{color:#fff;font-size:17px}
-.stk .stkf{font-size:12px;color:#9FD4FF;background:rgba(90,184,255,.14);padding:3px 7px;border-radius:8px;margin-left:2px}
 .logo-btn{width:52px;height:52px;border-radius:18px;background:var(--card);display:grid;place-items:center;flex-shrink:0}
 .logo-btn svg{width:32px;height:32px}
 
@@ -612,8 +611,6 @@ span.fic{padding:0!important;margin:0!important;background:none!important;box-sh
 .aisrc button:first-child{background:linear-gradient(150deg,color-mix(in srgb,var(--acc) 30%,var(--card)),var(--card));border-color:color-mix(in srgb,var(--acc) 35%,transparent)}
 .aisrc svg{width:30px;height:30px}.aisrc b{font-size:15px;font-weight:800}
 .aicx{width:100%;height:50px;border-radius:16px;font-weight:800;color:var(--mut)}
-.coachb svg.cbot{width:28px;height:25px}
-.head .coachb{margin-left:auto;margin-right:-4px}
 .cmem{background:var(--card);border:1px solid color-mix(in srgb,var(--acc) 30%,transparent);border-radius:18px;padding:14px;margin-bottom:12px}
 .cmem h5{font-size:13px;font-weight:800;color:var(--acc);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}.cmem>small{display:block;font-size:12px;color:var(--mut);margin-bottom:8px}
 .cmem div{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:14px;font-weight:700}.cmem div span{flex:1}.cmem div button{color:var(--mut);font-size:15px;padding:0 4px}
@@ -2654,7 +2651,6 @@ body.oldcard #s-today .c-steps .sdet{top:16px!important}
 #s-settings>.head{display:flex;align-items:flex-end;justify-content:space-between}.setver{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13px;font-weight:800;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.06);margin-bottom:4px}.setver svg{width:16px;height:16px;color:var(--mut)}
 .sethero{position:relative;height:96px;margin-bottom:12px}.setdeco{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}.setdeco svg{width:58px;height:58px;color:var(--acc);filter:drop-shadow(0 0 18px rgba(var(--tint,215,255,58),.45));position:relative;z-index:1}.setme{position:absolute;top:50%;transform:translateY(-50%);left:0;display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--txt);font-size:13px;font-weight:800;max-width:42%}.setme b{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#0B0B0F;font-size:12px;flex-shrink:0}.setme span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sethero .setver{position:absolute;top:50%;transform:translateY(-50%);right:0;margin:0}
 .hwk{display:flex;gap:3px;margin-left:auto;margin-right:-4px;align-self:center;pointer-events:none}.hwk:empty{display:none}
-.head:has(.coachb:not(.hidden)) .hwk{gap:1px}.head:has(.coachb:not(.hidden)) .hwk span i{width:12px;height:12px}.head:has(.coachb:not(.hidden)) .topl{gap:8px}.head:has(.stkf) .hwk{display:none}.head:has(.stkf) .gear{margin-left:auto}.head:has(.stkf):has(.coachb:not(.hidden)) .gear{margin-left:0}.stkf{white-space:nowrap}
 .hwk span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;font-weight:800;color:var(--mut)}
 .hwk span i{position:relative;width:17px;height:17px;border-radius:50%;background:rgba(255,255,255,.07);display:grid;place-items:center}
 .hwk span.ok i{background:var(--acc)}.hwk span.ok i::before{content:"";width:6px;height:3px;border:solid #0B0B0F;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
@@ -3153,7 +3149,6 @@ body.kb #recModal .nu-h{display:none}body.kb #recModal .nu-n{padding-top:12px}.n
   <section class="screen on" id="s-today">
     <div class="head">
       <div class="topl"><svg class="toplogo"><use href="#logo"/></svg><span class="stk press hidden" id="streak" role="button" tabindex="0"></span><button class="rpb press" id="rpB" aria-label="Revoir mes bilans" aria-expanded="false"><svg viewBox="0 0 32 32"><rect class="r1" x="4" y="7.5" width="13.5" height="20" rx="3.5"/><g class="r2"><rect x="12" y="5" width="15.5" height="22" rx="3.5"/><path d="M16 21.4v-2.5M20 21.4v-5.5M24 21.4v-9"/></g></svg></button></div>
-      <button class="logo-btn press coachb hidden" id="coachBtn" aria-label="Coach"><svg viewBox="0 0 360 320" class="cbot"><g fill="#DE7A58"><rect x="38" y="20" width="284" height="205"/><rect x="5" y="88" width="34" height="70"/><rect x="321" y="88" width="34" height="70"/><rect x="68" y="224" width="25" height="72"/><rect x="100" y="224" width="25" height="72"/><rect x="236" y="224" width="25" height="72"/><rect x="268" y="224" width="25" height="72"/></g><path d="M68 92l42 22-42 22" fill="none" stroke="#0B0B0F" stroke-width="13"/><path d="M292 92l-42 22 42 22" fill="none" stroke="#0B0B0F" stroke-width="13"/></svg></button>
       <div class="hwk" id="hWeek" aria-hidden="true"></div>
       <button class="logo-btn gear press" data-go="settings" aria-label="Réglages"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
@@ -4072,14 +4067,12 @@ const renderToday = () => {
 };
 RENDER.today = renderToday;
 /* série : jours d'affilée avec au moins une info notée (poids, repas, calories, séance ou jour off) ; les pas, automatiques, ne comptent pas */
-// un jour compte s'il contient une info notée, si l'objectif de pas est atteint, ou s'il a été gelé (gel tenu : objectif + 2 500 pas le lendemain)
-const FRZ = 2500;
+// un jour compte s'il contient une info notée, si l'objectif de pas est atteint, ou s'il a été gelé (option retirée, les anciens gels comptent toujours)
 const frzOk = d => { const f = d.frz; if (!f) return false; if (f.by === today()) return true; const b = S.days[f.by]; return !!b && (b.steps || 0) >= f.goal; };
 const noted = k => { const d = S.days[k]; return !!d && (d.weight > 0 || (d.meals || []).length > 0 || d.calories > 0 || d.workout != null || !!d.off || (d.steps || 0) >= goals().steps || frzOk(d)); };
 const notedRun = () => { let k = today(); if (!noted(k)) k = addDays(k, -1); let n = 0; while (noted(k)) { n++; k = addDays(k, -1); } return n; };
-const frzToday = () => { const y = S.days[addDays(today(), -1)]; return y && y.frz && y.frz.by === today() ? y.frz : null; };
-const renderStreak = () => { try { renderWeekDots(); } catch (e) {} const n = notedRun(), el = $('#streak'), f = frzToday(); el.classList.toggle('hidden', n < 1); if (n) { const st = day().steps || 0;
-  el.innerHTML = `${ic('flame')}<span><b>${n}</b></span>` + (f ? `<small class="stkf">${st >= f.goal ? 'gel validé' : `gel ${fmt(st)} / ${fmt(f.goal)}`}</small>` : ''); el.title = `${n} jour${n > 1 ? 's' : ''} d'affilée`; } };
+const renderStreak = () => { try { renderWeekDots(); } catch (e) {} const n = notedRun(), el = $('#streak'); el.classList.toggle('hidden', n < 1); if (n) {
+  el.innerHTML = `${ic('flame')}<span><b>${n}</b></span>`; el.title = `${n} jour${n > 1 ? 's' : ''} d'affilée`; } };
 
 /* programme du jour */
 const renderProgram = () => {
@@ -4781,7 +4774,6 @@ const coachAsk = async (txt, ctx) => { txt = (txt || '').trim(); if (!txt || coa
   typ.remove(); coachBusy = false;
   if (out) { coachMsgs.push({ r: 'ai', t: out, ts: Date.now() }); coachSave(); coachDraw(); chatSync(); buzz('success'); }
   else { coachMsgs.pop(); coachDraw(); toast('Coach indisponible' + (err ? ' : ' + err : '')); } };
-$('#coachBtn').onclick = () => { coachDraw(); $('#coachMem').classList.add('hidden'); openOv('coachPage'); memPull(); chatPull(); sfx.tap(); buzz(); };
 $('#coachMemB').onclick = () => { const el = $('#coachMem'); memDraw(); el.classList.toggle('hidden'); $('#coachBody').scrollTop = 0; sfx.tap(); };
 $('#coachX').onclick = () => { closeOv('coachPage'); sfx.tap(); };
 $('#coachSend').onclick = () => coachAsk($('#coachMsg').value);
@@ -7927,17 +7919,6 @@ watchInfo();
 $('#hcOpen').onclick = async () => { sfx.tap(); buzz(); try { await HC.openSettings(); } catch (e) { toast('Health Connect introuvable'); } };
 $('#hcNow').onclick = () => { sfx.tap(); buzz(); if (!S.settings.hc) { toast('Active d\'abord la balance'); return; } S.settings.hcAt = 0; syncHC(true); };
 
-/* série : proposer de geler hier si on a oublié de noter, contre 2 500 pas en plus aujourd'hui */
-const offerFreeze = async () => {
-  const y = addDays(today(), -1);
-  if (noted(y) || !noted(addDays(y, -1)) || S.settings.frzAsk === y || stack.length) return;
-  S.settings.frzAsk = y; save();
-  let n = 0, k = addDays(y, -1); while (noted(k)) { n++; k = addDays(k, -1); }
-  const goal = goals().steps + FRZ;
-  const ok = await confirmSheet(`Ta série de ${n} jour${n > 1 ? 's' : ''} va s'arrêter`, `Tu n'as rien noté hier. Gèle ce jour pour garder ta série : il te faudra ${fmt(goal)} pas aujourd'hui, soit ton objectif plus 2 500.`, { yes: 'Geler le jour', danger: false });
-  if (!ok) return;
-  day(y).frz = { by: today(), goal }; save(); renderStreak(); sfx.ok(); buzz('success'); toast(`Jour gelé : ${fmt(goal)} pas à faire aujourd'hui`);
-};
 
 /* ---------- boot ---------- */
 let lastDay = today();
@@ -7958,7 +7939,7 @@ const landed = () => {
   if (isLanded) return; isLanded = true;
   $('#tabbar').classList.remove('hide'); setTimeout(moveInd, 60); setTimeout(placeBridge, 700);
   const later = (f, ms) => setTimeout(() => (window.requestIdleCallback || (g => g()))(f, { timeout: 1500 }), ms);
-  later(startSteps, 150); later(scheduleAll, 900); later(launchExtras, 1300); later(() => syncHC(), 1900); later(() => offerFreeze(), 2600);
+  later(startSteps, 150); later(scheduleAll, 900); later(launchExtras, 1300); later(() => syncHC(), 1900);
   landQ.splice(0).forEach(f => f());
   // Ouvre le bilan une fois, le dimanche soir ou le lundi
   const n = new Date(), [ra, rb] = recapRange();
