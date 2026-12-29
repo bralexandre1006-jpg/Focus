@@ -2919,6 +2919,12 @@ body.lite.nograd:not([data-th=noel]):not([data-th=espace]) .card,body.lite.nogra
 .bl-hd h2{font-size:29px;font-weight:800;letter-spacing:-.04em;margin-top:3px;line-height:1.1}
 .bl-x{width:36px;height:36px;border-radius:12px;background:var(--card);display:grid;place-items:center;flex:none}.bl-x svg{width:16px;height:16px;fill:none;stroke:var(--txt);stroke-width:2.4;stroke-linecap:round}
 .bl-bar{display:flex;justify-content:space-between;align-items:center;margin-top:14px;flex:none}
+.rtr{position:fixed;inset:0;z-index:300;background:#0A0D1E;visibility:hidden;clip-path:inset(50% 0);transition:clip-path .28s steps(7),visibility 0s .28s;-webkit-user-select:none;user-select:none}.rtr.on{visibility:visible;clip-path:inset(0);transition:clip-path .28s steps(7)}
+.rtr canvas{image-rendering:pixelated;display:block}.rtr>canvas{position:absolute;inset:0;width:100%;height:100%}
+.rtr-t{position:absolute;left:14px;right:8px;top:calc(var(--st) + 6px);display:flex;align-items:center}.rtr-t>div{flex:1;display:flex;gap:4px;margin-right:6px}.rtr-t i{flex:1;height:6px;background:#26304F}.rtr-t i.on{background:#7CF29A}
+.rtr-t button{width:44px;height:44px;display:grid;place-items:center}.rtr button:active{transform:translateY(2px)}
+.rtr-f{position:absolute;left:18px;right:18px;bottom:calc(var(--sb) + 18px);display:none;gap:12px}.rtr-f.on{display:flex}.rtr-f button{flex:1;height:50px;display:grid;place-items:center;background:#7CF29A;box-shadow:0 5px 0 #3C9A58}.rtr-f #rtQ{background:#26304F;box-shadow:0 5px 0 #141A30}
+.pnav .rt-go{display:inline-flex;vertical-align:middle;margin-left:10px;width:auto;height:32px;border-radius:10px;padding:0 11px;font-size:13px;font-weight:800;color:var(--acc);align-items:center;text-transform:none}
 .bl-seg{position:relative;display:flex;background:var(--card);border-radius:13px;padding:3px}.bl-seg button{position:relative;z-index:1;width:84px;padding:8px 0;font-size:13px;font-weight:800;color:var(--mut);background:none;transition:color .25s}.bl-seg button.on{color:#000}
 .bl-seg>i{position:absolute;top:3px;bottom:3px;left:3px;width:84px;border-radius:10px;background:var(--acc);transition:transform .45s var(--spring)}.bl-seg.r>i{transform:translateX(84px)}
 .bl-nav{display:flex;gap:6px}.bl-nav button{width:36px;height:36px;border-radius:12px;background:var(--card);display:grid;place-items:center}.bl-nav button:disabled{opacity:.3}.bl-nav svg{width:16px;height:16px;fill:none;stroke:var(--txt);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -3646,6 +3652,10 @@ body.kb #recModal .nu-h{display:none}body.kb #recModal .nu-n{padding-top:12px}.n
     <div class="bl-nav"><button class="press" id="blP" aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="press" id="blN" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
   <div class="bl-c" id="blC"></div>
   <div class="bl-btns"><button class="btn press" id="blS">Partager</button><button class="btn ghost press" id="blD">Fermer</button></div>
+</div>
+<div class="rtr" id="retro"><canvas id="rtC"></canvas>
+  <div class="rtr-t" id="rtT"><div id="rtB"></div><button id="rtS" aria-label="Partager"></button><button id="rtX" aria-label="Fermer"></button></div>
+  <div class="rtr-f" id="rtF"><button id="rtS2" aria-label="Partager"></button><button id="rtQ" aria-label="Fermer"></button></div>
 </div>
 <div class="story" id="story">
   <div class="sb-bg"><i></i></div>
@@ -5230,7 +5240,7 @@ const pasDraw = (st, stP, curK) => { const el = $('#stPas'); if (!el) return; co
     pl.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4 && (dx > 0 || pOff > 0)) setPOff(pOff + (dx > 0 ? 1 : -1)); }, { passive: true }); } };
 document.addEventListener('click', () => { if (pasSel != null && pasHide) pasHide(); });
 const renderStats = () => { stAnimP = stAnimW = true;
-  $('#pLbl').textContent = pLabel(); $('#pNext').disabled = !pOff; $('#pPrev').disabled = key(rangeFor(period, pOff)[0]) <= firstDay();
+  $('#pLbl').textContent = pLabel(); if (period === 'year') { const y = rangeFor(period, pOff)[0].getFullYear(), g = document.createElement('button'); g.className = 'rt-go'; g.id = 'rtGoB'; g.textContent = 'Rétro'; g.onclick = () => rtOpen(y); $('#pLbl').append(g); } $('#pNext').disabled = !pOff; $('#pPrev').disabled = key(rangeFor(period, pOff)[0]) <= firstDay();
   const pl = {week:'cette semaine',month:'ce mois-ci',year:'cette année'}[period];
   const prevLbl = {week:'la semaine passée',month:'le mois passé',year:"l'année passée"}[period];
   const curK = elapsed(period), [pa,pb] = rangeFor(period,pOff+1), prevK = eachDay(pa,pb).slice(0, curK.length);
@@ -7600,13 +7610,107 @@ const shareCard = async o => {
     x.fillStyle = '#8E8E9E'; x.font = F(26, 700); x.fillText((t[2] || '').replace(/<[^>]+>/g, '').slice(0, 30), tx + 40, ty + 190); });
   (o.lines || []).slice(0, 4).forEach((l, i) => { x.fillStyle = '#C9C9D4'; x.font = F(32, 700); x.fillText(l[0].slice(0, 28), 80, 1110 + i * 56); x.fillStyle = ACC1; x.textAlign = 'right'; x.fillText(l[1], W - 80, 1110 + i * 56); x.textAlign = 'left'; });
   x.fillStyle = '#5E5E6E'; x.font = F(26); x.fillText('FOCUS', 80, H - 60);
-  const url = c.toDataURL('image/png'), name = `focus-${o.file}.png`;
+  await sharePng(c, `focus-${o.file}.png`, 'Mon bilan Focus');
+};
+/* ---------- rétro de l'année, façon borne d'arcade ---------- */
+/* Tout est dessiné sur une grille de 180 pixels de large : l'écran et l'image partagée sortent du même dessin. */
+const RTF = {}; `A ehhvhhh|B uhhuhhu|C ehggghe|D uhhhhhu|E vgguggv|F vgguggg|G ehgnhhf|H hhhvhhh|I e44444e|J 72222ic|K hikokih|L ggggggv|M hrllhhh|N hhpljhh|O ehhhhhe|P uhhuggg|Q ehhhlid|R uhhukih|S fgge11u|T v444444|U hhhhhhe|V hhhhha4|W hhhllla|X hha4ahh|Y hhha444|Z v1248gv|0 ehhhhhe|1 4c4444e|2 eh1248v|3 v2421he|4 26aiv22|5 vgu11he|6 68guhhe|7 v124888|8 ehhehhe|9 ehhf12c|. 00000cc|, 0000c48|: 0cc0cc0|- 000e000|+ 044v440|= 00v0v00|/ 01248g0|! 4444404|? eh12404|' c480000|× 0ha4ah0|→ 042v240|▶ 8cefec8|( 2488842|) 8422248|& cik8lid|· 000cc00|% op248j3`.toLowerCase().split('|').forEach(l => RTF[l[0].toUpperCase()] = [...l.slice(2)].map(c => parseInt(c, 32)));
+const RTA = { '\u0301': [[3, -3], [2, -2]], '\u0300': [[1, -3], [2, -2]], '\u0302': [[2, -3], [1, -2], [3, -2]], '\u0308': [[1, -2], [3, -2]], '\u0327': [[2, 7], [1, 8]] };
+const rtN = t => String(t).replace(/œ/gi, 'oe').replace(/[’]/g, "'").replace(/[–—]/g, '-').replace(/(\d)\s(?=\d{3})/g, '$1_').replace(/\s/g, ' ').toUpperCase().normalize('NFD');
+const rtW = (t, z = 1) => { const n = rtN(t).replace(/[\u0300-\u036f]/g, ''); return n.length * 6 * z - z - (n.match(/_/g) || []).length * 3 * z; };
+const rtTxt = (x, t, px, py, c, z = 1, al = 'c', sh) => { let q = Math.round(al === 'c' ? px - rtW(t, z) / 2 : al === 'r' ? px - rtW(t, z) : px); py = Math.round(py);
+  if (sh) rtTxt(x, t, q + z, py + z, sh, z, 'l'); x.fillStyle = c;
+  for (const ch of rtN(t)) { if (RTA[ch]) { RTA[ch].forEach(([a, b]) => x.fillRect(q - 6 * z + a * z, py + b * z, z, z)); continue; }
+    (RTF[ch] || []).forEach((v, j) => { for (let i = 0; i < 5; i++) if (v >> (4 - i) & 1) x.fillRect(q + i * z, py + j * z, z, z); }); q += (ch === '_' ? 3 : 6) * z; } };
+const rtFit = (t, w, mx) => { let z = mx; while (z > 1 && rtW(t, z) > w) z--; return z; };
+const rtLines = (t, w) => { const o = ['']; rtN(t).split(' ').forEach(m => { const l = (o.at(-1) + ' ' + m).trim(); if (rtW(l) <= w || !o.at(-1)) o[o.length - 1] = l; else o.push(m); }); return o.slice(0, 2); };
+const RTS = {
+  ele: ['...aaaaaaa....', '..aaaaaaaaaa..', '.aaaaaaaaabaa.', '.aaaaaaaaaaaaa', 'aaaaaaaaaaaaaa', 'a.aaaaaaaaa.aa', '..aaaaaaaaa..a', '..aa.aa.aaa.aa', '..aa.aa.aa....', '..cc.cc.cc....'],
+  car: ['....aaaaaa....', '...ae.aee.a...', '..aee.aee..a..', '.aaaaaaaaaaaa.', 'aaaaaaaaaaaaab', 'aaaaaaaaaaaaaa', '..cc......cc..', '..cc......cc..'],
+  up: ['a...ffff...a', 'a..ffffff..a', 'a..aabaab..a', 'cc.aaaaaa.cc', '.cc.aaaa.cc.', '..cccccccc..', '...cccccc...', '...cccccc...', '...dddddd...', '...dd..dd...', '...dd..dd...', '..eee..eee..'],
+  r1: ['....ffff....', '...ffffff...', '...aaaaba...', '...aaaaaa...', '....aaaa....', '..cccccc....', '.cccccccca..', '.a.cccc.....', '...dddddd...', '..dd...dd...', '.dd.....dd..', '.e......ee..'],
+  r2: ['....ffff....', '...ffffff...', '...aaaaba...', '...aaaaaa...', '....aaaa....', '...cccccc...', '...ccccca...', '...cacc.....', '....dddd....', '....dddd....', '....dd.d....', '....ee.e....'],
+  id: ['....ffff....', '...ffffff...', '...aabaab...', '...aaaaaa...', '....aaaa....', '..cccccccc..', '.cc.cccc.cc.', '.a..cccc..a.', '...dddddd...', '...dd..dd...', '...dd..dd...', '..eee..eee..'],
+  boss: ['.....aaaaaa.....', '....aa....aa....', '....a......a....', '....a......a....', '...aaaaaaaaaa...', '..aaaaaaaaaaaa..', '.aabbaaaaaabbaa.', '.aaabbaaaabbaaa.', '.aaeeaaaaaaeeaa.', '.aaeeaaaaaaeeaa.', '.aaaaaaaaaaaaaa.', '.aaaebebebebaaa.', '.aaabbbbbbbbaaa.', '..aaaebebebaaa..', '...aaaaaaaaaa...'],
+  cup: ['.aaaaaaaa.', 'aaaaaaaaaa', 'a.aeaabb.a', 'a.aeaabb.a', '.aaeaabba.', '..aaaabb..', '....ab....', '....ab....', '...aabb...', '..bbbbbb..'],
+  share: ['....a....', '...aaa...', '..a.a.a..', '....a....', '....a....', 'a...a...a', 'a.......a', 'aaaaaaaaa'], x: ['a.....a', '.a...a.', '..a.a..', '...a...', '..a.a..', '.a...a.', 'a.....a'] };
+const rtSp = (x, n, px, py, z, c, fl) => RTS[n].forEach((l, j) => { for (let i = 0; i < l.length; i++) if (c[l[i]]) { x.fillStyle = c[l[i]]; x.fillRect(Math.round(px) + (fl ? l.length - 1 - i : i) * z, Math.round(py) + j * z, z, z); } });
+const rtHero = () => ({ a: '#FFD08A', b: '#0A0D1E', c: ACC1, d: '#46558F', e: '#fff', f: '#6B4226' });
+const RTG = { a: '#FFD54F', b: '#C98A1A', e: '#FFF3C4' }, RTE = { a: '#8FA3C7', b: '#0A0D1E', c: '#6C7FA6' };
+const RTV = [['NAMUR', 65], ['LUXEMBOURG', 215], ['PARIS', 310], ['STRASBOURG', 435], ['LYON', 730], ['MARSEILLE', 1050], ['BARCELONE', 1340], ['ROME', 1500], ['LISBONNE', 2050], ['ATHÈNES', 2900], ['DAKAR', 5500], ['PÉKIN', 8000]];
+const rtYear = () => { const n = new Date(); return n.getMonth() ? n.getFullYear() : n.getFullYear() - 1; };
+const rtData = y => { const a = new Date(y, 0, 1), b = new Date(y, 11, 31), T = today(), ks = eachDay(a, b).filter(k => k <= T), g = gymWeek(a, b), sv = k => (S.days[k] && S.days[k].steps) || 0;
+  const steps = ks.reduce((t, k) => t + sv(k), 0), bd = ks.reduce((m, k) => sv(k) > (m ? sv(m) : 0) ? k : m, null); let run = 0, c = 0, last = null, nPr = 0;
+  ks.forEach(k => { if (noted(k)) { c++; run = Math.max(run, c); } else if (k !== T) c = 0; });
+  const best = {}, ex = {}; [...S.workouts].sort((p, q) => p.start - q.start).forEach(w => w.ex.forEach(e => { if (!e.sets.length) return; const k = exKey(e.name), bs = bestSet(e.sets); if (!bs) return; const iny = w.start >= a.getTime() && w.start < b.getTime() + 864e5;
+    if (iny) { if (best[k] != null && bs.e > best[k] + .01) nPr++; const o = ex[k] ||= { name: e.name, first: bs, top: bs, n: 0 }; o.n++; if (bs.e > o.top.e) o.top = bs; }
+    if (best[k] == null || bs.e > best[k]) best[k] = bs.e; }));
+  const L = Object.values(ex).filter(o => num(o.top.kg) > 0), up = L.filter(o => o.n > 1 && num(o.first.kg) > 0 && o.top.e > o.first.e + .01).sort((p, q) => (q.top.e - q.first.e) - (p.top.e - p.first.e)), boss = up[0] || L.sort((p, q) => q.top.e - p.top.e)[0] || null;
+  const km = stepKm(steps), v = RTV.filter(r => r[1] <= km).at(-1);
+  return { y, vol: g.vol, n: g.n, min: g.min, steps, km, bd, bdS: bd ? sv(bd) : 0, run, nPr, boss, v, nx: RTV.find(r => r[1] > km) }; };
+const rtSh = v => v >= 1e6 ? f1(v / 1e6) + ' M' : fmt(v), rtE = t => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3), rtPl = (n, m) => `${fmt(n)} ${m}${n > 1 ? 'S' : ''}`;
+const rtStars = (x, W, H, t, n = 26) => { for (let i = 0; i < n; i++) { x.fillStyle = (Math.floor(t * 2) + i) % 7 ? '#3A4672' : '#fff'; x.fillRect((i * 67 + 11) % W, (i * 41 + 7) % Math.round(H * .55), 1, 1); } };
+const rtGround = (x, W, H, y, off) => { x.fillStyle = '#2E7A46'; x.fillRect(0, y, W, 7); for (let i = -1; i < W / 12 + 1; i++) { x.fillStyle = '#7CF29A'; x.fillRect(Math.round(i * 24 - off % 24), y, 12, 3); x.fillStyle = '#4DB86C'; x.fillRect(Math.round(i * 24 + 12 - off % 24), y, 12, 3); } };
+/* x : dessin · W,H : grille · t : secondes depuis l'arrivée sur la page · T : début du contenu · B : fin du contenu */
+const RTP = {
+  start: (x, W, H, t, T, B, d) => { const m = (T + B) / 2, q = Math.min(1, t * 2.5), k = Math.round((1 - q) * -60);
+    rtStars(x, W, H, t); rtTxt(x, 'FOCUS', W / 2, m - 100 + k, ACC1, 5, 'c', '#1C2A55'); if (t > .4) rtTxt(x, String(d.y), W / 2, m - 52, '#FFD54F', 4, 'c', '#7A5410');
+    rtGround(x, W, H, Math.round(m + 48), 0); const h = Math.abs(Math.sin(t * 5)) * 7; rtSp(x, t % 2 < 1 ? 'up' : 'id', W / 2 - 24, m - h * (t % 2 < 1 ? 1 : 0), 4, rtHero());
+    if (t > .7) rtTxt(x, 'JOUEUR 1', W / 2, m + 68, '#8E9BC4'); if (t > .7) { const n = (S.profile.name || '').trim() || 'CHAMPION'; rtTxt(x, n.slice(0, 14), W / 2, m + 82, '#fff', rtFit(n.slice(0, 14), W - 20, 2)); }
+    if (t > 1 && t % 1 < .62) rtTxt(x, '▶ TOUCHE POUR JOUER', W / 2, m + 112, '#7CF29A'); },
+  lift: (x, W, H, t, T, B, d) => { const el = d.vol >= 6000, u = el ? 6000 : 1200, tot = Math.floor(d.vol / u), n = Math.min(80, tot), D = Math.min(2.4, .5 + n * .05), k = rtE((t - .3) / D), g = B - 74, big = n <= 10, z = big ? 2 : 1, per = big ? 4 : 10, sw = big ? 34 : 16, sh = big ? 22 : 11, shown = Math.ceil(n * Math.min(1, Math.max(0, (t - .3) / D)));
+    rtStars(x, W, H, t); rtTxt(x, 'NIVEAU 1', W / 2, T, '#7CF29A', 2); rtGround(x, W, H, g, 0); const sk = t < D + .3 && Math.floor(t * 14) % 2 ? 1 : 0, py = g - 40 + sk;
+    rtSp(x, 'up', W / 2 - 18, g - 36, 3, rtHero()); x.fillStyle = '#C9D3EE'; x.fillRect(W / 2 - 82, py, 164, 3);
+    for (let i = 0; i < shown; i++) { const row = Math.floor(i / per), inR = Math.min(per, n - row * per), xx = W / 2 - inR * sw / 2 + (i % per) * sw + 1, yy = py - (row + 1) * sh, age = t - .3 - i / Math.max(1, n) * D; rtSp(x, el ? 'ele' : 'car', xx, Math.max(T + 14, yy - Math.max(0, 1 - age * 5) * 50) + (el ? 0 : 2 * z), z, el ? RTE : { a: i % 2 ? '#FF5C8A' : '#6FB1FF', b: '#FFD54F', c: '#fff', e: '#0A0D1E' }); }
+    const v = d.vol * k, s = d.vol >= 1000 ? (d.vol >= 1e5 ? fmt(Math.floor(v / 1000)) : f1(v / 1000)) + ' T' : fmt(Math.round(v)) + ' KG'; rtTxt(x, s, W / 2, g + 15, '#FFD54F', rtFit(s, W - 10, 4), 'c', '#7A5410');
+    if (t > D) { if (n) rtTxt(x, `= ${rtPl(tot, el ? 'ÉLÉPHANT' : 'VOITURE')}`, W / 2, g + 52, '#fff'); rtTxt(x, `${rtPl(d.n, 'SÉANCE')} · ${rtPl(Math.round(d.min / 60), 'HEURE')}`, W / 2, g + (n ? 66 : 54), '#8E9BC4'); } },
+  walk: (x, W, H, t, T, B, d) => { const g = B - 92, k = rtE((t - .2) / 2.2), o = t * 46; rtStars(x, W, H, t); rtTxt(x, 'NIVEAU 2', W / 2, T, '#7CF29A', 2);
+    x.fillStyle = '#FFD9A0'; x.fillRect(W - 46, T + 34, 16, 24); x.fillRect(W - 50, T + 38, 24, 16);
+    [[.15, '#161D3C', 74, 30], [.4, '#212B55', 46, 26]].forEach(([sp, c, h, w], l) => { for (let i = -1; i < W / w + 2; i++) { const id = i + Math.floor(o * sp / w), hh = h + ((id * 37 + l * 11) % 5 + 5) % 5 * 9, xx = Math.round(i * w - o * sp % w); x.fillStyle = c; x.fillRect(xx, g - hh, w - 3, hh); x.fillStyle = l ? '#FFD54F' : '#2A3566'; for (let q = 0; q < 6; q++) if ((id * 7 + q * 5) % 4 === 0) x.fillRect(xx + 5 + (q % 2) * 10, g - hh + 7 + Math.floor(q / 2) * 11, 4, 5); } });
+    rtGround(x, W, H, g, o); const f = Math.floor(t * 8) % 2; rtSp(x, f ? 'r1' : 'r2', W / 2 - 24, g - 48 - (f ? 0 : 2), 4, rtHero());
+    const kk = d.km * k, s = `${d.km >= 100 ? fmt(Math.floor(kk)) : f1(kk)} KM`; rtTxt(x, s, W / 2, g + 15, '#FFD54F', rtFit(`${fmt(d.km)} KM`, W - 10, 4), 'c', '#7A5410');
+    if (t > 1.6) { if (d.v) rtTxt(x, `= BRUXELLES → ${d.v[0]}`, W / 2, g + 53, '#fff'); rtTxt(x, `${rtSh(d.steps)}${d.steps >= 1e6 ? ' DE' : ''} PAS`, W / 2, g + 67, '#8E9BC4');
+      if (d.bd) rtTxt(x, `RECORD ${fmt(d.bdS)} LE ${parseKey(d.bd).toLocaleDateString('fr-BE', { day: 'numeric', month: 'numeric' })}`, W / 2, g + 80, '#8E9BC4'); } },
+  boss: (x, W, H, t, T, B, d) => { const b = d.boss, KO = 2.1, dead = t > KO, m = Math.round((T + B) / 2), g = m + 28, nl = rtLines(b.name, W - 16); rtStars(x, W, H, t);
+    rtTxt(x, dead ? 'BOSS VAINCU' : 'BOSS FINAL', W / 2, T, dead ? '#7CF29A' : t % .5 < .3 ? '#FF5C8A' : '#8A2F4C', 2); nl.forEach((l, i) => rtTxt(x, l, W / 2, T + 28 + i * 13, '#fff'));
+    const hy = T + 32 + nl.length * 13, hp = dead ? 0 : 1 - Math.floor(Math.max(0, t - .4) / .28) / 6; x.fillStyle = '#fff'; x.fillRect(20, hy, W - 40, 10); x.fillStyle = '#0A0D1E'; x.fillRect(21, hy + 1, W - 42, 8); x.fillStyle = hp > .4 ? '#7CF29A' : '#FF5C8A'; x.fillRect(22, hy + 2, Math.round((W - 44) * Math.max(0, hp)), 6);
+    rtGround(x, W, H, g, 0);
+    if (!dead) { const hit = t > .4 && (t - .4) % .28 < .1, f = hit ? 5 : 0; rtSp(x, 'boss', W - 86 + f, g - 60, 4, { a: hit ? '#fff' : '#FF5C8A', b: '#3A0A1C', e: '#fff' }); rtSp(x, hit ? 'r1' : 'r2', 18 + f * 3, g - 48, 4, rtHero()); if (hit) { x.fillStyle = '#FFD54F'; [[0, 0], [7, -7], [7, 7], [14, 0], [7, 0]].forEach(([a, c]) => x.fillRect(76 + a, g - 36 + c, 6, 6)); } }
+    else { const a = t - KO, y = Math.min(0, -46 + a * 160); rtSp(x, 'cup', W / 2 - 30 + 34, g - 60 + y, 6, RTG); rtSp(x, Math.floor(a * 3) % 2 ? 'up' : 'id', 22, g - 48, 4, rtHero());
+      for (let i = 0; i < 34; i++) { const yy = (a * (34 + i % 5 * 9) + i * 23) % (g - hy - 20); x.fillStyle = ['#FFD54F', '#FF5C8A', '#7CF29A', ACC1][i % 4]; x.fillRect((i * 53 + Math.round(Math.sin(a * 2 + i) * 4) + W) % W, hy + 16 + yy, 2, 3); }
+      const s = `${kgTxt(b.top.kg)} KG × ${b.top.reps}`; rtTxt(x, s, W / 2, g + 20, '#FFD54F', rtFit(s, W - 8, 3), 'c', '#7A5410'); const dk = num(b.top.kg) - num(b.first.kg), dr = b.top.reps - b.first.reps;
+      if (a > .4) { let yy = g + 54; if (dk > 0 || (!dk && dr > 0)) { rtTxt(x, `+${dk > 0 ? kgTxt(dk) + ' KG' : dr + (dr > 1 ? ' REPS' : ' REP')} EN ${d.y}`, W / 2, yy, '#fff'); yy += 15; } if (d.nPr) rtTxt(x, d.nPr > 1 ? `${d.nPr} RECORDS BATTUS` : '1 RECORD BATTU', W / 2, yy, '#8E9BC4'); } } },
+  score: (x, W, H, t, T, B, d) => { rtStars(x, W, H, t, 14); rtTxt(x, 'HIGH SCORES', W / 2, T, '#7CF29A', 2); rtTxt(x, String(d.y), W / 2, T + 24, '#FFD54F', 2);
+    const R = [d.vol && [d.vol >= 1000 ? 'TONNES' : 'KILOS', d.vol >= 1000 ? (d.vol >= 1e5 ? fmt(Math.floor(d.vol / 1000)) : f1(d.vol / 1000)) : fmt(d.vol)], d.steps && ['KM', d.km >= 100 ? fmt(Math.floor(d.km)) : f1(d.km)], d.n && ['SÉANCES', fmt(d.n)], d.nPr && ['RECORDS', fmt(d.nPr)], d.run && ['SÉRIE', d.run + ' J']].filter(Boolean);
+    const y0 = T + 58, g = B - 30, st = Math.min(27, Math.floor((g - 56 - y0) / R.length)); R.forEach((q, i) => { if (t < .3 + i * .22) return; const y = y0 + i * st, c = ['#FFD54F', '#C9D3EE', '#E59A5B', '#fff', '#fff'][i]; rtTxt(x, String(i + 1), 10, y, '#FF5C8A', 2, 'l'); rtTxt(x, q[0], 30, y, '#fff', rtW(q[0], 2) + rtW(q[1], 2) > W - 52 ? 1 : 2, 'l'); rtTxt(x, q[1], W - 10, y, c, 2, 'r'); });
+    rtGround(x, W, H, g, 0); const j = Math.floor(t * 3) % 2; rtSp(x, j ? 'up' : 'id', W / 2 - 18, g - 36 - (j ? 4 : 0), 3, rtHero()); [30, W - 50].forEach((q, i) => rtSp(x, 'cup', q, g - 20, 2, RTG));
+    if (t % 1 < .65) rtTxt(x, `REJOUER EN ${d.y + 1} ?`, W / 2, g + 16, '#7CF29A'); } };
+let RT = null;
+const rtIcon = (el, dr, w, h, z) => { const c = document.createElement('canvas'); c.width = w; c.height = h; c.style.width = w * z + 'px'; c.style.height = h * z + 'px'; dr(c.getContext('2d')); el.replaceChildren(c); };
+const rtDraw = (x, W, H, p, t, T, B, d) => { x.fillStyle = '#0A0D1E'; x.fillRect(0, 0, W, H); RTP[p](x, W, H, t, T, B, d); };
+const rtGo = i => { RT.i = i; RT.t0 = performance.now(); RT.ev = 0; RT.hold = 0; $$('#rtB i').forEach((b, j) => b.classList.toggle('on', j <= i)); $('#rtF').classList.toggle('on', RT.pg[i] === 'score'); $('#rtS').style.visibility = RT.pg[i] === 'start' || RT.pg[i] === 'score' ? 'hidden' : ''; };
+const rtTick = now => { if (!RT) return; RT.raf = requestAnimationFrame(rtTick); if (now - RT.lt < 30) return; RT.lt = now;
+  const c = $('#rtC'), W = 180, s = innerWidth / W, H = Math.ceil(innerHeight / s); if (c.height !== H || c.width !== W) { c.width = W; c.height = H; }
+  const p = RT.pg[RT.i], t = Math.max(0, now - RT.t0) / 1000, top = $('#rtT').getBoundingClientRect().bottom / s + 8, fb = p === 'score' ? $('#rtF').getBoundingClientRect().top / s - 8 : H - 14;
+  rtDraw(c.getContext('2d'), W, H, p, t, Math.round(top), Math.round(fb), RT.d);
+  const n = p === 'lift' ? Math.floor(Math.min(2.4, t) / .16) : p === 'boss' ? (t > 2.1 ? 99 : Math.floor(Math.max(0, t - .4 + .28) / .28)) : p === 'score' ? Math.min(5, Math.floor(Math.max(0, t - .08) / .22)) : 0;
+  if (n !== RT.ev) { RT.ev = n; if (n === 99) { sfx.win(); buzz('success'); } else if (p === 'boss') { tone([160, 90], .06, 'square', .05); buzz(); } else tone([p === 'score' ? 420 + n * 90 : 240 + n * 26], .05, 'square', .03); } };
+const rtOpen = y => { const d = rtData(y), pg = ['start', d.vol > 0 && 'lift', d.steps > 0 && 'walk', d.boss && 'boss', 'score'].filter(Boolean); if (pg.length < 3) { toast(`Pas encore assez de données en ${y}`); return; }
+  if (RT) return; RT = { d, pg, lt: 0 }; if (y === rtYear()) { S.settings.retroSeen = y; save(); } $('#rtB').innerHTML = pg.map(() => '<i></i>').join('');
+  rtIcon($('#rtX'), x => rtSp(x, 'x', 0, 0, 1, { a: '#fff' }), 7, 7, 2.5); rtIcon($('#rtS'), x => rtSp(x, 'share', 0, 0, 1, { a: '#fff' }), 9, 8, 2.5);
+  [['#rtS2', 'PARTAGER', '#0A0D1E'], ['#rtQ', 'FERMER', '#fff']].forEach(([q, w, c]) => rtIcon($(q), x => rtTxt(x, w, 0, 0, c, 1, 'l'), rtW(w), 7, 2.5));
+  rtGo(0); $('#retro').classList.add('on'); tone([392, 523, 659, 784], .09, 'square', .05); buzz(); RT.raf = requestAnimationFrame(rtTick); };
+const rtClose = () => { if (!RT) return; cancelAnimationFrame(RT.raf); RT = null; $('#retro').classList.remove('on'); sfx.tap(); buzz(); };
+const rtShare = () => { if (!RT) return; const W = 180, H = 320, p = RT.pg[RT.i], a = document.createElement('canvas'), b = document.createElement('canvas'); a.width = W; a.height = H; b.width = 1080; b.height = 1920; const x = a.getContext('2d');
+  rtDraw(x, W, H, p, 99.2, 22, 300, RT.d); rtTxt(x, 'FOCUS', W / 2, 308, '#46558F'); const q = b.getContext('2d'); q.imageSmoothingEnabled = false; q.drawImage(a, 0, 0, 1080, 1920); sharePng(b, `focus-${RT.d.y}-${p}.png`, `Mon année ${RT.d.y}`); };
+$('#rtX').onclick = $('#rtQ').onclick = rtClose; $('#rtS').onclick = $('#rtS2').onclick = rtShare;
+$('#retro').addEventListener('click', e => { if (!RT || e.target.closest('button')) return; const l = RT.i === RT.pg.length - 1; if (e.clientX < innerWidth * .3) { if (!RT.i) return; rtGo(RT.i - 1); } else if (l) return; else rtGo(RT.i + 1); tone([523, 784], .05, 'square', .04); buzz(); });
+const sharePng = async (c, name, title) => { const url = c.toDataURL('image/png');
   try {
-    if (P.Filesystem && P.Share) { const r = await P.Filesystem.writeFile({ path: name, data: url.split(',')[1], directory: 'CACHE' }); await P.Share.share({ title: 'Mon bilan Focus', url: r.uri }); }
+    if (P.Filesystem && P.Share) { const r = await P.Filesystem.writeFile({ path: name, data: url.split(',')[1], directory: 'CACHE' }); await P.Share.share({ title, url: r.uri }); }
     else { const a = document.createElement('a'); a.href = url; a.download = name; a.click(); }
     sfx.ok(); buzz('success');
-  } catch(e) {}
-};
+  } catch(e) {} };
 const nm = () => (S.profile.name || '').trim() || 'champion';
 const weekStoryV1 = () => {
   const [a, b] = recapRange(), now = new Date(), D = k => S.days[k] || {};
@@ -7891,6 +7995,7 @@ const landed = () => {
   const n = new Date(), [ra, rb] = recapRange();
   if (S.settings.recap !== false && ((wd(n) === 6 && n.getHours() >= 19) || wd(n) === 0) && S.settings.recapSeen !== key(ra)
       && Object.keys(S.days).some(k => { const t = parseKey(k); return t >= ra && t <= rb; })) setTimeout(weekStory, 450);
+  else if (S.settings.recap !== false && (n.getMonth() === 0 ? n.getDate() <= 15 : n.getMonth() === 11 && n.getDate() >= 26) && S.settings.retroSeen !== rtYear()) { const d = rtData(rtYear()); if (d.n >= 5 || d.steps > 1e5) setTimeout(() => { if (!stack.length && !woOpen() && !BL) rtOpen(rtYear()); }, 700); }
 };
 const boot = () => {
   if (booted) return; booted = true;
@@ -7902,6 +8007,7 @@ const boot = () => {
     else if ($('.wfs') && wChartClose) wChartClose();
     else if (YZ) yzClose();
     else if (YR) yrClose();
+    else if (RT) rtClose();
     else if (BL) bilanClose();
     else if (SB) closeStory();
     else if ($('#gpxF') && $('#gpxF').classList.contains('on')) gpxClose();
