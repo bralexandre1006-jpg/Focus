@@ -3115,8 +3115,11 @@ body.kb #recModal .nu-h{display:none}body.kb #recModal .nu-n{padding-top:12px}.n
 #foodSearchW{margin-bottom:12px!important}
 .rqa-s .nu-m{gap:0;justify-content:space-between;padding:0 8px;margin:4px 0 8px}.rqa-s .nu-m button{font-size:19px;font-weight:800;width:48px;height:46px}.rqa-s .nu-m button.on{color:var(--acc)}.rqa-s .nu-r.on b{color:var(--txt)}
 .aikc,.aimac label{background:none!important;border:0!important;box-shadow:none!important}.aikc{padding:6px 0!important}.aimac{border-top:1px solid var(--line);padding-top:4px}.aimac label{padding:8px 0;border-radius:0}
-#recList .rgrid{grid-template-columns:1fr;gap:0}#recList .rt{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:9px 2px!important;display:grid!important;grid-template-columns:30px 1fr auto auto;grid-template-rows:auto auto;align-content:center;align-items:center!important;gap:1px 10px;border-top:1px solid var(--line)!important}#recList .rt::before,#recList .rt::after{display:none!important}#recList .rt:first-child{border-top:0!important}
-#recList .rt-h{display:contents}#recList .rt-ic{display:none}#recList .rt .rt-fav{position:relative!important;top:0;right:0;grid-area:1/1/3/2;margin:0 0 0 -4px!important}#recList .rt-n{grid-area:1/2;text-align:left;font-size:18px;font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#recList .rt-s{grid-area:2/2;margin:0;justify-content:flex-start;font-size:13px}#recList .rt-m{display:none}#recList .rt-f{display:contents}#recList .rt-k{grid-area:1/3/3/4;white-space:nowrap}#recList .rt-k b{font-size:21px;color:var(--acc)}#recList .rt-add{grid-area:1/4/3/5;background:var(--card);color:var(--txt);width:38px;height:38px}
+#recList .rgrid{grid-template-columns:minmax(0,1fr);gap:10px;margin:0;align-content:start}#recList .tkr{display:flex;align-items:stretch;gap:0;padding:0;width:100%;min-width:0;height:100%;min-height:0;text-align:left;transition:transform .15s}#recList .tkr:active{transform:scale(.98)}
+.tk-l{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-right:0;border-radius:22px 12px 12px 22px;padding:12px 14px}.tk-h{display:flex;align-items:center;gap:6px;min-width:0}.tk-h>b{font-size:19px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#recList .tkr .rt-fav{position:relative;top:0;right:0;width:34px;height:30px;margin:0 0 0 -7px!important;flex:none}#recList .tkr .rt-fav svg{width:20px;height:20px}
+.tk-l .fi-m{margin:0;font-size:14px;gap:13px}.tk-l>small{font-size:13px;font-weight:600;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tk-l em{font-style:normal;font-weight:800;color:var(--pro);margin-right:7px}
+.tk-r{width:96px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;background:color-mix(in srgb,var(--card) 95%,#fff);border:1px solid var(--line);border-left:2px dashed var(--bg);border-radius:12px 22px 22px 12px}.tk-r>b{font-size:25px;font-weight:800;letter-spacing:-.045em;line-height:1}.tk-r>small{font-size:12px;font-weight:700;color:var(--mut);line-height:1.3}.tk-r .rt-add{width:44px;height:40px;border-radius:14px;margin-top:6px;flex:none}
 </style>
 </head>
 <body>
@@ -4830,14 +4833,15 @@ $('#foodSearch').addEventListener('input', renderFoods);
 /* recettes : la page s'arrête pile au-dessus de la barre d'onglets */
 const fitRecNow = () => {
   const sc = $('#s-meals'), pg = $('#recList .rpage'), nav = $('nav') || $('.nav') || $('.tabbar'), ac = $('#accFoods'); if (!sc || !pg || !nav) return;
-  if (!pg.offsetParent) return; if (pg.querySelector('.rempty')) { pg.style.minHeight = ''; return; }
+  if (!pg.offsetParent) return; if (pg.querySelector('.rempty')) { pg.style.minHeight = ''; sc.style.overflowY = ''; return; }
   let top = 0, e = pg; while (e && e !== sc) { top += e.offsetTop; e = e.offsetParent; }
   const acH = ac ? ac.offsetHeight + (parseFloat(getComputedStyle(ac).marginBottom) || 0) : 0;
   const h = nav.getBoundingClientRect().top - 12 - top - acH - 10;
   const mh = Math.max(0, h) + 'px'; if (pg.style.minHeight !== mh) pg.style.minHeight = mh;
-  const g = pg.querySelector('.rgrid'), t = g && g.querySelector('.rt'); if (!t) return;
-  g.classList.add('meas'); const hd = pg.querySelector('.rhead'), th = t.offsetHeight; g.classList.remove('meas'); if (th < 40 || h < 200) return; const avail = h - hd.offsetHeight - 10 - 54;
-  const n = Math.max(1, Math.floor(avail / Math.max(62, th))), gt = `repeat(${n}, ${Math.max(62, Math.min(76, Math.floor(avail / n)))}px)`; if (g.style.gridTemplateRows !== gt) g.style.gridTemplateRows = gt;
+  const g = pg.querySelector('.rgrid'), hd = pg.querySelector('.rhead'); if (!g || h < 200) return;
+  const N = S.recipes.length, fit = a => Math.max(1, Math.floor((a + 10) / 104)); let av = h - hd.offsetHeight - 10; if (N > fit(av)) av -= 54;
+  const n = fit(av), rows = Math.min(n, N), gt = `repeat(${rows}, ${Math.min(150, Math.floor((av - 10 * (rows - 1)) / rows))}px)`; if (g.style.gridTemplateRows !== gt) g.style.gridTemplateRows = gt;
+  const ok = ac && top + pg.offsetHeight + acH <= nav.getBoundingClientRect().top; if (ok) sc.scrollTop = 0; sc.style.overflowY = ok ? 'hidden' : '';
   if (n !== recRPP) { const first = recPage * recRPP; recRPP = n; recPage = Math.floor(first / n); renderMeals(); }
 };
 const fitRec = () => requestAnimationFrame(fitRecNow);
@@ -4854,16 +4858,12 @@ const renderMeals = () => {
   recs.sort((a, b) => (!!b.fav - !!a.fav) || (SRT[recSort] || SRT.az)(a, b));
   const RPP = recRPP, nP = Math.max(1, Math.ceil(recs.length / RPP)); recPage = Math.min(recPage, nP - 1);
   const cards = recs.slice(recPage * RPP, recPage * RPP + RPP).map(r => { const {per} = recTotals(r), k = E2K[(r.emoji || '').replace(/️/g, '')] || 'plate', col = (ICO.k[k] || ['', '#FFB347'])[1], u = uses[r.id] || 0;
-    const ep = (per.p || 0) * 4, ec = (per.c || 0) * 4, ef = (per.f || 0) * 9, et = ep + ec + ef || 1;
-    const seg = (v, c) => v > 0 ? `<i style="flex:${(v / et).toFixed(3)};background:${c}"></i>` : '';
-    const lg = (lab, v, c) => `<span><i style="background:${c}"></i><b>${Math.round(v || 0)}</b>g ${lab}</span>`, hp = per.kcal > 0 && ep / per.kcal >= .3;
-    const mx = Math.max(per.p || 0, per.c || 0, per.f || 0, 1), mb = (l, v, c) => `<div><span>${l}</span><i><u style="width:${Math.round((v || 0) / mx * 100)}%;background:${c}"></u></i><b>${Math.round(v || 0)}</b></div>`;
-    return `<button class="rt rec" data-id="${r.id}" style="--rc:${col}">
-      <div class="rt-h"><div class="rt-ic">${icE(r.emoji)}</div><span class="rt-fav ${r.fav ? 'on' : ''} ${favAnim === r.id ? 'anim' : ''}" data-fav="${r.id}" aria-label="Favori"><i class="lq"></i><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span></div>
-      <b class="rt-n">${esc(r.name)}</b>
-      <small class="rt-s">${hp ? '<em>Protéiné</em>' : ''}${u ? `${u}× · ` : ''}${last[r.id] ? ago(last[r.id]) : r.ingredients.length + ' ingr.'}</small>
-      <div class="rt-m">${mb('P', per.p, 'var(--pro)')}${mb('G', per.c, 'var(--carb)')}${mb('L', per.f, 'var(--fat)')}</div>
-      <div class="rt-f"><div class="rt-k"><b>${fmt(per.kcal)}</b><small>kcal</small></div><span class="rt-add" data-qa="${r.id}" aria-label="Ajouter au repas"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></div></button>`; }).join('');
+    const ep = (per.p || 0) * 4, hp = per.kcal > 0 && ep / per.kcal >= .3;
+    return `<button class="tkr rec" data-id="${r.id}">
+      <div class="tk-l"><div class="tk-h"><span class="rt-fav ${r.fav ? 'on' : ''} ${favAnim === r.id ? 'anim' : ''}" data-fav="${r.id}" aria-label="Favori"><i class="lq"></i><svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg></span><b>${esc(r.name)}</b></div>
+      <div class="fi-m"><span style="color:var(--pro)">P<b>${Math.round(per.p || 0)}</b></span><span style="color:var(--carb)">G<b>${Math.round(per.c || 0)}</b></span><span style="color:var(--fat)">L<b>${Math.round(per.f || 0)}</b></span></div>
+      <small>${hp ? '<em>Protéiné</em>' : ''}${u ? `${u}× · ` : ''}${last[r.id] ? ago(last[r.id]) : r.ingredients.length + ' ingr.'}</small></div>
+      <div class="tk-r"><b>${fmt(per.kcal)}</b><small>kcal</small><span class="rt-add" data-qa="${r.id}" aria-label="Ajouter au repas"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></div></button>`; }).join('');
   el.innerHTML = `<div class="rpage"><div class="rhead"><div><h2>Mes recettes</h2><small>${recs.length} recette${recs.length > 1 ? 's' : ''}</small></div>
     <button id="recAdd" aria-label="Nouvelle recette"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
     ${false ? `<label class="rsrch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="recQ" placeholder="Rechercher une recette ou un ingrédient" value="${esc(recQ)}" autocomplete="off"></label>
