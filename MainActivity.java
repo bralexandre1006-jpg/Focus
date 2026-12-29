@@ -10,6 +10,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(StepCounterPlugin.class);
         registerPlugin(HealthPlugin.class);
         registerPlugin(OcrPlugin.class);
+        registerPlugin(WatchLink.Link.class);
         super.onCreate(savedInstanceState);
     }
 }

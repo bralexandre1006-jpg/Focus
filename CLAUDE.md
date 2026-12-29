@@ -29,6 +29,7 @@ Chaque APK doit s'installer par-dessus la version existante, sans désinstallati
 - Java natif (package `com.alexandre.focus`) : `MainActivity`, `StepCounterPlugin` (pas, Google Fitness), `MidnightReceiver` (minuit/boot), `FocusWidget` (+ `$Small`, `$Wide`, `$Large`), `WidgetConfigActivity`, `WidgetTicker`, `RestTimer`.
 - `widget-res.zip` : res widgets, sons de repos, polices. `icones-focus.zip`, `icones-android.zip` : icônes.
 - Fonctions : muscu (programmes, routines, séances, historique, stats, records, minuteur), podomètre + badges, nutrition (repas, recettes, scan code-barres ML Kit), poids, widgets, rappels, sauvegarde auto hebdo (Filesystem → Documents/Focus).
+- `montre/` : app Redmi Watch 6 (Xiaomi Vela, `.rpk`, package `com.alexandre.focus`, `npx aiot release`, signée avec `debug.keystore` converti en `sign/`, non committé). Lien : montre ↔ RST Fitness ↔ `WatchLink.java` (file d'attente `focus_watch`) ↔ `wlImport`/`wlRoutines` dans `index.html`. Messages : `?` demande, `R` routines, `W` séance, `K` accusé.
 - Non utilisés : `build_1.yml`, `Focus-APK.zip`.
 
 ## Build (GitHub Actions)

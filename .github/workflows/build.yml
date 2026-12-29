@@ -6,6 +6,7 @@ on:
       - 'desktop/**'
       - '.github/workflows/build-desktop.yml'
       - 'iphone/**'
+      - 'montre/**'
       - '.github/workflows/iphone.yml'
   workflow_dispatch:
 
@@ -43,7 +44,7 @@ jobs:
           npx cap add android
           cp StepCounterPlugin.java HealthPlugin.java OcrPlugin.java MainActivity.java android/app/src/main/java/com/alexandre/focus/
           if [ -f MidnightReceiver.java ]; then cp MidnightReceiver.java android/app/src/main/java/com/alexandre/focus/; fi
-          cp FocusWidget.java WidgetConfigActivity.java RestTimer.java WidgetTicker.java GoalAlert.java WatchSync.java android/app/src/main/java/com/alexandre/focus/
+          cp FocusWidget.java WidgetConfigActivity.java RestTimer.java WidgetTicker.java GoalAlert.java WatchSync.java WatchLink.java android/app/src/main/java/com/alexandre/focus/
 
       - name: Permissions Android
         run: |
@@ -89,6 +90,9 @@ jobs:
               <receiver android:name=".WidgetTicker" android:exported="false" />
               <receiver android:name=".GoalAlert" android:exported="false" />
               <receiver android:name=".WatchSync" android:exported="false" />
+              <receiver android:name=".WatchLink" android:exported="true">
+                  <intent-filter><action android:name="com.alexandre.rstfitness.DE_MONTRE" /></intent-filter>
+              </receiver>
               </application>""", 1)
           open(p,'w').write(s)
           PY
@@ -103,7 +107,7 @@ jobs:
               <uses-permission android:name="android.permission.health.READ_WEIGHT" />
               <uses-permission android:name="android.permission.health.READ_STEPS" />
               <uses-permission android:name="android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND" />
-              <queries><package android:name="com.google.android.apps.healthdata" /></queries>
+              <queries><package android:name="com.google.android.apps.healthdata" /><package android:name="com.alexandre.rstfitness" /></queries>
           </manifest>''', 1)
           s=s.replace('</application>', '''    <activity-alias android:name="HealthRationale" android:exported="true" android:targetActivity=".MainActivity">
                   <intent-filter><action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" /></intent-filter>
