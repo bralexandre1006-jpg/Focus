@@ -15,7 +15,7 @@
       await wait(150);
       try { if (String((await FS().readFile({ path: 'fait', directory: 'DOCUMENTS', encoding: 'utf8' })).data).trim() === n) return; } catch (e) {}
     }
-    log('ERREUR photo non prise', n);
+    log('photo sautee', n);
   };
   var css = function (v) { var d = document.createElement('div'); d.style.cssText = 'position:fixed;visibility:hidden;height:env(' + v + ')'; document.body.appendChild(d); var h = d.offsetHeight; d.remove(); return h; };
   // Boutons sous l'encoche ou la barre du bas, textes qui sortent de l'écran

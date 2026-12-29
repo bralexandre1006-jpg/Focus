@@ -36,8 +36,15 @@ final class ParcoursTests: XCTestCase {
             let all = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Turn On All' OR label BEGINSWITH 'Tout activer'")).firstMatch
             if all.exists {
                 all.tap(); sleep(1); photo("feuille-sante")
-                app.buttons.matching(NSPredicate(format: "label IN {'Allow', 'Autoriser'}")).firstMatch.tap()
-                health = true; sleep(1); continue
+                // Le bouton peut ignorer un appui donné pendant l'animation : on insiste jusqu'à ce que la feuille parte
+                let sheet = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Turn O' OR label BEGINSWITH 'Tout ' OR label IN {'Health Access', 'Accès à Santé'}")).firstMatch
+                for _ in 0..<6 where sheet.exists {
+                    let b = app.buttons.matching(NSPredicate(format: "label IN {'Allow', 'Autoriser'}")).allElementsBoundByIndex.last { $0.frame.minY > 400 }
+                    print("bouton Santé", b?.debugDescription.prefix(200) ?? "absent")
+                    b?.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+                    sleep(3)
+                }
+                health = !sheet.exists; photo("apres-sante"); continue
             }
             usleep(500_000)
         }

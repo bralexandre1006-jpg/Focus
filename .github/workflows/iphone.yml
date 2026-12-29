@@ -41,26 +41,6 @@ jobs:
       - name: Captures
         run: bash iphone/captures.sh build/Build/Products/Debug-iphonesimulator/App.app captures
 
-      - name: Parcours d'un nouvel utilisateur
-        if: ${{ !cancelled() }}
-        run: |
-          set -o pipefail
-          ruby -e "require 'xcodeproj'" 2>/dev/null || sudo gem install xcodeproj --no-document
-          cp -R ios/App/App.xcodeproj avant.xcodeproj
-          cp ios/App/App/Info.plist avant.plist
-          /usr/libexec/PlistBuddy -c "Add :NSHealthUpdateUsageDescription string 'Test : ecrit des pas'" ios/App/App/Info.plist
-          ruby iphone/parcours.rb
-          mkdir -p captures/parcours
-          DEV=$(xcrun simctl list devices available | grep -E '^ +iPhone' | grep -vE 'Air|Max|Plus|SE|e \(' | grep -oE '[0-9A-F-]{36}' | tail -1)
-          xcrun simctl shutdown all || true
-          xcrun simctl erase "$DEV"
-          OK=0
-          TEST_RUNNER_PHOTOS="$PWD/captures/parcours" xcodebuild test -project ios/App/App.xcodeproj -scheme Parcours -destination "id=$DEV" -derivedDataPath build-test CODE_SIGN_IDENTITY=- > xcode-test.log 2>&1 || OK=1
-          grep -nE 'error:|XCTAssert|Test Case|TEST (SUCC|FAIL)|Focus test' xcode-test.log | head -40 || true
-          rm -rf ios/App/App.xcodeproj && mv avant.xcodeproj ios/App/App.xcodeproj
-          mv avant.plist ios/App/App/Info.plist
-          exit $OK
-
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -88,3 +68,54 @@ jobs:
         with:
           name: Focus-iPhone
           path: Focus.ipa
+
+  parcours:
+    runs-on: macos-26
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Preparer le projet
+        run: |
+          mkdir -p www
+          cp index.html exlib.js www/
+          cp -r badges www/badges
+          npm init -y
+          npm i @capacitor/core@8.7.2 @capacitor/cli@8.7.2 @capacitor/ios@8.7.2 @capacitor/local-notifications@8.3.2 @capacitor/haptics@8.0.3 @capacitor/filesystem@8.1.7 @capacitor/share@8.0.4 @capacitor/app@8.1.3 @capacitor/keyboard@8.0.7
+          python3 iphone/prepare.py web
+          npx cap add ios
+          python3 iphone/prepare.py ios
+          plutil -lint ios/App/App.xcodeproj/project.pbxproj ios/App/App/Info.plist ios/App/App/App.entitlements
+
+      - name: Parcours d'un nouvel utilisateur
+        run: |
+          set -o pipefail
+          ruby -e "require 'xcodeproj'" 2>/dev/null || sudo gem install xcodeproj --no-document
+          cp -R ios/App/App.xcodeproj avant.xcodeproj
+          cp ios/App/App/Info.plist avant.plist
+          /usr/libexec/PlistBuddy -c "Add :NSHealthUpdateUsageDescription string 'Test : ecrit des pas'" ios/App/App/Info.plist
+          ruby iphone/parcours.rb
+          mkdir -p captures/parcours
+          DEV=$(xcrun simctl list devices available | grep -E '^ +iPhone' | grep -vE 'Air|Max|Plus|SE|e \(' | grep -oE '[0-9A-F-]{36}' | tail -1)
+          xcrun simctl shutdown all || true
+          xcrun simctl erase "$DEV"
+          OK=0
+          TEST_RUNNER_PHOTOS="$PWD/captures/parcours" xcodebuild test -project ios/App/App.xcodeproj -scheme Parcours -destination "id=$DEV" -derivedDataPath build-test CODE_SIGN_IDENTITY=- > xcode-test.log 2>&1 || OK=1
+          grep -nE 'error:|XCTAssert|Test Case|TEST (SUCC|FAIL)|Focus test' xcode-test.log | head -40 || true
+          rm -rf ios/App/App.xcodeproj && mv avant.xcodeproj ios/App/App.xcodeproj
+          mv avant.plist ios/App/App/Info.plist
+          exit $OK
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parcours-iphone
+          path: |
+            captures/parcours
+            xcode-test.log
