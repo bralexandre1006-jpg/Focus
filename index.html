@@ -1682,13 +1682,6 @@ body.lite .wb .wl small{font-size:11px}
 .ring .mid .pct.p4{font-size:12px!important;letter-spacing:-.04em}
 
 /* Repas : mes aliments */
-.fitem2{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
-.fitem2:first-child{border-top:0}
-.fitem2 .fi{flex:1;min-width:0}
-.fitem2 b{display:flex;align-items:center;gap:6px;font-size:15px;min-width:0}
-.fitem2 b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fitem2 small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
-.fitem2 em{font-style:normal;opacity:.7}
 .tag{font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;background:rgba(90,184,255,.16);color:var(--wgt);flex-shrink:0;text-transform:uppercase;letter-spacing:.04em}
 /* bouton ? et fenêtre d'explication */
 .qbtn{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.08);color:var(--mut);font-size:12px;font-weight:800;display:inline-grid;place-items:center;flex-shrink:0;position:relative;line-height:1}
@@ -3116,7 +3109,10 @@ body.kb #recModal .nu-h{display:none}body.kb #recModal .nu-n{padding-top:12px}.n
 .nu-ig:focus-within b{color:var(--txt)}.nu-ig:focus-within input,.nu-ig:focus-within u{color:var(--acc)}
 .nu-ph{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:700;color:var(--acc);padding:12px}.nu-ph svg{width:22px;height:22px}.nu-ph.busy{opacity:.5;pointer-events:none}
 #foodsModal .mhead{padding:14px 18px 6px}#foodsModal .mhead h4{font-size:25px}#foodsModal .mbody{padding:0 18px 20px}
-.fitem2{border:0;min-height:58px;padding:0}.fitem2 b{font-size:18px;font-weight:700;letter-spacing:-.02em;display:block}.fitem2 small{font-size:13px}.fitem2>em{font-size:17px;font-weight:800;opacity:1;color:var(--acc)}.fitem2 .fdel{width:34px;font-size:14px;color:#5C5C68}
+.fitem2{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 4px 12px 14px;margin-bottom:9px}.fitem2 .fi{flex:1;min-width:0}.fitem2 .fi>b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi-m{display:flex;gap:11px;margin-top:5px;font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden}.fi-m b{font-weight:700;color:var(--txt);margin-left:3px}.fi-m small{font-size:12.5px;font-weight:600;color:var(--mut);overflow:hidden;text-overflow:ellipsis}
+.fi-k{text-align:right;flex:none}.fi-k b{display:block;font-size:21px;font-weight:800;letter-spacing:-.04em;line-height:1.15}.fi-k small{font-size:12px;font-weight:700;color:var(--mut);white-space:nowrap}.fitem2 .fdel{width:38px;height:44px;font-size:13px;color:#6A6A76}
+#foodSearchW{margin-bottom:12px!important}
 .rqa-s .nu-m{gap:0;justify-content:space-between;padding:0 8px;margin:4px 0 8px}.rqa-s .nu-m button{font-size:19px;font-weight:800;width:48px;height:46px}.rqa-s .nu-m button.on{color:var(--acc)}.rqa-s .nu-r.on b{color:var(--txt)}
 .aikc,.aimac label{background:none!important;border:0!important;box-shadow:none!important}.aikc{padding:6px 0!important}.aimac{border-top:1px solid var(--line);padding-top:4px}.aimac label{padding:8px 0;border-radius:0}
 #recList .rgrid{grid-template-columns:1fr;gap:0}#recList .rt{background:none!important;border:0!important;box-shadow:none!important;border-radius:0;padding:9px 2px!important;display:grid!important;grid-template-columns:30px 1fr auto auto;grid-template-rows:auto auto;align-content:center;align-items:center!important;gap:1px 10px;border-top:1px solid var(--line)!important}#recList .rt::before,#recList .rt::after{display:none!important}#recList .rt:first-child{border-top:0!important}
@@ -3250,7 +3246,7 @@ body.kb #recModal .nu-h{display:none}body.kb #recModal .nu-n{padding-top:12px}.n
     <div class="card acc" id="accFoods">
       <button class="acc-h"><h3><i style="background:var(--cal)"></i>Mes aliments</h3><small id="accFoodsI"></small><svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="acc-b"><div class="acc-i">
-        <label class="field hidden srx cl" id="foodSearchW" style="margin-bottom:6px"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg><input id="foodSearch" placeholder="Rechercher un aliment" autocomplete="off"></label>
+        <label class="field hidden srx" id="foodSearchW" style="margin-bottom:6px"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg><input id="foodSearch" placeholder="Rechercher un aliment" autocomplete="off"></label>
         <div id="foodList2"></div>
       </div></div>
     </div>
@@ -4819,7 +4815,8 @@ const renderFoods = () => {
   if (!list.length) { el.innerHTML = '<div class="empty">Aucun aliment trouvé</div>'; return; }
   el.innerHTML = list.map(([k,f]) => `<div class="fitem2">
       <div class="fi"><b>${esc(f.name)}</b>
-      <small>P ${s1(f.p)} · G ${s1(f.c)} · L ${s1(f.f)}${f.tot ? ' · repas entier' : ''}${f.pw ? ` · pièce ${fmt(f.pw)} g` : ''}${scanned.has(k) ? ' · scanné' : ''}</small></div><em>${fmt(f.kcal)}</em>
+      <div class="fi-m"><span style="color:var(--pro)">P<b>${s1(f.p) || 0}</b></span><span style="color:var(--carb)">G<b>${s1(f.c) || 0}</b></span><span style="color:var(--fat)">L<b>${s1(f.f) || 0}</b></span>${f.pw || scanned.has(k) ? `<small>${f.pw ? `pièce ${fmt(f.pw)} g` : 'scanné'}</small>` : ''}</div></div>
+      <div class="fi-k"><b>${fmt(f.kcal)}</b><small>kcal ${f.tot ? 'la portion' : 'pour 100 g'}</small></div>
       <button class="fdel" data-fk="${esc(k)}" aria-label="Supprimer">✕</button></div>`).join('');
   $$('#foodList2 [data-fk]').forEach(b => b.onclick = async () => {
     const f = S.foods[b.dataset.fk]; if (!f) return;
@@ -4830,8 +4827,6 @@ const renderFoods = () => {
   });
 };
 $('#foodSearch').addEventListener('input', renderFoods);
-$('#foodSearchW').addEventListener('click', () => { const w = $('#foodSearchW'); if (w.classList.contains('cl')) { w.classList.remove('cl'); setTimeout(() => $('#foodSearch').focus(), 120); sfx.tap(); buzz(); } });
-$('#foodSearch').addEventListener('blur', () => { if (!$('#foodSearch').value.trim()) $('#foodSearchW').classList.add('cl'); });
 /* recettes : la page s'arrête pile au-dessus de la barre d'onglets */
 const fitRecNow = () => {
   const sc = $('#s-meals'), pg = $('#recList .rpage'), nav = $('nav') || $('.nav') || $('.tabbar'), ac = $('#accFoods'); if (!sc || !pg || !nav) return;
