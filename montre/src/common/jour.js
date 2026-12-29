@@ -21,5 +21,5 @@ const part = (n, a, b) => pas(Math.max(0, Math.min(1, (n - a) / (b - a))))
 /* animation de lancement, une image toutes les 40 ms */
 export const FIN = 38
 export const scene = n => { const a = part(n, 0, 9), b = part(n, 5, 14), r = Math.round(part(n, 18, 26) * 720), m = Math.max(0, n - 28) / (FIN - 28)
-  return { ax: Math.round(97 - 420 * (1 - a)), ay: Math.round(107 + 224 * (1 - a)), bx: Math.round(97 + 420 * (1 - b)),
+  return { ax: Math.round(86 - 420 * (1 - a)), ay: Math.round(117 + 224 * (1 - a)), bx: Math.round(86 + 420 * (1 - b)),
     phase: n < 15 ? 1 : n < 18 ? 2 : r < 700 ? 3 : 4, r, rx: Math.round(216 - r / 2), ry: Math.round(257 - r / 2), py: -Math.round(m * m * 560) } }
