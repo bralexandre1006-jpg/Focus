@@ -6485,10 +6485,17 @@ const deltaOf = (st, prev, uni) => {
 let woSaveT = null;
 const woSave = () => { if (woEdit) return; clearTimeout(woSaveT); woSaveT = setTimeout(save, 400); };
 const NOTE_IC = '<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const wBest = name => { let b = null; (S.workouts || []).forEach(x => (x.ex || []).forEach(e => { if (e.name !== name) return; (e.sets || []).forEach(st => { const k = num(st.kg); if (k > 0 && (!b || k > b.kg || (k === b.kg && (st.reps || 0) > b.reps))) b = { kg: k, reps: st.reps || 0 }; }); })); return b; };
-const wStats = (e, prev) => { const p = prev && prev[0], b = wBest(e.name);
+/* séries de la séance affichée : validées, plus celle en cours de saisie */
+let woTyp = null;
+const wLive = (e, prev) => e.sets.map((st, i) => ({ st, p: prev && prev[i] })).filter(({ st }) => st.done || (st === woTyp && num(st.reps) > 0)).map(({ st, p }) => ({ kg: num(st.kg === '' && p ? p.kg : st.kg), reps: num(st.reps) }));
+const woLive = (box, e, prev) => { const x = box.querySelector('.wxs'), g = box.querySelector('.wf-evo'); if (!x || !g) return;
+  const h = wStats(e, prev); if (box._ws !== h) { box._ws = h; x.innerHTML = h; }
+  const t = document.createElement('div'); t.innerHTML = wEvo(e, prev); const n = t.firstElementChild;
+  if (n.dataset.pts !== g.dataset.pts || n.className !== g.className || (!n.dataset.pts && n.textContent !== g.textContent)) { g.replaceWith(n); requestAnimationFrame(woFit); } };
+const wBest = (name, skip, live) => { let b = null; (S.workouts || []).filter(x => x.id !== skip).concat(live ? { ex: [{ name, sets: live }] } : []).forEach(x => (x.ex || []).forEach(e => { if (e.name !== name) return; (e.sets || []).forEach(st => { const k = num(st.kg); if (k > 0 && (!b || k > b.kg || (k === b.kg && (st.reps || 0) > b.reps))) b = { kg: k, reps: st.reps || 0 }; }); })); return b; };
+const wStats = (e, prev) => { const p = prev && prev[0], cur = (woCur() || {}).id, lv = wLive(e, prev), b = wBest(e.name, cur, lv);
   const c = (l, v) => `<div><small>${l}</small><b>${v.replace(' kg × ', '<u> kg × </u>').replace(' fois', '<u> fois</u>')}</b></div>`;
-  return c('Dernière fois', p ? `${kgTxt(p.kg)} kg × ${p.reps}` : '—') + c('Record', b ? `${kgTxt(b.kg)} kg × ${b.reps}` : '—') + c('Déjà fait', `${(S.workouts || []).filter(x => (x.ex || []).some(q => q.name === e.name)).length} fois`); };
+  return c('Dernière fois', p ? `${kgTxt(p.kg)} kg × ${p.reps}` : '—') + c('Record', b ? `${kgTxt(b.kg)} kg × ${b.reps}` : '—') + c('Déjà fait', `${(S.workouts || []).filter(x => x.id !== cur && (x.ex || []).some(q => q.name === e.name)).length + (lv.length ? 1 : 0)} fois`); };
 const wNext = (w, ei) => { const n = w.ex[ei + 1]; if (!n) return `<div class="wxn-c"><div><small>Ensuite</small><b>Dernier exercice</b><span>Plus qu'à terminer la séance</span></div></div>`;
   const p = lastSetsFor(n.name, w.id), p0 = p && p[0];
   return `<div class="wxn-c"><i class="wmq sm" data-c="${esc(n.cat)}"></i><div><small>Ensuite</small><b>${esc(n.name)}</b><span>${n.target} série${n.target > 1 ? 's' : ''} · ${n.repMin && n.repMax && n.repMin !== n.repMax ? `${n.repMin}–${n.repMax}` : (n.repMax || n.repMin || '?')} rép.${p0 ? ` · dernière fois ${kgTxt(p0.kg)} kg` : ''}</span></div></div>`; };
@@ -6519,7 +6526,7 @@ const renderWo = () => {
           <button class="wnb ${st.note ? 'has' : ''}" aria-label="Note">${NOTE_IC}</button>
           <span class="wdc">${deltaOf(st, p, e.uni)}</span></div>
           <div class="wnt">${st.note ? `<span class="me">${esc(st.note)}</span>` : p && p.note ? `<span class="pv">Dernière fois : ${esc(p.note)}</span>` : ''}</div></div>`; }).join('')}
-      <div class="wxs">${wStats(e, prev)}</div><div class="wrx">${wEvo(e)}<div class="wrt"></div></div><div class="wfill">${wFill(e, prev)}</div><div class="wrest"></div><div class="wxn">${wNext(w, ei)}</div>
+      <div class="wxs">${wStats(e, prev)}</div><div class="wrx">${wEvo(e, prev)}<div class="wrt"></div></div><div class="wfill">${wFill(e, prev)}</div><div class="wrest"></div><div class="wxn">${wNext(w, ei)}</div>
       <div class="wex-f"><button data-add="1">+ Série</button>${e.sets.length > 1 ? '<button data-del="1">Retirer la dernière</button>' : ''}</div>
     </div>`; }).join('') + `<div class="wnav" id="woNav"></div><button class="wo-quit ${woEdit ? '' : 'hidden'}" id="woQuit">${woEdit ? 'Annuler les modifications' : 'Abandonner la séance'}</button>`;
   wMq();
@@ -6527,10 +6534,10 @@ const renderWo = () => {
     const mb = box.querySelector('[data-memo]'); if (mb) mb.onclick = () => openNote({ get note() { return e.memo || ''; }, set note(v) { e.memo = v; } }, null, () => { box.querySelector('.wfill').innerHTML = wFill(e, prev); woSave(); renderWo(); });
     box.querySelectorAll('.wset').forEach(row => { const si = +row.dataset.s, st = e.sets[si], p = prev && prev[si];
       row.querySelectorAll('.wi').forEach(inp => {
-        inp.oninput = () => { if (inp.dataset.f === 'kg') { const c = inp.value.replace(/[^\d.,]/g, '').replace(/^(\d*[.,]\d{0,2}).*$/, '$1'); if (c !== inp.value) inp.value = c; } else { const c = inp.value.replace(/\D/g, '').slice(0, 3); if (c !== inp.value) inp.value = c; } st[inp.dataset.f] = inp.value; row.querySelector('.wdc').innerHTML = deltaOf(st, p, e.uni); woSave(); autoNext(inp, p, e); };
+        inp.oninput = () => { if (inp.dataset.f === 'kg') { const c = inp.value.replace(/[^\d.,]/g, '').replace(/^(\d*[.,]\d{0,2}).*$/, '$1'); if (c !== inp.value) inp.value = c; } else { const c = inp.value.replace(/\D/g, '').slice(0, 3); if (c !== inp.value) inp.value = c; } st[inp.dataset.f] = inp.value; row.querySelector('.wdc').innerHTML = deltaOf(st, p, e.uni); woTyp = st; woLive(box, e, prev); woSave(); autoNext(inp, p, e); };
         if (inp.dataset.f === (e.uni ? 'repsR' : 'reps')) inp.onchange = () => { if (inp.value !== '' && !woEdit) markDone(e, st, row, si, p, true); };
       });
-      row.querySelector('.wn').onclick = () => { if (st.done && Date.now() - (doneAt.get(st) || 0) < 600) return; if (st.done) { st.done = false; row.classList.remove('done'); row.querySelector('.wn').textContent = si + 1; row.closest('.wex').classList.remove('complete'); woProgress(); sfx.tap(); buzz(); woSave(); } else markDone(e, st, row, si, p, false); };
+      row.querySelector('.wn').onclick = () => { if (st.done && Date.now() - (doneAt.get(st) || 0) < 600) return; if (st.done) { st.done = false; woTyp = null; row.classList.remove('done'); row.querySelector('.wn').textContent = si + 1; row.closest('.wex').classList.remove('complete'); woLive(box, e, prev); woProgress(); sfx.tap(); buzz(); woSave(); } else markDone(e, st, row, si, p, false); };
       row.querySelector('.wnb').onclick = () => openNote(st, p, () => {
         row.querySelector('.wnb').classList.toggle('has', !!st.note);
         row.querySelector('.wnt').innerHTML = st.note ? `<span class="me">${esc(st.note)}</span>` : p && p.note ? `<span class="pv">Dernière fois : ${esc(p.note)}</span>` : ''; woSave(); woFit(); });
@@ -6555,9 +6562,10 @@ const wGoal = (e, prev) => { const ok = (prev || []).filter(x => num(x.reps) > 0
   const up = hi && ok.every(x => +x.reps >= hi), step = kg >= 40 ? 2.5 : kg >= 10 ? 1 : 0.5;
   const t = up ? { kg: kg + step, r: lo || rp, d: `+${kgTxt(step)} kg` } : { kg, r: rp + 1, d: '+1 rép.' };
   return `<div class="wf-c wf-g"><small>Objectif du jour</small><b>${kgTxt(t.kg)}<i> kg × </i>${t.r}</b><em>${t.d} vs dernière fois</em></div>`; };
-const wEvo = e => { const k = exKey(e.name), cur = (woCur() || {}).id;
-  const pts = S.workouts.filter(w => w.id !== cur).map(w => { const x = w.ex.find(z => exKey(z.name) === k), ok = x && x.sets.filter(st => num(st.reps) > 0); if (!ok || !ok.length) return null;
-    const b = ok.reduce((m, st) => num(st.kg) > num(m.kg) || (num(st.kg) === num(m.kg) && +st.reps > +m.reps) ? st : m, ok[0]); return { t: w.start, kg: num(b.kg), r: +b.reps }; }).filter(Boolean).sort((a, b) => a.t - b.t).slice(-10);
+const wEvo = (e, prev) => { const k = exKey(e.name), cur = (woCur() || {}).id;
+  const lv = wLive(e, prev), all = S.workouts.filter(w => w.id !== cur); if (lv.length) all.push({ start: woCur().start, now: !woEdit, ex: [{ name: e.name, sets: lv }] });
+  const pts = all.map(w => { const x = w.ex.find(z => exKey(z.name) === k), ok = x && x.sets.filter(st => num(st.reps) > 0); if (!ok || !ok.length) return null;
+    const b = ok.reduce((m, st) => num(st.kg) > num(m.kg) || (num(st.kg) === num(m.kg) && +st.reps > +m.reps) ? st : m, ok[0]); return { t: w.start, kg: num(b.kg), r: +b.reps, ...(w.now ? { now: 1 } : {}) }; }).filter(Boolean).sort((a, b) => a.t - b.t).slice(-10);
   if (pts.length < 2) return `<div class="wf-evo wf-e0"><small>Évolution</small><span>${pts.length ? 'Encore une séance et ta courbe apparaîtra ici.' : 'Ta courbe de progression apparaîtra ici après 2 séances.'}</span></div>`;
   const W = 300, H = 100, lo = Math.min(...pts.map(p => p.kg)), hi = Math.max(...pts.map(p => p.kg)), rg = hi - lo || 1;
   const xy = pts.map((p, i) => [8 + i / (pts.length - 1) * (W - 16), H - 14 - (p.kg - lo) / rg * (H - 32)]), d = xy.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' ');
@@ -6568,7 +6576,7 @@ const wEvo = e => { const k = exKey(e.name), cur = (woCur() || {}).id;
     <div class="wf-dots">${xy.map((q, i) => `<i data-pi="${i}" style="left:${q[0] / W * 100}%;top:${q[1] / H * 100}%" class="${i === xy.length - 1 ? 'l' : ''}"></i>`).join('')}</div>
     <div class="wf-ef">${evoInfo(pts, pts.length - 1)}</div></div>`; };
 const evoInfo = (pts, i) => { const x = pts[i], y = pts[i - 1], dk = y ? Math.round((x.kg - y.kg) * 10) / 10 : null, dr = y ? x.r - y.r : null;
-  return `<span>${i === pts.length - 1 ? 'Dernière' : new Date(x.t).toLocaleDateString('fr-BE', { day: 'numeric', month: 'short' })} · <b>${kgTxt(x.kg)} kg × ${x.r}</b></span><span class="wf-dd">${y ? `${dk ? `<em class="${dk > 0 ? 'up' : 'dn'}">${dk > 0 ? '+' : '−'}${kgTxt(Math.abs(dk))} kg</em>` : ''}${dr ? `<em class="${dr > 0 ? 'up' : 'dn'}">${dr > 0 ? '+' : '−'}${Math.abs(dr)} rép.</em>` : ''}${!dk && !dr ? '<em>= identique</em>' : ''}` : '<em>1re séance</em>'}</span>`; };
+  return `<span>${x.now ? 'Aujourd\'hui' : i === pts.length - 1 ? 'Dernière' : new Date(x.t).toLocaleDateString('fr-BE', { day: 'numeric', month: 'short' })} · <b>${kgTxt(x.kg)} kg × ${x.r}</b></span><span class="wf-dd">${y ? `${dk ? `<em class="${dk > 0 ? 'up' : 'dn'}">${dk > 0 ? '+' : '−'}${kgTxt(Math.abs(dk))} kg</em>` : ''}${dr ? `<em class="${dr > 0 ? 'up' : 'dn'}">${dr > 0 ? '+' : '−'}${Math.abs(dr)} rép.</em>` : ''}${!dk && !dr ? '<em>= identique</em>' : ''}` : '<em>1re séance</em>'}</span>`; };
 document.addEventListener('click', ev => { const d = ev.target.closest('.wf-dots i[data-pi]'); if (!d) return; const box = d.closest('.wf-evo'); let pts; try { pts = JSON.parse(box.dataset.pts); } catch (e) { return; }
   box.querySelectorAll('.wf-dots i').forEach(x => x.classList.toggle('l', x === d)); box.querySelector('.wf-ef').innerHTML = evoInfo(pts, +d.dataset.pi); buzz(); });
 const wFill = (e, prev) => `<div class="wf-row"><button class="wf-c wf-n" data-memo="1"><small>Notes</small>${e.memo ? `<span>${esc(e.memo)}</span>` : '<span class="ph">Touche pour ajouter une note</span>'}</button></div>`;
@@ -6642,6 +6650,7 @@ const markDone = (e, st, row, si, p, fromReps) => {
       tone([784, 988, 1319], .1, 'triangle', .12); buzz('heavy');
     } else { tone([660, 880], .07, 'sine', .07); buzz('medium'); }
     const box = row.closest('.wex');
+    woLive(box, e, lastSetsFor(e.name, w && w.id));
     if (e.sets.every(x => x.done) && !box.classList.contains('complete')) { box.classList.add('complete'); setTimeout(() => { tone([523, 659, 784], .09, 'sine', .08); }, 180); }
     woProgress(); woSave();
   }
