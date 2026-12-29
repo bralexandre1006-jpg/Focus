@@ -1,6 +1,7 @@
 import AVFoundation
 import Capacitor
 import CoreMotion
+import AudioToolbox
 import HealthKit
 import UIKit
 import UserNotifications
@@ -45,11 +46,23 @@ class FocusSteps: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "restPreview", returnType: CAPPluginReturnPromise)
     ]
 
-    static let restId = "9500"
+    // Pas un nombre : au démarrage, la page annule toutes les alertes numérotées
+    static let restId = "focus.rest"
     private let pedometer = CMPedometer()
     private let store = HKHealthStore()
     private var player: AVAudioPlayer?
     private var live = false
+    private var lastTick = Date.distantPast
+    private var restEnd = Date.distantPast
+    private var restFallback: DispatchWorkItem?
+
+    override func load() {
+        #if targetEnvironment(simulator)
+        if ProcessInfo.processInfo.arguments.contains("-captures") { UNUserNotificationCenter.current().requestAuthorization(options: FocusAlerts.options) { _, _ in } }
+        #endif
+        // La réponse à « autoriser les notifications » arrive après le premier envoi : on reprogramme au retour dans l'app
+        NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in FocusAlerts.replan() }
+    }
 
     @objc func isAvailable(_ call: CAPPluginCall) {
         call.resolve(["available": CMPedometer.isStepCountingAvailable() || HKHealthStore.isHealthDataAvailable()])
@@ -70,7 +83,11 @@ class FocusSteps: CAPPlugin, CAPBridgedPlugin {
         live = true
         pedometer.startUpdates(from: Date()) { [weak self] data, _ in
             guard data != nil else { return }
-            DispatchQueue.main.async { self?.notifyListeners("steps", data: [:]) }
+            DispatchQueue.main.async {
+                guard let self = self, Date().timeIntervalSince(self.lastTick) >= 3 else { return }
+                self.lastTick = Date()
+                self.notifyListeners("steps", data: [:])
+            }
         }
     }
 
@@ -117,7 +134,10 @@ class FocusSteps: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc func getSnapshots(_ call: CAPPluginCall) { call.resolve(["snapshots": [String: Any]()]) }
-    @objc func setWidget(_ call: CAPPluginCall) { call.resolve() }
+    @objc func setWidget(_ call: CAPPluginCall) {
+        FocusAlerts.save(call)
+        call.resolve()
+    }
     @objc func setSync(_ call: CAPPluginCall) { call.resolve() }
     @objc func batteryStatus(_ call: CAPPluginCall) { call.resolve(["ignored": true]) }
     @objc func askBattery(_ call: CAPPluginCall) { call.resolve() }
@@ -128,39 +148,152 @@ class FocusSteps: CAPPlugin, CAPBridgedPlugin {
         ["bip", "cloche", "gong", "sifflet", "arcade"].contains(s) ? "rest_\(s).wav" : nil
     }
 
+    private func play(_ sound: String) {
+        if let file = soundFile(sound), let url = Bundle.main.url(forResource: file, withExtension: nil) {
+            // Se mélange à la musique au lieu de la couper
+            try? AVAudioSession.sharedInstance().setCategory(.ambient, options: .mixWithOthers)
+            player = try? AVAudioPlayer(contentsOf: url)
+            player?.play()
+        } else {
+            AudioServicesPlaySystemSound(sound == "vibre" ? kSystemSoundID_Vibrate : 1007)
+        }
+    }
+
     @objc func restStart(_ call: CAPPluginCall) {
         let center = UNUserNotificationCenter.current()
-        center.removePendingNotificationRequests(withIdentifiers: [Self.restId])
-        let delay = (call.getDouble("end") ?? 0) / 1000 - Date().timeIntervalSince1970
-        guard delay > 0.5 else { call.resolve(); return }
-        let content = UNMutableNotificationContent()
-        content.title = "Repos terminé"
-        content.body = "On repart : \(call.getString("label") ?? "")"
-        let sound = call.getString("sound") ?? "bip"
-        if let file = soundFile(sound) { content.sound = UNNotificationSound(named: UNNotificationSoundName(rawValue: file)) }
-        else { content.sound = .default }
-        let req = UNNotificationRequest(identifier: Self.restId, content: content, trigger: UNTimeIntervalNotificationTrigger(timeInterval: delay, repeats: false))
-        center.add(req) { e in if let e = e { call.reject(e.localizedDescription) } else { call.resolve() } }
+        let end = Date(timeIntervalSince1970: (call.getDouble("end") ?? 0) / 1000)
+        let label = call.getString("label") ?? "", sound = call.getString("sound") ?? "bip"
+        DispatchQueue.main.async {
+            self.restFallback?.cancel()
+            self.restFallback = nil
+            self.restEnd = end
+            center.removePendingNotificationRequests(withIdentifiers: [Self.restId])
+            guard end.timeIntervalSinceNow > 0.5 else { call.resolve(); return }
+            center.requestAuthorization(options: FocusAlerts.options) { ok, _ in
+                DispatchQueue.main.async {
+                    // Repos passé ou changé pendant la question
+                    guard self.restEnd == end, end.timeIntervalSinceNow > 0.1 else { call.resolve(); return }
+                    guard ok else {
+                        // Notifications refusées : le son part quand même si l'app est ouverte
+                        let w = DispatchWorkItem { [weak self] in self?.play(sound) }
+                        self.restFallback = w
+                        DispatchQueue.main.asyncAfter(deadline: .now() + end.timeIntervalSinceNow, execute: w)
+                        call.resolve()
+                        return
+                    }
+                    let content = UNMutableNotificationContent()
+                    content.title = "Repos terminé"
+                    content.body = "On repart : \(label)"
+                    // « Vibreur » : un son vide, car iOS ne vibre que si la notification a un son
+                    if let file = sound == "vibre" ? "rest_vibre.wav" : self.soundFile(sound) { content.sound = UNNotificationSound(named: UNNotificationSoundName(rawValue: file)) } else { content.sound = .default }
+                    let trigger = UNTimeIntervalNotificationTrigger(timeInterval: end.timeIntervalSinceNow, repeats: false)
+                    center.add(UNNotificationRequest(identifier: Self.restId, content: content, trigger: trigger)) { e in
+                        if let e = e { call.reject(e.localizedDescription) } else { call.resolve() }
+                    }
+                }
+            }
+        }
     }
 
     @objc func restStop(_ call: CAPPluginCall) {
-        let center = UNUserNotificationCenter.current()
-        center.removePendingNotificationRequests(withIdentifiers: [Self.restId])
-        center.removeDeliveredNotifications(withIdentifiers: [Self.restId])
-        call.resolve()
+        DispatchQueue.main.async {
+            // Fin normale : la page appelle aussi restStop, il ne faut pas effacer l'alerte qui vient de sonner
+            if self.restEnd.timeIntervalSinceNow > 0.3 {
+                self.restFallback?.cancel()
+                UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [Self.restId])
+            }
+            self.restEnd = .distantPast
+            call.resolve()
+        }
     }
 
     @objc func restPreview(_ call: CAPPluginCall) {
         let sound = call.getString("sound") ?? "bip"
         DispatchQueue.main.async {
-            if let file = self.soundFile(sound), let url = Bundle.main.url(forResource: file, withExtension: nil) {
-                self.player = try? AVAudioPlayer(contentsOf: url)
-                self.player?.play()
-            } else {
-                AudioServicesPlaySystemSound(sound == "vibre" ? kSystemSoundID_Vibrate : 1007)
-            }
+            self.play(sound)
             call.resolve()
         }
+    }
+}
+
+/// Deux alertes par jour au plus (13 h et 20 h), comme sur Android : protéines, pas et pesée qui manquent encore.
+/// iOS ne réveille pas l'app à heure fixe : le texte est préparé à chaque changement dans Focus.
+enum FocusAlerts {
+    static var options: UNAuthorizationOptions {
+        #if targetEnvironment(simulator)
+        // Accord provisoire, sans fenêtre : les alertes peuvent être vérifiées pendant les captures
+        if ProcessInfo.processInfo.arguments.contains("-captures") { return [.alert, .sound, .badge, .provisional] }
+        #endif
+        return [.alert, .sound, .badge]
+    }
+    static let hours = [13, 20]
+    static let daysAhead = 3
+    private static let key = "focus.alerts"
+
+    static func save(_ call: CAPPluginCall) {
+        var d: [String: Any] = [
+            "on": call.getBool("alerts") ?? true,
+            "date": call.getString("date") ?? "",
+            "weighed": call.getBool("weighed") ?? false
+        ]
+        for k in ["steps", "stepGoal", "prot", "protGoal"] { d[k] = Int(call.getDouble(k) ?? 0) }
+        UserDefaults.standard.set(d, forKey: key)
+        replan()
+    }
+
+    static func number(_ v: Int) -> String {
+        let f = NumberFormatter()
+        f.numberStyle = .decimal
+        f.groupingSeparator = " "
+        f.usesGroupingSeparator = true
+        return f.string(from: NSNumber(value: v)) ?? "\(v)"
+    }
+
+    /// Ce qui manque encore. `today` faux : jour à venir, rien n'est noté.
+    static func missing(_ d: [String: Any], today: Bool) -> [String] {
+        func n(_ k: String) -> Int { d[k] as? Int ?? 0 }
+        let prot = n("prot"), protGoal = n("protGoal"), steps = n("steps"), stepGoal = n("stepGoal")
+        var l: [String] = []
+        if today {
+            if protGoal > prot { l.append("Protéines : encore \(protGoal - prot) g") }
+            if stepGoal > steps { l.append("Pas : encore \(number(stepGoal - steps)) au dernier relevé") }
+            if !(d["weighed"] as? Bool ?? false) { l.append("Poids : pas encore noté") }
+        } else {
+            if protGoal > 0 { l.append("Protéines : objectif \(protGoal) g") }
+            if stepGoal > 0 { l.append("Pas : objectif \(number(stepGoal))") }
+            l.append("Poids : à noter")
+        }
+        return l
+    }
+
+    static func requests(_ d: [String: Any], now: Date) -> [UNNotificationRequest] {
+        guard d["on"] as? Bool ?? true else { return [] }
+        let cal = Calendar.current, f = focusDayFormatter()
+        var out: [UNNotificationRequest] = []
+        for i in 0...daysAhead {
+            guard let day = cal.date(byAdding: .day, value: i, to: cal.startOfDay(for: now)) else { continue }
+            let lines = missing(d, today: f.string(from: day) == d["date"] as? String)
+            if lines.isEmpty { continue }
+            for (slot, h) in hours.enumerated() {
+                guard let at = cal.date(bySettingHour: h, minute: 0, second: 0, of: day), at > now else { continue }
+                let c = UNMutableNotificationContent()
+                c.title = slot == 0 ? "Il te reste à faire aujourd'hui" : "Avant la fin de la journée"
+                c.body = lines.joined(separator: "\n")
+                c.sound = .default
+                let t = UNCalendarNotificationTrigger(dateMatching: cal.dateComponents([.year, .month, .day, .hour, .minute], from: at), repeats: false)
+                out.append(UNNotificationRequest(identifier: "focus.alert.\(i).\(slot)", content: c, trigger: t))
+            }
+        }
+        return out
+    }
+
+    static func replan() {
+        guard let d = UserDefaults.standard.dictionary(forKey: key) else { return }
+        let center = UNUserNotificationCenter.current(), list = requests(d, now: Date())
+        let keep = Set(list.map { $0.identifier })
+        let all = (0...daysAhead).flatMap { i in hours.indices.map { "focus.alert.\(i).\($0)" } }
+        center.removePendingNotificationRequests(withIdentifiers: all.filter { !keep.contains($0) })
+        list.forEach { center.add($0) }
     }
 }
 

@@ -1,5 +1,5 @@
-"""Adapte la page web et le projet iOS généré par Capacitor. Usage : prepare.py web|ios"""
-import json, os, plistlib, re, shutil, sys, zipfile
+"""Adapte la page web et le projet iOS généré par Capacitor. Usage : prepare.py web|ios|ia"""
+import json, os, plistlib, re, shutil, sys, wave, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -17,10 +17,22 @@ def web():
     # iOS donne directement le total de chaque jour : un pas de plus = on relit ce total
     s = sub(s, "m => onSensorTotal(m.total, m.bootTime)", "() => syncRecording()")
     s = s.replace('Health Connect', 'Apple Santé').replace('Santé Connect', 'Apple Santé').replace("l\\'app Android", "l\\'app")
-    # pages propres à Android : montre par Health Connect
-    s = s.replace('</head>', '<style>#accWt{display:none!important}</style>\n</head>', 1)
+    s = sub(s, "  ['widget','Widget Android','Pas et calories sur l\\'écran d\\'accueil'],\n", '')
+    s = sub(s, 'Google ML Kit', 'AVFoundation (Apple)')
+    s = sub(s, "'Capteur + Google'", "'iPhone + Apple Santé'")
+    s = sub(s, "Autorise l\\'activité physique", "Autorise Mouvements et forme")
+    s = sub(s, "Autorise les notifications et l'activité physique.", "Autorise les notifications et la lecture de tes pas.")
+    # nouveautés : rien sur les widgets ni sur Android
+    s = sub(s, 'const FEATS = [', "CHANGELOG.forEach(c => { c.items = c.items.filter(t => !/widget|android|mi fitness|montre connect/i.test(t)); });\nconst FEATS = [")
+    # un rappel de tous les jours = une seule alerte (iOS en garde 64 au plus)
+    s = sub(s, "      daysTo.forEach(dIdx => list.push(", "      if (daysTo.length === 7) list.push({ id: 1000 + ri*10, title:'Focus', body: r.label || 'Remplis ta journée', schedule:{ on:{ hour:h, minute:m } } });\n      else daysTo.forEach(dIdx => list.push(")
+    # les sons de l'app se mélangent à la musique au lieu de la couper
+    s = sub(s, "    AC ||= new (window", "    try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) {}\n    AC ||= new (window")
+    # pages propres à Android : montre par Health Connect ; appui long sans menu ni loupe d'iOS
+    s = s.replace('</head>', '<style>#accWt{display:none!important}*{-webkit-touch-callout:none}</style>\n</head>', 1)
     open(p, 'w', encoding='utf8').write(s)
-    json.dump({'appId': 'com.alexandre.focus', 'appName': 'Focus', 'webDir': 'www', 'ios': {'backgroundColor': '#000000', 'contentInset': 'never'}},
+    json.dump({'appId': 'com.alexandre.focus', 'appName': 'Focus', 'webDir': 'www', 'ios': {'backgroundColor': '#000000', 'contentInset': 'never'},
+               'plugins': {'Keyboard': {'resize': 'native', 'style': 'DARK'}}},
               open('capacitor.config.json', 'w'), indent=2)
 
 
@@ -40,6 +52,10 @@ def ios():
                 open(f'{app}/{sounds[-1]}', 'wb').write(z.read(n))
     if len(sounds) != 5:
         sys.exit(f'sons de repos : {sounds}')
+    with wave.open(f'{app}/rest_vibre.wav', 'wb') as w:
+        w.setparams((1, 2, 22050, 0, 'NONE', ''))
+        w.writeframes(b'\0' * 22050)
+    sounds.append('rest_vibre.wav')
 
     p = f'{app}/Base.lproj/Main.storyboard'
     s = open(p).read()
@@ -77,7 +93,21 @@ def ios():
         sys.exit('INFOPLIST_FILE introuvable')
     s = s.replace('INFOPLIST_FILE = App/Info.plist;', 'CODE_SIGN_ENTITLEMENTS = App/App.entitlements;\n\t\t\t\tINFOPLIST_FILE = App/Info.plist;')
     s = s.replace('TARGETED_DEVICE_FAMILY = "1,2";', 'TARGETED_DEVICE_FAMILY = 1;')
+    # couleurs et mises en page de Focus : iOS 16.4 au moins
+    s, n = re.subn(r'IPHONEOS_DEPLOYMENT_TARGET = [\d.]+;', 'IPHONEOS_DEPLOYMENT_TARGET = 16.4;', s)
+    if not n:
+        sys.exit('IPHONEOS_DEPLOYMENT_TARGET introuvable')
     open(p, 'w').write(s)
 
 
-{'web': web, 'ios': ios}[sys.argv[1]]()
+def ia():
+    # Mêmes clés que l'APK, prises dans les GitHub Secrets
+    p = 'ios/App/App/public/index.html'
+    s = open(p, encoding='utf8').read()
+    for k in ('GEMINI_KEY', 'ANTHROPIC_KEY'):
+        if os.environ.get(k):
+            s = sub(s, f'__{k}__', os.environ[k])
+    open(p, 'w', encoding='utf8').write(s)
+
+
+{'web': web, 'ios': ios, 'ia': ia}[sys.argv[1]]()

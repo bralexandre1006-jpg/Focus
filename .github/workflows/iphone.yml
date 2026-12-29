@@ -26,7 +26,7 @@ jobs:
           cp index.html exlib.js www/
           cp -r badges www/badges
           npm init -y
-          npm i @capacitor/core@8.7.2 @capacitor/cli@8.7.2 @capacitor/ios@8.7.2 @capacitor/local-notifications@8.3.2 @capacitor/haptics@8.0.3 @capacitor/filesystem@8.1.7 @capacitor/share@8.0.4 @capacitor/app@8.1.3
+          npm i @capacitor/core@8.7.2 @capacitor/cli@8.7.2 @capacitor/ios@8.7.2 @capacitor/local-notifications@8.3.2 @capacitor/haptics@8.0.3 @capacitor/filesystem@8.1.7 @capacitor/share@8.0.4 @capacitor/app@8.1.3 @capacitor/keyboard@8.0.7
           python3 iphone/prepare.py web
           npx cap add ios
           python3 iphone/prepare.py ios
@@ -50,8 +50,12 @@ jobs:
             xcode-*.log
 
       - name: Compiler pour iPhone (sans signature)
+        env:
+          GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
+          ANTHROPIC_KEY: ${{ secrets.ANTHROPIC_KEY }}
         run: |
           set -o pipefail
+          python3 iphone/prepare.py ia
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tee xcode-ios.log | grep -E 'error|BUILD' || { grep -nE 'error' xcode-ios.log | head -40; exit 1; }
           mkdir -p ipa/Payload && cp -R build/Build/Products/Release-iphoneos/App.app ipa/Payload/
           (cd ipa && zip -qry ../Focus.ipa Payload)
