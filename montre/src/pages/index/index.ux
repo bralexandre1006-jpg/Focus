@@ -1,316 +1,147 @@
 <template>
-  <stack class="page">
-    <div if="{{v === 'home'}}" class="full">
-      <text class="h1">Focus</text>
-      <text class="sub {{link}}">{{linkT}}</text>
-      <list class="hl">
-        <list-item type="r" for="{{home}}" tid="i" class="hi" onclick="start($item.i)">
-          <text class="hn">{{$item.n}}</text>
-          <text class="hs">{{$item.d}}</text>
-        </list-item>
-      </list>
-      <text class="foot">{{foot}}</text>
+  <stack class="page" onclick="ask">
+    <image if="{{d}}" class="base" src="/common/base.png"></image>
+    <image if="{{d}}" class="ring" src="/common/r{{ring}}.png"></image>
+    <div if="{{d}}" class="pct"><image for="{{pct}}" tid="i" class="h33" style="width: {{$item.w}}px; margin-left: {{$item.m}}px" src="/common/{{$item.f}}.png"></image></div>
+    <div if="{{d}}" class="steps"><image for="{{steps}}" tid="i" class="h58" style="width: {{$item.w}}px; margin-left: {{$item.m}}px" src="/common/{{$item.f}}.png"></image></div>
+    <div if="{{d}}" class="goal">
+      <image class="wo" src="/common/wo.png"></image>
+      <image for="{{goal}}" tid="i" class="h17" style="width: {{$item.w}}px; margin-left: {{$item.m}}px" src="/common/{{$item.f}}.png"></image>
+    </div>
+    <div if="{{d}}" class="kilo"><image for="{{kilo}}" tid="i" class="h40" style="width: {{$item.w}}px; margin-left: {{$item.m}}px" src="/common/{{$item.f}}.png"></image></div>
+    <image if="{{d}}" class="sea" src="/common/s{{sea}}.png"></image>
+    <div if="{{d}}" class="kcal">
+      <image for="{{kcal}}" tid="i" class="h42" style="width: {{$item.w}}px; margin-left: {{$item.m}}px" src="/common/{{$item.f}}.png"></image>
+      <image class="ws" src="/common/ws.png"></image>
+      <image for="{{kmax}}" tid="i" class="h19" style="width: {{$item.w}}px; margin-left: {{$item.m}}px" src="/common/{{$item.f}}.png"></image>
+      <image class="wk" src="/common/wk.png"></image>
+    </div>
+    <image if="{{d}}" class="bar" src="/common/k{{bar}}.png"></image>
+    <div if="{{d}}" class="prot">
+      <image for="{{prot}}" tid="i" class="h21" style="width: {{$item.w}}px; margin-left: {{$item.m}}px" src="/common/{{$item.f}}.png"></image>
+      <image class="wp" src="/common/wp.png"></image>
+      <image class="wd" src="/common/wd.png"></image>
     </div>
 
-    <div if="{{v === 'wo'}}" class="full">
-      <text class="h2" onclick="open('list')">{{xn}}</text>
-      <div class="strip" onclick="tapStrip"><text class="stt">{{strip}}</text></div>
-      <div class="cap"><text class="ck">KG</text><text class="cr">RÉP.</text></div>
-      <list class="rows" id="rows">
-        <list-item type="s" for="{{rows}}" tid="k" class="li">
-          <stack class="row">
-            <image class="rbg" src="/common/{{$item.bg}}.png"></image>
-            <div class="rf">
-              <div class="c0" onclick="toggle($idx)"><text class="rn">{{$item.no}}</text></div>
-              <div class="c1" onclick="edit($idx)"><text class="{{$item.c}}">{{$item.kg}}</text></div>
-              <div class="c2" onclick="edit($idx)"><text class="{{$item.c}}">{{$item.reps}}</text></div>
-              <div class="c3" onclick="toggle($idx)"><text class="df {{$item.dc}}">{{$item.df}}</text></div>
-            </div>
-          </stack>
-        </list-item>
-      </list>
-      <div class="nav">
-        <image class="nb" src="/common/prev.png" onclick="move(-1)"></image>
-        <text class="np" onclick="open('list')">{{pos}}</text>
-        <image class="nb" src="/common/next.png" onclick="move(1)"></image>
-      </div>
+    <div if="{{!d}}" class="wait">
+      <image class="wl" src="/common/logo.png"></image>
+      <text class="wt">{{msg}}</text>
     </div>
 
-    <div if="{{v === 'edit'}}" class="full">
-      <text class="h1">{{eT}}</text>
-      <stack class="ed">
-        <image class="edb" src="/common/edit.png"></image>
-        <div class="edf">
-          <div class="es" onclick="add('kg', -2.5)" onlongpress="add('kg', -10)"></div>
-          <div class="em"><text class="ev">{{eKg}}</text><text class="eu">KG</text></div>
-          <div class="es" onclick="add('kg', 2.5)" onlongpress="add('kg', 10)"></div>
-        </div>
-      </stack>
-      <stack class="ed">
-        <image class="edb" src="/common/edit.png"></image>
-        <div class="edf">
-          <div class="es" onclick="add('reps', -1)" onlongpress="add('reps', -5)"></div>
-          <div class="em"><text class="ev">{{eReps}}</text><text class="eu">RÉP.</text></div>
-          <div class="es" onclick="add('reps', 1)" onlongpress="add('reps', 5)"></div>
-        </div>
-      </stack>
-      <div class="btn" onclick="valid"><text class="bt">Valider</text></div>
-    </div>
-
-    <div if="{{v === 'rest'}}" class="full">
-      <text class="rl">Repos</text>
-      <text class="rt">{{restT}}</text>
-      <div class="rb"><div class="rp" style="width: {{restW}}px"></div></div>
-      <text class="re">{{nextT}}</text>
-      <text class="rv">{{nextV}}</text>
-      <stack class="rk">
-        <image class="rkb" src="/common/rest.png"></image>
-        <div class="rkf">
-          <div class="r1" onclick="plus(-15)"><text class="rx">-15</text></div>
-          <div class="r2" onclick="plus(15)"><text class="rx">+15</text></div>
-          <div class="r3" onclick="skip"></div>
-        </div>
-      </stack>
-    </div>
-
-    <div if="{{v === 'list'}}" class="full">
-      <text class="h1">{{wn}}</text>
-      <text class="sub on">{{prog}}</text>
-      <list class="xl">
-        <list-item type="x" for="{{xs}}" tid="k" class="xi {{$item.c}}" onclick="pick($idx)">
-          <stack class="xb">
-            <div class="xq {{$item.q}}"><text class="xt {{$item.t}}">{{$item.no}}</text></div>
-            <image class="xo" show="{{$item.ok}}" src="/common/ok.png"></image>
-          </stack>
-          <text class="xn">{{$item.n}}</text>
-          <text class="xc">{{$item.d}}</text>
-        </list-item>
-      </list>
-      <div class="btn sm" onclick="open('end')"><text class="bt">Terminer</text></div>
-    </div>
-
-    <div if="{{v === 'end'}}" class="full mid">
-      <text class="q1">Terminer la séance ?</text>
-      <text class="q2">{{prog}}</text>
-      <div class="btn" onclick="finish"><text class="bt">Terminer</text></div>
-      <div class="btn gh" onclick="open('wo')"><text class="bg">Continuer</text></div>
-      <text class="qx" onclick="drop">{{dropT}}</text>
-    </div>
+    <div if="{{in1}}" class="dark"></div>
+    <image if="{{in2}}" class="lo" style="left: {{ax}}px; top: {{ay}}px" src="/common/la.png"></image>
+    <image if="{{in2}}" class="lo" style="left: {{bx}}px; top: 107px" src="/common/lb.png"></image>
+    <image if="{{in3}}" class="lo" style="left: 97px; top: 107px" src="/common/lw.png"></image>
+    <div if="{{in4}}" class="disc" style="left: {{rx}}px; top: {{ry}}px; width: {{r}}px; height: {{r}}px; border-radius: {{rr}}px"></div>
+    <image if="{{in4}}" class="lo" style="left: 97px; top: 107px" src="/common/ld.png"></image>
+    <stack if="{{in5}}" class="pan" style="top: {{py}}px">
+      <div class="blue"></div>
+      <image class="edge" src="/common/edge.png"></image>
+      <image class="lo" style="left: 97px; top: 107px" src="/common/ld.png"></image>
+    </stack>
   </stack>
 </template>
 
 <script>
 import storage from '@system.storage'
-import vibrator from '@system.vibrator'
-import brightness from '@system.brightness'
 import interconnect from '@system.interconnect'
-import { TEST, pl, f, clock, fresh, doneCount, rowsOf, listOf, result } from '../../common/seance.js'
+import { nb, jourDe, vue, scene, FIN } from '../../common/jour.js'
 
 export default {
   private: {
-    v: '', link: 'off', linkT: 'Connexion…', foot: '', home: [], rs: [], w: null, q: [],
-    xn: '', strip: '', pos: '', rows: [], wn: '', prog: '', xs: [],
-    eT: '', eI: 0, eKg: '0', eReps: '0', eK: 0, eR: 0,
-    restT: '', restW: 280, nextT: '', nextV: '', dropT: 'Abandonner', dropN: 0
+    d: null, msg: 'Connexion à Focus…',
+    ring: 0, bar: 0, sea: 0, pct: [], steps: [], goal: [], kilo: [], kcal: [], kmax: [], prot: [],
+    in1: true, in2: true, in3: false, in4: false, in5: false,
+    ax: -400, ay: 400, bx: 500, r: 0, rr: 0, rx: 216, ry: 257, py: 0
   },
 
   onInit() {
-    this.load('focus.r', [], r => { this.rs = r
-      this.load('focus.q', [], q => { this.q = q
-        this.load('focus.w', null, w => { this.w = w; this.showHome(); if (w) this.resume() }) }) })
+    this.last = null; this.f = 1; this.busy = true
+    storage.get({ key: 'focus.d', default: '', success: v => { try { if (v && !this.last) this.last = JSON.parse(v) } catch (e) {} }, fail: () => {} })
+    ;['focus.r', 'focus.w', 'focus.q'].forEach(key => storage.delete({ key }))
     this.connect()
+    let n = 0; const id = this.anim = setInterval(() => { n++
+      const s = scene(n)
+      if (s.phase === 1) { this.ax = s.ax; this.ay = s.ay; this.bx = s.bx }
+      if (s.phase === 2) { this.in2 = false; this.in3 = true }
+      if (s.phase === 3) { this.r = s.r; this.rr = Math.round(s.r / 2); this.rx = s.rx; this.ry = s.ry; this.in3 = false; this.in4 = true }
+      if (s.phase === 4) { if (!this.in5) { this.in5 = true; this.in4 = false; this.in1 = false; this.f = 0; this.show() } this.py = s.py }
+      if (n >= FIN) { clearInterval(id); this.in5 = false; this.busy = false; this.count() }
+    }, 40)
   },
-  onShow() { this.seen = true; this.ask(); this.awake(!!this.w); if (this.w && this.w.rest) this.tick() },
-  onHide() { this.seen = false; this.awake(false) },
-  onDestroy() { clearInterval(this.tk); clearInterval(this.ck); this.awake(false) },
-  onBackPress() {
-    if (this.v === 'home' || this.v === '') return false
-    this.open(this.v === 'wo' ? 'list' : 'wo'); return true
-  },
+  onShow() { this.seen = true; this.show(); this.ask() },
+  onHide() { this.seen = false },
+  onDestroy() { [this.anim, this.up, this.ck].forEach(t => clearInterval(t)) },
 
-  load(key, def, cb) {
-    storage.get({ key, default: '', success: d => { let v = def; try { if (d) v = JSON.parse(d) } catch (e) {} cb(v) }, fail: () => cb(def) })
-  },
-  put(key, val) { storage.set({ key, value: val == null ? '' : JSON.stringify(val) }) },
-  awake(on) { try { brightness.setKeepScreenOn({ keepScreenOn: on }) } catch (e) {} },
-  buzz(mode) { try { vibrator.vibrate({ mode }) } catch (e) {} },
-
-  /* ---- lien avec Focus : la montre demande, le téléphone répond ---- */
+  /* la montre demande, Focus répond (relayé par RST Fitness) */
   connect() {
     try {
       const c = this.cn = interconnect.instance()
-      c.onopen = () => this.linked(true)
-      c.onclose = d => this.linked(false, d && d.code)
-      c.onerror = d => this.linked(false, d && d.code)
-      c.onmessage = d => this.got(d && d.data)
-      c.getReadyState({ success: d => this.linked(d.status === 1), fail: (d, code) => this.linked(false, code) })
-    } catch (e) { this.linked(false, 'api') }
-    this.ck = setInterval(() => { if (this.seen && (this.q.length || (this.v === 'home' && this.link === 'off'))) this.ask() }, 20000)
+      c.onopen = () => this.ask()
+      c.onmessage = m => this.got(m && m.data)
+      c.onclose = () => {}
+      c.onerror = () => {}
+    } catch (e) {}
+    this.ask(); let n = 0
+    this.ck = setInterval(() => { n++; if (!this.seen) return
+      if (!this.fresh || n % 6 === 0) this.ask()
+      if (!this.last && n === 2) this.msg = 'Vérifie que RST Fitness est connecté, puis ouvre Focus sur ton téléphone' }, 5000)
   },
-  linked(on, code) {
-    const was = this.link; this.link = on ? 'on' : 'off'
-    this.linkT = on ? 'Relié à Focus' : 'Pas relié' + (code ? ' (' + code + ')' : '')
-    if (on && was !== 'on') this.ask()
-  },
-  send(o) { try { this.cn.send({ data: o, success: () => this.linked(true), fail: (d, code) => this.linked(false, code) }) } catch (e) { this.linked(false, 'envoi') } },
-  ask() { if (!this.cn) return; this.q.length ? this.q.forEach(w => this.send(w)) : this.send({ t: '?' }) },
-  got(d) {
-    let m = d; try { if (typeof m === 'string') m = JSON.parse(m); if (m && typeof m.data === 'string') m = JSON.parse(m.data) } catch (e) { return }
-    if (!m) return
-    this.link = 'on'; this.linkT = 'Relié à Focus'
-    if (m.t === 'R' && m.r) { this.rs = m.r; this.put('focus.r', m.r); this.showHome() }
-    if (m.t === 'K') { const n = this.q.length; this.q = this.q.filter(w => w.i !== m.i); this.put('focus.q', this.q); this.showHome()
-      if (this.q.length < n && !this.q.length) this.send({ t: '?' }) }
+  ask() { try { this.cn.send({ data: { t: '?' }, success: () => {}, fail: () => {} }) } catch (e) {} },
+  got(v) {
+    let m = v; try { if (typeof m === 'string') m = JSON.parse(m); if (m && typeof m.data === 'string') m = JSON.parse(m.data) } catch (e) { return }
+    if (!m || m.t !== 'D' || !m.d) return
+    const first = !this.last; this.fresh = true; this.last = m
+    storage.set({ key: 'focus.d', value: JSON.stringify(m) })
+    if (first && !this.busy && !this.d) { this.f = 0; this.show(); this.count() } else this.show()
   },
 
-  showHome() {
-    const l = this.rs.length ? this.rs : [TEST]
-    this.home = l.map(r => ({ i: r.i, n: r.n, d: pl(r.x.length, 'exo') + ' · ' + pl(r.x.reduce((t, x) => t + x.s.length, 0), 'série') }))
-    const n = this.q.length
-    this.foot = n ? n + (n > 1 ? ' séances à envoyer' : ' séance à envoyer') : ''
-    if (!this.w) this.v = 'home'
-  },
-  start(i) { const r = this.rs.filter(x => x.i === i)[0] || TEST; this.w = fresh(r); this.keep(); this.awake(true); this.open('wo'); this.buzz('short') },
-  resume() { this.awake(true); this.w.rest ? this.goRest() : this.open('wo') },
-  keep() { this.put('focus.w', this.w) },
-
-  open(v) {
-    const w = this.w, x = w.x[w.c]
-    this.xn = x.n; this.strip = pl(x.s.length, 'série') + (x.l ? ' · ' + x.l : '') + (x.z ? ' · ' + clock(x.z) : '')
-    this.pos = (w.c + 1) + ' / ' + w.x.length; this.rows = rowsOf(x)
-    this.wn = w.n; this.xs = listOf(w)
-    this.prog = clock(Math.floor((Date.now() - w.b) / 1000)) + ' · ' + doneCount(w) + ' / ' + w.x.reduce((t, e) => t + e.s.length, 0) + ' séries'
-    this.dropN = 0; this.dropT = 'Abandonner'; this.v = v; if (v === 'wo' && w.rest) this.tick()
-    if (v === 'wo') { const k = x.s.findIndex(s => !s.d); if (k > 1) setTimeout(() => { try { this.$element('rows').scrollTo({ index: k - 1 }) } catch (e) {} }, 60) }
-  },
-  move(d) { const n = this.w.c + d; if (n < 0) return; if (n >= this.w.x.length) { this.open('list'); return } this.w.c = n; this.keep(); this.open('wo') },
-  pick(k) { this.w.c = k; this.keep(); this.open('wo') },
-
-  toggle(k) {
-    const x = this.w.x[this.w.c], s = x.s[k]; s.d = s.d ? 0 : 1; this.buzz('short')
-    if (!s.d) { this.keep(); this.open('wo'); return }
-    this.after(x)
-  },
-  edit(k) { const s = this.w.x[this.w.c].s[k]; this.eI = k; this.eK = s.k; this.eR = s.r; this.eT = 'Série ' + (k + 1); this.eKg = f(s.k); this.eReps = '' + s.r; this.v = 'edit' },
-  add(k, d) {
-    if (k === 'kg') { this.eK = Math.max(0, Math.min(999, this.eK + d)); this.eKg = f(this.eK) }
-    else { this.eR = Math.max(0, Math.min(999, this.eR + d)); this.eReps = '' + this.eR }
-  },
-  valid() {
-    const x = this.w.x[this.w.c], s = x.s[this.eI], was = s.d
-    s.k = this.eK; s.r = this.eR; s.d = 1
-    x.s.forEach((o, j) => { if (j > this.eI && !o.d) o.k = s.k })
-    this.buzz('short'); if (was) { this.keep(); this.open('wo') } else this.after(x)
-  },
-  after(x) {
-    const w = this.w, left = x.s.some(s => !s.d)
-    if (!left) { const n = w.x.findIndex(e => e.s.some(s => !s.d)); if (n < 0) { this.keep(); this.open('end'); return } w.c = n }
-    if (x.z) { w.rest = Date.now() + x.z * 1000; w.len = x.z; this.keep(); this.goRest() } else { this.keep(); this.open('wo') }
-  },
-
-  goRest() {
-    const x = this.w.x[this.w.c], k = x.s.findIndex(s => !s.d), s = x.s[k < 0 ? 0 : k]
-    this.nextT = x.n; this.nextV = f(s.k) + ' kg × ' + s.r
-    clearInterval(this.tk); this.tk = setInterval(() => this.tick(), 500); this.v = 'rest'; this.tick()
-  },
-  tick() {
-    const w = this.w; if (!w || !w.rest) { clearInterval(this.tk); return }
-    const l = Math.ceil((w.rest - Date.now()) / 1000)
-    if (l > 0) { this.restT = clock(l); if (this.v === 'wo') this.strip = 'Repos ' + this.restT; this.restW = Math.max(9, Math.round(280 * Math.min(1, 1 - l / w.len))); return }
-    this.stopRest(); [0, 900, 1800].forEach(t => setTimeout(() => this.buzz('long'), t))
-  },
-  stopRest() { clearInterval(this.tk); this.w.rest = 0; this.keep(); if (this.v === 'rest' || this.v === 'wo') this.open('wo') },
-  tapStrip() { this.w.rest ? this.goRest() : this.open('list') },
-  plus(d) { const w = this.w; if (!w.rest) return; w.rest += d * 1000; w.len = Math.max(15, w.len + d); this.keep(); this.buzz('short'); this.tick() },
-  skip() { this.buzz('short'); this.stopRest() },
-
-  finish() {
-    const r = result(this.w, Date.now()); if (r) { this.q = this.q.concat([r]); this.put('focus.q', this.q) }
-    this.leave(); this.buzz('long'); this.ask()
-  },
-  drop() { if (!this.dropN) { this.dropN = 1; this.dropT = 'Touche encore pour effacer'; return } this.leave() },
-  leave() { clearInterval(this.tk); this.w = null; this.put('focus.w', null); this.awake(false); this.showHome() }
+  count() { if (!this.d) return; let n = 0; clearInterval(this.up)
+    this.up = setInterval(() => { n++; this.f = 1 - Math.pow(1 - n / 10, 3); if (n >= 10) { this.f = 1; clearInterval(this.up) } this.show() }, 60) },
+  show() {
+    if (!this.last || this.in1) return
+    const v = vue(this.last, jourDe(new Date())), f = this.f, s = Math.round(v.s * f), k = Math.round(v.k * f)
+    const g = v.g || 1, kg = v.kg || 1
+    this.ring = Math.min(50, Math.round(s / g * 50)); this.pct = nb(Math.min(999, Math.round(s / g * 100)), 'b')
+    this.steps = nb(s, 'a', 1); this.goal = nb(v.g, 'f', 1); this.kilo = nb(v.w || '-', 'c')
+    this.sea = v.x === 1 ? 1 : v.x > 1 ? 2 : 0
+    this.bar = Math.min(40, Math.round(k / kg * 40)); this.kcal = nb(k, 'd', 1); this.kmax = nb(v.kg, 'g', 1); this.prot = nb(v.p, 'e')
+    this.d = v
+  }
 }
 </script>
 
 <style>
-.page { width: 432px; height: 514px; background-color: #0D1017; }
-.full { width: 432px; height: 514px; flex-direction: column; align-items: center; background-color: #0D1017; }
-.mid { justify-content: center; }
-.h1 { margin-top: 38px; width: 270px; height: 38px; text-align: center; font-size: 28px; font-weight: bold; color: #FFFFFF; lines: 1; text-overflow: ellipsis; }
-.h2 { margin-top: 32px; width: 300px; height: 42px; text-align: center; font-size: 29px; font-weight: bold; color: #FFFFFF; lines: 1; text-overflow: ellipsis; }
-.sub { height: 28px; font-size: 20px; font-weight: bold; text-align: center; }
-.on { color: #5BB5FF; }
-.off { color: #8E93A3; }
-.hl { width: 380px; height: 300px; margin-top: 12px; }
-.hi { width: 380px; height: 90px; margin-bottom: 10px; border-radius: 26px; background-color: #24415E; flex-direction: column; justify-content: center; padding-left: 26px; }
-.hn { width: 330px; font-size: 27px; font-weight: bold; color: #FFFFFF; lines: 1; text-overflow: ellipsis; }
-.hs { font-size: 19px; font-weight: bold; color: #8FC8FF; }
-.foot { margin-top: 12px; height: 28px; font-size: 19px; font-weight: bold; color: #8E93A3; text-align: center; }
-
-.strip { width: 308px; height: 42px; margin-top: 8px; border-radius: 21px; background-color: #5BB5FF; justify-content: center; align-items: center; }
-.stt { font-size: 20px; font-weight: bold; color: #0B1220; }
-.cap { width: 380px; height: 28px; margin-top: 6px; align-items: center; }
-.ck { margin-left: 71px; width: 110px; text-align: center; font-size: 16px; font-weight: bold; color: #8E93A3; }
-.cr { margin-left: 8px; width: 110px; text-align: center; font-size: 16px; font-weight: bold; color: #8E93A3; }
-.rows { width: 380px; height: 254px; }
-.li { width: 380px; height: 85px; }
-.row { width: 380px; height: 76px; }
-.rbg { width: 380px; height: 76px; }
-.rf { width: 380px; height: 76px; }
-.c0 { width: 64px; height: 76px; justify-content: center; align-items: center; }
-.c1 { width: 124px; height: 76px; justify-content: center; align-items: center; }
-.c2 { width: 110px; height: 76px; justify-content: center; align-items: center; }
-.c3 { width: 82px; height: 76px; justify-content: center; align-items: center; }
-.rn { font-size: 28px; font-weight: bold; color: #FFFFFF; }
-.vh { font-size: 32px; font-weight: bold; color: #FFFFFF; }
-.vt { font-size: 32px; font-weight: bold; color: #8A93A5; }
-.df { font-size: 22px; font-weight: bold; }
-.up { color: #3DDC84; }
-.dn { color: #FF8DA0; }
-.nav { width: 300px; height: 64px; margin-top: 10px; justify-content: space-between; align-items: center; }
-.nb { width: 80px; height: 64px; }
-.np { width: 120px; height: 40px; text-align: center; font-size: 24px; font-weight: bold; color: #FFFFFF; }
-
-.ed { width: 380px; height: 130px; margin-top: 14px; }
-.edb { width: 380px; height: 130px; }
-.edf { width: 380px; height: 130px; }
-.es { width: 92px; height: 130px; }
-.em { width: 196px; height: 130px; flex-direction: column; justify-content: center; align-items: center; }
-.ev { font-size: 60px; font-weight: bold; color: #FFFFFF; }
-.eu { font-size: 18px; font-weight: bold; color: #8FC8FF; }
-.btn { width: 260px; height: 74px; margin-top: 16px; border-radius: 36px; background-color: #5BB5FF; justify-content: center; align-items: center; }
-.sm { width: 200px; height: 68px; border-radius: 34px; margin-top: 10px; }
-.gh { background-color: #23262F; }
-.bt { font-size: 28px; font-weight: bold; color: #0B1220; }
-.bg { font-size: 28px; font-weight: bold; color: #FFFFFF; }
-
-.rl { margin-top: 40px; height: 32px; font-size: 24px; font-weight: bold; color: #8E93A3; }
-.rt { height: 136px; font-size: 112px; font-weight: bold; color: #5BB5FF; text-align: center; }
-.rb { width: 280px; height: 9px; border-radius: 4px; background-color: #262932; }
-.rp { height: 9px; border-radius: 4px; background-color: #5BB5FF; }
-.re { width: 330px; height: 30px; margin-top: 18px; text-align: center; font-size: 21px; font-weight: bold; color: #8E93A3; lines: 1; text-overflow: ellipsis; }
-.rv { height: 44px; font-size: 32px; font-weight: bold; color: #FFFFFF; }
-.rk { width: 300px; height: 82px; margin-top: 16px; }
-.rkb { width: 300px; height: 82px; }
-.rkf { width: 300px; height: 82px; }
-.r1 { width: 96px; height: 82px; justify-content: center; align-items: center; }
-.r2 { width: 104px; height: 82px; justify-content: center; align-items: center; }
-.r3 { width: 100px; height: 82px; }
-.rx { font-size: 27px; font-weight: bold; color: #FFFFFF; }
-
-.xl { width: 380px; height: 266px; margin-top: 10px; }
-.xi { width: 380px; height: 78px; margin-bottom: 10px; border-radius: 24px; align-items: center; background-color: #1A1D25; }
-.xcur { background-color: #24415E; }
-.xb { width: 46px; height: 46px; margin-left: 14px; }
-.xq { width: 46px; height: 46px; border-radius: 14px; justify-content: center; align-items: center; background-color: #2C303B; }
-.xqc { background-color: #5BB5FF; }
-.xo { width: 46px; height: 46px; }
-.xt { font-size: 24px; font-weight: bold; color: #FFFFFF; }
-.xtc { color: #0B1220; }
-.xn { width: 244px; margin-left: 12px; font-size: 23px; font-weight: bold; color: #FFFFFF; lines: 1; text-overflow: ellipsis; }
-.xc { width: 48px; margin-left: 4px; text-align: right; font-size: 18px; font-weight: bold; color: #8E93A3; }
-.q1 { font-size: 30px; font-weight: bold; color: #FFFFFF; }
-.q2 { margin-top: 8px; font-size: 21px; font-weight: bold; color: #5BB5FF; }
-.qx { width: 320px; height: 44px; margin-top: 18px; text-align: center; font-size: 21px; font-weight: bold; color: #FF8DA0; }
+.page { width: 432px; height: 514px; background-color: #0A0A0E; }
+.base { position: absolute; left: 0px; top: 0px; width: 432px; height: 514px; }
+.ring { position: absolute; left: 68px; top: 66px; width: 108px; height: 108px; }
+.pct { position: absolute; left: 68px; top: 66px; width: 108px; height: 108px; justify-content: center; align-items: center; }
+.steps { position: absolute; left: 197px; top: 87px; width: 200px; height: 58px; }
+.goal { position: absolute; left: 196px; top: 150px; height: 30px; padding-left: 14px; padding-right: 14px; border-radius: 15px; background-color: #26272F; align-items: center; }
+.kilo { position: absolute; left: 35px; top: 266px; width: 110px; height: 40px; }
+.sea { position: absolute; left: 220px; top: 224px; width: 196px; height: 126px; }
+.kcal { position: absolute; left: 16px; top: 376px; width: 400px; height: 42px; justify-content: center; align-items: flex-end; }
+.bar { position: absolute; left: 71px; top: 427px; width: 290px; height: 11px; }
+.prot { position: absolute; left: 16px; top: 449px; width: 400px; height: 25px; justify-content: center; align-items: flex-end; }
+.h33 { height: 33px; }
+.h58 { height: 58px; }
+.h17 { height: 17px; }
+.h40 { height: 40px; }
+.h42 { height: 42px; }
+.h19 { height: 19px; margin-bottom: 6px; }
+.h21 { height: 21px; margin-bottom: 4px; }
+.wo { width: 62px; height: 20px; margin-right: 5px; margin-top: 3px; }
+.ws { width: 9px; height: 23px; margin-left: 9px; margin-right: 4px; margin-bottom: 2px; }
+.wk { width: 35px; height: 23px; margin-left: 5px; margin-bottom: 2px; }
+.wp { width: 13px; height: 25px; margin-left: 3px; }
+.wd { width: 105px; height: 23px; margin-left: 5px; margin-bottom: 1px; }
+.wait { position: absolute; left: 0px; top: 0px; width: 432px; height: 514px; flex-direction: column; justify-content: center; align-items: center; }
+.wl { width: 130px; height: 130px; }
+.wt { width: 310px; margin-top: 28px; font-size: 24px; font-weight: bold; color: #FFFFFF; text-align: center; }
+.dark { position: absolute; left: 0px; top: 0px; width: 432px; height: 514px; background-color: #0A0A0E; }
+.lo { position: absolute; width: 238px; height: 300px; }
+.disc { position: absolute; background-color: #5BB5FF; }
+.pan { position: absolute; left: 0px; width: 432px; height: 554px; }
+.blue { position: absolute; left: 0px; top: 0px; width: 432px; height: 515px; background-color: #5BB5FF; }
+.edge { position: absolute; left: 0px; top: 514px; width: 432px; height: 40px; }
 </style>

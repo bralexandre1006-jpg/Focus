@@ -7929,31 +7929,11 @@ $('#tWatchBg').onclick = async () => { sfx.tap(); buzz();
   save(); watchInfo(); pushWidget(); };
 $('#wtOpen').onclick = async () => { sfx.tap(); buzz(); try { await HC.openSettings(); } catch (e) { toast('Health Connect introuvable'); } };
 watchInfo();
-// app Focus de la montre (messages relayés par RST Fitness)
+// app Focus de la montre : elle lit les chiffres du widget, il ne manque que le poids
 const WL = window.Capacitor?.getPlatform?.() === 'android' ? P.WatchLink : null;
-const wlRoutines = () => JSON.stringify({ t:'R', r: (S.routines || []).filter(r => r.ex.length).slice(0, 12).map(r => ({ i: r.id, n: r.name, x: r.ex.map(e => { const l = lastSetsFor(e.name) || [];
-  return { i: e.id, n: e.name, l: e.repMin && e.repMax && e.repMin !== e.repMax ? `${e.repMin}–${e.repMax}` : String(e.repMax || e.repMin || ''), z: e.rest ?? 90,
-    s: Array.from({ length: e.sets || 1 }, (_, k) => { const p = l[k] || l.at(-1); return [p ? +p.kg || 0 : 0, (p && +p.reps) || e.repMax || e.repMin || 10]; }) }; }) })) });
-const wlImport = m => {
-  const id = 'm' + String(m.i).replace(/\D/g, ''), b = +m.b, e = +m.e, nb = (v, mx) => Math.max(0, Math.min(mx, +v || 0));
-  if (!(b > 0) || !(e >= b) || !Array.isArray(m.x) || S.workouts.some(w => w.id === id)) return false;
-  const r = (S.routines || []).find(x => x.id === m.r);
-  const ex = m.x.map(x => { const o = r?.ex.find(y => y.id === x.i) || {}, name = o.name || String(x.n || '').slice(0, 80);
-    return { name, cat: o.cat, uni: o.uni, lib: o.lib || undefined, cfg: (o.cfg || '').trim(), rest: o.rest, memo: lastMemo(name) || undefined,
-      sets: (Array.isArray(x.s) ? x.s : []).map(s => ({ kg: nb(s[0], 999), reps: Math.round(nb(s[1], 999)), repsR: o.uni ? Math.round(nb(s[1], 999)) : undefined, note:'' })) }; }).filter(x => x.name && x.sets.length);
-  if (!ex.length) return false;
-  S.workouts.push({ id, rid: r?.id, name: r?.name || String(m.n || 'Séance').slice(0, 60), start: b, end: e, min: Math.max(1, Math.round((e - b) / 60000)), ex });
-  S.workouts.sort((p, q) => p.start - q.start); day(key(new Date(b))).workout = true; return true; };
-let wlSent = '', wlT, wlBusy = false;
-const wlPush = () => { if (!WL) return; clearTimeout(wlT); wlT = setTimeout(() => { const j = wlRoutines(); if (j === wlSent) return; wlSent = j; WL.setRoutines({ json: j }).catch(() => wlSent = ''); }, 1500); };
-const wlPull = async () => { if (!WL || wlBusy) return; wlBusy = true;
-  try { const l = JSON.parse((await WL.pending()).json || '[]'); let n = 0;
-    for (const m of l) if (m.r !== 'test' && wlImport(m)) n++;
-    if (n) { save(); if (JSON.parse(localStorage.getItem(SK)).workouts.length !== S.workouts.length) return; }
-    for (const m of l) await WL.done({ id: String(m.i) });
-    if (n) { rendered.glog = null; if (cur === 'glog') renderGlog(); RENDER.today && RENDER.today(); renderSession(); toast(n > 1 ? `${n} séances reçues de la montre ✓` : 'Séance reçue de la montre ✓'); }
-  } catch (e) {} finally { wlBusy = false; } };
-if (WL) { window.__wl = wlPush; WL.addListener('seance', wlPull); document.addEventListener('visibilitychange', () => { if (!document.hidden) { wlPull(); wlPush(); } }); setTimeout(() => { wlPull(); wlPush(); }, 3000); }
+let wlSent = null, wlT;
+const wlPush = () => { if (!WL) return; clearTimeout(wlT); wlT = setTimeout(() => { const w = lastWeight(), v = w ? f1(w) : ''; if (v === wlSent) return; wlSent = v; WL.setWeight({ w: v }).catch(() => wlSent = null); }, 1500); };
+if (WL) { window.__wl = wlPush; setTimeout(wlPush, 3000); }
 $('#hcOpen').onclick = async () => { sfx.tap(); buzz(); try { await HC.openSettings(); } catch (e) { toast('Health Connect introuvable'); } };
 $('#hcNow').onclick = () => { sfx.tap(); buzz(); if (!S.settings.hc) { toast('Active d\'abord la balance'); return; } S.settings.hcAt = 0; syncHC(true); };
 
