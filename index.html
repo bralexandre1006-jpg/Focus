@@ -7796,7 +7796,7 @@ const blData = (m, off) => {
 /* bilan façon jeu de rôle, dessiné sur la même grille de 180 pixels que la rétro ; renvoie les zones à toucher */
 const blMsg = d => { const wk = d.m === 'week', p = d.pavgS ? Math.round((d.avgS - d.pavgS) / d.pavgS * 100) : 0;
   if (!d.ks.length) return ['AUCUNE DONNÉE', 'SUR CETTE PÉRIODE.'];
-  if (d.planned && d.done >= d.planned) return ['QUÊTE RÉUSSIE :', d.done > 1 ? `LES ${d.done} SÉANCES SONT FAITES !` : 'LA SÉANCE EST FAITE !'];
+  if (d.planned && d.done >= d.planned) return ['QUÊTE RÉUSSIE :', d.done > 1 ? `${d.done} SÉANCES FAITES !` : 'LA SÉANCE EST FAITE !'];
   if (p > 0) return [`TU MARCHES ${p}% DE PLUS`, `QUE ${wk ? 'LA SEMAINE PASSÉE' : 'LE MOIS PASSÉ'} !`];
   if (d.gw.vol >= 1000) return [`TU AS SOULEVÉ ${fmtKg(d.gw.vol)}`, 'EN MUSCU, BIEN JOUÉ !'];
   return ["LA QUÊTE CONTINUE,", 'NE LÂCHE RIEN !']; };
@@ -7813,8 +7813,9 @@ const blDraw = (x, W, H, d, t, T, B, sh) => { const wk = d.m === 'week', G = goa
   [['PAS', d.ks.length ? d.avgS : null, G.steps, GR], ['KCAL', d.calAvg, G.kcal, d.calAvg > G.kcal * 1.05 ? '#FF4D6A' : '#FF8A5C'], ['PROT', d.protAvg, G.protein, '#FF5C8A']].forEach(([l, v, o, c], i) => { const b = y + gy + i * gap; tx(l, 76, b, LB); const s = v == null ? '-' : fmt(Math.round(v * k)), oo = o ? '/' + fmt(o) : ''; if (v != null) tx(oo, 166, b, LB, 1, 'r'); tx(s, 166 - (v != null && oo ? rtW(oo) + 1 : 0), b, C, 1, 'r'); if (!o) return; R('#0B1038', 76, b + 9, 90, 6); if (v) R(c, 77, b + 10, 88 * Math.min(1, v / o) * k, 4); });
   y += h1 + g;
   const rh = sm ? 10 : 11, sg = d.wAvg && d.pwAvg ? Math.round((d.wAvg - d.pwAvg) * 10) / 10 : null, km = stepKm(d.tot);
-  const rows = [['MUSCU', d.gw.n ? `${fmtDur(d.gw.min)} · ${fmtKg(d.gw.vol)}` : '-'], ['POIDS', d.wAvg ? f1(d.wAvg) + ' KG' + (sg ? ` (${sg > 0 ? '+' : '-'}${f1(Math.abs(sg))})` : '') : '-'], ['MEILLEUR JOUR', d.best ? `${fmt(S.days[d.best].steps)} ${wk ? parseKey(d.best).toLocaleDateString('fr-BE', { weekday: 'short' }).replace('.', '') : 'LE ' + parseKey(d.best).getDate()}` : '-'],
-    ['MARCHE', d.tot ? `${km >= 100 ? fmt(km) : f1(km)} KM, ${fmt(Math.round(stepKcal(d.tot)))} KCAL` : '-'], ['OBJECTIF PAS', d.ks.length ? `${d.hit}/${d.ks.length} J` : '-'], ['OBJECTIF KCAL', d.calK.length ? `${d.calHit}/${d.calK.length} J` : '-']];
+  const ft = (l, ...o) => [l, o.find(q => rtW(l) + rtW(q) <= 146) || o[o.length - 1]], kt = d.gw.vol >= 1e5 ? fmt(Math.round(d.gw.vol / 1000)) + ' T' : fmtKg(d.gw.vol), kms = `${km >= 100 ? fmt(km) : f1(km)} KM`, kcs = `${fmt(Math.round(stepKcal(d.tot)))} KCAL`;
+  const rows = [d.gw.n ? ft('MUSCU', `${fmtDur(d.gw.min)} · ${kt}`, kt) : ['MUSCU', '-'], ['POIDS', d.wAvg ? f1(d.wAvg) + ' KG' + (sg ? ` (${sg > 0 ? '+' : '-'}${f1(Math.abs(sg))})` : '') : '-'], ['MEILLEUR JOUR', d.best ? `${fmt(S.days[d.best].steps)} ${wk ? parseKey(d.best).toLocaleDateString('fr-BE', { weekday: 'short' }).replace('.', '') : 'LE ' + parseKey(d.best).getDate()}` : '-'],
+    d.tot ? ft('MARCHE', `${kms}, ${kcs}`, `${kms} ${kcs}`, kms) : ['MARCHE', '-'], ['OBJECTIF PAS', d.ks.length ? `${d.hit}/${d.ks.length} J` : '-'], ['OBJECTIF KCAL', d.calK.length ? `${d.calHit}/${d.calK.length} J` : '-']];
   const h3 = rows.length * rh + (sm ? 9 : 11), h4 = sh ? 36 : 50, y4 = B - h4, y3 = y4 - g - h3, h2 = y3 - g - y;
   bx(6, y, 168, h2); tx('PAS', 14, y + 8, LB); const p = d.pavgS ? Math.round((d.avgS - d.pavgS) / d.pavgS * 100) : null; if (p != null) tx(`${p > 0 ? '+' : p < 0 ? '-' : '='}${p ? Math.abs(p) : ''}%`.replace('=%', '='), 36, y + 8, p > 0 ? GR : p < 0 ? '#FF8A9E' : C);
   const n = d.days.length, st = 152 / n, by = y + h2 - 23, bh = by - (y + 20), mx = Math.max(d.G * 1.12, ...d.days.map(q => q.v), 1);
