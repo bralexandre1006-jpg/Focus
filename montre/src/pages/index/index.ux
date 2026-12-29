@@ -1,43 +1,26 @@
 <template>
   <stack class="page" onclick="ask">
-    <image if="{{d}}" class="base" src="/common/base.png"></image>
-    <image if="{{d}}" class="ring" src="/common/r{{ring}}.png"></image>
-    <div if="{{d}}" class="pct"><image for="{{pct}}" tid="i" class="h33" style="width: {{$item.w}}px; margin-left: {{$item.m}}px" src="/common/{{$item.f}}.png"></image></div>
-    <div if="{{d}}" class="steps"><image for="{{steps}}" tid="i" class="h58" style="width: {{$item.w}}px; margin-left: {{$item.m}}px" src="/common/{{$item.f}}.png"></image></div>
-    <div if="{{d}}" class="goal">
-      <image class="wo" src="/common/wo.png"></image>
-      <image for="{{goal}}" tid="i" class="h17" style="width: {{$item.w}}px; margin-left: {{$item.m}}px" src="/common/{{$item.f}}.png"></image>
-    </div>
-    <div if="{{d}}" class="kilo"><image for="{{kilo}}" tid="i" class="h40" style="width: {{$item.w}}px; margin-left: {{$item.m}}px" src="/common/{{$item.f}}.png"></image></div>
-    <image if="{{d}}" class="sea" src="/common/s{{sea}}.png"></image>
-    <div if="{{d}}" class="kcal">
-      <image for="{{kcal}}" tid="i" class="h42" style="width: {{$item.w}}px; margin-left: {{$item.m}}px" src="/common/{{$item.f}}.png"></image>
-      <image class="ws" src="/common/ws.png"></image>
-      <image for="{{kmax}}" tid="i" class="h19" style="width: {{$item.w}}px; margin-left: {{$item.m}}px" src="/common/{{$item.f}}.png"></image>
-      <image class="wk" src="/common/wk.png"></image>
-    </div>
-    <image if="{{d}}" class="bar" src="/common/k{{bar}}.png"></image>
-    <div if="{{d}}" class="prot">
-      <image for="{{prot}}" tid="i" class="h21" style="width: {{$item.w}}px; margin-left: {{$item.m}}px" src="/common/{{$item.f}}.png"></image>
-      <image class="wp" src="/common/wp.png"></image>
-      <image class="wd" src="/common/wd.png"></image>
-    </div>
+    <image if="{{pret}}" class="base" src="/common/base.png"></image>
+    <image if="{{pret}}" class="ring" src="{{ring}}"></image>
+    <image if="{{pret}}" class="sea" src="{{sea}}"></image>
+    <image if="{{pret}}" class="bar" src="{{bar}}"></image>
+    <div if="{{pret}}" class="pct"><image if="{{b0.w}}" class="h33" style="width: {{b0.w}}px; margin-left: {{b0.m}}px" src="{{b0.s}}"></image><image if="{{b1.w}}" class="h33" style="width: {{b1.w}}px; margin-left: {{b1.m}}px" src="{{b1.s}}"></image><image if="{{b2.w}}" class="h33" style="width: {{b2.w}}px; margin-left: {{b2.m}}px" src="{{b2.s}}"></image></div>
+    <div if="{{pret}}" class="steps"><image if="{{a0.w}}" class="h58" style="width: {{a0.w}}px; margin-left: {{a0.m}}px" src="{{a0.s}}"></image><image if="{{a1.w}}" class="h58" style="width: {{a1.w}}px; margin-left: {{a1.m}}px" src="{{a1.s}}"></image><image if="{{a2.w}}" class="h58" style="width: {{a2.w}}px; margin-left: {{a2.m}}px" src="{{a2.s}}"></image><image if="{{a3.w}}" class="h58" style="width: {{a3.w}}px; margin-left: {{a3.m}}px" src="{{a3.s}}"></image><image if="{{a4.w}}" class="h58" style="width: {{a4.w}}px; margin-left: {{a4.m}}px" src="{{a4.s}}"></image></div>
+    <div if="{{pret}}" class="kilo"><image if="{{c0.w}}" class="h40" style="width: {{c0.w}}px; margin-left: {{c0.m}}px" src="{{c0.s}}"></image><image if="{{c1.w}}" class="h40" style="width: {{c1.w}}px; margin-left: {{c1.m}}px" src="{{c1.s}}"></image><image if="{{c2.w}}" class="h40" style="width: {{c2.w}}px; margin-left: {{c2.m}}px" src="{{c2.s}}"></image><image if="{{c3.w}}" class="h40" style="width: {{c3.w}}px; margin-left: {{c3.m}}px" src="{{c3.s}}"></image><image if="{{c4.w}}" class="h40" style="width: {{c4.w}}px; margin-left: {{c4.m}}px" src="{{c4.s}}"></image></div>
+    <div if="{{pret}}" class="kcal"><image if="{{d0.w}}" class="h42" style="width: {{d0.w}}px; margin-left: {{d0.m}}px" src="{{d0.s}}"></image><image if="{{d1.w}}" class="h42" style="width: {{d1.w}}px; margin-left: {{d1.m}}px" src="{{d1.s}}"></image><image if="{{d2.w}}" class="h42" style="width: {{d2.w}}px; margin-left: {{d2.m}}px" src="{{d2.s}}"></image><image if="{{d3.w}}" class="h42" style="width: {{d3.w}}px; margin-left: {{d3.m}}px" src="{{d3.s}}"></image><text class="kmax">{{kmax}}</text></div>
+    <text if="{{pret}}" class="goal">{{goal}}</text>
+    <text if="{{pret}}" class="prot">{{prot}}</text>
 
-    <div if="{{!d}}" class="wait">
+    <div if="{{vide}}" class="wait">
       <image class="wl" src="/common/logo.png"></image>
       <text class="wt">{{msg}}</text>
     </div>
 
-    <div if="{{in1}}" class="dark"></div>
-    <image if="{{in2}}" class="lo" style="left: {{ax}}px; top: {{ay}}px" src="/common/la.png"></image>
-    <image if="{{in2}}" class="lo" style="left: {{bx}}px; top: 117px" src="/common/lb.png"></image>
-    <image if="{{in3}}" class="lo" style="left: 86px; top: 117px" src="/common/lw.png"></image>
-    <div if="{{in4}}" class="disc" style="left: {{rx}}px; top: {{ry}}px; width: {{r}}px; height: {{r}}px; border-radius: {{rr}}px"></div>
-    <image if="{{in4}}" class="lo" style="left: 86px; top: 117px" src="/common/ld.png"></image>
-    <stack if="{{in5}}" class="pan" style="top: {{py}}px">
+    <stack if="{{rideau}}" class="{{pan}}">
       <div class="blue"></div>
       <image class="edge" src="/common/edge.png"></image>
-      <image class="lo" style="left: 86px; top: 117px" src="/common/ld.png"></image>
+      <image if="{{go}}" class="la" src="/common/la.png"></image>
+      <image if="{{go}}" class="lb" src="/common/lb.png"></image>
     </stack>
   </stack>
 </template>
@@ -45,33 +28,33 @@
 <script>
 import storage from '@system.storage'
 import interconnect from '@system.interconnect'
-import { nb, jourDe, vue, scene, FIN } from '../../common/jour.js'
+import { esp, cases, jourDe, vue } from '../../common/jour.js'
 
 export default {
   private: {
-    d: null, msg: 'Connexion à Focus…',
-    ring: 0, bar: 0, sea: 0, pct: [], steps: [], goal: [], kilo: [], kcal: [], kmax: [], prot: [],
-    in1: true, in2: true, in3: false, in4: false, in5: false,
-    ax: -400, ay: 400, bx: 500, r: 0, rr: 0, rx: 216, ry: 257, py: 0
+    pret: false, vide: false, msg: 'Connexion à Focus…', rideau: true, go: false, pan: 'pan',
+    ring: '', bar: '', sea: '', goal: '', kmax: '', prot: '',
+    b0: { s: '', w: 0, m: 0 }, b1: { s: '', w: 0, m: 0 }, b2: { s: '', w: 0, m: 0 }, a0: { s: '', w: 0, m: 0 }, a1: { s: '', w: 0, m: 0 }, a2: { s: '', w: 0, m: 0 }, a3: { s: '', w: 0, m: 0 }, a4: { s: '', w: 0, m: 0 }, c0: { s: '', w: 0, m: 0 }, c1: { s: '', w: 0, m: 0 }, c2: { s: '', w: 0, m: 0 }, c3: { s: '', w: 0, m: 0 }, c4: { s: '', w: 0, m: 0 }, d0: { s: '', w: 0, m: 0 }, d1: { s: '', w: 0, m: 0 }, d2: { s: '', w: 0, m: 0 }, d3: { s: '', w: 0, m: 0 }
   },
 
+  /* 1. les chiffres gardés s'affichent sous le rideau  2. le F arrive  3. le rideau se lève */
   onInit() {
-    this.last = null; this.f = 1; this.busy = true
-    storage.get({ key: 'focus.d', default: '', success: v => { try { if (v && !this.last) this.last = JSON.parse(v) } catch (e) {} }, fail: () => {} })
-    ;['focus.r', 'focus.w', 'focus.q'].forEach(key => storage.delete({ key }))
+    this.last = null; this.vu = {}; this.ts = []; this.seen = true
+    let parti = false; const suite = () => { if (parti) return; parti = true; this.show(); this.launch() }
+    storage.get({ key: 'focus.d', default: '', success: v => { try { if (v && !this.last) this.last = JSON.parse(v) } catch (e) {} suite() }, fail: suite })
+    this.after(400, suite)
     this.connect()
-    let n = 0; const id = this.anim = setInterval(() => { n++
-      const s = scene(n)
-      if (s.phase === 1) { this.ax = s.ax; this.ay = s.ay; this.bx = s.bx }
-      if (s.phase === 2) { this.in2 = false; this.in3 = true }
-      if (s.phase === 3) { this.r = s.r; this.rr = Math.round(s.r / 2); this.rx = s.rx; this.ry = s.ry; this.in3 = false; this.in4 = true }
-      if (s.phase === 4) { if (!this.in5) { this.in5 = true; this.in4 = false; this.in1 = false; this.f = 0; this.show() } this.py = s.py }
-      if (n >= FIN) { clearInterval(id); this.in5 = false; this.busy = false; this.count() }
-    }, 40)
   },
-  onShow() { this.seen = true; this.show(); this.ask() },
+  onShow() { if (this.seen) return; this.seen = true; this.show(); this.ask() },
   onHide() { this.seen = false },
-  onDestroy() { [this.anim, this.up, this.ck].forEach(t => clearInterval(t)) },
+  onDestroy() { this.ts.forEach(t => clearTimeout(t)); clearInterval(this.ck) },
+  after(ms, f) { this.ts.push(setTimeout(f, ms)) },
+
+  launch() {
+    this.after(50, () => { this.go = true })
+    this.after(800, () => { if (!this.last) this.vide = true; this.pan = 'pan leve' })
+    this.after(1200, () => { this.rideau = false })
+  },
 
   /* la montre demande, Focus répond (relayé par RST Fitness) */
   connect() {
@@ -84,29 +67,31 @@ export default {
     } catch (e) {}
     this.ask(); let n = 0
     this.ck = setInterval(() => { n++; if (!this.seen) return
-      if (!this.fresh || n % 6 === 0) this.ask()
-      if (!this.last && n === 2) this.msg = 'Vérifie que RST Fitness est connecté, puis ouvre Focus sur ton téléphone' }, 5000)
+      if (this.fresh ? n % 20 === 0 : n < 10 || n % 4 === 0) this.ask()
+      if (this.vide && n === 8) this.msg = 'Vérifie que RST Fitness est connecté, puis ouvre Focus sur ton téléphone' }, 1500)
   },
   ask() { try { this.cn.send({ data: { t: '?' }, success: () => {}, fail: () => {} }) } catch (e) {} },
   got(v) {
     let m = v; try { if (typeof m === 'string') m = JSON.parse(m); if (m && typeof m.data === 'string') m = JSON.parse(m.data) } catch (e) { return }
     if (!m || m.t !== 'D' || !m.d) return
-    const first = !this.last; this.fresh = true; this.last = m
-    storage.set({ key: 'focus.d', value: JSON.stringify(m) })
-    if (first && !this.busy && !this.d) { this.f = 0; this.show(); this.count() } else this.show()
+    const j = JSON.stringify(m); this.fresh = true
+    if (j === this.recu) return
+    this.recu = j; this.last = m; storage.set({ key: 'focus.d', value: j }); this.show()
   },
 
-  count() { if (!this.d) return; let n = 0; clearInterval(this.up)
-    this.up = setInterval(() => { n++; this.f = 1 - Math.pow(1 - n / 10, 3); if (n >= 10) { this.f = 1; clearInterval(this.up) } this.show() }, 60) },
+  /* ne touche que ce qui a changé */
+  met(k, v) { const t = typeof v === 'string' ? v : v.s + v.m; if (this.vu[k] === t) return; this.vu[k] = t; this[k] = v },
+  nombre(k, v, n, large) { cases(v, k, n, large).forEach((c, i) => this.met(k + i, c)) },
   show() {
-    if (!this.last || this.in1) return
-    const v = vue(this.last, jourDe(new Date())), f = this.f, s = Math.round(v.s * f), k = Math.round(v.k * f)
-    const g = v.g || 1, kg = v.kg || 1
-    this.ring = Math.min(50, Math.round(s / g * 50)); this.pct = nb(Math.min(999, Math.round(s / g * 100)), 'b')
-    this.steps = nb(s, 'a', 1); this.goal = nb(v.g, 'f', 1); this.kilo = nb(v.w || '-', 'c')
-    this.sea = v.x === 1 ? 1 : v.x > 1 ? 2 : 0
-    this.bar = Math.min(40, Math.round(k / kg * 40)); this.kcal = nb(k, 'd', 1); this.kmax = nb(v.kg, 'g', 1); this.prot = nb(v.p, 'e')
-    this.d = v
+    if (!this.last) return
+    const v = vue(this.last, jourDe(new Date())), g = v.g || 1, kg = v.kg || 1
+    this.met('ring', '/common/r' + Math.min(50, Math.round(v.s / g * 50)) + '.png')
+    this.met('bar', '/common/k' + Math.min(40, Math.round(v.k / kg * 40)) + '.png')
+    this.met('sea', '/common/s' + (v.x === 1 ? 1 : v.x > 1 ? 2 : 0) + '.png')
+    this.nombre('b', Math.min(999, Math.round(v.s / g * 100)), 3); this.nombre('a', Math.min(99999, v.s), 5, 10)
+    this.nombre('c', v.w || '-', 5); this.nombre('d', Math.min(9999, v.k), 4, 8)
+    this.met('goal', 'Objectif ' + esp(v.g)); this.met('kmax', '/ ' + esp(v.kg) + ' kcal'); this.met('prot', v.p + ' g de protéines')
+    if (!this.pret) { this.pret = true; this.vide = false }
   }
 }
 </script>
@@ -117,31 +102,27 @@ export default {
 .ring { position: absolute; left: 68px; top: 66px; width: 108px; height: 108px; }
 .pct { position: absolute; left: 68px; top: 66px; width: 108px; height: 108px; justify-content: center; align-items: center; }
 .steps { position: absolute; left: 197px; top: 87px; width: 200px; height: 58px; }
-.goal { position: absolute; left: 196px; top: 150px; height: 30px; padding-left: 14px; padding-right: 14px; border-radius: 15px; background-color: #26272F; align-items: center; }
-.kilo { position: absolute; left: 35px; top: 266px; width: 110px; height: 40px; }
+.goal { position: absolute; left: 198px; top: 153px; width: 158px; height: 26px; line-height: 26px; font-size: 17px; font-weight: bold; color: #8E93A3; text-align: center; lines: 1; }
+.kilo { position: absolute; left: 35px; top: 266px; width: 124px; height: 40px; }
 .sea { position: absolute; left: 220px; top: 224px; width: 196px; height: 126px; }
-.kcal { position: absolute; left: 16px; top: 376px; width: 400px; height: 42px; justify-content: center; align-items: flex-end; }
+.kcal { position: absolute; left: 16px; top: 376px; width: 400px; height: 42px; justify-content: center; align-items: center; }
+.kmax { height: 26px; margin-left: 9px; margin-top: 8px; line-height: 26px; font-size: 19px; font-weight: bold; color: #8E93A3; lines: 1; }
 .bar { position: absolute; left: 71px; top: 427px; width: 290px; height: 11px; }
-.prot { position: absolute; left: 16px; top: 449px; width: 400px; height: 25px; justify-content: center; align-items: flex-end; }
+.prot { position: absolute; left: 86px; top: 446px; width: 260px; height: 28px; line-height: 28px; font-size: 19px; font-weight: bold; color: #C9CCD6; text-align: center; lines: 1; }
 .h33 { height: 33px; }
 .h58 { height: 58px; }
-.h17 { height: 17px; }
 .h40 { height: 40px; }
 .h42 { height: 42px; }
-.h19 { height: 19px; margin-bottom: 6px; }
-.h21 { height: 21px; margin-bottom: 4px; }
-.wo { width: 62px; height: 20px; margin-right: 5px; margin-top: 3px; }
-.ws { width: 9px; height: 23px; margin-left: 9px; margin-right: 4px; margin-bottom: 2px; }
-.wk { width: 35px; height: 23px; margin-left: 5px; margin-bottom: 2px; }
-.wp { width: 13px; height: 25px; margin-left: 3px; }
-.wd { width: 105px; height: 23px; margin-left: 5px; margin-bottom: 1px; }
 .wait { position: absolute; left: 0px; top: 0px; width: 432px; height: 514px; flex-direction: column; justify-content: center; align-items: center; }
-.wl { width: 130px; height: 130px; }
-.wt { width: 310px; margin-top: 28px; font-size: 24px; font-weight: bold; color: #FFFFFF; text-align: center; }
-.dark { position: absolute; left: 0px; top: 0px; width: 432px; height: 514px; background-color: #0A0A0E; }
-.lo { position: absolute; width: 238px; height: 300px; }
-.disc { position: absolute; background-color: #5BB5FF; }
-.pan { position: absolute; left: 0px; width: 432px; height: 554px; }
+.wl { width: 192px; height: 192px; }
+.wt { width: 310px; margin-top: 20px; font-size: 24px; font-weight: bold; color: #FFFFFF; text-align: center; }
+.pan { position: absolute; left: 0px; top: 0px; width: 432px; height: 554px; }
+.leve { top: -560px; animation-name: Leve; animation-duration: 340ms; animation-timing-function: ease-in; }
 .blue { position: absolute; left: 0px; top: 0px; width: 432px; height: 515px; background-color: #5BB5FF; }
 .edge { position: absolute; left: 0px; top: 514px; width: 432px; height: 40px; }
+.la { position: absolute; left: 86px; top: 117px; width: 234px; height: 122px; animation-name: Haut; animation-duration: 620ms; animation-timing-function: ease-out; }
+.lb { position: absolute; left: 86px; top: 259px; width: 234px; height: 158px; animation-name: Bas; animation-duration: 620ms; animation-timing-function: ease-out; }
+@keyframes Haut { 0% { transform: translate(-330px, 170px); } 55% { transform: translate(0px, 0px); } 100% { transform: translate(0px, 0px); } }
+@keyframes Bas { 0% { transform: translate(350px, 0px); } 20% { transform: translate(350px, 0px); } 80% { transform: translate(0px, 0px); } 100% { transform: translate(0px, 0px); } }
+@keyframes Leve { 0% { transform: translateY(560px); } 100% { transform: translateY(0px); } }
 </style>

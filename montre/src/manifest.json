@@ -1,8 +1,8 @@
 {
   "package": "com.alexandre.focus",
   "name": "Focus",
-  "versionName": "1.1.1",
-  "versionCode": 3,
+  "versionName": "1.2.0",
+  "versionCode": 4,
   "minPlatformVersion": 1000,
   "minAPILevel": 1,
   "icon": "/common/logo.png",
