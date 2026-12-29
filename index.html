@@ -2647,6 +2647,7 @@ body.oldcard #s-today .c-steps .sdet{top:16px!important}
 .hwk span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;font-weight:800;color:var(--mut)}
 .hwk span i{position:relative;width:17px;height:17px;border-radius:50%;background:rgba(255,255,255,.07);display:grid;place-items:center}
 .hwk span.ok i{background:var(--acc)}.hwk span.ok i::before{content:"";width:6px;height:3px;border:solid #0B0B0F;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+@media (max-width:399px){.hwk{gap:1px}.stk{padding:0 12px 0 9px}}@media (max-width:380px){.hwk span i{width:15px;height:15px}}
 .hwk span.td{color:var(--txt)}.hwk span.td:not(.ok) i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--acc)}
 .c-steps,.c-wgt{isolation:isolate}
 .shr{position:absolute!important;left:0;right:0;bottom:0;height:22px;display:flex;align-items:flex-end;gap:5px;padding:0 12px;z-index:-1;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
@@ -4065,10 +4066,13 @@ const fitHome = () => requestAnimationFrame(() => {
   if (mealsOpen || mealsMv) return;
   sc.style.zoom = ''; sc.scrollTop = 0; if (homeTight) homeTight();
   const bot = $('#nutCard').getBoundingClientRect().bottom + sc.scrollTop, lim = nav.getBoundingClientRect().top - 10;
-  if (bot > lim) sc.style.zoom = Math.max(.8, lim / bot).toFixed(3);
+  if (bot > lim) { const z = Math.max(.8, lim / bot); sc.style.zoom = z.toFixed(3);
+    const o = sc.scrollHeight - sc.clientHeight; if (o > 0 && o < 20) sc.style.zoom = Math.max(.8, z * (1 - (o + 1) / sc.scrollHeight)).toFixed(3); }
 });
 addEventListener('resize', fitHome);
 [900, 2000].forEach(t => setTimeout(fitHome, t));
+// au lancement la barre du bas arrive en glissant : la place réelle n'est connue qu'une fois posée
+['transitionend', 'animationend'].forEach(t => $('#tabbar').addEventListener(t, e => { if (e.target.id === 'tabbar') fitHome(); }));
 if (window.ResizeObserver) { let rq = 0; const ro = new ResizeObserver(() => { if (mealsOpen || mealsMv) return; cancelAnimationFrame(rq); rq = requestAnimationFrame(fitHome); }); requestAnimationFrame(() => $$('#s-today > *').forEach(e => ro.observe(e))); }
 const renderToday = () => {
   fitHome();
