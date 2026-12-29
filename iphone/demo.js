@@ -61,7 +61,8 @@
     await S.restStop(); await wait(300); log('repos annule, prevu', n((await L.getPending()).notifications));
     await S.restStart({ end: Date.now() + 3000, label: 'Tirage', sound: 'gong' }); await wait(4500); log('repos sonne app ouverte', n((await L.getDeliveredNotifications()).notifications));
     await L.removeAllDeliveredNotifications(); await S.restStart({ end: Date.now() + 9000, label: 'Tirage', sound: 'cloche' });
-    await shot('arriere-plan'); await wait(2500); log('repos sonne app en arriere-plan', n((await L.getDeliveredNotifications()).notifications));
+    var end = Date.now() + 12000, cache = 0, vu = function () { if (document.hidden) cache++; }; document.addEventListener('visibilitychange', vu);
+    await shot('arriere-plan'); while (Date.now() < end || document.hidden) await wait(300); await wait(1500); log('passages en arriere-plan', cache); log('repos sonne app en arriere-plan', n((await L.getDeliveredNotifications()).notifications));
   };
   var visite = async function () {
     var T = window.__T, pages = ['meals', 'stats', 'history', 'glog', 'routines', 'exlib', 'gstats', 'settings'];
@@ -96,7 +97,7 @@
     await step('42-seance-clavier', function () { var w = $('#woBody .wi'); w.focus(); }, 1800); document.activeElement.blur(); await wait(700);
     await step('43-repos', function () { T.startRest(90, 'Tirage', true); }, 2500); T.stopRest(false);
     T.hideWo(); await wait(500); T.go('today'); await step('44-accueil-seance-en-cours', function () {}, 800);
-    await step('45-fin-de-seance', function () { T.showSummary(T.S().workouts[0]); }, 3500); T.sumClose(); await wait(500);
+    await step('45-fin-de-seance', function () { T.showSummary(T.S().workouts.slice(-1)[0]); }, 3500); T.sumClose(); await wait(500);
     T.go('gstats'); await wait(1500);
     await step('46-progression-exercice', function () { T.openExStats(T.exKey('Tirage vertical')); }, 1500); await closeAll();
     T.go('routines'); await wait(900); await step('47-routine', function () { T.openRoutine('A'); }, 1500); await closeAll();
@@ -135,6 +136,7 @@
     }) };
   });
   var R = E.map(function (t) { return { id: t[0], name: t[1], ex: t[2].map(function (e, i) { return { id: t[0] + i, name: e[0], cat: e[1], sets: 3, repMin: 8, repMax: 12, rest: 90, uni: false, note: '', cfg: '' }; }) }; });
+  W.reverse();
   localStorage.setItem('demo', '1');
   localStorage.setItem('focus.v1', JSON.stringify({ v: 2, onboarded: true, days: days, foods: foods, recipes: recipes, workouts: W, routines: R, profile: { name: 'Alex', height: 178, startWeight: 85, targetWeight: 72, stepGoal: 9000, calGoal: 2200, proteinGoal: 150 },
     settings: { recap: false, accent: 'bleu', reminders: [{ time: '08:00', label: 'Pèse-toi', on: true, days: [] }, { time: '18:30', label: 'Séance', on: true, days: [0, 2, 4] }] } }));

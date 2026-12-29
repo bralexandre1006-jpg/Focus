@@ -41,6 +41,23 @@ jobs:
       - name: Captures
         run: bash iphone/captures.sh build/Build/Products/Debug-iphonesimulator/App.app captures
 
+      - name: Parcours d'un nouvel utilisateur
+        if: ${{ !cancelled() }}
+        run: |
+          set -o pipefail
+          ruby -e "require 'xcodeproj'" 2>/dev/null || sudo gem install xcodeproj --no-document
+          cp ios/App/App.xcodeproj/project.pbxproj avant.pbxproj
+          ruby iphone/parcours.rb
+          mkdir -p captures/parcours
+          DEV=$(xcrun simctl list devices available | grep -E '^ +iPhone' | grep -vE 'Air|Max|Plus|SE|e \(' | grep -oE '[0-9A-F-]{36}' | tail -1)
+          xcrun simctl shutdown all || true
+          xcrun simctl erase "$DEV"
+          OK=0
+          TEST_RUNNER_PHOTOS="$PWD/captures/parcours" xcodebuild test -project ios/App/App.xcodeproj -scheme Parcours -destination "id=$DEV" -derivedDataPath build-test CODE_SIGN_IDENTITY=- > xcode-test.log 2>&1 || OK=1
+          grep -nE 'error:|XCTAssert|Test Case|TEST (SUCC|FAIL)|Focus test' xcode-test.log | head -40 || true
+          cp avant.pbxproj ios/App/App.xcodeproj/project.pbxproj
+          exit $OK
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -59,6 +76,8 @@ jobs:
           python3 iphone/prepare.py ia
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tee xcode-ios.log | grep -E 'error|BUILD' || { grep -nE 'error' xcode-ios.log | head -40; exit 1; }
           mkdir -p ipa/Payload && cp -R build/Build/Products/Release-iphoneos/App.app ipa/Payload/
+          codesign -f -s - --entitlements ios/App/App/App.entitlements --generate-entitlement-der ipa/Payload/App.app
+          codesign -d --entitlements - ipa/Payload/App.app
           (cd ipa && zip -qry ../Focus.ipa Payload)
 
       - uses: actions/upload-artifact@v4

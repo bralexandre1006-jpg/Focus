@@ -73,10 +73,25 @@ class FocusSteps: CAPPlugin, CAPBridgedPlugin {
         #if targetEnvironment(simulator)
         // La fenêtre d'autorisation d'Apple cacherait les captures
         if ProcessInfo.processInfo.arguments.contains("-captures") { call.resolve(); return }
+        if ProcessInfo.processInfo.arguments.contains("-sante") { fillHealth { call.resolve() }; return }
         #endif
         guard HKHealthStore.isHealthDataAvailable(), let type = HKObjectType.quantityType(forIdentifier: .stepCount) else { call.resolve(); return }
         store.requestAuthorization(toShare: nil, read: [type]) { _, _ in call.resolve() }
     }
+
+    #if targetEnvironment(simulator)
+    /// Test seulement : écrit 4 321 pas dans Apple Santé, puis Focus doit les relire.
+    private func fillHealth(_ done: @escaping () -> Void) {
+        guard let s = HKObjectType.quantityType(forIdentifier: .stepCount) else { done(); return }
+        store.requestAuthorization(toShare: [s], read: [s]) { [store] _, _ in
+            let now = Date(), a = max(Calendar.current.startOfDay(for: now), now.addingTimeInterval(-1800))
+            store.save([HKQuantitySample(type: s, quantity: HKQuantity(unit: .count(), doubleValue: 4321), start: a, end: now)]) { ok, e in
+                NSLog("Focus test Sante %@ %@", ok ? "ok" : "refus", e?.localizedDescription ?? "")
+                done()
+            }
+        }
+    }
+    #endif
 
     private func startLive() {
         guard !live, CMPedometer.isStepCountingAvailable() else { return }

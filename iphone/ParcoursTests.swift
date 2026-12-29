@@ -1,0 +1,78 @@
+import XCTest
+
+/// Premier lancement comme un vrai utilisateur : inscription, autorisations d'Apple, puis pas lus dans Apple Santé.
+final class ParcoursTests: XCTestCase {
+    let app = XCUIApplication()
+    let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+    var n = 0
+
+    func photo(_ name: String) {
+        guard let dir = ProcessInfo.processInfo.environment["PHOTOS"] else { return }
+        n += 1
+        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: URL(fileURLWithPath: String(format: "%@/%02d-%@.png", dir, n, name)))
+    }
+
+    func tap(_ label: String, _ wait: TimeInterval = 15) {
+        let b = app.webViews.buttons[label].firstMatch
+        if !b.waitForExistence(timeout: wait) { photo("introuvable"); print(app.debugDescription); XCTFail("bouton introuvable : \(label)"); return }
+        b.tap()
+        sleep(1)
+    }
+
+    func fill(_ i: Int, _ text: String) {
+        let f = app.webViews.textFields.element(boundBy: i)
+        XCTAssertTrue(f.waitForExistence(timeout: 10), "champ \(i)")
+        f.tap()
+        f.typeText(text)
+    }
+
+    /// Fenêtres d'Apple : notifications, puis feuille Santé
+    func allow(_ timeout: TimeInterval) -> (alert: Bool, health: Bool) {
+        var alert = false, health = false
+        let end = Date().addingTimeInterval(timeout)
+        while Date() < end && !(alert && health) {
+            let ok = system.alerts.buttons.matching(NSPredicate(format: "label IN {'Allow', 'Autoriser', 'OK'}")).firstMatch
+            if ok.exists { photo("fenetre-notifications"); ok.tap(); alert = true; sleep(1); continue }
+            let all = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH 'Turn On All' OR label BEGINSWITH 'Tout activer'")).firstMatch
+            if all.exists {
+                all.tap(); sleep(1); photo("feuille-sante")
+                app.buttons.matching(NSPredicate(format: "label IN {'Allow', 'Autoriser'}")).firstMatch.tap()
+                health = true; sleep(1); continue
+            }
+            usleep(500_000)
+        }
+        return (alert, health)
+    }
+
+    func testPremierLancement() {
+        continueAfterFailure = true
+        app.launchArguments = ["-sante"]
+        app.launch()
+        tap("Commencer", 40)
+        for _ in 0..<3 { tap("Continuer") }
+        photo("inscription")
+        fill(0, "Alex"); fill(1, "178"); fill(2, "75"); fill(3, "70")
+        photo("inscription-remplie")
+        tap("Continuer")
+        photo("jours")
+        tap("Continuer")
+        photo("autorisations")
+        app.webViews.buttons["Autoriser"].firstMatch.tap()
+        let r = allow(40)
+        XCTAssertTrue(r.alert, "fenêtre des notifications")
+        XCTAssertTrue(r.health, "feuille Apple Santé")
+        if !r.health { photo("sans-sante"); print(app.debugDescription) }
+        tap("C'est parti")
+        sleep(6)
+        photo("accueil")
+        let steps = app.webViews.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "4\\s?321.*")).firstMatch
+        XCTAssertTrue(steps.waitForExistence(timeout: 20), "4 321 pas venus d'Apple Santé")
+        photo("pas")
+        XCUIDevice.shared.press(.home)
+        sleep(2)
+        app.activate()
+        sleep(3)
+        photo("retour-dans-app")
+        XCTAssertTrue(steps.exists, "pas toujours là au retour")
+    }
+}
