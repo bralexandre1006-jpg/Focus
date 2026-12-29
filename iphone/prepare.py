@@ -61,6 +61,11 @@ def ios():
     s = open(p).read()
     open(p, 'w').write(sub(s, 'customClass="CAPBridgeViewController" customModule="Capacitor"', 'customClass="FocusViewController"'))
 
+    # Capacitor crée la fenêtre ici et ignore le storyboard : sans ça, aucun module de Focus n'est chargé
+    p = f'{app}/SceneDelegate.swift'
+    s = open(p).read()
+    open(p, 'w').write(sub(s, 'rootViewController = CAPBridgeViewController()', 'rootViewController = FocusViewController()'))
+
     p = f'{app}/Info.plist'
     d = plistlib.load(open(p, 'rb'))
     d.update({

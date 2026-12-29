@@ -50,6 +50,7 @@ jobs:
             xcode-*.log
 
       - name: Compiler pour iPhone (sans signature)
+        if: ${{ !cancelled() }}
         env:
           GEMINI_KEY: ${{ secrets.GEMINI_KEY }}
           ANTHROPIC_KEY: ${{ secrets.ANTHROPIC_KEY }}
@@ -61,6 +62,7 @@ jobs:
           (cd ipa && zip -qry ../Focus.ipa Payload)
 
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
         with:
           name: Focus-iPhone
           path: Focus.ipa

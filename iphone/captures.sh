@@ -27,7 +27,7 @@ visite() { # appareil, dossier, film
   if [ "$3" = film ]; then xcrun simctl io "$DEV" recordVideo --codec h264 --force "$DIR/visite.mp4" & REC=$!; sleep 3; fi
   xcrun simctl launch "$DEV" $ID -captures
   T0=$SECONDS
-  while [ "$E" != fin ] && [ $((SECONDS - T0)) -lt 600 ]; do
+  while [ "$E" != fin ] && [ $((SECONDS - T0)) -lt 720 ]; do
     sleep 0.2; E=$(cat "$DOC/etape" 2> /dev/null)
     if [ -n "$E" ] && [ "$E" != "$LAST" ]; then
       LAST="$E"

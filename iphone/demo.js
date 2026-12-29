@@ -11,7 +11,7 @@
   // Le script de captures lit « etape », photographie, puis écrit le même texte dans « fait »
   var shot = async function (n) {
     await Q; await FS().writeFile({ path: 'etape', data: n, directory: 'DOCUMENTS', encoding: 'utf8' });
-    for (var i = 0; i < 60; i++) {
+    for (var i = 0; i < 200; i++) {
       await wait(150);
       try { if (String((await FS().readFile({ path: 'fait', directory: 'DOCUMENTS', encoding: 'utf8' })).data).trim() === n) return; } catch (e) {}
     }
