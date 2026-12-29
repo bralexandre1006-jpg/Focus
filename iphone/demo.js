@@ -49,6 +49,9 @@
     log('sante', JSON.stringify(await P().Health.status()));
     for (var s of ['LIGHT', 'MEDIUM', 'HEAVY']) await H.impact({ style: s }); await H.notification({ type: 'SUCCESS' }); log('vibrations ok');
     for (var x of ['bip', 'cloche', 'gong', 'sifflet', 'arcade', 'systeme', 'vibre']) { await S.restPreview({ sound: x }); await wait(250); } log('sons ok');
+    var cv = document.createElement('canvas'), g = cv.getContext('2d'); cv.width = 1000; cv.height = 620; g.fillStyle = '#fff'; g.fillRect(0, 0, 1000, 620); g.fillStyle = '#000'; g.font = '44px Helvetica';
+    [['Valeurs nutritionnelles', '100 g'], ['Énergie', '1540 kJ / 367 kcal'], ['Matières grasses', '6,4 g'], ['dont saturés', '2,1 g'], ['Glucides', '7,3 g'], ['dont sucres', '5,0 g'], ['Protéines', '70 g']].forEach(function (l, i) { g.fillText(l[0], 40, 70 + i * 82); g.fillText(l[1], 560, 70 + i * 82); });
+    r = await P().Ocr.recognize({ base64: cv.toDataURL('image/jpeg', 0.9) }); log('lecture photo', JSON.stringify(window.__T.nutriParse(r.lines || [])));
     log('autorisation alertes', JSON.stringify(await L.checkPermissions()));
     await wait(1500); r = (await L.getPending()).notifications; log('alertes prevues', r.length);
     r.forEach(function (n) { log('  alerte', n.title, '/', n.body.replace(/\n/g, ' · '), JSON.stringify(n.schedule || {})); });

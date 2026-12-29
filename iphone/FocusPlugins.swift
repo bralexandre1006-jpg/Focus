@@ -432,6 +432,12 @@ class ScanController: UIViewController, AVCaptureMetadataOutputObjectsDelegate {
     func prepare() -> Bool {
         guard let cam = AVCaptureDevice.default(for: .video), let input = try? AVCaptureDeviceInput(device: cam), session.canAddInput(input) else { return false }
         session.addInput(input)
+        // Code-barres tenu près du téléphone : mise au point proche et léger zoom, pour ne pas avoir à le coller à l'objectif
+        if (try? cam.lockForConfiguration()) != nil {
+            if cam.isAutoFocusRangeRestrictionSupported { cam.autoFocusRangeRestriction = .near }
+            cam.videoZoomFactor = min(1.6, cam.activeFormat.videoMaxZoomFactor)
+            cam.unlockForConfiguration()
+        }
         let out = AVCaptureMetadataOutput()
         guard session.canAddOutput(out) else { return false }
         session.addOutput(out)

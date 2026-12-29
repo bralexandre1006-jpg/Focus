@@ -263,6 +263,7 @@ body.lite .hx-wk{border-radius:22px}
 .hx-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .hx-one{display:flex;flex-direction:column;height:calc(100vh - var(--st) - var(--sb) - 236px);min-height:520px;margin-bottom:0!important}
 #s-history{padding-bottom:calc(var(--sb) + 78px)!important}
+@media (max-height:699px){.hx-one{min-height:0}#s-history .hx-one>:is(.hx-r,.hx-off){padding-top:0!important;padding-bottom:0!important}#s-history .hx-one .hx-dt{height:calc(var(--rh) - 4px);border-radius:11px}#s-history .hx-one .hx-dt b{font-size:15px}#s-history .hx-one .hx-dt small{font-size:8.5px;margin-top:1px}#s-history .hx-one>:is(.hx-r,.hx-off) :is(b,small){line-height:1.1}}
 .hx-fut{opacity:.28;pointer-events:none}
 .hx-one>.hx-r,.hx-one>.hx-off{flex:0 0 var(--rh,64px)!important;height:var(--rh,64px)!important;max-height:none!important}
 .hx-one>.hx-r,.hx-one>.hx-off{flex:1 1 0;max-height:84px;min-height:0;padding-top:4px!important;padding-bottom:4px!important;margin-bottom:4px!important}
@@ -5478,7 +5479,7 @@ const histFit = () => { const c = $('#histList .hx-one'), tb = $('#tabbar'); if 
   const sc = $('#s-history'); let y = 0, n = c; while (n && n !== sc) { y += n.offsetTop; n = n.offsetParent; }
   const h = tb.getBoundingClientRect().top - 10 - (y - sc.scrollTop) - (n === sc ? 0 : 0); if (h > 300) c.style.height = h + 'px';
   const rows = c.querySelectorAll(':scope>.hx-r,:scope>.hx-off'); if (!rows.length) return; const f = rows[0].getBoundingClientRect().top - c.getBoundingClientRect().top;
-  const rh = Math.max(48, Math.min(84, (c.clientHeight - f - 14) / 7 - 5)); c.style.setProperty('--rh', rh + 'px'); };
+  const rh = Math.max(innerHeight < 700 ? 34 : 48, Math.min(84, (c.clientHeight - f - 14) / 7 - 5)); c.style.setProperty('--rh', rh + 'px'); };
 addEventListener('resize', () => requestAnimationFrame(histFit));
 { let x0 = null, y0 = 0; const sc = $('#histList');
   sc.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
