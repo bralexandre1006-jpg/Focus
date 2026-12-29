@@ -19,9 +19,9 @@ final class ParcoursTests: XCTestCase {
         sleep(1)
     }
 
-    func fill(_ i: Int, _ text: String) {
-        let f = app.webViews.textFields.element(boundBy: i)
-        XCTAssertTrue(f.waitForExistence(timeout: 10), "champ \(i)")
+    func fill(_ hint: String, _ text: String) {
+        let f = app.webViews.textFields.matching(NSPredicate(format: "placeholderValue == %@", hint)).firstMatch
+        XCTAssertTrue(f.waitForExistence(timeout: 10), "champ \(hint)")
         f.tap()
         f.typeText(text)
     }
@@ -48,10 +48,12 @@ final class ParcoursTests: XCTestCase {
         continueAfterFailure = true
         app.launchArguments = ["-sante"]
         app.launch()
+        // Le logo de lancement couvre d'abord la page : on insiste jusqu'à ce que l'inscription avance
         tap("Commencer", 40)
+        for _ in 0..<12 where !app.webViews.buttons["Continuer"].exists { sleep(2); app.webViews.buttons["Commencer"].firstMatch.tap(); sleep(1) }
         for _ in 0..<3 { tap("Continuer") }
         photo("inscription")
-        fill(0, "Alex"); fill(1, "178"); fill(2, "75"); fill(3, "70")
+        fill("Alex", "Alex"); fill("178", "178"); fill("75,0", "75"); fill("70,0", "70")
         photo("inscription-remplie")
         tap("Continuer")
         photo("jours")

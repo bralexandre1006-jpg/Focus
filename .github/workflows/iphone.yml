@@ -46,7 +46,9 @@ jobs:
         run: |
           set -o pipefail
           ruby -e "require 'xcodeproj'" 2>/dev/null || sudo gem install xcodeproj --no-document
-          cp ios/App/App.xcodeproj/project.pbxproj avant.pbxproj
+          cp -R ios/App/App.xcodeproj avant.xcodeproj
+          cp ios/App/App/Info.plist avant.plist
+          /usr/libexec/PlistBuddy -c "Add :NSHealthUpdateUsageDescription string 'Test : ecrit des pas'" ios/App/App/Info.plist
           ruby iphone/parcours.rb
           mkdir -p captures/parcours
           DEV=$(xcrun simctl list devices available | grep -E '^ +iPhone' | grep -vE 'Air|Max|Plus|SE|e \(' | grep -oE '[0-9A-F-]{36}' | tail -1)
@@ -55,7 +57,8 @@ jobs:
           OK=0
           TEST_RUNNER_PHOTOS="$PWD/captures/parcours" xcodebuild test -project ios/App/App.xcodeproj -scheme Parcours -destination "id=$DEV" -derivedDataPath build-test CODE_SIGN_IDENTITY=- > xcode-test.log 2>&1 || OK=1
           grep -nE 'error:|XCTAssert|Test Case|TEST (SUCC|FAIL)|Focus test' xcode-test.log | head -40 || true
-          cp avant.pbxproj ios/App/App.xcodeproj/project.pbxproj
+          rm -rf ios/App/App.xcodeproj && mv avant.xcodeproj ios/App/App.xcodeproj
+          mv avant.plist ios/App/App/Info.plist
           exit $OK
 
       - uses: actions/upload-artifact@v4
