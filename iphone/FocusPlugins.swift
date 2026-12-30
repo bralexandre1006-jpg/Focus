@@ -1,3 +1,4 @@
+import ActivityKit
 import AVFoundation
 import Capacitor
 import CoreMotion
@@ -6,6 +7,7 @@ import HealthKit
 import UIKit
 import UserNotifications
 import Vision
+import WidgetKit
 
 /// Écran principal : déclare les fonctions natives appelées par index.html (mêmes noms que sur Android).
 @objc(FocusViewController)
@@ -58,10 +60,17 @@ class FocusSteps: CAPPlugin, CAPBridgedPlugin {
 
     override func load() {
         #if targetEnvironment(simulator)
-        if ProcessInfo.processInfo.arguments.contains("-captures") { UNUserNotificationCenter.current().requestAuthorization(options: FocusAlerts.options) { _, _ in } }
+        if ProcessInfo.processInfo.arguments.contains("-captures") {
+            UNUserNotificationCenter.current().requestAuthorization(options: FocusAlerts.options) { _, _ in }
+            FocusPreview.dump()
+        }
         #endif
         // La réponse à « autoriser les notifications » arrive après le premier envoi : on reprogramme au retour dans l'app
-        NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in FocusAlerts.replan() }
+        NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
+            FocusAlerts.replan()
+            // Repos fini pendant que l'app dormait : on retire le minuteur de l'écran verrouillé
+            if let self = self, self.restEnd.timeIntervalSinceNow < 0.3 { RestLive.stop() }
+        }
     }
 
     @objc func isAvailable(_ call: CAPPluginCall) {
@@ -151,7 +160,17 @@ class FocusSteps: CAPPlugin, CAPBridgedPlugin {
     @objc func getSnapshots(_ call: CAPPluginCall) { call.resolve(["snapshots": [String: Any]()]) }
     @objc func setWidget(_ call: CAPPluginCall) {
         FocusAlerts.save(call)
+        saveWidget(call)
         call.resolve()
+    }
+    private func saveWidget(_ call: CAPPluginCall) {
+        guard let box = FocusStore.box else { return }
+        var d: [String: Any] = ["kpp": call.getDouble("kpp") ?? 0.04, "tdTom": call.getBool("tdTom") ?? true]
+        for k in ["steps", "stepGoal", "kcal", "kcalGoal", "wk"] { d[k] = Int(call.getDouble(k) ?? 0) }
+        for k in ["date", "s7", "k7", "w7d", "accent"] { d[k] = call.getString(k) ?? "" }
+        if let old = box.dictionary(forKey: FocusStore.key), NSDictionary(dictionary: old).isEqual(to: d) { return }
+        box.set(d, forKey: FocusStore.key)
+        WidgetCenter.shared.reloadAllTimelines()
     }
     @objc func setSync(_ call: CAPPluginCall) { call.resolve() }
     @objc func batteryStatus(_ call: CAPPluginCall) { call.resolve(["ignored": true]) }
@@ -182,6 +201,7 @@ class FocusSteps: CAPPlugin, CAPBridgedPlugin {
             self.restFallback?.cancel()
             self.restFallback = nil
             self.restEnd = end
+            RestLive.start(end, label)
             center.removePendingNotificationRequests(withIdentifiers: [Self.restId])
             guard end.timeIntervalSinceNow > 0.5 else { call.resolve(); return }
             center.requestAuthorization(options: FocusAlerts.options) { ok, _ in
@@ -218,6 +238,7 @@ class FocusSteps: CAPPlugin, CAPBridgedPlugin {
                 UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [Self.restId])
             }
             self.restEnd = .distantPast
+            RestLive.stop()
             call.resolve()
         }
     }
@@ -228,6 +249,36 @@ class FocusSteps: CAPPlugin, CAPBridgedPlugin {
             self.play(sound)
             call.resolve()
         }
+    }
+}
+
+/// Compte à rebours du repos sur l'écran verrouillé et dans l'île (iOS 17 et plus, comme les widgets).
+enum RestLive {
+    private static var last: Task<Void, Never>?
+    /// Une demande après l'autre, sinon deux minuteurs peuvent s'afficher en même temps
+    private static func queue(_ work: @escaping () async -> Void) {
+        let before = last
+        last = Task { await before?.value; await work() }
+    }
+
+    static func start(_ end: Date, _ label: String) {
+        guard #available(iOS 17.0, *), ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+        queue {
+            guard end.timeIntervalSinceNow > 1 else { return }
+            let content = ActivityContent(state: RestAttributes.ContentState(start: Date(), end: end, label: label), staleDate: end)
+            let old = Activity<RestAttributes>.activities
+            if let a = old.first(where: { $0.activityState == .active }) {
+                await a.update(content)
+            } else {
+                for a in old { await a.end(nil, dismissalPolicy: .immediate) }
+                do { _ = try Activity.request(attributes: RestAttributes(accent: FocusStore.accent), content: content) } catch { NSLog("Focus minuteur : %@", error.localizedDescription) }
+            }
+        }
+    }
+
+    static func stop() {
+        guard #available(iOS 17.0, *) else { return }
+        queue { for a in Activity<RestAttributes>.activities { await a.end(nil, dismissalPolicy: .immediate) } }
     }
 }
 

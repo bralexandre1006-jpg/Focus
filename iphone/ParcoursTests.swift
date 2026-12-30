@@ -84,4 +84,34 @@ final class ParcoursTests: XCTestCase {
         photo("retour-dans-app")
         XCTAssertTrue(steps.exists, "pas toujours là au retour")
     }
+
+    /// Pose le widget « Ma journée » sur l'écran d'accueil, comme avec le doigt.
+    func testWidget() {
+        continueAfterFailure = true
+        XCUIDevice.shared.press(.home); sleep(2)
+        XCUIDevice.shared.press(.home); sleep(2)
+        let name = { (l: [String]) in self.system.descendants(matching: .any).matching(NSPredicate(format: "label IN %@", l)).firstMatch }
+        system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.72)).press(forDuration: 2.5)
+        sleep(1)
+        let edit = system.buttons.matching(NSPredicate(format: "label IN {'Edit', 'Modifier'}")).firstMatch
+        if edit.waitForExistence(timeout: 8) { edit.tap(); sleep(1) }
+        photo("accueil-iphone-modifier")
+        let add = name(["Add Widget", "Ajouter un widget"])
+        guard add.waitForExistence(timeout: 8) else { print(system.debugDescription); XCTFail("menu des widgets introuvable"); return }
+        add.tap(); sleep(3)
+        let search = system.searchFields.firstMatch
+        if search.waitForExistence(timeout: 10) { search.tap(); search.typeText("Focus"); sleep(3) }
+        photo("galerie")
+        // « Focus » est aussi une fonction d'Apple : on prend l'app, dans la liste des résultats
+        let hit = system.cells.matching(NSPredicate(format: "label CONTAINS 'Focus'")).allElementsBoundByIndex.last ?? system.staticTexts["Focus"].firstMatch
+        XCTAssertTrue(hit.exists, "Focus absent de la galerie")
+        if hit.exists { hit.tap(); sleep(4) }
+        photo("galerie-focus")
+        XCTAssertTrue(system.staticTexts["Ma journée"].firstMatch.waitForExistence(timeout: 10), "widget Ma journée absent")
+        system.swipeLeft(); sleep(2); photo("galerie-focus-large"); system.swipeRight(); sleep(2)
+        let put = system.buttons.matching(NSPredicate(format: "label CONTAINS 'Add Widget' OR label CONTAINS 'Ajouter le widget'")).allElementsBoundByIndex.last
+        XCTAssertNotNil(put, "bouton d'ajout"); put?.tap(); sleep(3)
+        XCUIDevice.shared.press(.home); sleep(6)
+        photo("widget-pose")
+    }
 }

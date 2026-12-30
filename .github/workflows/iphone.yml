@@ -32,6 +32,8 @@ jobs:
           python3 iphone/prepare.py web
           npx cap add ios
           python3 iphone/prepare.py ios
+          ruby -e "require 'xcodeproj'" 2>/dev/null || sudo gem install xcodeproj --no-document
+          ruby iphone/widget.rb
           plutil -lint ios/App/App.xcodeproj/project.pbxproj ios/App/App/Info.plist ios/App/App/App.entitlements
 
       - name: Compiler pour le simulateur
@@ -61,6 +63,7 @@ jobs:
           python3 iphone/prepare.py ia
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tee xcode-ios.log | grep -E 'error|BUILD' || { grep -nE 'error' xcode-ios.log | head -40; exit 1; }
           mkdir -p ipa/Payload && cp -R build/Build/Products/Release-iphoneos/App.app ipa/Payload/
+          codesign -f -s - --entitlements ios/App/App/App.entitlements --generate-entitlement-der ipa/Payload/App.app/PlugIns/FocusWidget.appex
           codesign -f -s - --entitlements ios/App/App/App.entitlements --generate-entitlement-der ipa/Payload/App.app
           codesign -d --entitlements - ipa/Payload/App.app
           (cd ipa && zip -qry ../Focus.ipa Payload)
@@ -95,12 +98,13 @@ jobs:
           python3 iphone/prepare.py web
           npx cap add ios
           python3 iphone/prepare.py ios
+          ruby -e "require 'xcodeproj'" 2>/dev/null || sudo gem install xcodeproj --no-document
+          ruby iphone/widget.rb
           plutil -lint ios/App/App.xcodeproj/project.pbxproj ios/App/App/Info.plist ios/App/App/App.entitlements
 
       - name: Parcours d'un nouvel utilisateur
         run: |
           set -o pipefail
-          ruby -e "require 'xcodeproj'" 2>/dev/null || sudo gem install xcodeproj --no-document
           cp -R ios/App/App.xcodeproj avant.xcodeproj
           cp ios/App/App/Info.plist avant.plist
           /usr/libexec/PlistBuddy -c "Add :NSHealthUpdateUsageDescription string 'Test : ecrit des pas'" ios/App/App/Info.plist

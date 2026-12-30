@@ -67,6 +67,10 @@
     var end = Date.now() + 12000, cache = 0, vu = function () { if (document.hidden) cache++; }; document.addEventListener('visibilitychange', vu);
     await shot('arriere-plan'); while (Date.now() < end || document.hidden) await wait(300); await wait(1500); log('passages en arriere-plan', cache); log('repos sonne app en arriere-plan', n((await L.getDeliveredNotifications()).notifications));
   };
+  var ile = async function () {
+    await P().StepCounter.restStart({ end: Date.now() + 75000, label: 'Tirage vertical', sound: 'bip' }); await wait(1500);
+    await shot('minuteur-ile'); while (document.hidden) await wait(300); await wait(1500); await P().StepCounter.restStop();
+  };
   var visite = async function () {
     var T = window.__T, pages = ['meals', 'stats', 'history', 'glog', 'routines', 'exlib', 'gstats', 'settings'];
     await wait(5500);
@@ -90,7 +94,8 @@
     await step('32-ajout-recherche-clavier', function () { $('#qSearch').focus(); }, 1800);
     log('clavier', 'kb=' + document.body.classList.contains('kb'), 'hauteur', innerHeight, Math.round(visualViewport.height));
     document.activeElement.blur(); await wait(700);
-    await step('33-aliment-valeurs', function () { click('#nuList .nq'); }, 1800); await closeAll();
+    await step('33-aliment-valeurs', function () { click('#nuList .nq'); }, 1800);
+    await step('33b-aliment-calories', function () { click('#nuRef'); }, 1800); await closeAll();
     T.go('meals'); await wait(1200);
     await step('34-recette', function () { T.openRecipe('r1'); }, 1500);
     await step('35-ingredient', function () { T.openIng(null); }, 1800); await closeAll();
@@ -111,6 +116,7 @@
     try { await P().Filesystem.mkdir({ path: 'Focus', directory: 'DOCUMENTS', recursive: true }); } catch (e) {}
     try { await T.doBackup(true); log('sauvegarde', JSON.stringify(T.S().backup), (await FS().readdir({ path: 'Focus', directory: 'DOCUMENTS' })).files.map(function (f) { return f.name + ' ' + f.size; }).join(',')); } catch (e) { log('ERREUR sauvegarde', e.message); }
     try { await rest(); } catch (e) { log('ERREUR repos', e.message || e); }
+    try { await ile(); } catch (e) { log('ERREUR minuteur', e.message || e); }
     T.go('today'); await wait(700); log('FIN'); await shot('fin');
   };
   addEventListener('load', function () { visite().catch(function (e) { log('ERREUR visite', e.message || e); shot('fin'); }); });

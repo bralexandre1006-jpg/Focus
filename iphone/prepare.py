@@ -24,6 +24,9 @@ def web():
     s = sub(s, "Autorise les notifications et l'activité physique.", "Autorise les notifications et la lecture de tes pas.")
     # nouveautés : rien sur les widgets ni sur Android
     s = sub(s, 'const FEATS = [', "CHANGELOG.forEach(c => { c.items = c.items.filter(t => !/widget|android|mi fitness|montre connect/i.test(t)); });\nconst FEATS = [")
+    s = sub(s, 'const FEATS = [', "CHANGELOG[0].items.unshift('Widgets : appui long sur l\\'écran d\\'accueil, puis ajoute « Focus ». 12 styles, 17 thèmes, et une version pour l\\'écran verrouillé', 'Le temps de repos s\\'affiche sur l\\'écran verrouillé et dans l\\'île');\nconst FEATS = [")
+    # couleur choisie dans les réglages, pour le minuteur de l'écran verrouillé
+    s = sub(s, 'P.StepCounter.setWidget({ steps:', "P.StepCounter.setWidget({ accent: getComputedStyle(document.body).getPropertyValue('--acc').trim(), steps:")
     # un rappel de tous les jours = une seule alerte (iOS en garde 64 au plus)
     s = sub(s, "      daysTo.forEach(dIdx => list.push(", "      if (daysTo.length === 7) list.push({ id: 1000 + ri*10, title:'Focus', body: r.label || 'Remplis ta journée', schedule:{ on:{ hour:h, minute:m } } });\n      else daysTo.forEach(dIdx => list.push(")
     # les sons de l'app se mélangent à la musique au lieu de la couper
@@ -50,6 +53,21 @@ def ios():
             if re.fullmatch(r'res/raw/rest_\w+\.wav', n):
                 sounds.append(os.path.basename(n))
                 open(f'{app}/{sounds[-1]}', 'wb').write(z.read(n))
+    wdg = 'ios/App/FocusWidget'
+    os.makedirs(wdg, exist_ok=True)
+    for n in ('FocusArt.swift', 'FocusCanvas.swift', 'FocusShared.swift', 'FocusWidget.swift'):
+        shutil.copy(f'{HERE}/{n}', wdg)
+    with zipfile.ZipFile(f'{ROOT}/widget-res.zip') as z:
+        for n in ('jakarta700.ttf', 'jakarta800.ttf'):
+            open(f'{wdg}/{n}', 'wb').write(z.read(f'assets/fonts/{n}'))
+    plistlib.dump({
+        'CFBundleDevelopmentRegion': 'fr', 'CFBundleDisplayName': 'Focus', 'CFBundleExecutable': '$(EXECUTABLE_NAME)', 'CFBundleIdentifier': '$(PRODUCT_BUNDLE_IDENTIFIER)',
+        'CFBundleInfoDictionaryVersion': '6.0', 'CFBundleName': '$(PRODUCT_NAME)', 'CFBundlePackageType': 'XPC!',
+        'CFBundleShortVersionString': '$(MARKETING_VERSION)', 'CFBundleVersion': '$(CURRENT_PROJECT_VERSION)',
+        'NSExtension': {'NSExtensionPointIdentifier': 'com.apple.widgetkit-extension'},
+        'NSMotionUsageDescription': 'Focus compte tes pas de la journée.',
+        'NSHealthShareUsageDescription': 'Focus lit tes pas dans Apple Santé pour ses widgets.',
+    }, open(f'{wdg}/Info.plist', 'wb'))
     if len(sounds) != 5:
         sys.exit(f'sons de repos : {sounds}')
     with wave.open(f'{app}/rest_vibre.wav', 'wb') as w:
@@ -76,6 +94,7 @@ def ios():
         'UIFileSharingEnabled': True,
         'LSSupportsOpeningDocumentsInPlace': True,
         'ITSAppUsesNonExemptEncryption': False,
+        'NSSupportsLiveActivities': True,
         'NSMotionUsageDescription': "Focus compte tes pas de la journée.",
         'NSHealthShareUsageDescription': "Focus lit tes pas et tes pesées dans Apple Santé pour remplir ta journée.",
         'NSCameraUsageDescription': "Focus utilise l'appareil photo pour scanner les codes-barres et les tableaux nutritionnels.",

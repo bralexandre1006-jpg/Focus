@@ -33,15 +33,15 @@ visite() { # appareil, dossier, film
       LAST="$E"
       xcrun simctl io "$DEV" screenshot "$DIR/$E.png" > /dev/null 2>&1
       printf %s "$E" > "$DOC/fait"
-      if [ "$E" = arriere-plan ]; then
-        xcrun simctl launch "$DEV" com.apple.Preferences > /dev/null; sleep 11
+      if [ "$E" = arriere-plan ] || [ "$E" = minuteur-ile ]; then
+        xcrun simctl launch "$DEV" com.apple.Preferences > /dev/null; if [ "$E" = minuteur-ile ]; then sleep 4; else sleep 11; fi
         xcrun simctl io "$DEV" screenshot "$DIR/$E.png" > /dev/null 2>&1
         xcrun simctl launch "$DEV" $ID > /dev/null
       fi
     fi
   done
   if [ -n "$REC" ]; then kill -INT $REC; wait $REC; fi
-  echo "===== $DIR"; cp "$DOC/visite.log" "$DIR/visite.log"; cat "$DIR/visite.log"
+  echo "===== $DIR"; cp "$DOC/visite.log" "$DIR/visite.log"; cat "$DIR/visite.log"; cp -R "$DOC/widgets" "$DIR/" 2> /dev/null
   xcrun simctl spawn "$DEV" launchctl list | grep -q $ID || { echo "Focus s'est fermé tout seul"; return 1; }
   xcrun simctl shutdown "$DEV"
   [ "$E" = fin ] || { echo "Visite pas terminée, arrêt à : $LAST"; return 1; }
