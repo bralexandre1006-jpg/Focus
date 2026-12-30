@@ -64,6 +64,9 @@ class FocusSteps: CAPPlugin, CAPBridgedPlugin {
             UNUserNotificationCenter.current().requestAuthorization(options: FocusAlerts.options) { _, _ in }
             FocusPreview.dump()
         }
+        if ProcessInfo.processInfo.arguments.contains("-repos") {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 4) { RestLive.start(Date().addingTimeInterval(90), "Tirage vertical") }
+        }
         #endif
         // La réponse à « autoriser les notifications » arrive après le premier envoi : on reprogramme au retour dans l'app
         NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
@@ -255,6 +258,7 @@ class FocusSteps: CAPPlugin, CAPBridgedPlugin {
 /// Compte à rebours du repos sur l'écran verrouillé et dans l'île (iOS 17 et plus, comme les widgets).
 enum RestLive {
     private static var last: Task<Void, Never>?
+    private static var current: String?
     /// Une demande après l'autre, sinon deux minuteurs peuvent s'afficher en même temps
     private static func queue(_ work: @escaping () async -> Void) {
         let before = last
@@ -262,23 +266,39 @@ enum RestLive {
     }
 
     static func start(_ end: Date, _ label: String) {
-        guard #available(iOS 17.0, *), ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+        guard #available(iOS 17.0, *) else { return }
+        guard ActivityAuthorizationInfo().areActivitiesEnabled else { note("désactivé dans les réglages"); return }
         queue {
             guard end.timeIntervalSinceNow > 1 else { return }
             let content = ActivityContent(state: RestAttributes.ContentState(start: Date(), end: end, label: label), staleDate: end)
-            let old = Activity<RestAttributes>.activities
-            if let a = old.first(where: { $0.activityState == .active }) {
+            // Un minuteur retiré reste un moment dans la liste du système : seul celui qu'on a créé et pas arrêté est repris
+            if let a = Activity<RestAttributes>.activities.first(where: { $0.id == current && $0.activityState == .active }) {
                 await a.update(content)
-            } else {
-                for a in old { await a.end(nil, dismissalPolicy: .immediate) }
-                do { _ = try Activity.request(attributes: RestAttributes(accent: FocusStore.accent), content: content) } catch { NSLog("Focus minuteur : %@", error.localizedDescription) }
+                note("modifié")
+                return
             }
+            for a in Activity<RestAttributes>.activities { await a.end(nil, dismissalPolicy: .immediate) }
+            do {
+                current = try Activity.request(attributes: RestAttributes(accent: FocusStore.accent), content: content).id
+                note("lancé")
+            } catch { note("refusé : \(error)") }
         }
     }
 
     static func stop() {
         guard #available(iOS 17.0, *) else { return }
-        queue { for a in Activity<RestAttributes>.activities { await a.end(nil, dismissalPolicy: .immediate) } }
+        queue {
+            current = nil
+            for a in Activity<RestAttributes>.activities { await a.end(nil, dismissalPolicy: .immediate) }
+            note("retiré")
+        }
+    }
+
+    private static func note(_ t: String) {
+        #if targetEnvironment(simulator)
+        let u = URL.documentsDirectory.appendingPathComponent("minuteur.log"), old = (try? String(contentsOf: u, encoding: .utf8)) ?? ""
+        try? (old + "\(Date()) \(t), groupe \(FocusStore.group ?? "absent")\n").write(to: u, atomically: true, encoding: .utf8)
+        #endif
     }
 }
 

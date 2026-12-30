@@ -116,6 +116,7 @@ jobs:
           OK=0
           TEST_RUNNER_PHOTOS="$PWD/captures/parcours" xcodebuild test -project ios/App/App.xcodeproj -scheme Parcours -destination "id=$DEV" -derivedDataPath build-test CODE_SIGN_IDENTITY=- > xcode-test.log 2>&1 || OK=1
           grep -nE 'error:|XCTAssert|Test Case|TEST (SUCC|FAIL)|Focus test' xcode-test.log | head -40 || true
+          cat "$(xcrun simctl get_app_container "$DEV" com.alexandre.focus data)/Documents/minuteur.log" || true
           rm -rf ios/App/App.xcodeproj && mv avant.xcodeproj ios/App/App.xcodeproj
           mv avant.plist ios/App/App/Info.plist
           exit $OK

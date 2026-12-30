@@ -41,7 +41,7 @@ visite() { # appareil, dossier, film
     fi
   done
   if [ -n "$REC" ]; then kill -INT $REC; wait $REC; fi
-  echo "===== $DIR"; cp "$DOC/visite.log" "$DIR/visite.log"; cat "$DIR/visite.log"; cp -R "$DOC/widgets" "$DIR/" 2> /dev/null
+  echo "===== $DIR"; cp "$DOC/visite.log" "$DIR/visite.log"; cat "$DIR/visite.log" "$DOC/minuteur.log"; cp -R "$DOC/widgets" "$DIR/" 2> /dev/null
   xcrun simctl spawn "$DEV" launchctl list | grep -q $ID || { echo "Focus s'est fermé tout seul"; return 1; }
   xcrun simctl shutdown "$DEV"
   [ "$E" = fin ] || { echo "Visite pas terminée, arrêt à : $LAST"; return 1; }
