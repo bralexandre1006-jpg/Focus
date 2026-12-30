@@ -34,7 +34,7 @@ visite() { # appareil, dossier, film
       xcrun simctl io "$DEV" screenshot "$DIR/$E.png" > /dev/null 2>&1
       printf %s "$E" > "$DOC/fait"
       if [ "$E" = arriere-plan ] || [ "$E" = minuteur-ile ]; then
-        xcrun simctl launch "$DEV" com.apple.Preferences > /dev/null; if [ "$E" = minuteur-ile ]; then sleep 4; else sleep 11; fi
+        xcrun simctl launch "$DEV" com.apple.Preferences > /dev/null; if [ "$E" = minuteur-ile ]; then sleep 9; else sleep 11; fi
         xcrun simctl io "$DEV" screenshot "$DIR/$E.png" > /dev/null 2>&1
         xcrun simctl launch "$DEV" $ID > /dev/null
       fi

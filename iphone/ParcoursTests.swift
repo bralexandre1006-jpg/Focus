@@ -121,16 +121,19 @@ final class ParcoursTests: XCTestCase {
         let app = XCUIApplication(bundleIdentifier: "com.alexandre.focus")
         app.launchArguments = ["-repos"]
         app.launch(); sleep(9)
-        XCUIDevice.shared.press(.home); sleep(3)
+        XCUIDevice.shared.press(.home); sleep(9)
         photo("minuteur-ile")
         system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.035)).press(forDuration: 1.2); sleep(1)
         photo("minuteur-ile-ouverte")
-        XCUIDevice.shared.press(.home); sleep(1)
+        XCUIDevice.shared.press(.home); sleep(4)
+        photo("minuteur-ile-refermee")
         let lock = NSSelectorFromString("pressLockButton")
         if XCUIDevice.shared.responds(to: lock) {
             XCUIDevice.shared.perform(lock); sleep(2)
             XCUIDevice.shared.press(.home); sleep(2)
             photo("minuteur-verrouille")
+            sleep(75); XCUIDevice.shared.press(.home); sleep(2)
+            photo("minuteur-fini")
         }
     }
 }

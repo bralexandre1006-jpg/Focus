@@ -248,9 +248,15 @@ struct RestWidget: Widget {
             .activitySystemActionForegroundColor(.white)
         } dynamicIsland: { c in
             DynamicIsland {
-                DynamicIslandExpandedRegion(.leading) { HStack(spacing: 10) { Logo().fill(tint(c.attributes.accent)).frame(width: 22, height: 27); title(c) }.padding(.leading, 4) }
+                DynamicIslandExpandedRegion(.leading) { HStack(spacing: 10) { Logo().fill(tint(c.attributes.accent)).frame(width: 22, height: 27); Text(c.isStale ? "Terminé" : "Repos").font(.system(size: 17, weight: .heavy)).foregroundStyle(.white).fixedSize() }.padding(.leading, 4) }
                 DynamicIslandExpandedRegion(.trailing) { clock(c, 34).foregroundStyle(.white).frame(maxWidth: 110, alignment: .trailing).padding(.trailing, 4) }
-                DynamicIslandExpandedRegion(.bottom) { bar(c).padding(.horizontal, 4).padding(.top, 4) }
+                DynamicIslandExpandedRegion(.bottom) {
+                    VStack(alignment: .leading, spacing: 8) {
+                        if !c.state.label.isEmpty { Text(c.state.label).font(.system(size: 14, weight: .semibold)).foregroundStyle(.white.opacity(0.6)).lineLimit(1) }
+                        bar(c)
+                    }
+                    .padding(.horizontal, 4)
+                }
             } compactLeading: {
                 Logo().fill(tint(c.attributes.accent)).frame(width: 15, height: 18).padding(.leading, 3)
             } compactTrailing: {

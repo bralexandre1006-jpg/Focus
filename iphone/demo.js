@@ -69,7 +69,7 @@
   };
   var ile = async function () {
     await P().StepCounter.restStart({ end: Date.now() + 75000, label: 'Tirage vertical', sound: 'bip' }); await wait(1500);
-    await shot('minuteur-ile'); while (document.hidden) await wait(300); await wait(1500); await P().StepCounter.restStop();
+    await shot('minuteur-ile'); for (var i = 0; i < 50 && !document.hidden; i++) await wait(200); while (document.hidden) await wait(300); await wait(1500); await P().StepCounter.restStop();
   };
   var visite = async function () {
     var T = window.__T, pages = ['meals', 'stats', 'history', 'glog', 'routines', 'exlib', 'gstats', 'settings'];
