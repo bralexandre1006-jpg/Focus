@@ -49,10 +49,20 @@ struct FocusSettings: WidgetConfigurationIntent {
     @Parameter(title: "Calories à droite", default: false) var right: Bool
 
     static var parameterSummary: some ParameterSummary {
-        When(\.$style, .equalTo, .sommet) {
-            Summary { \.$style; \.$metric; \.$theme; \.$meals; \.$right }
+        When(\FocusSettings.$style, .equalTo, StyleChoice.sommet) {
+            Summary {
+                \FocusSettings.$style
+                \FocusSettings.$metric
+                \FocusSettings.$theme
+                \FocusSettings.$meals
+                \FocusSettings.$right
+            }
         } otherwise: {
-            Summary { \.$style; \.$metric; \.$theme }
+            Summary {
+                \FocusSettings.$style
+                \FocusSettings.$metric
+                \FocusSettings.$theme
+            }
         }
     }
     var look: Look { Look(style: style.rawValue, metric: metric.rawValue, theme: theme.rawValue, meals: meals.rawValue, right: right) }

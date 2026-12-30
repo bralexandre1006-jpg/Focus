@@ -20,6 +20,14 @@ final class Cv {
         CGColor(srgbRed: CGFloat((v >> 16) & 255) / 255, green: CGFloat((v >> 8) & 255) / 255, blue: CGFloat(v & 255) / 255, alpha: CGFloat(v >> 24) / 255)
     }
 
+    private static func mix(_ cols: [Col], _ at: [F], _ t: F) -> Col {
+        guard let j = at.firstIndex(where: { $0 >= t }) else { return cols.last ?? 0 }
+        if j == 0 { return cols[0] }
+        let k = (t - at[j - 1]) / max(0.0001, at[j] - at[j - 1])
+        func ch(_ s: Col) -> Col { let u = F((cols[j - 1] >> s) & 255), v = F((cols[j] >> s) & 255); return Col((u + (v - u) * k).rounded()) << s }
+        return ch(24) | ch(16) | ch(8) | ch(0)
+    }
+
     func save() { c.saveGState() }
     func restore() { c.restoreGState() }
     func translate(_ x: F, _ y: F) { c.translateBy(x: x, y: y) }
@@ -60,8 +68,13 @@ final class Cv {
         case let .lin(x0, y0, x1, y1, cols, at): if let q = g(cols, at) { c.drawLinearGradient(q, start: CGPoint(x: x0, y: y0), end: CGPoint(x: x1, y: y1), options: all) }
         case let .rad(x, y, r, cols, at): if let q = g(cols, at) { c.drawRadialGradient(q, startCenter: CGPoint(x: x, y: y), startRadius: 0, endCenter: CGPoint(x: x, y: y), endRadius: r, options: all) }
         case let .sweep(x, y, cols, at):
-            if #available(iOS 17.0, *), let q = g(cols, at) { c.drawConicGradient(q, center: CGPoint(x: x, y: y), angle: -.pi / 2) }
-            else { c.setFillColor(Cv.color(cols.last ?? 0)); c.fill(c.boundingBoxOfClipPath) }
+            // iOS n'a pas de dégradé tournant : parts fines, qui se chevauchent un peu pour ne laisser aucun trait
+            let b = c.boundingBoxOfClipPath, r = hypot(b.width, b.height) + hypot(b.midX - x, b.midY - y), n = 240, step = 2 * CGFloat.pi / CGFloat(n)
+            for i in 0..<n {
+                let t = (CGFloat(i) + 0.5) / CGFloat(n), a0 = -CGFloat.pi / 2 + CGFloat(i) * step
+                c.setFillColor(Cv.color(Cv.mix(cols, at, t)))
+                c.move(to: CGPoint(x: x, y: y)); c.addArc(center: CGPoint(x: x, y: y), radius: r, startAngle: a0, endAngle: a0 + step * (i == n - 1 ? 1 : 1.6), clockwise: false); c.closePath(); c.fillPath()
+            }
         }
     }
 
